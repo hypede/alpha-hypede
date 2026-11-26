@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Task Manager
+Name[ru]=Диспетчер задач
+Comment=What programs are using the processor and memory
+Comment[ru]=Какие программы нагружают процессор и память
+Exec=hypede-tasks
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Monitor;GTK;
+Keywords=task;process;cpu;memory;kill;end;top;
+Keywords[ru]=задачи;процессы;процессор;память;завершить;диспетчер;
+StartupNotify=true

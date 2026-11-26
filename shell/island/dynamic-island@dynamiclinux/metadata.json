@@ -1,0 +1,18 @@
+{
+  "uuid": "dynamic-island@dynamiclinux",
+  "name": "Dynamic Island",
+  "description": "Динамический остров на полке HypeDE: музыка, полка файлов, загрузки, погода, ИИ-чат, голос в текст, запись экрана, OCR, заметки, таймер и системный монитор.",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "url": "https://github.com/RBXLU/DynamicLinux",
+  "settings-schema": "org.gnome.shell.extensions.dynamic-island",
+  "gettext-domain": "dynamic-island",
+  "version": 1
+}

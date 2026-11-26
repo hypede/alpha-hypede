@@ -1,0 +1,108 @@
+# Пакет HypeDE для Arch Linux и CachyOS.
+#
+# Сборка и установка из каталога с исходниками:
+#   git clone https://github.com/hypede/alpha-hypede && cd alpha-hypede/packaging && makepkg -si
+#
+# После установки выйдите из системы: в списке сеансов экрана входа
+# (GDM, SDDM, greetd…) появится «HypeDE».
+
+pkgname=hypede-git
+pkgver=8.0.0ALPHA
+pkgrel=1
+# epoch: однажды версия сбрасывалась с 2.1.0 на 0.3; убрать его нельзя —
+# pacman счёл бы новые пакеты старее уже установленных.
+epoch=1
+pkgdesc="HypeDE — рабочий стол в стиле Chrome OS на основе GNOME Shell"
+backup=('etc/pam.d/hypede')
+arch=('x86_64' 'aarch64')
+url="https://github.com/hypede/alpha-hypede"
+license=('GPL-3.0-or-later')
+
+depends=(
+  # оболочка и сеанс
+  'gnome-shell>=48' 'gnome-session' 'gnome-settings-daemon' 'mutter'
+  'xdg-desktop-portal-gnome' 'ttf-roboto'
+  # «Файлы»
+  'dconf' 'python' 'python-gobject' 'gtk4' 'libadwaita>=1.7' 'gvfs' 'gnome-desktop-4'
+  'fuse2'  # старые AppImage монтируют себя через libfuse2
+  'libarchive'  # bsdtar: распаковка архивов в «Файлах»
+  'udisks2' 'ntfs-3g'  # диски, в том числе NTFS
+  # «Пароли» и «Погода»
+  'libsecret' 'libsoup3'
+  'vte4'  # «Терминал»
+  'python-cairo'  # анимации тура «Добро пожаловать»
+  'pacman-contrib'  # checkupdates: уведомление об обновлениях
+  # «Настройки»
+  'qt6-base' 'qt6-declarative' 'qt6-svg' 'kcmutils' 'kcolorscheme' 'kconfig' 'kcoreaddons'
+  'kirigami' 'qqc2-desktop-style' 'breeze' 'breeze-icons'
+  'qt6-imageformats' 'kimageformats'  # обои в WebP, JPEG XL и AVIF (у GNOME — JPEG XL)
+)
+makedepends=('cmake' 'extra-cmake-modules' 'qt6-tools' 'gettext')
+optdepends=(
+  'gnome-keyring: хранилище паролей для «Паролей» (или KeePassXC, KWallet)'
+  'bluez: «Bluetooth»'
+  'plasma-nm: «Сеть → Дополнительные настройки подключений» (IP, корпоративный Wi‑Fi)'
+  'networkmanager: «Сеть» и VPN в «Настройках» (nmcli — для добавления VPN)'
+  'networkmanager-openvpn: VPN OpenVPN (файлы .ovpn) в «Сеть → Добавить VPN»'
+  'networkmanager-vpnc: VPN Cisco (файлы .pcf)'
+  'networkmanager-openconnect: VPN Cisco AnyConnect, GlobalProtect, Fortinet и другие'
+  'networkmanager-strongswan: VPN IPsec/IKEv2'
+  'networkmanager-l2tp: VPN L2TP'
+  'libpulse: «Устройство → Звук» (pactl, работает и с PipeWire)'
+  'print-manager: «Устройство → Принтеры»'
+  'plasma-workspace: «Приложения по умолчанию» и «Автозапуск»'
+  'plasma-desktop: «Пользователи»'
+  'kde-cli-tools: «Типы файлов» (и kcmshell6 для модулей в отдельном окне)'
+  'flatpak-kcm: «Разрешения приложений»'
+  'plasma-firewall: «Брандмауэр»'
+  'kinfocenter: «О HypeDE → Сведения о системе»'
+  'power-profiles-daemon: переключатель режима питания'
+  'gnome-control-center: настройка мониторов (расположение и масштаб)'
+  'ptyxis: терминал для «Открыть в терминале»'
+  'qadwaitadecorations-qt6: заголовки окон приложений Qt как у GTK-приложений'
+  'gst-plugins-good: живые обои из видео (WebM, MP4 без H.264)'
+  'gst-libav: живые обои из видео H.264'
+  'webkitgtk-6.0: ИИ-помощник (чат Claude, Gemini, Mistral, ChatGPT, Grok, DeepSeek)'
+  'appstream: программы для установки в поиске лаунчера (appstreamcli)'
+  'archlinux-appstream-data: каталог программ из репозиториев Arch для поиска в лаунчере'
+  'flatpak: программы из Flathub в поиске лаунчера'
+)
+# LTO и отладочные символы только раздувают память при сборке, а выигрыша
+# для окна настроек не дают. Число заданий Makefile считает сам по свободной
+# памяти; вручную: JOBS=2 makepkg -si
+options=('!lto' '!debug')
+provides=('hypede')
+conflicts=('hypede')
+
+# Версия из git: 8.0.0ALPHA.r<число коммитов>.g<хеш>, чтобы пакет из
+# репозитория hypede обновлялся с каждым коммитом. Без git — как есть.
+pkgver() {
+  cd "$startdir/.."
+  local base=${pkgver%%.r*}
+  if git rev-parse --git-dir >/dev/null 2>&1; then
+    printf '%s.r%s.g%s' "$base" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+  else
+    printf '%s' "$pkgver"
+  fi
+}
+
+build() {
+  cd "$startdir/.."
+  make BUILD="$srcdir/build" PREFIX=/usr ${JOBS:+JOBS=$JOBS}
+}
+
+check() {
+  cd "$startdir/.."
+  python -m unittest discover -s apps/files/tests -t apps/files
+  msgfmt --check -o /dev/null po/ru.po
+}
+
+package() {
+  cd "$startdir/.."
+  make BUILD="$srcdir/build" PREFIX=/usr DESTDIR="$pkgdir" install
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  for doc in docs/ru/*.md; do
+    install -Dm644 "$doc" "$pkgdir/usr/share/doc/$pkgname/ru/$(basename "$doc")"
+  done
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
