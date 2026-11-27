@@ -46,6 +46,9 @@ TERMINALDIR := $(DATADIR)/hypede/terminal
 WELCOMEDIR := $(DATADIR)/hypede/welcome
 THEMEDIR  := $(DATADIR)/hypede/theme
 DESKTOPDIR := $(DATADIR)/hypede/desktop
+INSTALLERDIR := $(DATADIR)/hypede/installer
+TYPOFIXDIR := $(DATADIR)/hypede/typofix
+SCHOOLDIR := $(DATADIR)/hypede/school
 SYSTEMDUSERDIR := $(LIBDIR)/systemd/user
 
 # Версия HypeDE — та же, что у «Настроек» (apps/settings/CMakeLists.txt).
@@ -61,7 +64,7 @@ FM1SERVICE := $(DATADIR)/hypede/dbus-1/services/org.freedesktop.FileManager1.ser
 # Подстановка путей в файлы сеанса
 SUBST = sed -e 's|@LIBEXECDIR@|$(LIBEXECDIR)|g' -e 's|@SHELLDATADIR@|$(SHELLDATADIR)|g' \
 	-e 's|@XDGDIR@|$(XDGDIR)|g' -e 's|@VERSION@|$(VERSION)|g' -e 's|@BINDIR@|$(BINDIR)|g' \
-	-e 's|@FM1SERVICE@|$(FM1SERVICE)|g'
+	-e 's|@FM1SERVICE@|$(FM1SERVICE)|g' -e 's|@DATADIR@|$(DATADIR)|g'
 
 INSTALL      ?= install
 INSTALL_DATA := $(INSTALL) -m644
@@ -77,10 +80,13 @@ TASKS_PY := $(wildcard apps/tasks/hypede_tasks/*.py)
 TERMINAL_PY := $(wildcard apps/terminal/hypede_terminal/*.py)
 WELCOME_PY := $(wildcard apps/welcome/hypede_welcome/*.py)
 DESKTOP_PY := $(wildcard apps/desktop/hypede_desktop/*.py)
+INSTALLER_PY := $(wildcard apps/installer/hypede_installer/*.py)
+TYPOFIX_PY := $(wildcard apps/typofix/hypede_typofix/*.py)
+SCHOOL_PY := $(wildcard apps/school/hypede_school/*.py)
 WALLPAPERS := $(wildcard assets/wallpapers/*.svg) $(wildcard assets/wallpapers/*.png) $(wildcard assets/wallpapers/*.jpg)
 
 .PHONY: all settings auth mo css pot check install install-shell install-island install-session install-data \
-        install-files install-assistant install-passwords install-weather install-tasks install-terminal install-welcome install-theme install-desktop install-settings install-user uninstall-user clean
+        install-files install-assistant install-passwords install-weather install-tasks install-terminal install-welcome install-theme install-desktop install-installer install-typofix install-school install-settings install-user uninstall-user clean
 
 all: settings auth mo
 
@@ -108,18 +114,21 @@ css:
 	python3 tools/gen-shell-css.py
 
 pot:
-	xgettext --from-code=UTF-8 -L Python -k_ -kN_ -kngettext:1,2 -o '$(BUILD)/files.pot' apps/files/hypede_files/*.py apps/assistant/hypede_assistant/*.py apps/desktop/hypede_desktop/*.py apps/passwords/hypede_passwords/*.py apps/weather/hypede_weather/*.py apps/tasks/hypede_tasks/*.py apps/terminal/hypede_terminal/*.py apps/welcome/hypede_welcome/*.py
+	xgettext --from-code=UTF-8 -L Python -k_ -kN_ -kngettext:1,2 -o '$(BUILD)/files.pot' apps/files/hypede_files/*.py apps/assistant/hypede_assistant/*.py apps/desktop/hypede_desktop/*.py apps/passwords/hypede_passwords/*.py apps/weather/hypede_weather/*.py apps/tasks/hypede_tasks/*.py apps/terminal/hypede_terminal/*.py apps/welcome/hypede_welcome/*.py apps/installer/hypede_installer/*.py apps/typofix/hypede_typofix/*.py apps/school/hypede_school/*.py
 	xgettext --from-code=UTF-8 -L JavaScript -k_ -kN_ -kngettext:1,2 -o '$(BUILD)/shell.pot' shell/extension/$(UUID)/*.js
 	msgcat '$(BUILD)/files.pot' '$(BUILD)/shell.pot' -o po/hypede.pot
 	python3 tools/i18n/make-po.py
 
 check:
 	for f in shell/extension/$(UUID)/*.js; do node --check --input-type=module < $$f || exit 1; done
-	python3 -m py_compile apps/files/hypede_files/*.py apps/assistant/hypede_assistant/*.py apps/passwords/hypede_passwords/*.py apps/weather/hypede_weather/*.py apps/tasks/hypede_tasks/*.py apps/terminal/hypede_terminal/*.py apps/welcome/hypede_welcome/*.py apps/theme/hypede_theme.py apps/desktop/hypede_desktop/*.py
+	python3 -m py_compile apps/files/hypede_files/*.py apps/assistant/hypede_assistant/*.py apps/passwords/hypede_passwords/*.py apps/weather/hypede_weather/*.py apps/tasks/hypede_tasks/*.py apps/terminal/hypede_terminal/*.py apps/welcome/hypede_welcome/*.py apps/theme/hypede_theme.py apps/desktop/hypede_desktop/*.py apps/installer/hypede_installer/*.py apps/typofix/hypede_typofix/*.py apps/school/hypede_school/*.py
 	python3 -m unittest discover -s apps/theme/tests -t apps/theme
 	python3 -m unittest discover -s apps/files/tests -t apps/files
 	python3 -m unittest discover -s apps/assistant/tests -t apps/assistant
 	python3 -m unittest discover -s apps/tasks/tests -t apps/tasks
+	python3 -m unittest discover -s apps/installer/tests -t apps/installer
+	python3 -m unittest discover -s apps/typofix/tests -t apps/typofix
+	python3 -m unittest discover -s apps/school/tests -t apps/school
 	node shell/tests/calculator.test.mjs
 	node shell/tests/shake.test.mjs
 	d=$$(mktemp -d) && cp data/schemas/* shell/island/$(ISLAND)/schemas/*.xml $$d/ && \
@@ -129,7 +138,7 @@ check:
 
 # ---------- установка ----------
 
-install: install-shell install-island install-session install-data install-files install-assistant install-passwords install-weather install-tasks install-terminal install-welcome install-theme install-desktop install-settings
+install: install-shell install-island install-session install-data install-files install-assistant install-passwords install-weather install-tasks install-terminal install-welcome install-theme install-desktop install-installer install-typofix install-school install-settings
 
 # Динамический остров (DynamicLinux, shell/island). Схема — в системные, чтобы
 # работали умолчания HypeDE из 90_hypede.gschema.override.
@@ -249,6 +258,42 @@ install-passwords:
 	$(INSTALL) -Dm644 data/applications/dev.hypede.Passwords.desktop '$(DESTDIR)$(DATADIR)'/applications/dev.hypede.Passwords.desktop
 
 # «Диспетчер задач» (Ctrl+Shift+Esc).
+install-school:
+	$(INSTALL) -d '$(DESTDIR)$(SCHOOLDIR)'/hypede_school/lessons
+	$(INSTALL_DATA) $(SCHOOL_PY) '$(DESTDIR)$(SCHOOLDIR)'/hypede_school/
+	$(INSTALL_DATA) apps/school/hypede_school/lessons/*.json '$(DESTDIR)$(SCHOOLDIR)'/hypede_school/lessons/
+	mkdir -p '$(BUILD)'
+	printf '%s\n' '#!/usr/bin/env python3' '# Школа Linux HypeOS' 'import sys' \
+		'sys.path.insert(0, "$(SCHOOLDIR)")' 'from hypede_school.app import main' \
+		'sys.exit(main())' > '$(BUILD)/hypede-school'
+	$(INSTALL) -Dm755 '$(BUILD)/hypede-school' '$(DESTDIR)$(BINDIR)'/hypede-school
+	$(INSTALL) -Dm644 data/applications/dev.hypede.School.desktop '$(DESTDIR)$(DATADIR)'/applications/dev.hypede.School.desktop
+
+install-typofix:
+	$(INSTALL) -d '$(DESTDIR)$(TYPOFIXDIR)'/hypede_typofix
+	$(INSTALL_DATA) $(TYPOFIX_PY) '$(DESTDIR)$(TYPOFIXDIR)'/hypede_typofix/
+	mkdir -p '$(BUILD)/typofix'
+	printf '%s\n' '#!/usr/bin/env python3' '# Исправление опечаток в командах терминала' 'import sys' \
+		'sys.path.insert(0, "$(TYPOFIXDIR)")' 'from hypede_typofix.fix import main' \
+		'sys.exit(main())' > '$(BUILD)/typofix/hypede-did-you-mean'
+	$(INSTALL) -Dm755 '$(BUILD)/typofix/hypede-did-you-mean' '$(DESTDIR)$(LIBEXECDIR)'/hypede-did-you-mean
+	$(SUBST) data/shell/hypede-did-you-mean.fish > '$(BUILD)/typofix/hypede-did-you-mean.fish'
+	$(SUBST) data/shell/hypede-did-you-mean.bash > '$(BUILD)/typofix/hypede-did-you-mean.bash'
+	$(SUBST) data/shell/bashrc > '$(BUILD)/typofix/bashrc'
+	$(INSTALL) -Dm644 '$(BUILD)/typofix/hypede-did-you-mean.fish' '$(DESTDIR)$(DATADIR)'/fish/vendor_conf.d/hypede-did-you-mean.fish
+	$(INSTALL) -Dm644 '$(BUILD)/typofix/hypede-did-you-mean.bash' '$(DESTDIR)$(TYPOFIXDIR)'/hypede-did-you-mean.bash
+	$(INSTALL) -Dm644 '$(BUILD)/typofix/bashrc' '$(DESTDIR)$(TYPOFIXDIR)'/bashrc
+	$(INSTALL) -Dm644 '$(BUILD)/typofix/hypede-did-you-mean.bash' '$(DESTDIR)$(SYSCONFDIR)'/profile.d/hypede-did-you-mean.sh
+
+install-installer:
+	$(INSTALL) -d '$(DESTDIR)$(INSTALLERDIR)'/hypede_installer
+	$(INSTALL_DATA) $(INSTALLER_PY) '$(DESTDIR)$(INSTALLERDIR)'/hypede_installer/
+	mkdir -p '$(BUILD)'
+	printf '%s\n' '#!/usr/bin/env python3' '# Установщик HypeDE с живого ISO' 'import sys' \
+		'sys.path.insert(0, "$(INSTALLERDIR)")' 'from hypede_installer.app import main' \
+		'sys.exit(main())' > '$(BUILD)/hypede-installer'
+	$(INSTALL) -Dm755 '$(BUILD)/hypede-installer' '$(DESTDIR)$(BINDIR)'/hypede-installer
+
 install-tasks:
 	$(INSTALL) -d '$(DESTDIR)$(TASKSDIR)'/hypede_tasks
 	$(INSTALL_DATA) $(TASKS_PY) '$(DESTDIR)$(TASKSDIR)'/hypede_tasks/

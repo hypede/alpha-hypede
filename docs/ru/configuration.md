@@ -67,6 +67,7 @@ DCONF_PROFILE=hypede dconf load / < hypede-backup.ini      # восстанов�
 | `animation-speed` | `1.0` | множитель скорости анимаций (0.25–3) |
 | `corner-radius` | `20` | скругление лаунчера, меню и уведомлений |
 | `notification-position` | `'bottom-right'` | `bottom-right`, `top-right`, `top-center` |
+| `terminal-typo-fix` | `'ask'` | опечатки в командах терминала: `ask` — спросить, запустить ли похожую команду («tastgrtch» → «fastfetch»), `auto` — сразу, `off` — выключено. Работает в fish (любой терминал) и bash (терминал HypeDE и консоль входа) |
 | `lock-style` | `'chromeos'` | экран блокировки: `chromeos` (аватар, имя и поле пароля, время на полке), `hypede` (большие часы, волны, карточки) или `gnome` |
 | `lock-clock-style` | `'digital'` | часы: `digital`, `stacked`, `analog` |
 | `lock-intro-animation` | `true` | цветные волны при блокировке |

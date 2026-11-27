@@ -620,6 +620,14 @@ QtObject {
                       subtitle: qsTr("Flatpak sandbox permissions"), icon: "security-low-symbolic",
                       keywords: "flatpak permissions разрешения" },
                 ] },
+                { title: qsTr("Terminal"), rows: [
+                    { type: "combo", schema: shell, key: "terminal-typo-fix", title: qsTr("Fix typos in commands"),
+                      subtitle: qsTr("Typed “tastgrtch”? The terminal offers “fastfetch”, and suggests installing a missing program. Works in fish and bash"),
+                      icon: "utilities-terminal-symbolic",
+                      keywords: "terminal typo autocorrect command not found fish bash терминал опечатка исправление команда",
+                      options: [ { value: "ask", label: qsTr("Ask first") }, { value: "auto", label: qsTr("Fix at once") },
+                                 { value: "off", label: qsTr("Off") } ] },
+                ] },
                 { title: qsTr("Notifications"), rows: [
                     { type: "toggle", schema: "org.gnome.desktop.notifications", key: "show-banners", invert: true,
                       title: qsTr("Do not disturb"), icon: "notifications-disabled-symbolic",

@@ -37,7 +37,9 @@ Linux, CachyOS и Arch Linux ARM. Это отдельный сеанс рядо�
   же. Стили собираются из шаблона: `make css` (`tools/gen-shell-css.py`).
 - **`shell/island/`** — Dynamic Island, отдельное расширение.
 - **`apps/`** — программы на Python, GTK4 и libadwaita: `files`, `terminal`,
-  `assistant`, `tasks`, `welcome`, `weather`, `passwords`, `desktop`, `theme`.
+  `assistant`, `tasks`, `welcome`, `weather`, `passwords`, `desktop`, `theme`,
+  `installer` (установщик с ISO), `school` (Школа Linux), `typofix`
+  (исправление опечаток в командах терминала).
 - **`apps/settings/`** — «Настройки» на C++, Qt6 и QML с модулями KDE.
   Страницы и поиск по ним — в `qml/Catalog.qml`.
 - **`data/schemas/dev.hypede.shell.gschema.xml`** — все ключи GSettings
@@ -155,7 +157,17 @@ tools/dev/shell-headless.sh shot /tmp/shot.png
   имя, время и кнопки на полке (`ChromeLockDecoration` в `lockscreen.js`);
 - «Фото и имя» в начале «Персонализации»: 20 своих аватаров
   (`data/avatars`, `tools/gen-avatars.py`) и своё фото, через AccountsService
-  (`apps/settings/src/account.cpp`, `qml/AvatarBlock.qml`).
+  (`apps/settings/src/account.cpp`, `qml/AvatarBlock.qml`);
+- графический установщик на ISO: `apps/installer` (GTK4, libadwaita), движок —
+  `tools/iso/airootfs/usr/local/bin/hypede-install --batch`; проверка без
+  дисков — `hypede-installer --dry-run`;
+- HypeOS — имя системы с ISO (`/etc/os-release` пишет `tools/iso/build.sh`),
+  HypeDE — её рабочий стол; пакет, ключи и пути по-прежнему `hypede`;
+- Школа Linux (`apps/school`): 10 уроков, тексты — в `lessons/ru.json` и
+  `lessons/en.json` (одинаковое устройство проверяет тест), прогресс —
+  `~/.local/share/hypede/school.json`;
+- исправление опечаток в терминале (`apps/typofix`, ключ `terminal-typo-fix`):
+  fish — через `vendor_conf.d`, bash — в терминале HypeDE и `profile.d`.
 
 PR #6 — локальный ИИ: понятные ошибки установки и запуска `llama.cpp`
 (`apps/assistant/hypede_assistant/localai.py`, тур `apps/welcome`, чат

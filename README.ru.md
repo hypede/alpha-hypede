@@ -3,18 +3,52 @@
 </p>
 
 <p align="center">
-  Рабочий стол в стиле Chrome OS на основе GNOME Shell. <b>Альфа 8.0.0ALPHA.</b><br>
+  <b>HypeOS 8.0.0ALPHA</b>: Arch Linux с HypeDE — рабочим столом в стиле Chrome OS на основе GNOME Shell.<br>
   <a href="README.md">English</a> · <a href="https://hypede.github.io">Сайт</a> · <a href="https://hypede.github.io/wiki/ru/">Вики</a>
 </p>
 
 > [!WARNING]
-> **Это HypeDE 8.0.0ALPHA, первая альфа.** Она нестабильна: будут ошибки,
+> **Это HypeOS 8.0.0ALPHA, первая альфа.** Она нестабильна: будут ошибки,
 > недоделанные места и изменения, которые могут сломать сеанс или настройки.
 > Пробуйте её в виртуальной машине или на запасном компьютере, а не на том, на
 > котором работаете. Стабильная версия — [hypede/hypede](https://github.com/hypede/hypede).
 >
 > Нашли ошибку? Откройте [issue](https://github.com/hypede/alpha-hypede/issues) или напишите в
 > [Telegram](https://t.me/hypede_dev) или [Discord](https://discord.gg/6NPVcJZvu).
+
+## Новое в HypeOS
+
+HypeOS — это Arch Linux с рабочим столом HypeDE, сделанный так, чтобы им
+было легко пользоваться тем, кто впервые видит Linux.
+
+**Графический установщик.** Открывается сам в живом сеансе: диск, учётная
+запись с картинкой, затем рабочие столы — HypeDE и GNOME уже есть, KDE
+Plasma, COSMIC, Cinnamon, Xfce, Hyprland, Niri и Openbox скачиваются во
+время установки.
+
+<p align="center">
+  <img src="docs/images/hypeos-installer.webp" alt="Установщик: приветствие" width="49%">
+  <img src="docs/images/hypeos-desktops.webp" alt="Установщик: выбор рабочих столов" width="49%">
+</p>
+
+**Школа Linux.** Десять коротких уроков по терминалу: папки, файлы,
+установка программ, sudo, процессы, где искать помощь. По шагам, с
+заданиями, которые проверяют ответ.
+
+<p align="center">
+  <img src="docs/images/hypeos-school.webp" alt="Школа Linux: уроки" width="49%">
+  <img src="docs/images/hypeos-school-task.webp" alt="Школа Linux: задание" width="49%">
+</p>
+
+**Терминал исправляет опечатки.** Наберите `tastgrtch` — он предложит
+`fastfetch`; наберите неустановленную программу — предложит её поставить.
+Выключается в «Настройки» › «Приложения» › «Терминал».
+
+<p align="center">
+  <img src="docs/images/hypeos-terminal.webp" alt="Терминал исправляет опечатку" width="760">
+</p>
+
+## Как выглядит альфа
 
 <p align="center">
   <img src="docs/images/alpha-lock.webp" alt="Экран блокировки как в ChromeOS" width="760">
@@ -101,9 +135,12 @@ GNOME не меняются: после установки на экране в�
   <img src="docs/images/shelf-left-dark.png" alt="Полка слева" width="760">
 </p>
 
-## Установка альфы (Arch, CachyOS)
+## Установка альфы
 
-Из исходников:
+Проще всего — ISO: [iso-latest](https://github.com/hypede/alpha-hypede/releases/tag/iso-latest) загружается в
+HypeOS, а установщик ставит её на диск.
+
+На уже установленный Arch или CachyOS — из исходников:
 
 ```bash
 git clone https://github.com/hypede/alpha-hypede

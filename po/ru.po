@@ -251,6 +251,8 @@ msgstr "Это программа. Запускайте её, только ес�
 #: apps/passwords/hypede_passwords/app.py:172
 #: apps/passwords/hypede_passwords/app.py:436
 #: apps/passwords/hypede_passwords/app.py:473
+#: apps/installer/hypede_installer/app.py:464
+#: apps/school/hypede_school/app.py:315
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -413,7 +415,7 @@ msgid "Show Sidebar"
 msgstr "Показать боковую панель"
 
 #: apps/files/hypede_files/window.py:109 apps/files/hypede_files/window.py:1078
-#: apps/welcome/hypede_welcome/app.py:115
+#: apps/welcome/hypede_welcome/app.py:115 apps/school/hypede_school/app.py:99
 msgid "Back"
 msgstr "Назад"
 
@@ -527,8 +529,9 @@ msgstr "Вырезать"
 #: apps/files/hypede_files/window.py:582 apps/files/hypede_files/window.py:1085
 #: apps/desktop/hypede_desktop/view.py:562
 #: apps/passwords/hypede_passwords/app.py:117
-#: apps/terminal/hypede_terminal/app.py:463
-#: apps/terminal/hypede_terminal/app.py:486
+#: apps/terminal/hypede_terminal/app.py:476
+#: apps/terminal/hypede_terminal/app.py:499
+#: apps/school/hypede_school/app.py:137
 msgid "Copy"
 msgstr "Копировать"
 
@@ -568,8 +571,8 @@ msgstr "Новая папка…"
 
 #: apps/files/hypede_files/window.py:610 apps/files/hypede_files/window.py:1085
 #: apps/desktop/hypede_desktop/view.py:583
-#: apps/terminal/hypede_terminal/app.py:464
-#: apps/terminal/hypede_terminal/app.py:486
+#: apps/terminal/hypede_terminal/app.py:477
+#: apps/terminal/hypede_terminal/app.py:499
 msgid "Paste"
 msgstr "Вставить"
 
@@ -830,6 +833,10 @@ msgid "What should change?"
 msgstr "Что изменить?"
 
 #: apps/assistant/hypede_assistant/app.py:314
+#: apps/installer/hypede_installer/app.py:172
+#: apps/installer/hypede_installer/app.py:259
+#: apps/installer/hypede_installer/app.py:394
+#: apps/school/hypede_school/app.py:101 apps/school/hypede_school/app.py:121
 msgid "Continue"
 msgstr "Продолжить"
 
@@ -950,6 +957,7 @@ msgstr "Заметка"
 #: apps/passwords/hypede_passwords/app.py:88
 #: apps/passwords/hypede_passwords/app.py:112
 #: apps/passwords/hypede_passwords/app.py:146
+#: apps/installer/hypede_installer/app.py:226
 #: shell/extension/hypede-shell@hypede.dev/locker.js:79
 msgid "Password"
 msgstr "Пароль"
@@ -980,6 +988,7 @@ msgid "Website or server"
 msgstr "Сайт или сервер"
 
 #: apps/passwords/hypede_passwords/app.py:126
+#: apps/installer/hypede_installer/app.py:637
 msgid "Details"
 msgstr "Подробности"
 
@@ -1321,7 +1330,7 @@ msgid "7 days"
 msgstr "7 дней"
 
 #: apps/weather/hypede_weather/app.py:373
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:393
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:396
 msgid "Today"
 msgstr "Сегодня"
 
@@ -1352,7 +1361,7 @@ msgid "CPU"
 msgstr "ЦП"
 
 #: apps/tasks/hypede_tasks/app.py:119
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:340
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:343
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:263
 msgid "Memory"
 msgstr "Память"
@@ -1370,177 +1379,177 @@ msgstr "ЦП — доля всего процессора: все ядра — �
 msgid "Processor: %(cpu)s · Memory: %(used)s of %(total)s"
 msgstr "Процессор: %(cpu)s · Память: %(used)s из %(total)s"
 
-#: apps/terminal/hypede_terminal/app.py:169
-#: apps/terminal/hypede_terminal/app.py:270
-#: apps/terminal/hypede_terminal/app.py:393
-#: apps/terminal/hypede_terminal/app.py:698
+#: apps/terminal/hypede_terminal/app.py:182
+#: apps/terminal/hypede_terminal/app.py:283
+#: apps/terminal/hypede_terminal/app.py:406
+#: apps/terminal/hypede_terminal/app.py:711
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:144
 msgid "Terminal"
 msgstr "Терминал"
 
-#: apps/terminal/hypede_terminal/app.py:183
+#: apps/terminal/hypede_terminal/app.py:196
 msgid "New tab (Ctrl+Shift+T)"
 msgstr "Новая вкладка (Ctrl+Shift+T)"
 
-#: apps/terminal/hypede_terminal/app.py:188
-#: apps/terminal/hypede_terminal/app.py:482
+#: apps/terminal/hypede_terminal/app.py:201
+#: apps/terminal/hypede_terminal/app.py:495
 msgid "New window"
 msgstr "Новое окно"
 
-#: apps/terminal/hypede_terminal/app.py:189
-#: apps/terminal/hypede_terminal/app.py:468
-#: apps/terminal/hypede_terminal/app.py:483
+#: apps/terminal/hypede_terminal/app.py:202
+#: apps/terminal/hypede_terminal/app.py:481
+#: apps/terminal/hypede_terminal/app.py:496
 msgid "Split side by side"
 msgstr "Разделить по вертикали"
 
-#: apps/terminal/hypede_terminal/app.py:190
-#: apps/terminal/hypede_terminal/app.py:469
-#: apps/terminal/hypede_terminal/app.py:484
+#: apps/terminal/hypede_terminal/app.py:203
+#: apps/terminal/hypede_terminal/app.py:482
+#: apps/terminal/hypede_terminal/app.py:497
 msgid "Split top and bottom"
 msgstr "Разделить по горизонтали"
 
-#: apps/terminal/hypede_terminal/app.py:193
-#: apps/terminal/hypede_terminal/app.py:486
+#: apps/terminal/hypede_terminal/app.py:206
+#: apps/terminal/hypede_terminal/app.py:499
 msgid "Find…"
 msgstr "Найти…"
 
-#: apps/terminal/hypede_terminal/app.py:194
-#: apps/terminal/hypede_terminal/app.py:642
+#: apps/terminal/hypede_terminal/app.py:207
+#: apps/terminal/hypede_terminal/app.py:655
 msgid "Preferences"
 msgstr "Параметры"
 
-#: apps/terminal/hypede_terminal/app.py:195
-#: apps/terminal/hypede_terminal/app.py:489
+#: apps/terminal/hypede_terminal/app.py:208
+#: apps/terminal/hypede_terminal/app.py:502
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:109
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:182
 msgid "Keyboard shortcuts"
 msgstr "Сочетания клавиш"
 
-#: apps/terminal/hypede_terminal/app.py:196
+#: apps/terminal/hypede_terminal/app.py:209
 msgid "About Terminal"
 msgstr "О «Терминале»"
 
-#: apps/terminal/hypede_terminal/app.py:199
-#: apps/terminal/hypede_terminal/app.py:485
+#: apps/terminal/hypede_terminal/app.py:212
+#: apps/terminal/hypede_terminal/app.py:498
 msgid "All tabs"
 msgstr "Все вкладки"
 
-#: apps/terminal/hypede_terminal/app.py:204
+#: apps/terminal/hypede_terminal/app.py:217
 msgid "Find in terminal"
 msgstr "Найти в терминале"
 
-#: apps/terminal/hypede_terminal/app.py:208
+#: apps/terminal/hypede_terminal/app.py:221
 msgid "Previous"
 msgstr "Назад"
 
-#: apps/terminal/hypede_terminal/app.py:210
+#: apps/terminal/hypede_terminal/app.py:223
 #: apps/welcome/hypede_welcome/app.py:117
 #: apps/welcome/hypede_welcome/app.py:384
 msgid "Next"
 msgstr "Далее"
 
-#: apps/terminal/hypede_terminal/app.py:459
+#: apps/terminal/hypede_terminal/app.py:472
 msgid "Open link"
 msgstr "Открыть ссылку"
 
-#: apps/terminal/hypede_terminal/app.py:460
+#: apps/terminal/hypede_terminal/app.py:473
 msgid "Copy link"
 msgstr "Копировать ссылку"
 
-#: apps/terminal/hypede_terminal/app.py:465
+#: apps/terminal/hypede_terminal/app.py:478
 msgid "Select all"
 msgstr "Выделить всё"
 
-#: apps/terminal/hypede_terminal/app.py:470
+#: apps/terminal/hypede_terminal/app.py:483
 msgid "Close pane"
 msgstr "Закрыть панель"
 
-#: apps/terminal/hypede_terminal/app.py:482
+#: apps/terminal/hypede_terminal/app.py:495
 msgid "New tab"
 msgstr "Новая вкладка"
 
-#: apps/terminal/hypede_terminal/app.py:483
+#: apps/terminal/hypede_terminal/app.py:496
 msgid "Close pane or tab"
 msgstr "Закрыть панель или вкладку"
 
-#: apps/terminal/hypede_terminal/app.py:484
+#: apps/terminal/hypede_terminal/app.py:497
 msgid "Move between panes"
 msgstr "Перейти в соседнюю панель"
 
-#: apps/terminal/hypede_terminal/app.py:485
+#: apps/terminal/hypede_terminal/app.py:498
 msgid "Next or previous tab"
 msgstr "Следующая или предыдущая вкладка"
 
-#: apps/terminal/hypede_terminal/app.py:487
+#: apps/terminal/hypede_terminal/app.py:500
 msgid "Larger or smaller text"
 msgstr "Крупнее или мельче текст"
 
-#: apps/terminal/hypede_terminal/app.py:487
+#: apps/terminal/hypede_terminal/app.py:500
 msgid "Open a link"
 msgstr "Открыть ссылку"
 
-#: apps/terminal/hypede_terminal/app.py:487
+#: apps/terminal/hypede_terminal/app.py:500
 msgid "Ctrl+click"
 msgstr "Ctrl+щелчок"
 
-#: apps/terminal/hypede_terminal/app.py:643
-#: apps/terminal/hypede_terminal/app.py:644
+#: apps/terminal/hypede_terminal/app.py:656
+#: apps/terminal/hypede_terminal/app.py:657
 msgid "Appearance"
 msgstr "Внешний вид"
 
-#: apps/terminal/hypede_terminal/app.py:647
+#: apps/terminal/hypede_terminal/app.py:660
 msgid "Color scheme"
 msgstr "Цветовая схема"
 
-#: apps/terminal/hypede_terminal/app.py:653
+#: apps/terminal/hypede_terminal/app.py:666
 msgid "Font"
 msgstr "Шрифт"
 
-#: apps/terminal/hypede_terminal/app.py:660
+#: apps/terminal/hypede_terminal/app.py:673
 msgid "System font"
 msgstr "Шрифт системы"
 
-#: apps/terminal/hypede_terminal/app.py:667
+#: apps/terminal/hypede_terminal/app.py:680
 msgid "Background opacity"
 msgstr "Непрозрачность фона"
 
-#: apps/terminal/hypede_terminal/app.py:668
+#: apps/terminal/hypede_terminal/app.py:681
 msgid "Below 100% the desktop shows through"
 msgstr "Меньше 100% — сквозь окно видно рабочий стол"
 
-#: apps/terminal/hypede_terminal/app.py:674
+#: apps/terminal/hypede_terminal/app.py:687
 msgid "Cursor"
 msgstr "Курсор"
 
-#: apps/terminal/hypede_terminal/app.py:674
+#: apps/terminal/hypede_terminal/app.py:687
 msgid "Block"
 msgstr "Блок"
 
-#: apps/terminal/hypede_terminal/app.py:674
+#: apps/terminal/hypede_terminal/app.py:687
 msgid "I-beam"
 msgstr "Черта"
 
-#: apps/terminal/hypede_terminal/app.py:674
+#: apps/terminal/hypede_terminal/app.py:687
 msgid "Underline"
 msgstr "Подчёркивание"
 
-#: apps/terminal/hypede_terminal/app.py:679
+#: apps/terminal/hypede_terminal/app.py:692
 msgid "Blinking cursor"
 msgstr "Мигающий курсор"
 
-#: apps/terminal/hypede_terminal/app.py:684
+#: apps/terminal/hypede_terminal/app.py:697
 msgid "Behavior"
 msgstr "Поведение"
 
-#: apps/terminal/hypede_terminal/app.py:685
+#: apps/terminal/hypede_terminal/app.py:698
 msgid "Unlimited scrollback"
 msgstr "Неограниченная прокрутка"
 
-#: apps/terminal/hypede_terminal/app.py:690
+#: apps/terminal/hypede_terminal/app.py:703
 msgid "Terminal bell sound"
 msgstr "Звук «звонка»"
 
-#: apps/terminal/hypede_terminal/app.py:700
+#: apps/terminal/hypede_terminal/app.py:713
 msgid "Tabs like Konsole, panes like kitty, a see-through background like Alacritty and a quick start like foot."
 msgstr "Вкладки как в Konsole, панели как в kitty, прозрачный фон как в Alacritty и быстрый запуск как у foot."
 
@@ -1711,6 +1720,9 @@ msgid "Starting the assistant…"
 msgstr "Запуск помощника…"
 
 #: apps/welcome/hypede_welcome/app.py:335
+#: apps/installer/hypede_installer/app.py:493
+#: apps/installer/hypede_installer/app.py:615
+#: apps/school/hypede_school/app.py:299
 msgid "Done"
 msgstr "Готово"
 
@@ -1755,6 +1767,505 @@ msgstr "Начать"
 #: shell/extension/hypede-shell@hypede.dev/launcher.js:882
 msgid "Install"
 msgstr "Установить"
+
+#: apps/installer/hypede_installer/app.py:53
+#, python-format
+msgid "%d GB"
+msgstr "%d ГБ"
+
+#: apps/installer/hypede_installer/app.py:53
+#, python-format
+msgid "%.1f TB"
+msgstr "%.1f ТБ"
+
+#: apps/installer/hypede_installer/app.py:57
+#: apps/installer/hypede_installer/app.py:181
+#: apps/installer/hypede_installer/app.py:208
+#: apps/installer/hypede_installer/app.py:434
+msgid "Disk"
+msgstr "Диск"
+
+#: apps/installer/hypede_installer/app.py:63
+msgid "USB drive"
+msgstr "USB-накопитель"
+
+#: apps/installer/hypede_installer/app.py:65
+#, python-format
+msgid "has %s"
+msgstr "есть %s"
+
+#: apps/installer/hypede_installer/app.py:67
+msgid "no other system found"
+msgstr "других систем нет"
+
+#: apps/installer/hypede_installer/app.py:112
+#: apps/installer/hypede_installer/app.py:150
+msgid "Install HypeOS"
+msgstr "Установить HypeOS"
+
+#: apps/installer/hypede_installer/app.py:135
+msgid "Welcome to HypeOS"
+msgstr "Добро пожаловать в HypeOS"
+
+#: apps/installer/hypede_installer/app.py:138
+msgid "Install HypeOS on this computer. It takes about ten minutes and doesn't need the internet."
+msgstr "Установите HypeOS на этот компьютер. Это займёт около десяти минут, интернет не нужен."
+
+#: apps/installer/hypede_installer/app.py:144
+#, python-format
+msgid "This is HypeOS %s, a test version. Expect bugs; install it on a computer whose disk you can erase."
+msgstr "Это HypeOS %s, тестовая версия. Будут ошибки: ставьте её на компьютер, диск которого можно стереть."
+
+#: apps/installer/hypede_installer/app.py:152
+msgid "Keep trying HypeOS"
+msgstr "Пока просто попробовать"
+
+#: apps/installer/hypede_installer/app.py:157
+msgid "Welcome"
+msgstr "Приветствие"
+
+#: apps/installer/hypede_installer/app.py:170
+msgid "Where should HypeOS go?"
+msgstr "Куда установить HypeOS?"
+
+#: apps/installer/hypede_installer/app.py:171
+msgid "Choose a disk. HypeOS takes the whole disk."
+msgstr "Выберите диск. HypeOS займёт его целиком."
+
+#: apps/installer/hypede_installer/app.py:178
+msgid "No disk found"
+msgstr "Диск не найден"
+
+#: apps/installer/hypede_installer/app.py:179
+msgid "HypeOS needs a disk of at least 8 GB. Add one to this computer or virtual machine and start the installer again."
+msgstr "HypeOS нужен диск от 8 ГБ. Добавьте его в компьютер или виртуальную машину и запустите установщик снова."
+
+#: apps/installer/hypede_installer/app.py:203
+msgid "Everything on the chosen disk will be erased: files, partitions and other systems. Copy what you need first."
+msgstr "Всё на выбранном диске будет стёрто: файлы, разделы и другие системы. Сначала сохраните нужное."
+
+#: apps/installer/hypede_installer/app.py:217
+msgid "Who will use this computer?"
+msgstr "Кто будет пользоваться компьютером?"
+
+#: apps/installer/hypede_installer/app.py:218
+msgid "You sign in with this name and password."
+msgstr "С этим именем и паролем вы будете входить в систему."
+
+#: apps/installer/hypede_installer/app.py:224
+msgid "Your name"
+msgstr "Ваше имя"
+
+#: apps/installer/hypede_installer/app.py:225
+msgid "Username"
+msgstr "Логин"
+
+#: apps/installer/hypede_installer/app.py:227
+msgid "Repeat the password"
+msgstr "Пароль ещё раз"
+
+#: apps/installer/hypede_installer/app.py:228
+#: apps/installer/hypede_installer/app.py:443
+msgid "Computer name"
+msgstr "Имя компьютера"
+
+#: apps/installer/hypede_installer/app.py:248
+msgid "Use this picture"
+msgstr "Поставить эту картинку"
+
+#: apps/installer/hypede_installer/app.py:253
+msgid "Picture"
+msgstr "Картинка"
+
+#: apps/installer/hypede_installer/app.py:254
+msgid "You can change it later in Settings."
+msgstr "Её можно поменять потом в «Настройках»."
+
+#: apps/installer/hypede_installer/app.py:268
+#: apps/installer/hypede_installer/app.py:438
+msgid "Account"
+msgstr "Учётная запись"
+
+#: apps/installer/hypede_installer/app.py:313
+msgid "Username: small Latin letters, digits, “-” and “_”, starting with a letter."
+msgstr "Логин: строчные латинские буквы, цифры, «-» и «_», первой — буква."
+
+#: apps/installer/hypede_installer/app.py:315
+msgid "Computer name: Latin letters, digits and “-”, no spaces."
+msgstr "Имя компьютера: латинские буквы, цифры и «-», без пробелов."
+
+#: apps/installer/hypede_installer/app.py:317
+msgid "The passwords don't match."
+msgstr "Пароли не совпадают."
+
+#: apps/installer/hypede_installer/app.py:330
+msgid "Chrome OS–style desktop made for HypeOS"
+msgstr "Рабочий стол в стиле Chrome OS, сделанный для HypeOS"
+
+#: apps/installer/hypede_installer/app.py:331
+msgid "The original GNOME desktop"
+msgstr "Оригинальный рабочий стол GNOME"
+
+#: apps/installer/hypede_installer/app.py:332
+msgid "Familiar and very customizable, a bit like Windows"
+msgstr "Привычный и очень настраиваемый, немного похож на Windows"
+
+#: apps/installer/hypede_installer/app.py:333
+msgid "New desktop from System76, fast and modern"
+msgstr "Новый рабочий стол от System76, быстрый и современный"
+
+#: apps/installer/hypede_installer/app.py:334
+msgid "Traditional desktop from Linux Mint"
+msgstr "Классический рабочий стол из Linux Mint"
+
+#: apps/installer/hypede_installer/app.py:335
+msgid "Light and simple, good for older computers"
+msgstr "Лёгкий и простой, подходит для старых компьютеров"
+
+#: apps/installer/hypede_installer/app.py:336
+msgid "Tiling with smooth animations, driven by the keyboard"
+msgstr "Плиточный, с плавными анимациями, управляется с клавиатуры"
+
+#: apps/installer/hypede_installer/app.py:337
+msgid "Windows in an endless scrolling row, driven by the keyboard"
+msgstr "Окна в бесконечной ленте, управляется с клавиатуры"
+
+#: apps/installer/hypede_installer/app.py:338
+msgid "Light tiling compositor in the style of dwm"
+msgstr "Лёгкий плиточный композитор в духе dwm"
+
+#: apps/installer/hypede_installer/app.py:339
+msgid "Very light floating windows, set up by hand"
+msgstr "Очень лёгкие плавающие окна, всё настраивается вручную"
+
+#: apps/installer/hypede_installer/app.py:344
+msgid "Choose your desktops"
+msgstr "Выберите рабочие столы"
+
+#: apps/installer/hypede_installer/app.py:345
+msgid "HypeDE and GNOME are always there. Add others to try them: you pick one on the login screen."
+msgstr "HypeDE и GNOME ставятся всегда. Добавьте другие, чтобы попробовать: выбрать можно на экране входа."
+
+#: apps/installer/hypede_installer/app.py:347
+#: apps/installer/hypede_installer/app.py:368
+msgid "Included"
+msgstr "Уже есть"
+
+#: apps/installer/hypede_installer/app.py:348
+msgid "Download during installation"
+msgstr "Скачать при установке"
+
+#: apps/installer/hypede_installer/app.py:349
+msgid "Needs an internet connection."
+msgstr "Нужен интернет."
+
+#: apps/installer/hypede_installer/app.py:356
+#, python-format
+msgid "Only in the AUR for now: install it later with “yay -S %s”"
+msgstr "Пока только в AUR: поставьте потом командой «yay -S %s»"
+
+#: apps/installer/hypede_installer/app.py:358
+#, python-format
+msgid "about %d MB"
+msgstr "около %d МБ"
+
+#: apps/installer/hypede_installer/app.py:366
+msgid "for experienced users"
+msgstr "для опытных"
+
+#: apps/installer/hypede_installer/app.py:377
+msgid "No internet connection, so only the included desktops can be installed. Connect in quick settings to add others."
+msgstr "Нет интернета, поэтому поставятся только встроенные рабочие столы. Подключитесь в быстрых настройках, чтобы добавить другие."
+
+#: apps/installer/hypede_installer/app.py:383
+msgid "Start with"
+msgstr "Начинать с"
+
+#: apps/installer/hypede_installer/app.py:384
+msgid "The desktop you get after signing in"
+msgstr "Рабочий стол, который откроется после входа"
+
+#: apps/installer/hypede_installer/app.py:396
+#: apps/installer/hypede_installer/app.py:446
+msgid "Desktops"
+msgstr "Рабочие столы"
+
+#: apps/installer/hypede_installer/app.py:432
+msgid "Ready to install"
+msgstr "Всё готово к установке"
+
+#: apps/installer/hypede_installer/app.py:432
+msgid "Check everything once more. After this, the disk is erased."
+msgstr "Проверьте ещё раз: дальше диск будет стёрт."
+
+#: apps/installer/hypede_installer/app.py:436
+msgid "will be erased"
+msgstr "будет стёрт"
+
+#: apps/installer/hypede_installer/app.py:447
+#, python-format
+msgid "%s · start with %s"
+msgstr "%s · начинать с %s"
+
+#: apps/installer/hypede_installer/app.py:451
+#, python-format
+msgid "about %d MB to download"
+msgstr "скачать около %d МБ"
+
+#: apps/installer/hypede_installer/app.py:456
+msgid "Erase disk and install"
+msgstr "Стереть диск и установить"
+
+#: apps/installer/hypede_installer/app.py:458
+msgid "Summary"
+msgstr "Проверка"
+
+#: apps/installer/hypede_installer/app.py:462
+#, python-format
+msgid "Erase %s?"
+msgstr "Стереть %s?"
+
+#: apps/installer/hypede_installer/app.py:463
+#, python-format
+msgid "All files on %s will be deleted. This can't be undone."
+msgstr "Все файлы на %s будут удалены. Отменить это нельзя."
+
+#: apps/installer/hypede_installer/app.py:465
+msgid "Erase and install"
+msgstr "Стереть и установить"
+
+#: apps/installer/hypede_installer/app.py:477
+msgid "Installing HypeOS"
+msgstr "Установка HypeOS"
+
+#: apps/installer/hypede_installer/app.py:484
+msgid "Installing"
+msgstr "Установка"
+
+#: apps/installer/hypede_installer/app.py:488
+msgid "Preparing the disk…"
+msgstr "Подготовка диска…"
+
+#: apps/installer/hypede_installer/app.py:489
+msgid "Copying HypeOS to the disk…"
+msgstr "Копирование HypeOS на диск…"
+
+#: apps/installer/hypede_installer/app.py:490
+msgid "Setting up your account…"
+msgstr "Настройка учётной записи…"
+
+#: apps/installer/hypede_installer/app.py:491
+msgid "Downloading the other desktops…"
+msgstr "Скачивание других рабочих столов…"
+
+#: apps/installer/hypede_installer/app.py:492
+msgid "Making the disk bootable…"
+msgstr "Установка загрузчика…"
+
+#: apps/installer/hypede_installer/app.py:497
+msgid "Press Super to open the launcher. Type to find apps, files and settings, or to calculate."
+msgstr "Нажмите Super, чтобы открыть лаунчер. Начните печатать — он найдёт программы, файлы и настройки или посчитает пример."
+
+#: apps/installer/hypede_installer/app.py:498
+msgid "Hold the pointer on a window's maximize button to put it on half or two thirds of the screen."
+msgstr "Задержите указатель на кнопке «развернуть», чтобы поставить окно на половину или две трети экрана."
+
+#: apps/installer/hypede_installer/app.py:499
+msgid "Alt+Tab switches windows; Super+[ and Super+] switch desks."
+msgstr "Alt+Tab переключает окна, Super+[ и Super+] — рабочие столы."
+
+#: apps/installer/hypede_installer/app.py:500
+msgid "Settings › Personalization: your picture, theme and wallpaper."
+msgstr "«Настройки» › «Персонализация»: ваше фото, тема и обои."
+
+#: apps/installer/hypede_installer/app.py:501
+msgid "Ctrl+Shift+Esc opens the Task Manager."
+msgstr "Ctrl+Shift+Esc открывает Диспетчер задач."
+
+#: apps/installer/hypede_installer/app.py:502
+msgid "Quick settings are in the bottom-right corner, next to the clock."
+msgstr "Быстрые настройки — в правом нижнем углу, рядом с часами."
+
+#: apps/installer/hypede_installer/app.py:544
+#, python-format
+msgid "Tip: %s"
+msgstr "Совет: %s"
+
+#: apps/installer/hypede_installer/app.py:589
+msgid "The installer stopped with an error."
+msgstr "Установщик остановился с ошибкой."
+
+#: apps/installer/hypede_installer/app.py:597
+msgid "HypeOS is installed"
+msgstr "HypeOS установлена"
+
+#: apps/installer/hypede_installer/app.py:598
+#, python-format
+msgid "Restart the computer and remove the installation USB drive or disc. Then sign in as %s."
+msgstr "Перезагрузите компьютер и выньте установочную флешку или диск. Потом войдите как %s."
+
+#: apps/installer/hypede_installer/app.py:604
+msgid "Not everything worked out:"
+msgstr "Не всё получилось:"
+
+#: apps/installer/hypede_installer/app.py:608
+msgid "Restart now"
+msgstr "Перезагрузить"
+
+#: apps/installer/hypede_installer/app.py:610
+msgid "Restart later"
+msgstr "Перезагружу позже"
+
+#: apps/installer/hypede_installer/app.py:628
+msgid "HypeOS wasn't installed"
+msgstr "HypeOS не установилась"
+
+#: apps/installer/hypede_installer/app.py:630
+#, python-format
+msgid "The full log is in %s. Share it in Telegram or Discord, and we'll help."
+msgstr "Полный журнал — в %s. Пришлите его в Telegram или Discord, и мы поможем."
+
+#: apps/installer/hypede_installer/app.py:638
+msgid "Back to the start"
+msgstr "К началу"
+
+#: apps/installer/hypede_installer/app.py:640
+msgid "Error"
+msgstr "Ошибка"
+
+#: apps/typofix/hypede_typofix/fix.py:136
+#, python-format
+msgid "%s: command not found"
+msgstr "%s: команда не найдена"
+
+#: apps/typofix/hypede_typofix/fix.py:158
+#, python-format
+msgid "“%s” is not a command; running “%s”."
+msgstr "«%s» — не команда, запускаю «%s»."
+
+#: apps/typofix/hypede_typofix/fix.py:159
+#, python-format
+msgid "“%s” is not a command. Did you mean “%s”? [Enter — run, n — no] "
+msgstr "«%s» — не команда. Может быть, «%s»? [Enter — запустить, n — нет] "
+
+#: apps/typofix/hypede_typofix/fix.py:169
+#, python-format
+msgid "“%s” isn't installed. Install it now (%s)? [y/N] "
+msgstr "Программа «%s» не установлена. Установить сейчас (%s)? [y/N] "
+
+#: apps/school/hypede_school/app.py:115
+#, python-format
+msgid "Lesson %d · step %d of %d"
+msgstr "Урок %d · шаг %d из %d"
+
+#: apps/school/hypede_school/app.py:121
+msgid "Finish lesson"
+msgstr "Завершить урок"
+
+#: apps/school/hypede_school/app.py:133
+msgid "Command"
+msgstr "Команда"
+
+#: apps/school/hypede_school/app.py:143
+msgid "Try in Terminal"
+msgstr "Попробовать в терминале"
+
+#: apps/school/hypede_school/app.py:147
+msgid "This command changes files or the system, so try it only when you need it."
+msgstr "Эта команда меняет файлы или систему, поэтому запускайте её, только когда это действительно нужно."
+
+#: apps/school/hypede_school/app.py:151
+msgid "Your turn"
+msgstr "Ваша очередь"
+
+#: apps/school/hypede_school/app.py:153
+msgid "Type the command"
+msgstr "Напишите команду"
+
+#: apps/school/hypede_school/app.py:155
+msgid "Show the answer"
+msgstr "Показать ответ"
+
+#: apps/school/hypede_school/app.py:157
+msgid "Check"
+msgstr "Проверить"
+
+#: apps/school/hypede_school/app.py:162
+msgid "Correct! 🎉"
+msgstr "Верно! 🎉"
+
+#: apps/school/hypede_school/app.py:168
+#, python-format
+msgid "Not quite. Hint: %s"
+msgstr "Не совсем. Подсказка: %s"
+
+#: apps/school/hypede_school/app.py:189
+msgid "Question"
+msgstr "Вопрос"
+
+#: apps/school/hypede_school/app.py:204
+msgid "Right! "
+msgstr "Верно! "
+
+#: apps/school/hypede_school/app.py:204
+msgid "Not this one. "
+msgstr "Не этот. "
+
+#: apps/school/hypede_school/app.py:221
+msgid "Copied"
+msgstr "Скопировано"
+
+#: apps/school/hypede_school/app.py:239 apps/school/hypede_school/app.py:269
+#: apps/school/hypede_school/app.py:285
+msgid "Linux School"
+msgstr "Школа Linux"
+
+#: apps/school/hypede_school/app.py:257 apps/school/hypede_school/app.py:316
+msgid "Start over"
+msgstr "Начать заново"
+
+#: apps/school/hypede_school/app.py:258
+msgid "Menu"
+msgstr "Меню"
+
+#: apps/school/hypede_school/app.py:270
+msgid "Short lessons about the terminal: moving around folders, files, installing programs and getting help. About five minutes each."
+msgstr "Короткие уроки по терминалу: папки, файлы, установка программ и где искать помощь. Каждый — минут на пять."
+
+#: apps/school/hypede_school/app.py:293
+#, python-format
+msgid "%d of %d lessons done"
+msgstr "Пройдено уроков: %d из %d"
+
+#: apps/school/hypede_school/app.py:301
+#, python-format
+msgid "Step %d of %d"
+msgstr "Шаг %d из %d"
+
+#: apps/school/hypede_school/app.py:313
+msgid "Start over?"
+msgstr "Начать заново?"
+
+#: apps/school/hypede_school/app.py:314
+msgid "Your progress in every lesson will be cleared."
+msgstr "Прогресс во всех уроках будет сброшен."
+
+#: apps/school/hypede_school/app.py:329 apps/school/hypede_school/app.py:344
+msgid "Lesson complete!"
+msgstr "Урок пройден!"
+
+#: apps/school/hypede_school/app.py:334
+#, python-format
+msgid "Next lesson: %s"
+msgstr "Следующий урок: %s"
+
+#: apps/school/hypede_school/app.py:338
+msgid "That was the last lesson. You know the basics of the Linux terminal!"
+msgstr "Это был последний урок. Теперь вы знаете основы терминала Linux!"
+
+#: apps/school/hypede_school/app.py:339
+msgid "All lessons"
+msgstr "Все уроки"
 
 #: shell/extension/hypede-shell@hypede.dev/actions.js:80
 msgid "Keep awake"
@@ -2048,7 +2559,7 @@ msgid "Good evening, %s"
 msgstr "Добрый вечер, %s"
 
 #: shell/extension/hypede-shell@hypede.dev/greeting.js:173
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:231
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:234
 msgid "%A, %B %-d"
 msgstr "%A, %-d %B"
 
@@ -2134,7 +2645,7 @@ msgstr "Пробел"
 
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:98
 #: shell/extension/hypede-shell@hypede.dev/launcher.js:194
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:338
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:341
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:58
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:265
 msgid "System"
@@ -2440,47 +2951,47 @@ msgstr "Лаунчер"
 msgid "Sorry, that didn’t work. Please try again."
 msgstr "Неверный пароль. Попробуйте ещё раз."
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:339
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:342
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:262
 msgid "Processor"
 msgstr "Процессор"
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:367
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:370
 #, javascript-format
 msgid "%s / %s GB"
 msgstr "%s / %s ГБ"
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:376
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:379
 #, javascript-format
 msgid "Up for %d h %d min"
 msgstr "Без перезагрузки %d ч %d мин"
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:384
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:387
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:264
 msgid "Battery"
 msgstr "Батарея"
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:425
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:428
 msgid "Charging"
 msgstr "Заряжается"
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:426
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:429
 msgid "Fully charged"
 msgstr "Полностью заряжена"
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:427
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:430
 msgid "On battery"
 msgstr "От батареи"
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:428
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:431
 msgid "Plugged in"
 msgstr "От сети"
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:437
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:440
 msgid "%B, %A"
 msgstr "%B, %A"
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:493
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:524
 msgid "Press any key or click to unlock"
 msgstr "Нажмите любую клавишу, чтобы разблокировать"
 

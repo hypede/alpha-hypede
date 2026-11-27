@@ -3,18 +3,52 @@
 </p>
 
 <p align="center">
-  A Chrome OS–style desktop built on GNOME Shell. <b>Alpha 8.0.0ALPHA.</b><br>
+  <b>HypeOS 8.0.0ALPHA</b>: Arch Linux with HypeDE, a Chrome OS–style desktop built on GNOME Shell.<br>
   <a href="README.ru.md">Русский</a> · <a href="https://hypede.github.io">Website</a> · <a href="https://hypede.github.io/wiki/">Wiki</a>
 </p>
 
 > [!WARNING]
-> **This is HypeDE 8.0.0ALPHA, the first alpha.** It is unstable: expect bugs,
+> **This is HypeOS 8.0.0ALPHA, the first alpha.** It is unstable: expect bugs,
 > unfinished parts and changes that may break your session or settings. Try it
 > in a virtual machine or on a spare computer, not on the one you work on. The
 > stable version is [hypede/hypede](https://github.com/hypede/hypede).
 >
 > Found a bug? Open an [issue](https://github.com/hypede/alpha-hypede/issues), or tell us in
 > [Telegram](https://t.me/hypede_dev) or [Discord](https://discord.gg/6NPVcJZvu).
+
+## New in HypeOS
+
+HypeOS is Arch Linux with the HypeDE desktop, made to be easy for people
+who are new to Linux.
+
+**Graphical installer.** It opens by itself in the live session: disk,
+account with a picture, then the desktops you want — HypeDE and GNOME are
+included, KDE Plasma, COSMIC, Cinnamon, Xfce, Hyprland, Niri and Openbox
+are downloaded during installation.
+
+<p align="center">
+  <img src="docs/images/hypeos-installer.webp" alt="Installer: welcome" width="49%">
+  <img src="docs/images/hypeos-desktops.webp" alt="Installer: choosing desktops" width="49%">
+</p>
+
+**Linux School.** Ten short lessons about the terminal: folders, files,
+installing programs, sudo, processes, getting help. Step by step, with tasks
+that check your answer.
+
+<p align="center">
+  <img src="docs/images/hypeos-school.webp" alt="Linux School: lessons" width="49%">
+  <img src="docs/images/hypeos-school-task.webp" alt="Linux School: a task" width="49%">
+</p>
+
+**The terminal fixes typos.** Type `tastgrtch` and it offers `fastfetch`;
+type a program that isn't installed and it offers to install it. Settings ›
+Apps › Terminal turns it off.
+
+<p align="center">
+  <img src="docs/images/hypeos-terminal.webp" alt="Terminal fixing a typo" width="760">
+</p>
+
+## Alpha look
 
 <p align="center">
   <img src="docs/images/alpha-lock.webp" alt="Lock screen like ChromeOS" width="760">
@@ -105,7 +139,10 @@ GNOME session keeps working as before.
 
 ## Install the alpha on Arch Linux and CachyOS
 
-From the source:
+The easiest way is the ISO: [iso-latest](https://github.com/hypede/alpha-hypede/releases/tag/iso-latest) boots
+into HypeOS and the installer puts it on a disk.
+
+On an existing Arch or CachyOS, from the source:
 
 ```bash
 git clone https://github.com/hypede/alpha-hypede

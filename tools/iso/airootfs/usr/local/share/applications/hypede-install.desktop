@@ -1,10 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=Install HypeDE
-Name[ru]=Установить HypeDE
-Comment=Install HypeDE to this computer's disk
-Comment[ru]=Установить HypeDE на диск этого компьютера
+Name=Install HypeOS
+Name[ru]=Установить HypeOS
+Comment=Install HypeOS to this computer's disk
+Comment[ru]=Установить HypeOS на диск этого компьютера
 Icon=system-software-install
-Exec=ptyxis --standalone -- sudo /usr/local/bin/hypede-install
+Exec=hypede-installer
 Terminal=false
 Categories=System;
+StartupNotify=true

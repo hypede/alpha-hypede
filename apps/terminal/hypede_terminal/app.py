@@ -40,6 +40,8 @@ APP_ID = "dev.hypede.Terminal"
 SCHEMA = "dev.hypede.terminal"
 _ = gettext.gettext
 _DATA_DIR = os.path.dirname(os.path.abspath(__file__))
+_MARKER = os.sep + os.path.join("share", "hypede", "terminal")
+_PREFIX = _DATA_DIR.split(_MARKER)[0] if _MARKER in _DATA_DIR else "/usr"
 PCRE2_MULTILINE = 0x00000400
 PCRE2_CASELESS = 0x00000008
 URL_REGEX = r"(https?|ftp|file)://[^\s<>\"'`]+[^\s<>\"'`.,;:!?)\]]"
@@ -85,6 +87,17 @@ def _setup_i18n() -> None:
     gettext.textdomain("hypede")
 
 
+def shell_command() -> list[str]:
+    """Оболочка пользователя. bash — со своим rc-файлом HypeDE: он читает
+    обычный ~/.bashrc и подключает исправление опечаток в командах (fish
+    подключает его сам, через vendor_conf.d)."""
+    shell = user_shell()
+    rcfile = os.path.join(_PREFIX, "share", "hypede", "typofix", "bashrc")
+    if os.path.basename(shell) == "bash" and os.path.isfile(rcfile):
+        return [shell, "--rcfile", rcfile]
+    return [shell]
+
+
 def user_shell() -> str:
     shell = os.environ.get("SHELL")
     if not shell:
@@ -124,7 +137,7 @@ class Pane(Vte.Terminal):
         focus.connect("enter", lambda *_: window.set_active_pane(self))
         self.add_controller(focus)
 
-        command = argv or [user_shell()]
+        command = argv or shell_command()
         env = [f"{k}={v}" for k, v in os.environ.items() if k not in ("COLUMNS", "LINES")]
         env += ["TERM=xterm-256color", "COLORTERM=truecolor", "TERM_PROGRAM=hypede-terminal",
                 f"TERM_PROGRAM_VERSION={__version__}"]

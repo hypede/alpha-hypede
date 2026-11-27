@@ -578,6 +578,18 @@
       <summary>Где появляются всплывающие уведомления</summary>
     </key>
 
+    <!-- Терминал -->
+    <key name="terminal-typo-fix" type="s">
+      <choices>
+        <choice value="ask"/>
+        <choice value="auto"/>
+        <choice value="off"/>
+      </choices>
+      <default>'ask'</default>
+      <summary>Исправлять опечатки в командах</summary>
+      <description>ask — спросить, запустить ли похожую команду («tastgrtch» → «fastfetch»); auto — сразу запустить; off — не исправлять.</description>
+    </key>
+
     <!-- Экран блокировки -->
     <key name="lock-style" type="s">
       <choices>

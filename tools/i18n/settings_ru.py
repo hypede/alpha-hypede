@@ -683,4 +683,9 @@ RU.update({
     "Pictures (*.png *.jpg *.jpeg *.webp *.svg)": "Картинки (*.png *.jpg *.jpeg *.webp *.svg)",
     "This picture can't be opened. Choose a PNG, JPEG, WebP or SVG.": "Эту картинку не открыть. Выберите PNG, JPEG, WebP или SVG.",
     "Couldn't save: %1": "Не удалось сохранить: %1",
+    "Terminal": "Терминал",
+    "Fix typos in commands": "Исправлять опечатки в командах",
+    "Typed “tastgrtch”? The terminal offers “fastfetch”, and suggests installing a missing program. Works in fish and bash": "Набрали «tastgrtch»? Терминал предложит «fastfetch», а для неустановленной программы — установить её. Работает в fish и bash",
+    "Ask first": "Сначала спросить",
+    "Fix at once": "Исправлять сразу",
 })

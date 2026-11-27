@@ -1,7 +1,7 @@
 #!/bin/bash
-# Собирает живой ISO HypeDE для x86_64 (VirtualBox, VMware, QEMU и
+# Собирает живой ISO HypeOS (система с рабочим столом HypeDE) для x86_64 (VirtualBox, VMware, QEMU и
 # обычные компьютеры): полный HypeDE со всеми разделами «Настроек»,
-# автовход в живой сеанс и установщик на диск (значок «Install HypeDE»).
+# автовход в живой сеанс и установщик на диск (значок «Install HypeOS»).
 #
 #   tools/iso/build.sh КАТАЛОГ-РЕПОЗИТОРИЯ ВЫХОДНОЙ-КАТАЛОГ
 #
@@ -73,6 +73,24 @@ rm -f "$a"/etc/systemd/system/multi-user.target.wants/{systemd-networkd,systemd-
 ln -s /dev/null "$a/etc/systemd/system/systemd-networkd.service"
 ln -s /dev/null "$a/etc/systemd/system/systemd-networkd.socket"
 cp -r "$here/airootfs/." "$a/"
+# Имя системы — HypeOS (рабочий стол в ней — HypeDE). /etc/os-release
+# главнее /usr/lib/os-release из пакета filesystem и при обновлениях не
+# перезаписывается; ID_LIKE=arch — для программ, которые ищут Arch.
+version=$(grep -m1 -o 'HYPEDE_RELEASE "[^"]*"' "$here/../../apps/settings/CMakeLists.txt" | cut -d'"' -f2)
+cat > "$a/etc/os-release" <<OSRELEASE
+NAME="HypeOS"
+PRETTY_NAME="HypeOS ${version}"
+ID=hypeos
+ID_LIKE=arch
+BUILD_ID=rolling
+VERSION_ID=${version,,}
+ANSI_COLOR="38;2;124;77;255"
+HOME_URL="https://hypede.xyz/"
+DOCUMENTATION_URL="https://hypede.xyz/wiki/"
+SUPPORT_URL="https://t.me/hypede_dev"
+BUG_REPORT_URL="https://github.com/${GITHUB_REPOSITORY:-hypede/hypede}/issues"
+LOGO=hypede
+OSRELEASE
 ln -s /usr/lib/systemd/system/graphical.target "$a/etc/systemd/system/default.target"
 ln -s /usr/lib/systemd/system/gdm.service "$a/etc/systemd/system/display-manager.service"
 for unit in /usr/lib/systemd/system/NetworkManager.service /etc/systemd/system/hypede-live.service; do
@@ -80,13 +98,13 @@ for unit in /usr/lib/systemd/system/NetworkManager.service /etc/systemd/system/h
 done
 
 # Имя образа и пункты меню загрузки.
-sed -i 's/^iso_name=.*/iso_name="hypede"/;
-        s/^iso_label=.*/iso_label="HYPEDE_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"/;
-        s|^iso_publisher=.*|iso_publisher="HypeDE <https://hypede.xyz>"|;
-        s/^iso_application=.*/iso_application="HypeDE Live"/' "$profile/profiledef.sh"
+sed -i 's/^iso_name=.*/iso_name="hypeos"/;
+        s/^iso_label=.*/iso_label="HYPEOS_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"/;
+        s|^iso_publisher=.*|iso_publisher="HypeOS <https://hypede.xyz>"|;
+        s/^iso_application=.*/iso_application="HypeOS Live"/' "$profile/profiledef.sh"
 sed -i '/^file_permissions=(/a\  ["/usr/local/bin/hypede-install"]="0:0:755"\n  ["/usr/local/bin/hypede-live-setup"]="0:0:755"' "$profile/profiledef.sh"
-sed -i 's/Arch Linux (/HypeDE (/; s/^timeout=.*/timeout=3/' "$profile/grub/grub.cfg"
-sed -i 's/Arch Linux (/HypeDE (/' "$profile/syslinux/syslinux-linux.cfg" "$profile/efiboot/loader/entries/01-archiso-linux.conf"
+sed -i 's/Arch Linux (/HypeOS (/; s/^timeout=.*/timeout=3/' "$profile/grub/grub.cfg"
+sed -i 's/Arch Linux (/HypeOS (/' "$profile/syslinux/syslinux-linux.cfg" "$profile/efiboot/loader/entries/01-archiso-linux.conf"
 sed -i 's/^TIMEOUT .*/TIMEOUT 30/' "$profile/syslinux/syslinux.cfg"
 sed -i 's/^timeout .*/timeout 3/' "$profile/efiboot/loader/loader.conf"
 
