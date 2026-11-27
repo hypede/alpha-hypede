@@ -211,7 +211,6 @@ bool GSettingsObject::setTuples(const QString &key, const QStringList &items)
     return g_settings_set_value(m_settings, key.toUtf8().constData(), g_variant_builder_end(&builder));
 }
 
-// ---------------------------------------------------------------------------
 
 GSettingsHub::GSettingsHub(QObject *parent)
     : QObject(parent)

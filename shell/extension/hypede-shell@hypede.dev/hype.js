@@ -59,7 +59,7 @@ export class HypeFeatures {
         this._syncUpdates();
     }
 
-    // --- выпадающий терминал ------------------------------------------------
+    // Выпадающий терминал
 
     _dropdown() {
         return global.get_window_actors().map(a => a.meta_window)
@@ -147,7 +147,7 @@ export class HypeFeatures {
         });
     }
 
-    // --- встряхни, чтобы найти курсор --------------------------------------
+    // Встряхни, чтобы найти курсор
     //
     // Указатель отслеживается по событиям курсора (сигнал position-invalidated
     // у Meta.CursorTracker), а не опросом: в простое оболочка не просыпается.
@@ -303,7 +303,7 @@ export class HypeFeatures {
         }
     }
 
-    // --- обновления --------------------------------------------------------
+    // Обновления
 
     _syncUpdates() {
         const on = this._settings.get_boolean('update-check') && GLib.find_program_in_path('checkupdates');

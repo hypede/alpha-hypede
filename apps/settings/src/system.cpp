@@ -154,7 +154,7 @@ void System::readShellVersion()
     m_shellVersion = version.toString();
 }
 
-// ---------- питание ----------
+// Питание
 
 void System::readPower()
 {
@@ -206,7 +206,7 @@ void System::setPowerProfile(const QString &profile)
     Q_EMIT powerChanged();
 }
 
-// ---------- Wi-Fi ----------
+// Wi-Fi
 
 void System::readWifi()
 {
@@ -232,7 +232,7 @@ void System::setWifiEnabled(bool enabled)
     Q_EMIT wifiChanged();
 }
 
-// ---------- время ----------
+// Время
 
 void System::readTime()
 {
@@ -283,7 +283,7 @@ void System::onPropertiesChanged(const QString &interface, const QVariantMap &ch
     }
 }
 
-// ---------- разное ----------
+// Разное
 
 QString System::iconSource(const QString &name) const
 {
@@ -509,7 +509,7 @@ QString System::formatSample(const QString &code) const
                                              locale.toString(1234567.89, 'f', 2));
 }
 
-// ---------- оформление ----------
+// Оформление
 
 namespace
 {
@@ -663,7 +663,7 @@ QStringList System::gtkThemes() const
     return themes;
 }
 
-// ---------- хранилище ----------
+// Хранилище
 
 QVariantList System::storage() const
 {
@@ -709,7 +709,7 @@ bool System::emptyTrash() const
     return QProcess::execute(QStringLiteral("gio"), {QStringLiteral("trash"), QStringLiteral("--empty")}) == 0;
 }
 
-// ---------- приложения и автозапуск ----------
+// Приложения и автозапуск
 
 namespace
 {
@@ -842,7 +842,7 @@ QVariantList System::autostartEntries() const
     return result;
 }
 
-// ---------- язык ----------
+// Язык
 
 void System::readLanguage()
 {
@@ -876,7 +876,7 @@ void System::setLanguage(const QString &language)
     Q_EMIT languageChanged();
 }
 
-// ---------- конфигурация HypeDE ----------
+// Конфигурация HypeDE
 
 namespace
 {

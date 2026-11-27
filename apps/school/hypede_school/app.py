@@ -123,7 +123,7 @@ class Lesson(Adw.NavigationPage):
         self.scroll.set_child(Adw.Clamp(maximum_size=620, child=box, margin_top=24, margin_bottom=24,
                                         margin_start=24, margin_end=24))
 
-    # ---- виды шагов ---------------------------------------------------------
+    # Виды шагов
 
     def _text(self, box, step):
         box.append(label(step["title"], "title-1"))
@@ -214,7 +214,7 @@ class Lesson(Adw.NavigationPage):
         box.append(explain)
         self.next.set_sensitive(False)
 
-    # ---- действия -----------------------------------------------------------
+    # Действия
 
     def _copy(self, text: str):
         Gdk.Display.get_default().get_clipboard().set(text)
@@ -248,7 +248,7 @@ class School(Adw.ApplicationWindow):
     def toast(self, text: str):
         self.toasts.add_toast(Adw.Toast(title=text, timeout=2))
 
-    # ---- главная -----------------------------------------------------------
+    # Главная
 
     def _home(self) -> Adw.NavigationPage:
         view = Adw.ToolbarView()
@@ -318,7 +318,7 @@ class School(Adw.ApplicationWindow):
         dialog.connect("response", lambda _d, r: r == "reset" and (self.progress.reset(), self.refresh()))
         dialog.present(self)
 
-    # ---- урок пройден ------------------------------------------------------
+    # Урок пройден
 
     def done_page(self, lesson: dict, number: int) -> Adw.NavigationPage:
         view = Adw.ToolbarView()

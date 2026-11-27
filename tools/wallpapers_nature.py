@@ -11,7 +11,6 @@
 from __future__ import annotations
 
 import random
-from math import cos, pi, sin
 
 W, H = 2560, 1600
 
@@ -52,7 +51,7 @@ class Svg:
                           "  <defs>", *("    " + d for d in self.defs), "  </defs>", *self.body, "</svg>"]) + "\n"
 
 
-# ---------------------------------------------------------------- примитивы
+# Примитивы
 
 def ridge(rnd, base, amp, step=80, rough=0.55, y_jitter=0.0):
     """Линия хребта слева направо: случайное блуждание с затуханием."""
@@ -161,7 +160,7 @@ def fog(svg, y, height, color, opacity):
     svg.add(f'<rect x="0" y="{_f(y)}" width="{W}" height="{_f(height)}" fill="{fill}"/>')
 
 
-# ------------------------------------------------------------------- сцены
+# Сцены
 
 def forest(dark, rnd):
     """Еловый лес в тумане: горы, ряды елей, полосы тумана между ними."""

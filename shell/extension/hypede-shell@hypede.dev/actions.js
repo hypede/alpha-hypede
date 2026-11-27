@@ -46,8 +46,8 @@ function output(argv) {
 const readWifi = () => output(['nmcli', 'radio', 'wifi']).then(out => out.trim() === 'enabled');
 const readBluetooth = () => output(['bluetoothctl', 'show']).then(out => /Powered: yes/.test(out));
 
-// Последнее известное состояние Wi-Fi и Bluetooth для подписей в поиске.
-// Раньше nmcli и bluetoothctl запускались на каждую букву запроса.
+// Последнее известное состояние Wi-Fi и Bluetooth для подписей в поиске,
+// чтобы не запускать nmcli и bluetoothctl на каждую букву.
 const radios = {wifi: false, bluetooth: false};
 
 // Вызывается при открытии лаунчера: к вводу запроса состояние уже известно.

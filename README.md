@@ -48,6 +48,14 @@ Apps › Terminal turns it off.
   <img src="docs/images/hypeos-terminal.webp" alt="Terminal fixing a typo" width="760">
 </p>
 
+**Emoji for everyone.** 46 HypeOS emoji for Telegram, Discord and your own
+projects, free under the GPL-3.0-or-later: [data/emoji](data/emoji),
+[download](https://hypede.xyz/emoji/).
+
+<p align="center">
+  <img src="docs/images/hypeos-emoji.webp" alt="HypeOS emoji" width="760">
+</p>
+
 ## Alpha look
 
 <p align="center">

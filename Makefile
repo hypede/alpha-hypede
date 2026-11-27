@@ -90,7 +90,7 @@ WALLPAPERS := $(wildcard assets/wallpapers/*.svg) $(wildcard assets/wallpapers/*
 
 all: settings auth mo
 
-# ---------- сборка ----------
+# Сборка
 
 settings:
 	cmake -S apps/settings -B '$(BUILD)/settings' -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX='$(PREFIX)'
@@ -136,7 +136,7 @@ check:
 	sh -n session/hypede-session.in && sh -n session/hypede-session-cleanup.in && sh -n session/hypede-autostart-filter && sh -n session/hypede-admin && sh -n session/hypede-android
 	msgfmt --check -o /dev/null po/ru.po
 
-# ---------- установка ----------
+# Установка
 
 install: install-shell install-island install-session install-data install-files install-assistant install-passwords install-weather install-tasks install-terminal install-welcome install-theme install-desktop install-installer install-typofix install-school install-settings
 

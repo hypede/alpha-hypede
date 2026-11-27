@@ -232,7 +232,7 @@ def _trash():
     return finish(room(sig, 0.1), 0.4)
 
 
-# ----- свои звуки HypeDE: блокировка и приветствие -----
+# Свои звуки HypeDE: блокировка и приветствие
 
 @sound("hypede-lock")
 def _lock():

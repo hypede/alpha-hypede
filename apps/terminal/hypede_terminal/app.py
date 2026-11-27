@@ -270,7 +270,7 @@ class Window(Adw.ApplicationWindow):
         self.add_action(self.copy_link_action)
 
 
-    # --- вкладки и панели --------------------------------------------------
+    # Вкладки и панели
 
     def new_tab(self, directory: str | None = None, argv: list[str] | None = None) -> Pane:
         if directory is None and self.active is not None:
@@ -434,7 +434,7 @@ class Window(Adw.ApplicationWindow):
         if best is not None:
             best.grab_focus()
 
-    # --- поиск и меню -------------------------------------------------------
+    # Поиск и меню
 
     def _open_search(self):
         self.search_bar.set_search_mode(True)
@@ -594,7 +594,7 @@ class Application(Adw.Application):
         window.new_tab(directory or GLib.get_home_dir(), argv)
         window.present()
 
-    # --- настройки ---------------------------------------------------------
+    # Настройки
 
     def font(self) -> Pango.FontDescription:
         name = self.settings.get_string("font") or self.interface.get_string("monospace-font-name") or "Monospace 11"

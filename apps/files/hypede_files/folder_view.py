@@ -180,7 +180,7 @@ class FolderView(Gtk.Box):
         self.search = Search(ATTRIBUTES)
         self.search.connect("notify::running", lambda *_: self._update_status())
 
-        # ----- модель -----
+        # Модель
         self.dirlist = Gtk.DirectoryList(attributes=ATTRIBUTES, monitored=True)
         self.dirlist.connect("notify::loading", self._on_loading_changed)
         self.dirlist.connect("notify::error", lambda *_: self._update_status())
@@ -192,7 +192,7 @@ class FolderView(Gtk.Box):
         self.selection.connect("selection-changed", lambda *_: self._on_selection_changed())
         self.sort_model.connect("items-changed", lambda *_: self._on_items_changed())
 
-        # ----- виды -----
+        # Виды
         self.grid = Gtk.GridView(
             model=self.selection, factory=self._grid_factory(), max_columns=64,
             enable_rubberband=True, css_classes=["hypede-grid"],
@@ -250,7 +250,7 @@ class FolderView(Gtk.Box):
         self._apply_view_mode()
         self.load(location, record_history=False)
 
-    # ================= навигация =================
+    # Навигация
 
     def load(self, location: Gio.File, record_history: bool = True, select_uri: str | None = None) -> None:
         if self.location is not None and self.location.equal(location) and not self.search.active:
@@ -297,7 +297,7 @@ class FolderView(Gtk.Box):
     def is_recent(self) -> bool:
         return self.location is not None and self.location.get_uri_scheme() == "recent"
 
-    # ================= поиск =================
+    # Поиск
 
     def start_search(self, query: str) -> None:
         if not query.strip():
@@ -316,7 +316,7 @@ class FolderView(Gtk.Box):
         self.list_location_column.set_visible(False)
         self._update_status()
 
-    # ================= выделение =================
+    # Выделение
 
     def selected_infos(self) -> list[Gio.FileInfo]:
         bitset = self.selection.get_selection()
@@ -367,7 +367,7 @@ class FolderView(Gtk.Box):
         self._update_floating_bar()
         self.emit("selection-changed")
 
-    # ================= активация =================
+    # Активация
 
     def _on_activate(self, _view, position: int) -> None:
         info = self.sort_model.get_item(position)
@@ -377,7 +377,7 @@ class FolderView(Gtk.Box):
         infos = selected if info in selected else [info]
         self.emit("open-files", [file_of(i) for i in infos], False)
 
-    # ================= фабрики элементов =================
+    # Фабрики элементов
 
     def _grid_factory(self) -> Gtk.SignalListItemFactory:
         factory = Gtk.SignalListItemFactory()
@@ -514,7 +514,7 @@ class FolderView(Gtk.Box):
             return GLib.SOURCE_REMOVE
         GLib.idle_add(apply)
 
-    # ================= жесты на элементах =================
+    # Жесты на элементах
 
     def _attach_item_controllers(self, widget: Gtk.Widget, list_item: Gtk.ListItem) -> None:
         widget.list_item = list_item
@@ -624,7 +624,7 @@ class FolderView(Gtk.Box):
         self.emit("drop-files", files, destination, drop_is_copy(target, files, destination))
         return True
 
-    # ================= фильтр и сортировка =================
+    # Фильтр и сортировка
 
     def _filter_func(self, info: Gio.FileInfo, *_args) -> bool:
         if self.prefs["show-hidden"]:
@@ -655,7 +655,7 @@ class FolderView(Gtk.Box):
     def refilter(self) -> None:
         self.filter.changed(Gtk.FilterChange.DIFFERENT)
 
-    # ================= состояние и оформление =================
+    # Состояние и оформление
 
     def _on_prefs_changed(self, _prefs, key: str) -> None:
         if key in ("sort-key", "sort-reversed", "folders-first"):

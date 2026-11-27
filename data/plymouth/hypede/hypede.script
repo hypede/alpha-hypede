@@ -52,7 +52,7 @@ fun refresh() {
 }
 Plymouth.SetRefreshFunction(refresh);
 
-# ------------------------------------------------------------------ пароль
+# Пароль
 
 prompt.entry = Image("entry.png");
 prompt.lock = Image("lock.png");
@@ -114,7 +114,7 @@ fun display_normal() {
 }
 Plymouth.SetDisplayNormalFunction(display_normal);
 
-# ------------------------------------------------------------------ сообщения
+# Сообщения
 
 message_sprite = Sprite();
 fun show_message(text) {

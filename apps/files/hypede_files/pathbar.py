@@ -137,7 +137,7 @@ class PathBar(Gtk.Box):
                 segments.append((GLib.filename_display_name(part), None, Gio.File.new_for_path(base)))
         return segments
 
-    # ---------- поле ввода ----------
+    # Поле ввода
 
     def show_entry(self) -> None:
         if self.location is not None:

@@ -14,7 +14,7 @@ import json
 import os
 from gettext import gettext as _
 
-from gi.repository import Gdk, Gio, GLib, GObject, Graphene, Gtk
+from gi.repository import Gdk, Gio, GLib, Graphene, Gtk
 
 from hypede_files import thumbnails
 from hypede_files.operations import Operation
@@ -265,7 +265,6 @@ class DesktopView(Gtk.Widget):
             self._size = (width, height)
             GLib.idle_add(self.layout_icons)
 
-    # ------------------------------------------------------------------
     # Сетка
 
     @property
@@ -369,7 +368,6 @@ class DesktopView(Gtk.Widget):
     def icon_cells(self) -> dict[Icon, tuple[int, int]]:
         return dict(self._cells)
 
-    # ------------------------------------------------------------------
     # Выделение
 
     def selection(self) -> list[Icon]:
@@ -446,7 +444,6 @@ class DesktopView(Gtk.Widget):
         cr.set_line_width(1)
         cr.stroke()
 
-    # ------------------------------------------------------------------
     # Перетаскивание
 
     def clear_internal_drag(self) -> bool:
@@ -505,7 +502,6 @@ class DesktopView(Gtk.Widget):
     def run_operation(self, kind: str, files: list[Gio.File], destination: Gio.File | None = None) -> None:
         self.app.operations.run(Operation(kind, files, destination))
 
-    # ------------------------------------------------------------------
     # Действия
 
     def _setup_actions(self) -> None:

@@ -32,7 +32,7 @@ QString pathOf(const QVariant &value)
 
 } // namespace
 
-// --- агент -------------------------------------------------------------
+// Агент
 
 BluetoothAgent::BluetoothAgent(Bluetooth *owner)
     : QObject(owner)
@@ -130,7 +130,7 @@ void BluetoothAgent::Cancel()
     m_owner->setRequest({});
 }
 
-// --- Bluetooth -----------------------------------------------------------
+// Bluetooth
 
 Bluetooth::Bluetooth(QObject *parent)
     : QObject(parent)

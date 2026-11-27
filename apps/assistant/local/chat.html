@@ -118,14 +118,14 @@ let history = [];
 let attached = [];   // [{name, text}]
 let busy = false;
 
-// --- мост к файлам (hypede-assistant отвечает на сообщения) ---
+// Мост к файлам (hypede-assistant отвечает на сообщения)
 async function bridge(command) {
   const handler = window.webkit?.messageHandlers?.hypede;
   if (!handler) return null;
   try { return JSON.parse(await handler.postMessage(JSON.stringify(command))); } catch { return null; }
 }
 
-// --- база знаний: разделы «## …», выбираются по совпадению слов ---
+// База знаний: разделы «## …», выбираются по совпадению слов
 const knowledge = {};
 async function loadKnowledge(ru) {
   const lang = ru ? 'ru' : 'en';
@@ -151,7 +151,7 @@ async function relevant(question, ru) {
   }).filter(x => x.score > 1).sort((a, b) => b.score - a.score).slice(0, 3).map(x => x.s.text);
 }
 
-// --- файлы из вопроса ---
+// Файлы из вопроса
 async function fileContext(question) {
   const notes = [], context = [];
   const paths = question.match(/(~\/[^\s,;!?'"«»]*|\/(?:home|tmp|etc|usr|opt|var|mnt|media)\/[^\s,;!?'"«»]*)/g) || [];
@@ -178,7 +178,7 @@ async function fileContext(question) {
   return { notes, context };
 }
 
-// --- сообщения ---
+// Сообщения
 function add(kind, text) {
   document.getElementById('hello')?.remove();
   const div = document.createElement('div');

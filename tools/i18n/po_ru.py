@@ -541,8 +541,6 @@ RU.update({
     "Enter — open, Ctrl+Enter — show in folder": "Enter — открыть, Ctrl+Enter — показать в папке",
     "Could not open the file": "Не удалось открыть файл",
 })
-# Переводы, которые раньше вписывали прямо в po/ru.po: теперь они здесь, и
-# make-po.py их не теряет.
 RU.update({
     "The capsule on the shelf shows music, downloads and timers. Click it for a file shelf, notes, timers and quick tools.": "Капсула на полке показывает музыку, загрузки и таймеры. Щелчок по ней — полка файлов, заметки, таймеры и быстрые инструменты.",
     "Super opens the launcher, Super+W the overview, Super+V notifications. Settings has everything else — and the assistant knows where.": "Super открывает лаунчер, Super+W — обзор, Super+V — уведомления. Всё остальное — в Настройках, а помощник подскажет, где.",

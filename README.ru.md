@@ -48,6 +48,14 @@ Plasma, COSMIC, Cinnamon, Xfce, Hyprland, Niri и Openbox скачиваются
   <img src="docs/images/hypeos-terminal.webp" alt="Терминал исправляет опечатку" width="760">
 </p>
 
+**Эмодзи для всех.** 46 эмодзи HypeOS для Telegram, Discord и своих
+проектов, свободные, под GPL-3.0-or-later: [data/emoji](data/emoji),
+[скачать](https://hypede.xyz/ru/emoji/).
+
+<p align="center">
+  <img src="docs/images/hypeos-emoji.webp" alt="Эмодзи HypeOS" width="760">
+</p>
+
 ## Как выглядит альфа
 
 <p align="center">

@@ -22,8 +22,6 @@ import subprocess
 import sys
 import urllib.request
 
-import gi
-
 if "HypeDE" in os.environ.get("XDG_CURRENT_DESKTOP", "").split(":"):
     os.environ["DCONF_PROFILE"] = "hypede"
 
@@ -249,8 +247,7 @@ def install(model: str) -> int:
     report("service")
     write_service()
     systemctl("daemon-reload")
-    # Раньше служба включалась при входе и держала модель в памяти весь
-    # сеанс (до гигабайта). Теперь её запускает помощник.
+    # Не при входе: модель занимает до гигабайта, службу запускает помощник.
     systemctl("disable", SERVICE)
     systemctl("restart", SERVICE)
     if s:

@@ -593,7 +593,7 @@ void Network::setVpnActive(const QString &connection, bool active)
     }
 }
 
-// ---------------------------------------------------------------- VPN
+// VPN
 
 void Network::nmcli(const QStringList &args, const std::function<void(bool, const QString &)> &done)
 {

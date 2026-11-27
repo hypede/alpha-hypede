@@ -267,7 +267,7 @@ class Window(Adw.ApplicationWindow):
 
         self.connect_service()
 
-    # --- служба и связки -------------------------------------------------
+    # Служба и связки
 
     def connect_service(self):
         flags = Secret.ServiceFlags.OPEN_SESSION | Secret.ServiceFlags.LOAD_COLLECTIONS
@@ -402,7 +402,7 @@ class Window(Adw.ApplicationWindow):
     def toast(self, text: str):
         self.toasts.add_toast(Adw.Toast(title=text, timeout=4))
 
-    # --- действия со связкой ---------------------------------------------
+    # Действия со связкой
 
     def _toggle_lock(self, *_args):
         collection = self.collection

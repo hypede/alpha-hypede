@@ -267,7 +267,7 @@ def preamble(ru: bool) -> str:
     return f"{head}\n{catalog_text(ru)}\n\n{tail}"
 
 
-# ---------------------------------------------------------------- проверка
+# Проверка
 
 @dataclass
 class Change:
@@ -428,7 +428,7 @@ def revert(undo: list[tuple[str, str, GLib.Variant]]) -> None:
     Gio.Settings.sync()
 
 
-# ------------------------------------------------- частые просьбы без ИИ
+# Частые просьбы без ИИ
 
 _OFF = re.compile(r"\b(выключ|отключ|убер|убра|скро|спрят|не\s+показ|не\s+нуж|без\b|turn\s+off|switch\s+off|disable|"
                   r"hide|remove|no\s+more|stop|deactivate)", re.I)

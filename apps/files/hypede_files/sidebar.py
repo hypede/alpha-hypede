@@ -125,7 +125,7 @@ class Sidebar(Gtk.Box):
         self._current_uri: str | None = None
         self.rebuild()
 
-    # ---------- построение ----------
+    # Построение
 
     def rebuild(self) -> None:
         self.listbox.remove_all()
@@ -217,7 +217,7 @@ class Sidebar(Gtk.Box):
         if getattr(self, "trash_row", None):
             self.trash_row.image.set_from_icon_name("user-trash-full-symbolic" if full else "user-trash-symbolic")
 
-    # ---------- выбор ----------
+    # Выбор
 
     def highlight(self, uri: str | None) -> None:
         self._current_uri = uri

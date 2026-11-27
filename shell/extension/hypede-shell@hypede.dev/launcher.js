@@ -180,7 +180,6 @@ class AppTile extends St.Button {
     }
 });
 
-// Строка результата поиска: значок, заголовок и подпись.
 // Папки режима «По папкам»: категории из .desktop-файлов. Всё, что не
 // подошло никуда, попадает в «Утилиты».
 const N_ = x => x;
@@ -218,6 +217,7 @@ class FolderTile extends St.Button {
     }
 });
 
+// Строка результата поиска: значок, заголовок и подпись.
 const ResultRow = GObject.registerClass(
 class ResultRow extends St.Button {
     _init({icon, gicon, iconName, title, subtitle, activate}) {
@@ -628,7 +628,7 @@ class LauncherView extends St.BoxLayout {
         }
     }
 
-    // ---------- Сетка приложений ----------
+    // Сетка приложений
 
     _isHidden(appId) {
         return this._settings.get_strv('launcher-hidden-apps').includes(appId);
@@ -744,7 +744,7 @@ class LauncherView extends St.BoxLayout {
         });
     }
 
-    // ---------- Недавние приложения ----------
+    // Недавние приложения
 
     _rebuildRecentApps() {
         const usage = Shell.AppUsage.get_default();
@@ -775,7 +775,7 @@ class LauncherView extends St.BoxLayout {
         this._separator.visible = this._continueSection.visible || this._recentApps.visible;
     }
 
-    // ---------- «Продолжить с того же места» ----------
+    // «Продолжить с того же места»
 
     _rebuildContinue() {
         this._continueGrid.destroy_all_children();
@@ -829,7 +829,7 @@ class LauncherView extends St.BoxLayout {
         });
     }
 
-    // ---------- Поиск ----------
+    // Поиск
 
     _onTextChanged() {
         const text = this._entry.text.trim();
@@ -857,7 +857,7 @@ class LauncherView extends St.BoxLayout {
         this._selected = -1;
     }
 
-    // ---------- Установка программ (appstore.js) ----------
+    // Установка программ (appstore.js)
 
     _cancelInstallSearch() {
         if (this._installTimer)

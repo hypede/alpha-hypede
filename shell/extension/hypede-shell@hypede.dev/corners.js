@@ -99,8 +99,8 @@ function snapshotGeometry(actor, texture) {
 }
 
 // Шейдер добавляется в конвейер, которым OffscreenEffect рисует снимок
-// актёра. Shell.GLSLEffect, на котором это было раньше, в GNOME 51 убрали;
-// Cogl.Snippet и get_pipeline() есть во всех поддерживаемых версиях.
+// актёра: Shell.GLSLEffect в GNOME 51 убрали, а Cogl.Snippet и
+// get_pipeline() есть во всех поддерживаемых версиях.
 export const CornersEffect = GObject.registerClass(
 class CornersEffect extends Clutter.OffscreenEffect {
     _init(radius, glass = false) {

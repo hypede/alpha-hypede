@@ -64,9 +64,7 @@ function _setMenuSide(indicator, side) {
     menu._boxPointer.updateArrowSide(side);
 }
 
-// ---------------------------------------------------------------------------
 // Раскладка полки: начало, середина, конец вдоль длинной стороны.
-// ---------------------------------------------------------------------------
 
 const ShelfLayoutManager = GObject.registerClass(
 class ShelfLayoutManager extends Clutter.LayoutManager {
@@ -147,9 +145,7 @@ class ShelfLayoutManager extends Clutter.LayoutManager {
     }
 });
 
-// ---------------------------------------------------------------------------
 // Подсказка с названием приложения рядом со значком.
-// ---------------------------------------------------------------------------
 
 class Tooltip {
     constructor(shelf) {
@@ -240,9 +236,7 @@ class Tooltip {
     }
 }
 
-// ---------------------------------------------------------------------------
 // Значок приложения на полке.
-// ---------------------------------------------------------------------------
 
 // Открыть приложение в плавающем окне: своё окно, если оно уже есть,
 // иначе — новое, как только появится.
@@ -581,9 +575,7 @@ class ShelfIcon extends St.Button {
     }
 });
 
-// ---------------------------------------------------------------------------
 // Ряд значков: закреплённые (избранное) и запущенные.
-// ---------------------------------------------------------------------------
 
 const ShelfApps = GObject.registerClass(
 class ShelfApps extends St.BoxLayout {
@@ -758,7 +750,7 @@ class ShelfApps extends St.BoxLayout {
         this._icons = icons;
     }
 
-    // ---------- Перетаскивание: порядок закреплённых ----------
+    // Перетаскивание: порядок закреплённых
 
     dragBegin(icon) {
         this._dragIcon = icon;
@@ -822,9 +814,7 @@ class ShelfApps extends St.BoxLayout {
     }
 });
 
-// ---------------------------------------------------------------------------
 // На экране блокировки: «Выключить» и «Перезагрузить», как в Chrome OS.
-// ---------------------------------------------------------------------------
 
 const LockActions = GObject.registerClass(
 class LockActions extends St.BoxLayout {
@@ -870,9 +860,7 @@ class LockActions extends St.BoxLayout {
 
 });
 
-// ---------------------------------------------------------------------------
 // Сама полка.
-// ---------------------------------------------------------------------------
 
 export class Shelf {
     constructor(settings, launcher) {
@@ -1016,7 +1004,7 @@ export class Shelf {
         return this.position === 'left' || this.position === 'right';
     }
 
-    // ---------- Геометрия ----------
+    // Геометрия
 
     _syncPosition() {
         this.position = this.settings.get_string('shelf-position');
@@ -1160,7 +1148,7 @@ export class Shelf {
         }[this.position];
     }
 
-    // ---------- Режимы сеанса: экран блокировки ----------
+    // Режимы сеанса: экран блокировки
 
     _onSessionModeUpdated() {
         this._arrangeTray();
@@ -1187,7 +1175,7 @@ export class Shelf {
         this._syncBackdrop();
     }
 
-    // ---------- Трей ----------
+    // Трей
 
     _arrangeTray() {
         const {statusArea} = this._panel;
@@ -1333,7 +1321,7 @@ export class Shelf {
         this._settingsItem = null;
     }
 
-    // ---------- Автоскрытие ----------
+    // Автоскрытие
     //
     // Полка прячется, только когда на неё заходит окно, и выезжает, когда
     // указатель касается края экрана. Чтобы её не приходилось «ловить»:

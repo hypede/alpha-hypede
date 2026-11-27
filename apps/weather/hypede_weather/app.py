@@ -273,7 +273,7 @@ class Window(Adw.ApplicationWindow):
         GLib.timeout_add_seconds(REFRESH_SECONDS, lambda: self.load() or GLib.SOURCE_CONTINUE)
         self.load()
 
-    # --- города -----------------------------------------------------------
+    # Города
 
     def places(self) -> list[dict]:
         result = []
@@ -293,7 +293,7 @@ class Window(Adw.ApplicationWindow):
     def _toggle_unit(self, *_args):
         self.settings.set_string("unit", "f" if self.settings.get_string("unit") == "c" else "c")
 
-    # --- прогноз ----------------------------------------------------------
+    # Прогноз
 
     def load(self):
         unit = self.settings.get_string("unit")

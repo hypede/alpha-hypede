@@ -28,7 +28,6 @@ from .programs import run_program
 from .util import _, ngettext, split_extension, terminal_command, unique_name, validate_filename
 
 
-
 _PROVIDER_NAMES = {"claude": "Claude", "gemini": "Gemini", "mistral": "Mistral",
                    "chatgpt": "ChatGPT", "grok": "Grok", "deepseek": "DeepSeek"}
 
@@ -68,12 +67,10 @@ class Window(Adw.ApplicationWindow):
         self.connect("close-request", self._on_close_request)
         self.operations.connect("operation-finished", self._on_operation_finished)
 
-    # ================================================================
     # Интерфейс
-    # ================================================================
 
     def _build_ui(self) -> None:
-        # ----- боковая панель -----
+        # Боковая панель
         self.sidebar = Sidebar()
         self.sidebar.connect("open-location", lambda _s, f, new_tab: self.open_location(f, new_tab))
         self.sidebar.connect("drop-files", lambda _s, files, dest, copy: self.drop_files(files, dest, copy))
@@ -99,7 +96,7 @@ class Window(Adw.ApplicationWindow):
         sidebar_view = Adw.ToolbarView(content=self.sidebar, css_classes=["hypede-sidebar-pane"])
         sidebar_view.add_top_bar(sidebar_header)
 
-        # ----- заголовок содержимого -----
+        # Заголовок содержимого
         self.header = Adw.HeaderBar(css_classes=["hypede-content-header"])
         self.sidebar_button = Gtk.ToggleButton(icon_name="sidebar-show-symbolic", tooltip_text=_("Show Sidebar"),
                                                visible=False)
@@ -174,7 +171,7 @@ class Window(Adw.ApplicationWindow):
         self.header.pack_end(self.ops_button)
         self.operations.store.connect("items-changed", lambda *_: self._sync_ops_button())
 
-        # ----- вкладки, поиск, баннер корзины -----
+        # Вкладки, поиск, баннер корзины
         self.tab_view = Adw.TabView()
         self.tab_view.connect("notify::selected-page", lambda *_: self._on_tab_switched())
         self.tab_view.connect("page-detached", lambda *_: self._on_page_detached())
@@ -198,7 +195,7 @@ class Window(Adw.ApplicationWindow):
         self.trash_banner = Adw.Banner(title=_("Trash"), button_label=_("Empty Trash…"), revealed=False)
         self.trash_banner.connect("button-clicked", lambda *_: self.activate_action("win.empty-trash"))
 
-        # ----- панель сведений -----
+        # Панель сведений
         self.details = DetailsPane()
         details_box = Gtk.Box()
         details_box.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL))
@@ -269,9 +266,7 @@ class Window(Adw.ApplicationWindow):
     def _sync_ops_button(self) -> None:
         self.ops_button.set_visible(self.operations.store.get_n_items() > 0)
 
-    # ================================================================
     # Вкладки
-    # ================================================================
 
     def _refresh_icons(self) -> None:
         # Плитки типов файлов рисуются цветами темы — перерисовать.
@@ -371,9 +366,7 @@ class Window(Adw.ApplicationWindow):
         GLib.idle_add(lambda: window.tab_view.close_page(first) and False)
         return window.tab_view
 
-    # ================================================================
     # Синхронизация заголовка и панелей
-    # ================================================================
 
     def _sync_ask_button(self) -> None:
         settings = self._assistant_settings
@@ -468,9 +461,7 @@ class Window(Adw.ApplicationWindow):
             pass
         self.details.show_for(folder_info, view.location, view.selected_infos(), view.sort_model.get_n_items())
 
-    # ================================================================
     # Навигация и открытие
-    # ================================================================
 
     def open_location(self, location: Gio.File, new_tab: bool = False) -> None:
         if new_tab or self.view is None:
@@ -541,9 +532,7 @@ class Window(Adw.ApplicationWindow):
             self.view.stop_search()
             self.view.focus_view()
 
-    # ================================================================
     # Контекстные меню
-    # ================================================================
 
     def _on_context_menu(self, view: FolderView, x: float, y: float, on_item: bool) -> None:
         menu = self._item_menu(view) if on_item else self._background_menu(view)
@@ -617,9 +606,7 @@ class Window(Adw.ApplicationWindow):
         menu.append_section(None, section)
         return menu
 
-    # ================================================================
     # Действия
-    # ================================================================
 
     def _install_mouse_navigation(self) -> None:
         """Боковые кнопки мыши (8 и 9): назад и вперёд, как в браузере."""
@@ -745,7 +732,7 @@ class Window(Adw.ApplicationWindow):
         if page is not None:
             self.tab_view.close_page(page)
 
-    # ---------- буфер обмена ----------
+    # Буфер обмена
 
     def _set_clipboard(self, cut: bool) -> None:
         files = self.view.selected_files()
@@ -798,7 +785,7 @@ class Window(Adw.ApplicationWindow):
 
         clipboard.read_value_async(Gdk.FileList, GLib.PRIORITY_DEFAULT, None, read)
 
-    # ---------- операции ----------
+    # Операции
 
     def drop_files(self, files: list[Gio.File], destination: Gio.File, copy: bool) -> None:
         """Файлы брошены на папку, вкладку, место в боковой панели или путь."""
@@ -904,7 +891,7 @@ class Window(Adw.ApplicationWindow):
             for uri, targets in by_parent.items():
                 self.operations.run(Operation("move", targets, parents[uri]))
 
-    # ---------- диалоги ----------
+    # Диалоги
 
     def _confirm(self, heading: str, body: str, action_label: str, callback) -> None:
         dialog = Adw.AlertDialog(heading=heading, body=body)

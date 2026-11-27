@@ -37,7 +37,6 @@ export function offscreenOffset(side, width, height) {
     }[side] ?? [0, height];
 }
 
-// ---------------------------------------------------------------------------
 // Цвета. Акцент — свой (ключ accent-custom) или один из девяти GNOME.
 
 export const GNOME_ACCENTS = {

@@ -228,7 +228,7 @@ class AssistantWindow(Adw.ApplicationWindow):
         self._switch_provider()
         self._sync_customize()
 
-    # ----- браузер -----
+    # Браузер
 
     def _make_webview(self) -> WebKit.WebView:
         base = os.path.join(GLib.get_user_data_dir(), "hypede", "assistant", self.provider.id)
@@ -291,7 +291,7 @@ class AssistantWindow(Adw.ApplicationWindow):
             answer(bridge.handle(command))
         return True
 
-    # ----- настройка HypeDE -----
+    # Настройка HypeDE
 
     def _allow_settings(self) -> bool:
         return self.settings is None or not self.settings.props.settings_schema.has_key("allow-settings") or \
@@ -461,7 +461,7 @@ class AssistantWindow(Adw.ApplicationWindow):
             self.pending = None
             self._inject(prompt, files)
 
-    # ----- вопрос и файлы -----
+    # Вопрос и файлы
 
     def ask(self, prompt: str, files: list[str]) -> None:
         self._show_attachments(files)
@@ -529,7 +529,7 @@ class AssistantWindow(Adw.ApplicationWindow):
             self.files_bar.append(chip)
         self.files_bar.set_visible(bool(files))
 
-    # ----- меню -----
+    # Меню
 
     def _open_in_browser(self) -> None:
         uri = self.web.get_uri() or self.provider.chat_url

@@ -147,7 +147,7 @@ class TaskWindow(Adw.ApplicationWindow):
         self._timer = GLib.timeout_add(REFRESH_MS, self._tick)
         self.connect("close-request", self._on_close)
 
-    # ---------- колонки ----------
+    # Колонки
 
     def _add_column(self, view, title, setup, bind, expand=False, fixed=None):
         factory = Gtk.SignalListItemFactory()
@@ -188,7 +188,7 @@ class TaskWindow(Adw.ApplicationWindow):
             item.binding = None
 
 
-    # ---------- данные ----------
+    # Данные
 
     def _tick(self) -> bool:
         self.refresh()

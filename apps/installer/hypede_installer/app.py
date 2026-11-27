@@ -127,7 +127,7 @@ class Installer(Adw.ApplicationWindow):
         self.nav.add(self._welcome_page())
         self.connect("close-request", lambda *_a: self.installing)
 
-    # ---- 1. Приветствие ----------------------------------------------------
+    # 1. Приветствие
 
     def _welcome_page(self) -> Adw.NavigationPage:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, valign=Gtk.Align.CENTER, vexpand=True)
@@ -156,7 +156,7 @@ class Installer(Adw.ApplicationWindow):
         box.append(buttons)
         return page(_("Welcome"), "welcome", box)
 
-    # ---- 2. Диск -----------------------------------------------------------
+    # 2. Диск
 
     def _show_disks(self):
         disks = logic.list_disks()
@@ -207,7 +207,7 @@ class Installer(Adw.ApplicationWindow):
             first.set_active(True)
         return page(_("Disk"), "disk", box, cont)
 
-    # ---- 3. Учётная запись -------------------------------------------------
+    # 3. Учётная запись
 
     def _account_page(self) -> Adw.NavigationPage:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
@@ -324,7 +324,7 @@ class Installer(Adw.ApplicationWindow):
         ok = (logic.valid_username(user) and logic.valid_hostname(host) and p1 and p1 == p2)
         self.account_next.set_sensitive(bool(ok))
 
-    # ---- 4. Рабочие столы --------------------------------------------------
+    # 4. Рабочие столы
 
     DESCRIPTIONS = {
         "hypede": N_("Chrome OS–style desktop made for HypeOS"),
@@ -425,7 +425,7 @@ class Installer(Adw.ApplicationWindow):
         if 0 <= index < len(getattr(self, "_session_ids", [])):
             self.session = self._session_ids[index]
 
-    # ---- 5. Проверка -------------------------------------------------------
+    # 5. Проверка
 
     def _summary_page(self) -> Adw.NavigationPage:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
@@ -469,7 +469,7 @@ class Installer(Adw.ApplicationWindow):
         dialog.connect("response", lambda _d, r: r == "erase" and self._install())
         dialog.present(self)
 
-    # ---- 5. Установка ------------------------------------------------------
+    # 5. Установка
 
     def _progress_page(self) -> Adw.NavigationPage:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18, valign=Gtk.Align.CENTER, vexpand=True)
@@ -588,7 +588,7 @@ class Installer(Adw.ApplicationWindow):
         else:
             self._failed(self.error or _("The installer stopped with an error."))
 
-    # ---- 6. Готово или ошибка ----------------------------------------------
+    # 6. Готово или ошибка
 
     def _done_page(self) -> Adw.NavigationPage:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, valign=Gtk.Align.CENTER, vexpand=True)

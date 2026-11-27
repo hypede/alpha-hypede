@@ -106,7 +106,7 @@ class Operation(GObject.Object):
         }
         self.title = titles[kind] % count
 
-    # --- запуск ---
+    # Запуск
 
     def start(self) -> None:
         threading.Thread(target=self._run, name=f"hypede-files-{self.kind}", daemon=True).start()
@@ -146,7 +146,7 @@ class Operation(GObject.Object):
 
         GLib.idle_add(finish)
 
-    # --- распаковка архивов ---
+    # Распаковка архивов
 
     def _run_extract(self) -> None:
         for index, source in enumerate(self.sources):
@@ -189,7 +189,7 @@ class Operation(GObject.Object):
         os.rmdir(temporary)
         return final
 
-    # --- копирование и перемещение ---
+    # Копирование и перемещение
 
     def _progress_callback(self, base: int):
         def callback(current: int, _total: int, *_data) -> None:
@@ -248,7 +248,7 @@ class Operation(GObject.Object):
                 _delete_tree(source, self.cancellable)
             self.results.append((source, target))
 
-    # --- корзина и удаление ---
+    # Корзина и удаление
 
     def _run_trash(self) -> None:
         self._bytes_total = len(self.sources)

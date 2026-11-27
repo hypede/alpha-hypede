@@ -170,7 +170,7 @@ class Window(Adw.ApplicationWindow):
         self.pages.append((scene if scene != "hello" or not self.pages else "done", box))
         return box
 
-    # --- Тема ----------------------------------------------------------------
+    # Тема
 
     def _theme_choice(self) -> Gtk.Widget:
         """Светлая, тёмная или «Авто» (от заката до рассвета), как на экране
@@ -204,7 +204,7 @@ class Window(Adw.ApplicationWindow):
             box.append(button)
         return box
 
-    # --- ИИ-помощник -------------------------------------------------------
+    # ИИ-помощник
 
     def _add_ai_page(self):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, margin_start=36, margin_end=36,
@@ -355,7 +355,7 @@ class Window(Adw.ApplicationWindow):
             self.ai_status.set_tooltip_text(text if advice and code != "cancelled" else None)
             self.update_system.set_visible(code == "outdated")
 
-    # --- листание ----------------------------------------------------------
+    # Листание
 
     def _go(self, step: int):
         index = round(self.carousel.get_position())

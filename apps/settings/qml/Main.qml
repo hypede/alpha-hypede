@@ -47,7 +47,7 @@ Rectangle {
         }
     }
 
-    // ----- переходы с проверкой несохранённых изменений модуля -----
+    // Переходы с проверкой несохранённых изменений модуля
 
     function navigate(pageId, kcm) {
         if (KcmHost.needsSave) {
@@ -130,7 +130,7 @@ Rectangle {
         navigate(currentPage, "")
     }
 
-    // ----- раскладка -----
+    // Раскладка
 
     TitleBar {
         id: titleBar
@@ -271,7 +271,7 @@ Rectangle {
         onActivated: appWindow.closeWindow()
     }
 
-    // ----- «Применить изменения?» при уходе со страницы модуля -----
+    // «Применить изменения?» при уходе со страницы модуля
 
     Rectangle {
         anchors.fill: parent
@@ -343,7 +343,7 @@ Rectangle {
         }
     }
 
-    // ----- края окна без рамки: изменение размера -----
+    // Края окна без рамки: изменение размера
 
     Repeater {
         model: appWindow.frameless && !appWindow.maximized ? [
