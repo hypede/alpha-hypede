@@ -129,6 +129,7 @@ check:
 	python3 -m unittest discover -s apps/installer/tests -t apps/installer
 	python3 -m unittest discover -s apps/typofix/tests -t apps/typofix
 	python3 -m unittest discover -s apps/school/tests -t apps/school
+	python3 -m unittest discover -s tools/tests
 	node shell/tests/calculator.test.mjs
 	node shell/tests/shake.test.mjs
 	d=$$(mktemp -d) && cp data/schemas/* shell/island/$(ISLAND)/schemas/*.xml $$d/ && \
