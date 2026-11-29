@@ -25,7 +25,7 @@ const KEYS = [
 
 const BASE = {
     dark: {shelf: [18, 19, 21], bubble: [32, 33, 36]},
-    light: {shelf: [242, 244, 248], bubble: [248, 250, 253]},
+    light: {shelf: [242, 244, 248], bubble: [233, 238, 246]},
 };
 
 function rgba([r, g, b], percent) {
@@ -79,13 +79,20 @@ function tonalCss(tone, variant) {
     // В тёмной — белёсые плитки с лёгким оттенком акцента, а не синие.
     const mist = tone.map(c => Math.round(255 + (c - 255) * 0.25));
     const a = v => dark ? rgba(mist, v - 4) : rgba(tone, v);
-    const on = dark ? 'st-mix(-st-accent-color, #ffffff, 45%)' : 'st-mix(-st-accent-color, #000000, 80%)';
-    const onHover = dark ? 'st-mix(-st-accent-color, #ffffff, 38%)' : 'st-mix(-st-accent-color, #000000, 72%)';
+    // При синем акценте — точные цвета Chrome OS (primary-container в
+    // тёмной теме, primary в светлой), иначе — смесь с акцентом.
+    const blue = nearestGnomeAccent(tone) === 'blue';
+    const [on, onHover, onFg] = blue
+        ? (dark ? ['#a8c7fa', '#b5cffb', '#041e49'] : ['#0b57d0', '#0a4ebb', '#ffffff'])
+        : (dark
+            ? ['st-mix(-st-accent-color, #ffffff, 40%)', 'st-mix(-st-accent-color, #ffffff, 34%)', null]
+            : ['st-mix(-st-accent-color, #000000, 85%)', 'st-mix(-st-accent-color, #000000, 78%)', null]);
+    const onColor = onFg ? ` color: ${onFg};` : '';
     const m3 = '.quick-settings.hypede-m3';
     return `
 ${m3} .quick-toggle, ${m3} .quick-toggle-has-menu .quick-toggle-menu-button, ${m3} .icon-button { background-color: ${a(14)}; }
 ${m3} .quick-toggle:hover, ${m3} .quick-toggle-has-menu .quick-toggle-menu-button:hover, ${m3} .icon-button:hover { background-color: ${a(22)}; }
-${m3} .quick-toggle:checked, ${m3} .quick-toggle-has-menu:checked .quick-toggle-menu-button { background-color: ${on}; }
+${m3} .quick-toggle:checked, ${m3} .quick-toggle-has-menu:checked .quick-toggle-menu-button { background-color: ${on};${onColor} }
 ${m3} .quick-toggle:checked:hover { background-color: ${onHover}; }
 ${m3} .slider { -barlevel-background-color: ${a(18)}; }
 .popup-menu-item:hover, .popup-menu-item:focus, .popup-menu-item:selected { background-color: ${a(14)}; }
@@ -257,7 +264,7 @@ ${boostCss(tonalCss(tone, variant))}`;
         // Как в ChromeOS: кнопка 48 при значке 36 и полке 48 (ash/shelf/shelf_config.cc).
         const item = Math.min(icon + 12, shelfSize);
         const launcherIcon = s.get_int('launcher-icon-size');
-        const tile = launcherIcon + 64;
+        const tile = launcherIcon + 48;
         const floatRadius = Math.min(radius, Math.round(shelfSize / 2));
         const clockScale = s.get_int('lock-clock-size') / 100;
         const clockColor = parseHex(s.get_string('lock-clock-color'));
