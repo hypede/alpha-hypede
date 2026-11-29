@@ -166,8 +166,10 @@ class WindowShadow extends St.Widget {
         this._radius = radius;
         this._focused = focused;
         this._square = square;
-        const [blur, dy, strength] = focused ? [22, 6, 0.30] : [12, 2, 0.16];
-        this.style = square ? null : shadowStyle(radius, blur, dy, strength);
+        // Как в Chrome OS: ключевая тень и рассеянная (Material elevation),
+        // у неактивного окна вдвое слабее.
+        const k = focused ? 1 : 0.5;
+        this.style = square ? null : shadowStyle(radius, [[3, 1, 0.3 * k], [10, 4, 0.16 * k]]);
     }
 });
 
