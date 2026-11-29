@@ -13,6 +13,8 @@ clock-show-date=false
 accent-color='blue'
 # Значки в стиле Chrome OS (Material Symbols), остальное — из Adwaita.
 icon-theme='HypeDE'
+# Как в Chrome OS: процент заряда рядом со значком батареи.
+show-battery-percentage=true
 
 [org.gnome.desktop.wm.preferences:HypeDE]
 button-layout=':minimize,maximize,close'
@@ -39,6 +41,14 @@ switch-to-workspace-6=['<Shift><Super>6']
 switch-to-workspace-7=['<Shift><Super>7']
 switch-to-workspace-8=['<Shift><Super>8']
 
+# Тачпад как на Chromebook: нажатие касанием, естественная прокрутка,
+# правый щелчок двумя пальцами и без случайных касаний во время набора.
+[org.gnome.desktop.peripherals.touchpad:HypeDE]
+tap-to-click=true
+natural-scroll=true
+disable-while-typing=true
+click-method='fingers'
+
 [org.gnome.desktop.background:HypeDE]
 picture-uri='file:///usr/share/hypede/wallpapers/horizon-light.svg'
 picture-uri-dark='file:///usr/share/hypede/wallpapers/horizon-dark.svg'
@@ -55,6 +65,9 @@ picture-uri='file:///usr/share/hypede/wallpapers/horizon-dark.svg'
 center-new-windows=true
 edge-tiling=true
 dynamic-workspaces=true
+# Дробный масштаб (125 %, 150 %) и чёткие программы X11 при нём. Без этого
+# Mutter предлагает только 100 % и 200 %, и на 13–14″ FHD всё мелкое.
+experimental-features=['scale-monitor-framebuffer', 'xwayland-native-scaling']
 
 [org.gnome.shell:HypeDE]
 # Приветственный тур GNOME в HypeDE не показываем.
