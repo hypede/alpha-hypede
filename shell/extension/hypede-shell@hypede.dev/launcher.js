@@ -48,6 +48,7 @@ const MIN_CONTINUE_ITEMS_FULLSCREEN = 2;
 const MIN_RECENT_APPS = 4;
 const MAX_RECENT_APPS = 5;
 const BUBBLE_MAX_HEIGHT = 688;
+const BUBBLE_NARROW_WIDTH = 544;
 
 const SETTINGS_APP_ID = 'dev.hypede.Settings.desktop';
 const FILES_APP_ID = 'dev.hypede.Files.desktop';
@@ -622,8 +623,10 @@ class LauncherView extends St.BoxLayout {
             // На весь рабочий стол, кроме полки.
             this.set_size(workArea.width, workArea.height);
         } else {
-            // Chrome OS держит пузырь не выше ~688 px и оставляет зазор сверху.
-            this.set_width(-1);
+            // Chrome OS держит пузырь не выше ~688 px и оставляет зазор сверху,
+            // а на рабочей области не шире 1200 сужает его до 544
+            // (ash/app_list/app_list_bubble_presenter.cc). Иначе ширина — из CSS.
+            this.set_width(workArea.width / scale <= 1200 ? BUBBLE_NARROW_WIDTH * scale : -1);
             this.height = Math.min(BUBBLE_MAX_HEIGHT * scale, workArea.height - 48 * scale);
         }
     }
