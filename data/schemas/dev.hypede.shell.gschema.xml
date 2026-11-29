@@ -503,6 +503,11 @@
       <summary>Экономия эффектов на батарее</summary>
       <description>saver — в режиме энергосбережения (его включает и автоэкономия при низком заряде); battery — ещё и при любой работе от батареи; never — никогда. Выключаются только размытие, живые обои и снег; скругления и анимации окон остаются. Сам ключ lite-mode не меняется.</description>
     </key>
+    <key name="scale-initialized" type="b">
+      <default>false</default>
+      <summary>Масштаб встроенного экрана уже подобран</summary>
+      <description>При первом входе HypeDE ставит дробный масштаб встроенной панели ноутбука по плотности точек (около 125 % у 14″ FHD), как Chrome OS. Сбросьте ключ, чтобы подобрать заново.</description>
+    </key>
     <key name="greeting" type="s">
       <choices>
         <choice value="always"/>
