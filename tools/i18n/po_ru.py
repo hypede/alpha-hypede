@@ -4,6 +4,8 @@
 RU = {
     "Arch repositories": "Репозитории Arch",
     "Do Not Disturb": "Не беспокоить",
+    "%s · %s left": "%s · осталось %s",
+    "%s · %s until full": "%s · до полной %s",
     "Could not open the task manager": "Не удалось открыть диспетчер задач",
     "%s is using a lot of processor": "%s сильно нагружает процессор",
     "Task Manager": "Диспетчер задач",

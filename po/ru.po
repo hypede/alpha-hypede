@@ -2481,6 +2481,16 @@ msgstr "Репозитории Arch"
 msgid "Press Enter to close"
 msgstr "Нажмите Enter, чтобы закрыть"
 
+#: shell/extension/hypede-shell@hypede.dev/batterytime.js:44
+#, javascript-format
+msgid "%s · %s left"
+msgstr "%s · осталось %s"
+
+#: shell/extension/hypede-shell@hypede.dev/batterytime.js:46
+#, javascript-format
+msgid "%s · %s until full"
+msgstr "%s · до полной %s"
+
 #: shell/extension/hypede-shell@hypede.dev/edgepanel.js:39
 msgid "Edge panel"
 msgstr "Боковая панель"
