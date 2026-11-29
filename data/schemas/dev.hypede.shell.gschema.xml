@@ -579,7 +579,7 @@
 
     <key name="corner-radius" type="i">
       <range min="0" max="32"/>
-      <default>20</default>
+      <default>16</default>
       <summary>Скругление углов лаунчера, меню и уведомлений</summary>
     </key>
 
