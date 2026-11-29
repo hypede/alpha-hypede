@@ -4,6 +4,11 @@
 RU = {
     "Arch repositories": "Репозитории Arch",
     "Do Not Disturb": "Не беспокоить",
+    "Battery Saver is on": "Экономия заряда включена",
+    "Battery at %d %%. Brightness and effects are reduced until you plug in.":
+        "Заряд %d %%. Яркость и эффекты уменьшены, пока не подключена зарядка.",
+    "Turn off": "Выключить",
+    "Charging": "Зарядка",
     "%s · %s left": "%s · осталось %s",
     "%s · %s until full": "%s · до полной %s",
     "Could not open the task manager": "Не удалось открыть диспетчер задач",

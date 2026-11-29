@@ -2974,6 +2974,7 @@ msgid "Battery"
 msgstr "Батарея"
 
 #: shell/extension/hypede-shell@hypede.dev/lockscreen.js:428
+#: shell/extension/hypede-shell@hypede.dev/lowbattery.js:180
 msgid "Charging"
 msgstr "Заряжается"
 
@@ -2996,6 +2997,19 @@ msgstr "%B, %A"
 #: shell/extension/hypede-shell@hypede.dev/lockscreen.js:520
 msgid "Press any key or click to unlock"
 msgstr "Нажмите любую клавишу, чтобы разблокировать"
+
+#: shell/extension/hypede-shell@hypede.dev/lowbattery.js:160
+msgid "Battery Saver is on"
+msgstr "Экономия заряда включена"
+
+#: shell/extension/hypede-shell@hypede.dev/lowbattery.js:161
+#, javascript-format
+msgid "Battery at %d %%. Brightness and effects are reduced until you plug in."
+msgstr "Заряд %d %%. Яркость и эффекты уменьшены, пока не подключена зарядка."
+
+#: shell/extension/hypede-shell@hypede.dev/lowbattery.js:164
+msgid "Turn off"
+msgstr "Выключить"
 
 #: shell/extension/hypede-shell@hypede.dev/modes.js:41
 msgid "Work"

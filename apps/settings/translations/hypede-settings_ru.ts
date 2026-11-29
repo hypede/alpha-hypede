@@ -2502,6 +2502,16 @@
     </message>
     <message>
         <location filename="../qml/Catalog.qml" line="351" />
+        <source>Battery Saver at 20 %</source>
+        <translation>Экономия заряда при 20 %</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="352" />
+        <source>Power saver mode and dimmer screen when the battery runs low, as in ChromeOS</source>
+        <translation>Энергосбережение и приглушённый экран при низком заряде, как в ChromeOS</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="351" />
         <source>Save battery</source>
         <translation>Экономия заряда</translation>
     </message>

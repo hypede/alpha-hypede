@@ -21,7 +21,7 @@ msgstr ""
 "#-#-#-#-#  shell.pot (PACKAGE VERSION)  #-#-#-#-#\n"
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 20:54+0000\n"
+"POT-Creation-Date: 2026-11-29 20:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3040,6 +3040,7 @@ msgid "Battery"
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/lockscreen.js:428
+#: shell/extension/hypede-shell@hypede.dev/lowbattery.js:180
 msgid "Charging"
 msgstr ""
 
@@ -3061,6 +3062,19 @@ msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/lockscreen.js:520
 msgid "Press any key or click to unlock"
+msgstr ""
+
+#: shell/extension/hypede-shell@hypede.dev/lowbattery.js:160
+msgid "Battery Saver is on"
+msgstr ""
+
+#: shell/extension/hypede-shell@hypede.dev/lowbattery.js:161
+#, javascript-format
+msgid "Battery at %d %%. Brightness and effects are reduced until you plug in."
+msgstr ""
+
+#: shell/extension/hypede-shell@hypede.dev/lowbattery.js:164
+msgid "Turn off"
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/modes.js:41

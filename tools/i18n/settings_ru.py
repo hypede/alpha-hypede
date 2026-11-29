@@ -13,6 +13,8 @@ RU = {
     "Window previews on hover": "Эскизы окон при наведении",
     "Thumbnails of an app's windows above its icon: click to switch, × to close": "Уменьшенные окна приложения над его значком: щелчок — переключиться, × — закрыть",
     "Save battery": "Экономия заряда",
+    "Battery Saver at 20 %": "Экономия заряда при 20 %",
+    "Power saver mode and dimmer screen when the battery runs low, as in ChromeOS": "Энергосбережение и приглушённый экран при низком заряде, как в ChromeOS",
     "Sign-in and lock sounds": "Звуки входа и блокировки",
     "Off by default, as in ChromeOS": "По умолчанию выключены, как в ChromeOS",
     "Blur and live wallpapers turn off; window corners and animations stay": "Размытие и живые обои выключаются; скругления и анимации окон остаются",
