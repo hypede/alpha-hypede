@@ -434,7 +434,7 @@
       </choices>
       <default>'tiles'</default>
       <summary>Вид быстрых настроек</summary>
-      <description>tiles — плитки в две колонки, как в новых Chrome OS (Material 3); round — круглые кнопки по три в ряд, как в Chrome OS 2022 года.</description>
+      <description>Больше не используется: быстрые настройки всегда плитками, как в новых Chrome OS. Ключ оставлен, чтобы не ломать сохранённые настройки.</description>
     </key>
 
     <key name="calendar-events" type="b">

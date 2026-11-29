@@ -108,7 +108,6 @@ CATALOG: dict[str, Tweak] = {t.name: t for t in (
     _t("launcher-labels", SHELL, "launcher-show-labels", "Labels under launcher icons", "Подписи в лаунчере"),
     _t("launcher-sort", SHELL, "launcher-sort", "Launcher app order", "Порядок в лаунчере"),
     _t("launcher-folders", SHELL, "launcher-arrange", "Arrange apps into folders", "Приложения по папкам"),
-    _t("quick-settings-style", SHELL, "quick-settings-style", "Quick settings look", "Вид быстрых настроек"),
     _t("super-key", SHELL, "super-key-action", "What the Super key opens", "Что открывает Super"),
     _t("notification-position", SHELL, "notification-position", "Where notifications pop up",
        "Где всплывают уведомления"),
