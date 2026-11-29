@@ -561,8 +561,8 @@
 
     <key name="touchpad-gestures" type="b">
       <default>true</default>
-      <summary>Жесты четырьмя пальцами</summary>
-      <description>Вверх — лаунчер, вниз — рабочий стол. Движение идёт за пальцами.</description>
+      <summary>Жесты тачпада как в Chrome OS</summary>
+      <description>Три пальца: вверх — обзор, вниз — рабочий стол, вбок — вкладки браузера или столы. Четыре пальца: вверх — лаунчер, вниз — рабочий стол, вбок — столы. Движение идёт за пальцами.</description>
     </key>
 
     <key name="animation-speed" type="d">

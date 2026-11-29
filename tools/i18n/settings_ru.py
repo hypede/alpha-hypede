@@ -627,8 +627,8 @@ RU.update({
 })
 
 RU.update({
-    'Four-finger gestures': 'Жесты четырьмя пальцами',
-    'Up — launcher, down — desktop. Three fingers: up — overview, sideways — desks': 'Вверх — лаунчер, вниз — рабочий стол. Тремя пальцами: вверх — обзор, вбок — рабочие столы',
+    'Touchpad gestures like ChromeOS': 'Жесты тачпада как в ChromeOS',
+    'Three fingers: up — overview, down — desktop, sideways — browser tabs or desks. Four fingers: up — launcher, sideways — desks': 'Три пальца: вверх — обзор, вниз — рабочий стол, вбок — вкладки браузера или столы. Четыре пальца: вверх — лаунчер, вбок — столы',
 })
 
 RU.update({

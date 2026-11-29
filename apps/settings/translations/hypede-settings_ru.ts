@@ -1669,13 +1669,13 @@
     </message>
     <message>
         <location filename="../qml/Catalog.qml" line="122" />
-        <source>Four-finger gestures</source>
-        <translation>Жесты четырьмя пальцами</translation>
+        <source>Touchpad gestures like ChromeOS</source>
+        <translation>Жесты тачпада как в ChromeOS</translation>
     </message>
     <message>
         <location filename="../qml/Catalog.qml" line="123" />
-        <source>Up — launcher, down — desktop. Three fingers: up — overview, sideways — desks</source>
-        <translation>Вверх — лаунчер, вниз — рабочий стол. Тремя пальцами: вверх — обзор, вбок — рабочие столы</translation>
+        <source>Three fingers: up — overview, down — desktop, sideways — browser tabs or desks. Four fingers: up — launcher, sideways — desks</source>
+        <translation>Три пальца: вверх — обзор, вниз — рабочий стол, вбок — вкладки браузера или столы. Четыре пальца: вверх — лаунчер, вбок — столы</translation>
     </message>
     <message>
         <location filename="../qml/Catalog.qml" line="146" />
