@@ -708,7 +708,7 @@ class Application(Adw.Application):
         dialog.present(self.get_active_window())
 
     def _about(self, *_args):
-        Adw.AboutDialog(application_name=_("Terminal"), application_icon="utilities-terminal",
+        Adw.AboutDialog(application_name=_("Terminal"), application_icon="dev.hypede.Terminal",
                         version=__version__, developer_name="HypeDE",
                         comments=_("Tabs like Konsole, panes like kitty, a see-through background like "
                                    "Alacritty and a quick start like foot."),
