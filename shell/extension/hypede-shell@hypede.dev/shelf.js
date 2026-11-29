@@ -30,7 +30,6 @@ import * as SystemActions from 'resource:///org/gnome/shell/misc/systemActions.j
 import {AppMenu} from 'resource:///org/gnome/shell/ui/appMenu.js';
 import {InjectionManager, gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-import {spring} from './spring.js';
 import {appImageEntry} from './appimage.js';
 import {WindowPreviews} from './windowpreviews.js';
 import {addSecondaryClick, blurOn, openApp, PRIMARY_AND_MIDDLE} from './util.js';
@@ -374,7 +373,7 @@ class ShelfIcon extends St.Button {
         if (this._shelfApps.settings.get_boolean('shelf-hover-zoom')) {
             this._icon.set_pivot_point(0.5, 0.5);
             const scale = this.hover ? 1.18 : 1;
-            spring(this._icon, {scale_x: scale, scale_y: scale}, {duration: 440, bounce: 0.4});
+            this._icon.ease({scale_x: scale, scale_y: scale, duration: 150, mode: Clutter.AnimationMode.EASE_OUT_CUBIC});
         }
     }
 
@@ -412,7 +411,8 @@ class ShelfIcon extends St.Button {
         const running = this._windows().length > 0;
         if (running !== this._running) {
             this._running = running;
-            // Точка появляется и пропадает плавно.
+            // Точка появляется и пропадает плавно (и прерывает пульсацию).
+            this._dot.remove_all_transitions();
             this._dot.ease({
                 opacity: running ? 255 : 0,
                 duration: 200,
@@ -440,14 +440,14 @@ class ShelfIcon extends St.Button {
         const windows = this._windows();
 
         if ((ctrl || button === Clutter.BUTTON_MIDDLE) && this.app.can_open_new_window()) {
-            this.bounce();
+            this.pulse();
             this.app.open_new_window(-1);
             return;
         }
 
         if (windows.length === 0) {
             if (!openApp(this.app))
-                this.bounce();
+                this.pulse();
             return;
         }
 
@@ -466,21 +466,24 @@ class ShelfIcon extends St.Button {
         }
     }
 
-    // Запуск: значок «подпрыгивает» от края полки.
-    bounce() {
-        const side = this._shelfApps.shelf.position;
-        const distance = 10;
-        const offset = {
-            bottom: [0, -distance], top: [0, distance],
-            left: [distance, 0], right: [-distance, 0],
-        }[side];
-        this._icon.remove_all_transitions();
-        this._icon.ease({
-            translation_x: offset[0],
-            translation_y: offset[1],
-            duration: 160,
-            mode: Clutter.AnimationMode.EASE_OUT_QUAD,
-            onComplete: () => spring(this._icon, {translation_x: 0, translation_y: 0}, {duration: 640, bounce: 0.5}),
+    // Запуск, как в Chrome OS: индикатор под значком пульсирует, пока не
+    // появится окно (без «подпрыгивания» значка). Пульсация конечна: если
+    // окна так и нет, индикатор гаснет сам.
+    pulse() {
+        if (this._running)
+            return;
+        this._dot.remove_all_transitions();
+        this._dot.opacity = 100;
+        this._dot.ease({
+            opacity: 255,
+            duration: 400,
+            mode: Clutter.AnimationMode.EASE_IN_OUT_SINE,
+            autoReverse: true,
+            repeatCount: 15,
+            onStopped: finished => {
+                if (finished && !this._running)
+                    this._dot.ease({opacity: 0, duration: 200, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
+            },
         });
     }
 
@@ -714,10 +717,10 @@ class ShelfApps extends St.BoxLayout {
                 icon = new ShelfIcon(app, this);
                 this.insert_child_at_index(icon, index);
                 if (animate) {
-                    // Новый значок «вырастает» на своём месте.
+                    // Новый значок проявляется на своём месте.
                     icon.set_pivot_point(0.5, 0.5);
                     icon.opacity = 0;
-                    icon.scale_x = icon.scale_y = 0.4;
+                    icon.scale_x = icon.scale_y = 0.8;
                     icon.ease({
                         opacity: 255,
                         duration: 200,
@@ -726,8 +729,8 @@ class ShelfApps extends St.BoxLayout {
                     icon.ease({
                         scale_x: 1,
                         scale_y: 1,
-                        duration: 260,
-                        mode: Clutter.AnimationMode.EASE_OUT_BACK,
+                        duration: 200,
+                        mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
                     });
                 }
             } else if (this.get_child_at_index(index) !== icon) {
@@ -1136,9 +1139,16 @@ export class Shelf {
         this.actor.translation_x = dx;
         this.actor.translation_y = dy;
         this.actor.opacity = 0;
-        this.actor.ease({opacity: 255, duration: 300, mode: Clutter.AnimationMode.EASE_OUT_CUBIC});
-        // Пока шла заставка входа, оболочка была уменьшена — подложку ставим заново.
-        spring(this.actor, {translation_x: 0, translation_y: 0}, {duration: 700, bounce: 0.25, onStopped: () => this._syncBackdrop()});
+        // Без пружины: ровный выезд, как в Chrome OS. Пока шла заставка
+        // входа, оболочка была уменьшена — подложку ставим заново.
+        this.actor.ease({
+            opacity: 255,
+            translation_x: 0,
+            translation_y: 0,
+            duration: 250,
+            mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
+            onStopped: () => this._syncBackdrop(),
+        });
     }
 
     _offscreenOffset() {

@@ -28,7 +28,6 @@ import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js'
 import {evaluate as calculate, looksLikeMath} from './calculator.js';
 import {loadRecentFiles, describeWhen} from './recent.js';
 import {getFileIndex, destroyFileIndex, normalize as normalizeName} from './filesearch.js';
-import {spring} from './spring.js';
 import {addSecondaryClick, blurOn, openApp, PRIMARY_AND_MIDDLE} from './util.js';
 import {getAssistant} from './assistant.js';
 import {findActions, prefetchActions} from './actions.js';
@@ -699,7 +698,7 @@ class LauncherView extends St.BoxLayout {
             apps = [...groups].flatMap(([name, list]) => list.length > 1 ? [{name, list}] : list);
         }
         const tile = item => item.list
-            ? new FolderTile(item.name, item.list, iconSize, showLabels, t => this._openFolder(item.name, t))
+            ? new FolderTile(item.name, item.list, iconSize, showLabels, () => this._openFolder(item.name))
             : new AppTile(item, this._launcher, iconSize, showLabels);
         let i = 0;
         const add = count => {
@@ -722,25 +721,23 @@ class LauncherView extends St.BoxLayout {
     }
 
     // Открыть папку (name) или вернуться к общему виду (null). Значки
-    // пружиной вылетают из папки, по которой щёлкнули, или просто всплывают.
-    _openFolder(name, from = null) {
-        const origin = from ? [from.x, from.y] : null;
+    // проявляются с лёгким увеличением 0,9 → 1 за 200 мс, без пружины.
+    _openFolder(name) {
         this._folder = name;
         this._rebuildGrid();
         if (!this.mapped)
             return;
-        const columns = this._columns();
-        const cw = this._grid.width / columns, rh = from?.height ?? 0;
-        this._grid.get_children().forEach((tile, i) => {
+        this._grid.get_children().forEach(tile => {
             tile.set_pivot_point(0.5, 0.5);
-            tile.set_scale(origin ? 0.3 : 0.6, origin ? 0.3 : 0.6);
+            tile.set_scale(0.9, 0.9);
             tile.opacity = 0;
-            if (origin) {
-                tile.translation_x = origin[0] - (i % columns) * cw;
-                tile.translation_y = origin[1] - Math.floor(i / columns) * rh;
-            }
-            tile.ease({opacity: 255, delay: i * 18, duration: 220, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
-            spring(tile, {scale_x: 1, scale_y: 1, translation_x: 0, translation_y: 0}, {duration: 560 + i * 22, bounce: 0.28});
+            tile.ease({
+                opacity: 255,
+                scale_x: 1,
+                scale_y: 1,
+                duration: 200,
+                mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
+            });
         });
     }
 
@@ -1220,14 +1217,12 @@ class LauncherButton extends PanelMenu.Button {
         });
 
         this.menu.connect('open-state-changed', (_menu, open) => {
-            // Кольцо «сжимается», пока лаунчер открыт.
-            this._ring.set_pivot_point(0.5, 0.5);
-            this._ring.ease({
-                scale_x: open ? 0.8 : 1,
-                scale_y: open ? 0.8 : 1,
-                duration: 200,
-                mode: Clutter.AnimationMode.EASE_OUT_BACK,
-            });
+            // Пока лаунчер открыт, круг кнопки подсвечен (:checked в CSS),
+            // без «сжатия» с отскоком.
+            if (open)
+                this._ring.add_style_pseudo_class('checked');
+            else
+                this._ring.remove_style_pseudo_class('checked');
             if (open) {
                 if (this._settings.get_strv('launcher-search-providers').includes('files')) {
                     GLib.timeout_add(GLib.PRIORITY_LOW, 800, () => {

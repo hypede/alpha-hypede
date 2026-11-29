@@ -83,10 +83,13 @@ favorite-apps=['org.chromium.Chromium.desktop', 'chromium.desktop', 'google-chro
 toggle-message-tray=['<Super>m']
 toggle-application-view=[]
 
-# Динамический остров (DynamicLinux) в духе Chrome OS: живёт на полке, а не
-# вместо верхней панели; открывается щелчком; уведомления остаются у HypeDE;
+# Динамический остров (DynamicLinux) в духе Chrome OS: если включён, живёт на полке,
+# а не вместо верхней панели; открывается щелчком; уведомления остаются у HypeDE;
 # лаунчер и калькулятор — свои, поэтому этих вкладок у острова нет.
 [org.gnome.shell.extensions.dynamic-island]
+# В Chrome OS такой капсулы нет, а на полке она занимает лучшее место и
+# пустует. Включается в «Настройках» (Dynamic Island).
+island-enabled=false
 replace-panel=false
 reserve-space=false
 hover-expand=false
