@@ -2511,6 +2511,16 @@
         <translation>Размытие и живые обои выключаются; скругления и анимации окон остаются</translation>
     </message>
     <message>
+        <location filename="../qml/Catalog.qml" line="370" />
+        <source>Sign-in and lock sounds</source>
+        <translation>Звуки входа и блокировки</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="371" />
+        <source>Off by default, as in ChromeOS</source>
+        <translation>По умолчанию выключены, как в ChromeOS</translation>
+    </message>
+    <message>
         <location filename="../qml/Catalog.qml" line="356" />
         <source>On battery</source>
         <translation>От батареи</translation>

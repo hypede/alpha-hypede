@@ -1329,7 +1329,7 @@ msgid "7 days"
 msgstr "7 дней"
 
 #: apps/weather/hypede_weather/app.py:373
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:390
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:396
 msgid "Today"
 msgstr "Сегодня"
 
@@ -1360,7 +1360,7 @@ msgid "CPU"
 msgstr "ЦП"
 
 #: apps/tasks/hypede_tasks/app.py:119
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:337
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:343
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:263
 msgid "Memory"
 msgstr "Память"
@@ -1777,6 +1777,13 @@ msgstr "%d ГБ"
 msgid "%.1f TB"
 msgstr "%.1f ТБ"
 
+#: apps/installer/hypede_installer/app.py:57
+#: apps/installer/hypede_installer/app.py:181
+#: apps/installer/hypede_installer/app.py:208
+#: apps/installer/hypede_installer/app.py:434
+msgid "Disk"
+msgstr "Диск"
+
 #: apps/installer/hypede_installer/app.py:63
 msgid "USB drive"
 msgstr "USB-накопитель"
@@ -1831,12 +1838,6 @@ msgstr "Диск не найден"
 #: apps/installer/hypede_installer/app.py:179
 msgid "HypeOS needs a disk of at least 8 GB. Add one to this computer or virtual machine and start the installer again."
 msgstr "HypeOS нужен диск от 8 ГБ. Добавьте его в компьютер или виртуальную машину и запустите установщик снова."
-
-#: apps/installer/hypede_installer/app.py:181
-#: apps/installer/hypede_installer/app.py:208
-#: apps/installer/hypede_installer/app.py:434
-msgid "Disk"
-msgstr "Диск"
 
 #: apps/installer/hypede_installer/app.py:203
 msgid "Everything on the chosen disk will be erased: files, partitions and other systems. Copy what you need first."
@@ -2549,7 +2550,7 @@ msgid "Good evening, %s"
 msgstr "Добрый вечер, %s"
 
 #: shell/extension/hypede-shell@hypede.dev/greeting.js:173
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:230
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:236
 msgid "%A, %B %-d"
 msgstr "%A, %-d %B"
 
@@ -2635,7 +2636,7 @@ msgstr "Пробел"
 
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:98
 #: shell/extension/hypede-shell@hypede.dev/launcher.js:193
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:335
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:341
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:58
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:265
 msgid "System"
@@ -2941,47 +2942,47 @@ msgstr "Лаунчер"
 msgid "Sorry, that didn’t work. Please try again."
 msgstr "Неверный пароль. Попробуйте ещё раз."
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:336
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:342
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:262
 msgid "Processor"
 msgstr "Процессор"
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:364
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:370
 #, javascript-format
 msgid "%s / %s GB"
 msgstr "%s / %s ГБ"
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:373
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:379
 #, javascript-format
 msgid "Up for %d h %d min"
 msgstr "Без перезагрузки %d ч %d мин"
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:381
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:387
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:264
 msgid "Battery"
 msgstr "Батарея"
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:422
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:428
 msgid "Charging"
 msgstr "Заряжается"
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:423
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:429
 msgid "Fully charged"
 msgstr "Полностью заряжена"
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:424
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:430
 msgid "On battery"
 msgstr "От батареи"
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:425
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:431
 msgid "Plugged in"
 msgstr "От сети"
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:434
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:440
 msgid "%B, %A"
 msgstr "%B, %A"
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:514
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:520
 msgid "Press any key or click to unlock"
 msgstr "Нажмите любую клавишу, чтобы разблокировать"
 

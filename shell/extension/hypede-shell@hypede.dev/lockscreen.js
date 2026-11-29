@@ -66,8 +66,14 @@ function _readFile(path) {
     }
 }
 
-// Волны при блокировке: пять цветных слоёв прокатываются сверху вниз.
+// Звуки блокировки и разблокировки. В Chrome OS их нет, поэтому по
+// умолчанию молчат (ключ lock-sounds).
+function lockSound(settings, id, event) {
+    if (settings.get_boolean('lock-sounds'))
+        global.display.get_sound_player().play_from_theme(id, event, null);
+}
 
+// Волны при блокировке: пять цветных слоёв прокатываются сверху вниз.
 const WaveCurtain = GObject.registerClass(
 class WaveCurtain extends St.DrawingArea {
     _init(colors) {
@@ -636,7 +642,7 @@ class HypeLockDecoration {
 
     // Вступление: волны цветов акцента, потом проявление часов.
     playIntro(onDone) {
-        global.display.get_sound_player().play_from_theme('hypede-lock', 'lock', null);
+        lockSound(this._settings, 'hypede-lock', 'lock');
         // Экран блокировки GNOME переиспользуется между блокировками —
         // вернуть то, что свернула прошлая разблокировка.
         for (const actor of [this._clock, ...this._cards.map(c => c.actor)]) {
@@ -688,7 +694,7 @@ class HypeLockDecoration {
 
     // Разблокировка: содержимое «сворачивается» к центру.
     playUnlock() {
-        global.display.get_sound_player().play_from_theme('hypede-unlock', 'unlock', null);
+        lockSound(this._settings, 'hypede-unlock', 'unlock');
         for (const actor of [this._clock, ...this._cards.map(c => c.actor)]) {
             actor.set_pivot_point(0.5, 0.5);
             // Масштаб — с «оттяжкой», прозрачность — ровно: перелёт
@@ -771,7 +777,7 @@ class ChromeLockDecoration {
     }
 
     playUnlock() {
-        global.display.get_sound_player().play_from_theme('hypede-unlock', 'unlock', null);
+        lockSound(this._settings, 'hypede-unlock', 'unlock');
     }
 
     destroy() {

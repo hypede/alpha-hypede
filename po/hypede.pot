@@ -6,9 +6,22 @@
 #, fuzzy
 msgid ""
 msgstr ""
+"#-#-#-#-#  files.pot (PACKAGE VERSION)  #-#-#-#-#\n"
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 20:36+0000\n"
+"POT-Creation-Date: 2026-11-29 20:23+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"#-#-#-#-#  shell.pot (PACKAGE VERSION)  #-#-#-#-#\n"
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 20:38+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1336,7 +1349,7 @@ msgid "7 days"
 msgstr ""
 
 #: apps/weather/hypede_weather/app.py:373
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:390
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:396
 msgid "Today"
 msgstr ""
 
@@ -1367,7 +1380,7 @@ msgid "CPU"
 msgstr ""
 
 #: apps/tasks/hypede_tasks/app.py:119
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:337
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:343
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:263
 msgid "Memory"
 msgstr ""
@@ -1806,6 +1819,13 @@ msgstr ""
 msgid "%.1f TB"
 msgstr ""
 
+#: apps/installer/hypede_installer/app.py:57
+#: apps/installer/hypede_installer/app.py:181
+#: apps/installer/hypede_installer/app.py:208
+#: apps/installer/hypede_installer/app.py:434
+msgid "Disk"
+msgstr ""
+
 #: apps/installer/hypede_installer/app.py:63
 msgid "USB drive"
 msgstr ""
@@ -1865,12 +1885,6 @@ msgstr ""
 msgid ""
 "HypeOS needs a disk of at least 8 GB. Add one to this computer or virtual "
 "machine and start the installer again."
-msgstr ""
-
-#: apps/installer/hypede_installer/app.py:181
-#: apps/installer/hypede_installer/app.py:208
-#: apps/installer/hypede_installer/app.py:434
-msgid "Disk"
 msgstr ""
 
 #: apps/installer/hypede_installer/app.py:203
@@ -2603,7 +2617,7 @@ msgid "Good evening, %s"
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/greeting.js:173
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:230
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:236
 msgid "%A, %B %-d"
 msgstr ""
 
@@ -2688,7 +2702,7 @@ msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:98
 #: shell/extension/hypede-shell@hypede.dev/launcher.js:193
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:335
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:341
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:58
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:265
 msgid "System"
@@ -2994,47 +3008,47 @@ msgstr ""
 msgid "Sorry, that didn’t work. Please try again."
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:336
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:342
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:262
 msgid "Processor"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:364
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:370
 #, javascript-format
 msgid "%s / %s GB"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:373
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:379
 #, javascript-format
 msgid "Up for %d h %d min"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:381
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:387
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:264
 msgid "Battery"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:422
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:428
 msgid "Charging"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:423
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:429
 msgid "Fully charged"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:424
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:430
 msgid "On battery"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:425
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:431
 msgid "Plugged in"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:434
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:440
 msgid "%B, %A"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:514
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:520
 msgid "Press any key or click to unlock"
 msgstr ""
 

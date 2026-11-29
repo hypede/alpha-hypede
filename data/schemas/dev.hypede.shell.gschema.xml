@@ -449,7 +449,7 @@
         <choice value="always"/>
         <choice value="never"/>
       </choices>
-      <default>'december'</default>
+      <default>'never'</default>
       <summary>Снег</summary>
       <description>december — снег идёт весь декабрь, always — всегда, never — никогда. Хлопья ложатся на верх окон, курсор их сбивает, внизу они тают. В лёгком режиме снег идёт, только если выбрано always.</description>
     </key>
@@ -508,13 +508,18 @@
       <summary>Масштаб встроенного экрана уже подобран</summary>
       <description>При первом входе HypeDE ставит дробный масштаб встроенной панели ноутбука по плотности точек (около 125 % у 14″ FHD), как Chrome OS. Сбросьте ключ, чтобы подобрать заново.</description>
     </key>
+    <key name="lock-sounds" type="b">
+      <default>false</default>
+      <summary>Звуки входа, блокировки и разблокировки</summary>
+      <description>Как в Chrome OS, по умолчанию выключены.</description>
+    </key>
     <key name="greeting" type="s">
       <choices>
         <choice value="always"/>
         <choice value="first"/>
         <choice value="never"/>
       </choices>
-      <default>'always'</default>
+      <default>'first'</default>
       <summary>Приветствие при входе</summary>
       <description>always — при каждом входе; first — только при первом; never — не показывать.</description>
     </key>
