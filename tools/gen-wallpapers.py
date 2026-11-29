@@ -3,7 +3,8 @@
 
 Пейзажи с природой (лес, озеро, луг…) — в tools/wallpapers_nature.py.
 
-Все обои построены одинаково, как «Horizon»: градиентное небо, мягкое
+«Horizon» (по умолчанию) — мягкие цветные пятна и полупрозрачные ленты,
+как обои ChromeOS. Остальные построены одинаково: градиентное небо, мягкое
 свечение и три слоя «холмов» с градиентами. Отличаются палитрой, формой
 слоёв и деталями (солнце, звёзды). Результат — SVG в assets/wallpapers/,
 плюс список для GNOME в data/backgrounds/hypede.xml.
@@ -143,6 +144,87 @@ def svg(shape, details, palette, dark, seed):
     return "\n".join(out) + "\n"
 
 
+# «Horizon» — обои по умолчанию в духе ChromeOS «Element»: мягкие цветные
+# пятна (радиальные градиенты вместо размытия, чтобы librsvg рисовал быстро),
+# поверх — три плавные полупрозрачные «ленты» с бликом по кромке и лёгкое
+# зерно, чтобы градиенты не шли полосами.
+HORIZON = {
+    False: {
+        "base": ("#e9f0fd", "#fbf3ea"),
+        "blobs": [("#8ab4f8", 0.12, 0.18, 0.55, 0.8), ("#f8c9a8", 0.88, 0.22, 0.45, 0.75),
+                  ("#c6b9f5", 0.30, 0.92, 0.50, 0.7), ("#9fd8c0", 0.80, 0.95, 0.45, 0.6)],
+        "orb": ("#fff4e8", "#f6b998"),
+        "bands": [("#ffffff", 0.40, 0.05), ("#dcd3fb", 0.65, 0.20), ("#9fc0f8", 0.85, 0.45)],
+        "rim": 0.8,
+    },
+    True: {
+        "base": ("#0c1322", "#161526"),
+        "blobs": [("#1f4fa8", 0.15, 0.20, 0.55, 0.75), ("#6a3358", 0.88, 0.25, 0.45, 0.6),
+                  ("#3b2f80", 0.32, 0.95, 0.50, 0.7), ("#135a58", 0.80, 0.92, 0.45, 0.6)],
+        "orb": ("#f0a27a", "#7a3a66"),
+        "bands": [("#4a6fb8", 0.30, 0.04), ("#5b4aa8", 0.40, 0.12), ("#2f6fc4", 0.55, 0.30)],
+        "rim": 0.25,
+    },
+}
+
+BANDS = [
+    "M-200 760 C 420 560, 900 980, 1460 760 S 2380 520, 2800 700 L 2800 1800 L -200 1800 Z",
+    "M-200 1010 C 360 860, 980 1160, 1560 990 S 2420 820, 2800 960 L 2800 1800 L -200 1800 Z",
+    "M-200 1270 C 520 1130, 1120 1400, 1720 1250 S 2460 1120, 2800 1220 L 2800 1800 L -200 1800 Z",
+]
+
+
+def grain_png(dark):
+    """Тайл 256×256 с мелким шумом (data: URI) для «зерна» поверх градиентов."""
+    import base64
+    import io
+    from PIL import Image
+    rnd = random.Random(5)
+    tone = 255 if dark else 0
+    img = Image.new("LA", (256, 256))
+    img.putdata([(tone, rnd.randrange(0, 16)) for _ in range(256 * 256)])
+    buf = io.BytesIO()
+    img.save(buf, "PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def horizon(dark):
+    p = HORIZON[dark]
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+           f'viewBox="0 0 {W} {H}" width="{W}" height="{H}">', "  <defs>",
+           f'    <linearGradient id="base" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="{p["base"][0]}"/>'
+           f'<stop offset="1" stop-color="{p["base"][1]}"/></linearGradient>']
+    for i, (c, x, y, r, a) in enumerate(p["blobs"]):
+        out.append(f'    <radialGradient id="b{i}" cx="{x * W:.0f}" cy="{y * H:.0f}" r="{r * W:.0f}" '
+                   f'gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{c}" stop-opacity="{a}"/>'
+                   f'<stop offset="0.5" stop-color="{c}" stop-opacity="{a * 0.45:.2f}"/>'
+                   f'<stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>')
+    for i, (c, a0, a1) in enumerate(p["bands"]):
+        out.append(f'    <linearGradient id="f{i}" x1="0" y1="0" x2="0" y2="1">'
+                   f'<stop offset="0" stop-color="{c}" stop-opacity="{a0}"/>'
+                   f'<stop offset="1" stop-color="{c}" stop-opacity="{a1}"/></linearGradient>')
+    out.append(f'    <linearGradient id="orb" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="{p["orb"][0]}"/>'
+               f'<stop offset="1" stop-color="{p["orb"][1]}"/></linearGradient>')
+    out.append('    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">'
+               '<stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+               f'<stop offset="0.5" stop-color="#fff" stop-opacity="{p["rim"]}"/>'
+               '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>')
+    out.append(f'    <pattern id="grain" width="256" height="256" patternUnits="userSpaceOnUse">'
+               f'<image width="256" height="256" xlink:href="{grain_png(dark)}"/></pattern>')
+    out.append("  </defs>")
+    out.append(f'  <rect width="{W}" height="{H}" fill="url(#base)"/>')
+    for i in range(len(p["blobs"])):
+        out.append(f'  <rect width="{W}" height="{H}" fill="url(#b{i})"/>')
+    # «Светило» за лентами — смысловой центр картинки, как у обоев ChromeOS.
+    out.append(f'  <circle cx="{W * 0.70:.0f}" cy="{H * 0.40:.0f}" r="300" fill="url(#orb)"/>')
+    for i, d in enumerate(BANDS):
+        out.append(f'  <path d="{d}" fill="url(#f{i})"/>')
+        out.append(f'  <path d="{d.split(" L ")[0]}" fill="none" stroke="url(#rim)" stroke-width="3"/>')
+    out.append(f'  <rect width="{W}" height="{H}" fill="url(#grain)"/>')
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
 def dots(dark):
     """«Dots» в духе Nothing OS: точечная сетка, кольцо из крупных точек и красная точка."""
     bg, fg = ("#0b0b0c", "#ffffff") if dark else ("#f2f2ef", "#111111")
@@ -164,6 +246,8 @@ def dots(dark):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "horizon-light.svg").write_text(horizon(False))
+    (OUT / "horizon-dark.svg").write_text(horizon(True))
     for seed, (name, (shape, details, light, dark)) in enumerate(THEMES.items()):
         (OUT / f"{name}-light.svg").write_text(svg(shape, details, light, False, seed))
         (OUT / f"{name}-dark.svg").write_text(svg(shape, details, dark, True, seed))
