@@ -3,6 +3,7 @@
 # Для строк с числами — три формы: 1 файл, 2 файла, 5 файлов.
 RU = {
     "Arch repositories": "Репозитории Arch",
+    "Do Not Disturb": "Не беспокоить",
     "Could not open the task manager": "Не удалось открыть диспетчер задач",
     "%s is using a lot of processor": "%s сильно нагружает процессор",
     "Task Manager": "Диспетчер задач",

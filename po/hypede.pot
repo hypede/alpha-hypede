@@ -9,7 +9,7 @@ msgstr ""
 "#-#-#-#-#  files.pot (PACKAGE VERSION)  #-#-#-#-#\n"
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 20:23+0000\n"
+"POT-Creation-Date: 2026-11-29 20:47+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,7 +21,7 @@ msgstr ""
 "#-#-#-#-#  shell.pot (PACKAGE VERSION)  #-#-#-#-#\n"
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 20:38+0000\n"
+"POT-Creation-Date: 2026-11-29 20:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -416,7 +416,7 @@ msgstr ""
 #: apps/files/hypede_files/window.py:1070
 #: shell/extension/hypede-shell@hypede.dev/actions.js:206
 #: shell/extension/hypede-shell@hypede.dev/edgepanel.js:106
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1071
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1068
 msgid "Files"
 msgstr ""
 
@@ -888,7 +888,7 @@ msgid "HypeDE settings changed"
 msgstr ""
 
 #: apps/assistant/hypede_assistant/app.py:426
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:82
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:81
 msgid "AI assistant"
 msgstr ""
 
@@ -1615,7 +1615,7 @@ msgid ""
 msgstr ""
 
 #: apps/welcome/hypede_welcome/app.py:128
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:74
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:73
 msgid "Shelf and launcher"
 msgstr ""
 
@@ -1805,7 +1805,7 @@ msgid "Start"
 msgstr ""
 
 #: apps/welcome/hypede_welcome/app.py:382
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:882
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:879
 msgid "Install"
 msgstr ""
 
@@ -2419,6 +2419,7 @@ msgid "Turn on Do Not Disturb"
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/actions.js:173
+#: shell/extension/hypede-shell@hypede.dev/traycount.js:77
 msgid "Notifications"
 msgstr ""
 
@@ -2455,7 +2456,7 @@ msgid "Turn on Bluetooth"
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/actions.js:194
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:76
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:75
 msgid "Lock screen"
 msgstr ""
 
@@ -2487,12 +2488,12 @@ msgid "Log out"
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/actions.js:202
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:826
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:827
 msgid "Restart"
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/actions.js:204
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:824
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:825
 msgid "Shut down"
 msgstr ""
 
@@ -2550,8 +2551,8 @@ msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/edgepanel.js:100
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:142
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:80
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1008
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:79
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1005
 msgid "Apps"
 msgstr ""
 
@@ -2650,7 +2651,7 @@ msgid "Later"
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/index.js:24
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:370
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:369
 msgid "All"
 msgstr ""
 
@@ -2676,7 +2677,7 @@ msgid "Archives"
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/index.js:35
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:370
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:369
 msgid "Folders"
 msgstr ""
 
@@ -2701,7 +2702,7 @@ msgid "Space"
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:98
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:193
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:192
 #: shell/extension/hypede-shell@hypede.dev/lockscreen.js:341
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:58
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:265
@@ -2798,7 +2799,7 @@ msgid "Move to another monitor"
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:126
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:915
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:916
 msgid "Shelf"
 msgstr ""
 
@@ -2887,120 +2888,120 @@ msgstr ""
 msgid "Could not open Settings"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:66
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:65
 msgid "Network"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:68
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:67
 msgid "Bluetooth"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:70
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:69
 msgid "Device"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:72
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:71
 msgid "Personalization"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:78
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:77
 msgid "Security and privacy"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:84
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:83
 msgid "Accessibility"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:86
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:85
 msgid "System preferences"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:88
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:87
 msgid "About HypeDE"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:100
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:99
 msgid "Could not open"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:187
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:186
 msgid "Internet"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:188
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:187
 msgid "Media"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:189
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:188
 msgid "Graphics"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:190
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:189
 msgid "Office"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:191
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:190
 msgid "Development"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:192
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:191
 msgid "Games"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:194
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:193
 msgid "Utilities"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:309
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:308
 msgid "Search your device, apps, settings, web…"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:344
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:343
 msgid "Continue where you left off"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:540
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:988
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:539
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:985
 #, javascript-format
 msgid "Ask %s"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:948
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:945
 msgid "Actions"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:969
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:966
 msgid "Press Enter to copy the result"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1030
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1035
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1027
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1032
 msgid "Settings"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1089
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1086
 #, javascript-format
 msgid "Search for “%s” in Files"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1090
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1087
 msgid "Search in the home folder"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1113
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1110
 msgid "Web"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1119
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1116
 #, javascript-format
 msgid "Search with %s"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1119
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1116
 msgid "Search the web"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1188
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1185
 msgid "Launcher"
 msgstr ""
 
@@ -3126,11 +3127,11 @@ msgstr ""
 msgid "Add VPN…"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:530
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:531
 msgid "Open in a floating window"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:1268
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:1283
 #, javascript-format
 msgid "%b %-d"
 msgstr ""
@@ -3222,6 +3223,10 @@ msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/tiling.js:98
 msgid "Auto-tiling on"
+msgstr ""
+
+#: shell/extension/hypede-shell@hypede.dev/traycount.js:72
+msgid "Do Not Disturb"
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:57
