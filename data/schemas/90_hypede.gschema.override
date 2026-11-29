@@ -67,6 +67,8 @@ edge-tiling=true
 dynamic-workspaces=true
 # Дробный масштаб (125 %, 150 %) и чёткие программы X11 при нём. Без этого
 # Mutter предлагает только 100 % и 200 %, и на 13–14″ FHD всё мелкое.
+# В GNOME 51 этого ключа нет (дробный масштаб включён всегда) —
+# glib-compile-schemas просто пропускает строку.
 experimental-features=['scale-monitor-framebuffer', 'xwayland-native-scaling']
 
 [org.gnome.shell:HypeDE]
