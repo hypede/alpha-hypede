@@ -303,14 +303,21 @@ for level, name in CHARGING.items():
 INDEX = """[Icon Theme]
 Name=HypeDE
 Comment=Material Symbols for HypeDE, on top of Adwaita
-Inherits=Adwaita,breeze,hicolor
+Inherits=Adwaita,hicolor
 Hidden=false
-Directories=symbolic
+Directories=symbolic,apps
 
 [symbolic]
 Context=Actions
 Size=16
 MinSize=8
+MaxSize=512
+Type=Scalable
+
+[apps]
+Context=Applications
+Size=128
+MinSize=16
 MaxSize=512
 Type=Scalable
 """
@@ -326,8 +333,8 @@ def main() -> int:
         print("нет в Material Symbols:", ", ".join(sorted(missing)))
         return 1
 
-    if OUT.exists():
-        shutil.rmtree(OUT)
+    # Цветные значки в apps/ рисует gen-app-icons.py, их не трогаем.
+    shutil.rmtree(OUT / "symbolic", ignore_errors=True)
     (OUT / "symbolic").mkdir(parents=True)
     for name, material in sorted(ICONS.items()):
         svg = (source / f"{material}.svg").read_text()

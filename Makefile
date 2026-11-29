@@ -205,6 +205,8 @@ install-data: mo
 	$(INSTALL) -d '$(DESTDIR)$(DATADIR)'/icons/HypeDE/symbolic
 	$(INSTALL_DATA) data/icons/HypeDE/index.theme data/icons/HypeDE/LICENSE '$(DESTDIR)$(DATADIR)'/icons/HypeDE/
 	$(INSTALL_DATA) data/icons/HypeDE/symbolic/*.svg '$(DESTDIR)$(DATADIR)'/icons/HypeDE/symbolic/
+	$(INSTALL) -d '$(DESTDIR)$(DATADIR)'/icons/HypeDE/apps
+	$(INSTALL_DATA) data/icons/HypeDE/apps/*.svg '$(DESTDIR)$(DATADIR)'/icons/HypeDE/apps/
 	$(INSTALL) -d '$(DESTDIR)$(DATADIR)'/sounds/hypede/stereo
 	$(INSTALL_DATA) data/sounds/hypede/index.theme '$(DESTDIR)$(DATADIR)'/sounds/hypede/
 	$(INSTALL_DATA) data/sounds/hypede/stereo/*.oga '$(DESTDIR)$(DATADIR)'/sounds/hypede/stereo/
