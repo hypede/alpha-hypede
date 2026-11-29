@@ -135,6 +135,8 @@ MARK = ('<rect x="36.3" y="36.3" width="18.5" height="55.4" rx="5.9" fill="#fff"
         '<rect x="73.2" y="36.3" width="18.5" height="55.4" rx="5.9" fill="#fff" opacity="0.82"/>'
         '<rect x="50.6" y="57.3" width="26.9" height="13.4" rx="5" fill="#fff"/>')
 APPS["dev.hypede.Welcome"] = icon(MARK, base="url(#w)", defs=grad("w", "#5e97f6", BLUE_D))
+# Знак системы (Icon=hypede, установщик, «О системе») — тот же круг.
+APPS["hypede"] = APPS["dev.hypede.Welcome"]
 
 APPS["dev.hypede.Assistant"] = icon(
     '<path d="M60 30c1.6 17 11 26.4 28 28-17 1.6-26.4 11-28 28-1.6-17-11-26.4-28-28 17-1.6 26.4-11 28-28Z" '
