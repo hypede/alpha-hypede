@@ -2507,8 +2507,8 @@
     </message>
     <message>
         <location filename="../qml/Catalog.qml" line="352" />
-        <source>Lite mode turns on by itself; plug in and the effects come back</source>
-        <translation>Лёгкий режим включается сам; подключите зарядку — и эффекты вернутся</translation>
+        <source>Blur and live wallpapers turn off; window corners and animations stay</source>
+        <translation>Размытие и живые обои выключаются; скругления и анимации окон остаются</translation>
     </message>
     <message>
         <location filename="../qml/Catalog.qml" line="356" />

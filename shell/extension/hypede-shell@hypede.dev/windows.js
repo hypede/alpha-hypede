@@ -27,6 +27,7 @@ import St from 'gi://St';
 import * as BoxPointer from 'resource:///org/gnome/shell/ui/boxpointer.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {explicitLite} from './battery.js';
 import {stopSpring} from './spring.js';
 import {isDesktopWindow} from './util.js';
 
@@ -301,7 +302,7 @@ export class WindowAnimations {
 
     // Значок под указателем в момент запуска: кнопка полки или плитка лаунчера.
     _noteLaunch(app) {
-        if (!this._enabled || this._settings.get_boolean('lite-mode'))
+        if (!this._enabled || explicitLite(this._settings))
             return;
         const [px, py] = global.get_pointer();
         let actor = global.stage.get_actor_at_pos(Clutter.PickMode.REACTIVE, px, py);
@@ -371,7 +372,7 @@ export class WindowAnimations {
 
     _genie(wm, shellwm, actor, minimize) {
         const win = actor.meta_window;
-        if (!this._enabled || !this._settings.get_boolean('minimize-genie') || this._settings.get_boolean('lite-mode') ||
+        if (!this._enabled || !this._settings.get_boolean('minimize-genie') || explicitLite(this._settings) ||
             !wm._shouldAnimate() || win.get_window_type() !== Meta.WindowType.NORMAL || win.is_monitor_sized())
             return false;
         const [ok, geom] = win.get_icon_geometry();
@@ -449,7 +450,7 @@ export class WindowAnimations {
     _grabBegin(win, op) {
         this._grabEnd();
         if (!win || !this._enabled || !this._settings.get_boolean('window-wobbly') ||
-            this._settings.get_boolean('lite-mode') || !St.Settings.get().enable_animations ||
+            explicitLite(this._settings) || !St.Settings.get().enable_animations ||
             (op !== Meta.GrabOp.MOVING && op !== Meta.GrabOp.MOVING_UNCONSTRAINED) ||
             win.get_window_type() !== Meta.WindowType.NORMAL)
             return;

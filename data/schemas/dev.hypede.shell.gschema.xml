@@ -499,9 +499,9 @@
         <choice value="saver"/>
         <choice value="never"/>
       </choices>
-      <default>'battery'</default>
-      <summary>Лёгкий режим на батарее</summary>
-      <description>battery — пока компьютер работает от батареи или включено энергосбережение; saver — только в режиме энергосбережения; never — никогда. Оболочка ведёт себя как в лёгком режиме, сам ключ lite-mode не меняется.</description>
+      <default>'saver'</default>
+      <summary>Экономия эффектов на батарее</summary>
+      <description>saver — в режиме энергосбережения (его включает и автоэкономия при низком заряде); battery — ещё и при любой работе от батареи; never — никогда. Выключаются только размытие, живые обои и снег; скругления и анимации окон остаются. Сам ключ lite-mode не меняется.</description>
     </key>
     <key name="greeting" type="s">
       <choices>

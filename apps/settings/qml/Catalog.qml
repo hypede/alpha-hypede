@@ -349,7 +349,7 @@ QtObject {
                       icon: "utilities-system-monitor-symbolic",
                       keywords: "task manager processes kill end диспетчер задач процессы завершить" },
                     { type: "combo", schema: shell, key: "battery-lite", title: qsTr("Save battery"),
-                      subtitle: qsTr("Lite mode turns on by itself; plug in and the effects come back"),
+                      subtitle: qsTr("Blur and live wallpapers turn off; window corners and animations stay"),
                       icon: "battery-level-50-symbolic",
                       keywords: "battery power saver laptop lite батарея заряд экономия ноутбук энергосбережение",
                       visibleWhen: { schema: shell, key: "lite-mode", value: false },
