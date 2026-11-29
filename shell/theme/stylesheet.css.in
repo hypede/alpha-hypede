@@ -7,6 +7,12 @@
  * Правьте этот шаблон, а не сгенерированные файлы.
  */
 
+/* Шрифт как в ChromeOS: Google Sans, если он есть, иначе Roboto
+   (зависимость пакета). */
+stage {
+  font-family: "Google Sans Flex", "Google Sans", "Roboto", "Noto Sans", sans-serif;
+}
+
 /* ------------------------------------------------------------------ */
 /* Полка                                                               */
 /* ------------------------------------------------------------------ */
@@ -37,8 +43,17 @@
 /* «Островок»: полка с отступом от края и скруглёнными углами */
 #panel.hypede-shelf.floating {
   margin: 8px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
+  /* Material elevation 2: короткая и мягкая тень */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
   transition-duration: 300ms;
+}
+
+/* Развёрнутое окно: полка сплошная и без размытия, смена за 250 мс.
+   Класс .maximized ставит shelf.js; двойной класс сильнее правил style.js. */
+#panel.hypede-shelf.hypede-shelf.maximized {
+  background-color: @shelf_solid@;
+  box-shadow: none;
+  transition-duration: 250ms;
 }
 
 /* На экране блокировки у полки нет фона — только кнопки и трей */
@@ -876,6 +891,57 @@
   border-radius: 8px;
 }
 
+/* Тост громкости и яркости над треем, как в ChromeOS: пузырь с радиусом 28
+   и ползунок-«пилюля» 32 (класс ставит модуль оболочки). */
+.hypede-osd-bubble {
+  border-radius: 28px;
+  padding: 8px 16px 8px 12px;
+  spacing: 12px;
+  min-width: 300px;
+  background-color: @bubble_bg@;
+  color: @fg@;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.20);
+}
+.hypede-osd-bubble StIcon {
+  icon-size: 20px;
+}
+.hypede-osd-bubble .slider {
+  -barlevel-height: 32px;
+  -slider-handle-radius: 16px;
+  -barlevel-background-color: @slider_track@;
+  -barlevel-active-background-color: @slider@;
+  color: @slider@;
+  min-width: 220px;
+}
+
+/* Счётчик уведомлений в трее: круг 20 с числом 11 px */
+.hypede-tray-notifications {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background-color: @tile_on@;
+  color: @tile_on_fg@;
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+}
+.hypede-tray-notifications StIcon {
+  icon-size: 14px;
+}
+/* «Не беспокоить»: вместо числа значок, без заливки */
+.hypede-tray-notifications.dnd {
+  background-color: transparent;
+  color: @fg@;
+}
+
+/* Белый круг под некруглым значком программы (стандартизация значков) */
+.hypede-icon-plate {
+  border-radius: 999px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px @plate_shadow@;
+}
+
 /* OSD громкости и яркости */
 .osd-window {
   border-radius: 999px;
@@ -1205,12 +1271,19 @@
 .quick-settings.hypede-m3 .quick-toggle:hover {
   background-color: @tile_off_hover@;
 }
-.quick-settings.hypede-m3 .quick-toggle:checked {
+/* Включённая плитка: класс повторён, чтобы правило было сильнее
+   родного .quick-toggle:checked GNOME 49 и его подписей. */
+.quick-settings.hypede-m3 .quick-toggle.quick-toggle:checked {
   background-color: @tile_on@;
   color: @tile_on_fg@;
 }
-.quick-settings.hypede-m3 .quick-toggle:checked:hover {
+.quick-settings.hypede-m3 .quick-toggle.quick-toggle:checked:hover {
   background-color: @tile_on_hover@;
+}
+.quick-settings.hypede-m3 .quick-toggle.quick-toggle:checked .quick-toggle-title,
+.quick-settings.hypede-m3 .quick-toggle.quick-toggle:checked .quick-toggle-subtitle,
+.quick-settings.hypede-m3 .quick-toggle.quick-toggle:checked .quick-toggle-icon {
+  color: @tile_on_fg@;
 }
 .quick-settings.hypede-m3 .quick-toggle > StBoxLayout {
   spacing: 12px;
@@ -1235,7 +1308,7 @@
   background-color: @tile_off@;
   color: @fg@;
 }
-.quick-settings.hypede-m3 .quick-toggle-has-menu:checked .quick-toggle-menu-button {
+.quick-settings.hypede-m3 .quick-toggle-has-menu.quick-toggle-has-menu:checked .quick-toggle-menu-button {
   background-color: @tile_on@;
   color: @tile_on_fg@;
 }

@@ -49,17 +49,17 @@ window.hypede-desktop, window.hypede-desktop > overlay { background: none; box-s
 .desktop-icon.selected { background-color: alpha(@hd_accent, 0.36); border-color: alpha(@hd_accent, 0.75); }
 .desktop-icon.drop-target { background-color: alpha(@hd_accent, 0.50); border-color: @hd_accent; }
 .desktop-icon.dragging { opacity: 0.45; }
-.desktop-icon-image { -gtk-icon-shadow: 0 2px 6px alpha(black, 0.35); }
+.desktop-icon-image { -gtk-icon-shadow: 0 1px 3px alpha(black, 0.25); }
 .desktop-icon-image.thumbnail { border-radius: 6px; }
 .desktop-icon-label {
   color: white;
   font-weight: 500;
   font-size: 10pt;
-  text-shadow: 0 1px 2px alpha(black, 0.9), 0 0 6px alpha(black, 0.55);
+  text-shadow: 0 1px 3px alpha(black, 0.45);
   padding: 1px 4px;
   border-radius: 6px;
 }
-.desktop-icon.selected .desktop-icon-label { text-shadow: 0 1px 2px alpha(black, 0.8); }
+.desktop-icon.selected .desktop-icon-label { text-shadow: 0 1px 3px alpha(black, 0.35); }
 @keyframes hd-appear { from { opacity: 0; transform: scale(0.82); } to { opacity: 1; transform: none; } }
 .appear { animation: hd-appear 260ms cubic-bezier(0.2, 0.8, 0.2, 1.2); }
 """

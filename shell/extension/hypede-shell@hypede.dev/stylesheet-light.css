@@ -8,6 +8,12 @@
  * Правьте этот шаблон, а не сгенерированные файлы.
  */
 
+/* Шрифт как в ChromeOS: Google Sans, если он есть, иначе Roboto
+   (зависимость пакета). */
+stage {
+  font-family: "Google Sans Flex", "Google Sans", "Roboto", "Noto Sans", sans-serif;
+}
+
 /* ------------------------------------------------------------------ */
 /* Полка                                                               */
 /* ------------------------------------------------------------------ */
@@ -38,8 +44,17 @@
 /* «Островок»: полка с отступом от края и скруглёнными углами */
 #panel.hypede-shelf.floating {
   margin: 8px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
+  /* Material elevation 2: короткая и мягкая тень */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
   transition-duration: 300ms;
+}
+
+/* Развёрнутое окно: полка сплошная и без размытия, смена за 250 мс.
+   Класс .maximized ставит shelf.js; двойной класс сильнее правил style.js. */
+#panel.hypede-shelf.hypede-shelf.maximized {
+  background-color: #e1e3e1;
+  box-shadow: none;
+  transition-duration: 250ms;
 }
 
 /* На экране блокировки у полки нет фона — только кнопки и трей */
@@ -220,7 +235,7 @@
 /* Эскизы окон над значком полки (windowpreviews.js) */
 .hypede-window-previews {
   color: #1f1f1f;
-  background-color: rgba(248, 250, 253, 0.98);
+  background-color: rgba(233, 238, 246, 0.94);
   border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: 20px;
   padding: 8px;
@@ -283,8 +298,8 @@
 #panel.hypede-shelf .panel-button.hypede-tray-status:active,
 #panel.hypede-shelf .panel-button.hypede-tray-date-button:checked,
 #panel.hypede-shelf .panel-button.hypede-tray-status:checked {
-  background-color: st-mix(-st-accent-color, #ffffff, 45%);
-  color: st-mix(-st-accent-color, #000000, 30%);
+  background-color: st-mix(-st-accent-color, #000000, 85%);
+  color: #ffffff;
 }
 /* Дата и статус — две части одной «таблетки»: снаружи скругление 16, между
    ними 4, как сегменты трея ChromeOS (tray_background_view.cc) */
@@ -334,7 +349,7 @@
   color: #1f1f1f;
 }
 .popup-menu-content {
-  background-color: rgba(248, 250, 253, 0.98);
+  background-color: rgba(233, 238, 246, 0.94);
   border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: 20px;
   padding: 8px;
@@ -380,19 +395,19 @@
 }
 .quick-toggle {
   color: #1f1f1f;
-  background-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.85);
   box-shadow: none;
   transition-duration: 200ms;
 }
 .quick-toggle:hover {
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 1.0);
 }
 .quick-toggle:checked {
-  color: st-mix(-st-accent-color, #000000, 30%);
-  background-color: st-mix(-st-accent-color, #ffffff, 45%);
+  color: #ffffff;
+  background-color: st-mix(-st-accent-color, #000000, 85%);
 }
 .quick-toggle:checked:hover {
-  background-color: st-mix(-st-accent-color, #ffffff, 38%);
+  background-color: st-mix(-st-accent-color, #000000, 78%);
 }
 .quick-toggle-has-menu .quick-toggle:ltr { border-radius: 20px 0 0 20px; }
 .quick-toggle-has-menu .quick-toggle:rtl { border-radius: 0 20px 20px 0; }
@@ -402,15 +417,15 @@
 .quick-toggle-has-menu .quick-toggle-menu-button:rtl { border-radius: 20px 0 0 20px; }
 .quick-toggle-has-menu .quick-toggle-menu-button {
   color: #1f1f1f;
-  background-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.85);
   transition-duration: 200ms;
 }
 .quick-toggle-has-menu .quick-toggle-menu-button:hover {
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 1.0);
 }
 .quick-toggle-has-menu .quick-toggle-menu-button:checked {
-  color: st-mix(-st-accent-color, #000000, 30%);
-  background-color: st-mix(-st-accent-color, #ffffff, 45%);
+  color: #ffffff;
+  background-color: st-mix(-st-accent-color, #000000, 85%);
 }
 .quick-toggle-menu {
   border-radius: 20px;
@@ -418,25 +433,25 @@
   transition-duration: 150ms;
 }
 .quick-slider .slider {
-  color: st-mix(-st-accent-color, #ffffff, 45%);
+  color: st-mix(-st-accent-color, #000000, 85%);
   -slider-height: 6px;
   -slider-background-color: rgba(0, 0, 0, 0.12);
-  -slider-active-background-color: st-mix(-st-accent-color, #ffffff, 45%);
+  -slider-active-background-color: st-mix(-st-accent-color, #000000, 85%);
   -slider-handle-radius: 9px;
   -barlevel-height: 6px;
   -barlevel-background-color: rgba(0, 0, 0, 0.12);
-  -barlevel-active-background-color: st-mix(-st-accent-color, #ffffff, 45%);
+  -barlevel-active-background-color: st-mix(-st-accent-color, #000000, 85%);
   transition-duration: 200ms;
 }
 .quick-settings .icon-button,
 .quick-settings .button {
-  background-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.85);
   color: #1f1f1f;
   transition-duration: 150ms;
 }
 .quick-settings .icon-button:hover,
 .quick-settings .button:hover {
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 1.0);
 }
 
 /* Плитки в духе Chrome OS (quicksettings.js): круг со значком, подпись
@@ -466,22 +481,22 @@
   padding: 14px;
   margin-bottom: 6px;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.85);
   color: #1f1f1f;
   transition-duration: 150ms;
 }
 .quick-settings .hypede-tile .quick-toggle:hover .quick-toggle-icon,
 .quick-settings .hypede-tile.quick-toggle:hover .quick-toggle-icon {
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 1.0);
 }
 .quick-settings .hypede-tile .quick-toggle:checked .quick-toggle-icon,
 .quick-settings .hypede-tile.quick-toggle:checked .quick-toggle-icon {
-  background-color: st-mix(-st-accent-color, #ffffff, 45%);
-  color: st-mix(-st-accent-color, #000000, 30%);
+  background-color: st-mix(-st-accent-color, #000000, 85%);
+  color: #ffffff;
 }
 .quick-settings .hypede-tile .quick-toggle:checked:hover .quick-toggle-icon,
 .quick-settings .hypede-tile.quick-toggle:checked:hover .quick-toggle-icon {
-  background-color: st-mix(-st-accent-color, #ffffff, 38%);
+  background-color: st-mix(-st-accent-color, #000000, 78%);
 }
 .quick-settings .hypede-tile .quick-toggle-title {
   font-size: 9.5pt;
@@ -507,7 +522,7 @@
 
 /* Меню раскладок у кнопки «во весь экран» (snaplayouts.js) */
 .hypede-snap-menu {
-  background-color: rgba(248, 250, 253, 0.98);
+  background-color: rgba(233, 238, 246, 0.94);
   border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: 24px;
   padding: 14px;
@@ -529,7 +544,7 @@
   spacing: 8px;
 }
 .hypede-snap-card {
-  background-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.85);
   border-radius: 12px;
 }
 .hypede-snap-zone {
@@ -539,16 +554,16 @@
 }
 .hypede-snap-zone:hover,
 .hypede-snap-zone:focus {
-  background-color: st-mix(-st-accent-color, #ffffff, 45%);
+  background-color: st-mix(-st-accent-color, #000000, 85%);
 }
 .hypede-snap-zone:active {
-  background-color: st-mix(-st-accent-color, #ffffff, 38%);
+  background-color: st-mix(-st-accent-color, #000000, 78%);
 }
 .hypede-snap-actions {
   spacing: 8px;
 }
 .hypede-snap-action {
-  background-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.85);
   color: #1f1f1f;
   border-radius: 999px;
   padding: 9px 14px;
@@ -556,11 +571,11 @@
 }
 .hypede-snap-action:hover,
 .hypede-snap-action:focus {
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 1.0);
 }
 .hypede-snap-action:active {
-  background-color: st-mix(-st-accent-color, #ffffff, 45%);
-  color: st-mix(-st-accent-color, #000000, 30%);
+  background-color: st-mix(-st-accent-color, #000000, 85%);
+  color: #ffffff;
 }
 .hypede-snap-action-box {
   spacing: 8px;
@@ -596,8 +611,8 @@
 }
 .calendar-day:selected,
 .calendar-today:selected {
-  color: st-mix(-st-accent-color, #000000, 30%);
-  background-color: st-mix(-st-accent-color, #ffffff, 45%);
+  color: #ffffff;
+  background-color: st-mix(-st-accent-color, #000000, 85%);
 }
 
 /* Баннеры уведомлений — в правом нижнем углу */
@@ -605,7 +620,7 @@
   margin: 8px 8px 8px 8px;
 }
 #notification-container .message {
-  background-color: rgba(248, 250, 253, 0.98);
+  background-color: rgba(233, 238, 246, 0.94);
   border: 1px solid rgba(0, 0, 0, 0.06);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
   transition-duration: 200ms;
@@ -628,7 +643,7 @@
   background-color: -st-accent-color;
 }
 .hypede-edge-panel {
-  background-color: rgba(248, 250, 253, 0.98);
+  background-color: rgba(233, 238, 246, 0.94);
   border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: 28px;
   padding: 14px 10px;
@@ -699,8 +714,8 @@
   font-size: 11pt;
   color: #1f1f1f;
   background-color: rgba(0, 0, 0, 0.05);
-  selection-background-color: st-mix(-st-accent-color, #ffffff, 45%);
-  selected-color: st-mix(-st-accent-color, #000000, 30%);
+  selection-background-color: st-mix(-st-accent-color, #000000, 85%);
+  selected-color: #ffffff;
   caret-color: #1f1f1f;
   box-shadow: none;
   transition-duration: 200ms;
@@ -877,10 +892,61 @@
   border-radius: 8px;
 }
 
+/* Тост громкости и яркости над треем, как в ChromeOS: пузырь с радиусом 28
+   и ползунок-«пилюля» 32 (класс ставит модуль оболочки). */
+.hypede-osd-bubble {
+  border-radius: 28px;
+  padding: 8px 16px 8px 12px;
+  spacing: 12px;
+  min-width: 300px;
+  background-color: rgba(233, 238, 246, 0.94);
+  color: #1f1f1f;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.20);
+}
+.hypede-osd-bubble StIcon {
+  icon-size: 20px;
+}
+.hypede-osd-bubble .slider {
+  -barlevel-height: 32px;
+  -slider-handle-radius: 16px;
+  -barlevel-background-color: rgba(0, 0, 0, 0.12);
+  -barlevel-active-background-color: st-mix(-st-accent-color, #000000, 85%);
+  color: st-mix(-st-accent-color, #000000, 85%);
+  min-width: 220px;
+}
+
+/* Счётчик уведомлений в трее: круг 20 с числом 11 px */
+.hypede-tray-notifications {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background-color: st-mix(-st-accent-color, #000000, 85%);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+}
+.hypede-tray-notifications StIcon {
+  icon-size: 14px;
+}
+/* «Не беспокоить»: вместо числа значок, без заливки */
+.hypede-tray-notifications.dnd {
+  background-color: transparent;
+  color: #1f1f1f;
+}
+
+/* Белый круг под некруглым значком программы (стандартизация значков) */
+.hypede-icon-plate {
+  border-radius: 999px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.30);
+}
+
 /* OSD громкости и яркости */
 .osd-window {
   border-radius: 999px;
-  background-color: rgba(248, 250, 253, 0.98);
+  background-color: rgba(233, 238, 246, 0.94);
   color: #1f1f1f;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
   transition-duration: 200ms;
@@ -1162,7 +1228,7 @@
 .hypede-widget-value { font-size: 10pt; font-weight: 500; }
 .hypede-widget-row { spacing: 4px; margin-top: 4px; }
 .hypede-widget-bar { height: 6px; border-radius: 3px; background-color: rgba(0, 0, 0, 0.12); }
-.hypede-widget-bar-fill { border-radius: 3px; background-color: st-mix(-st-accent-color, #ffffff, 45%); }
+.hypede-widget-bar-fill { border-radius: 3px; background-color: st-mix(-st-accent-color, #000000, 85%); }
 .hypede-widget-weather { spacing: 12px; }
 .hypede-widget-weather-icon { icon-size: 44px; }
 .hypede-widget-calendar { padding: 10px 12px; }
@@ -1200,18 +1266,25 @@
   border-radius: 16px;
 }
 .quick-settings.hypede-m3 .quick-toggle {
-  background-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.85);
   color: #1f1f1f;
 }
 .quick-settings.hypede-m3 .quick-toggle:hover {
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 1.0);
 }
-.quick-settings.hypede-m3 .quick-toggle:checked {
-  background-color: st-mix(-st-accent-color, #ffffff, 45%);
-  color: st-mix(-st-accent-color, #000000, 30%);
+/* Включённая плитка: класс повторён, чтобы правило было сильнее
+   родного .quick-toggle:checked GNOME 49 и его подписей. */
+.quick-settings.hypede-m3 .quick-toggle.quick-toggle:checked {
+  background-color: st-mix(-st-accent-color, #000000, 85%);
+  color: #ffffff;
 }
-.quick-settings.hypede-m3 .quick-toggle:checked:hover {
-  background-color: st-mix(-st-accent-color, #ffffff, 38%);
+.quick-settings.hypede-m3 .quick-toggle.quick-toggle:checked:hover {
+  background-color: st-mix(-st-accent-color, #000000, 78%);
+}
+.quick-settings.hypede-m3 .quick-toggle.quick-toggle:checked .quick-toggle-title,
+.quick-settings.hypede-m3 .quick-toggle.quick-toggle:checked .quick-toggle-subtitle,
+.quick-settings.hypede-m3 .quick-toggle.quick-toggle:checked .quick-toggle-icon {
+  color: #ffffff;
 }
 .quick-settings.hypede-m3 .quick-toggle > StBoxLayout {
   spacing: 12px;
@@ -1233,12 +1306,12 @@
 .quick-settings.hypede-m3 .quick-toggle-has-menu .quick-toggle-menu-button:ltr { border-radius: 0 16px 16px 0; }
 .quick-settings.hypede-m3 .quick-toggle-has-menu .quick-toggle-menu-button:rtl { border-radius: 16px 0 0 16px; }
 .quick-settings.hypede-m3 .quick-toggle-has-menu .quick-toggle-menu-button {
-  background-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.85);
   color: #1f1f1f;
 }
-.quick-settings.hypede-m3 .quick-toggle-has-menu:checked .quick-toggle-menu-button {
-  background-color: st-mix(-st-accent-color, #ffffff, 45%);
-  color: st-mix(-st-accent-color, #000000, 30%);
+.quick-settings.hypede-m3 .quick-toggle-has-menu.quick-toggle-has-menu:checked .quick-toggle-menu-button {
+  background-color: st-mix(-st-accent-color, #000000, 85%);
+  color: #ffffff;
 }
 
 /* Ползунки-«пилюли» 32 px, как в ChromeOS (quick_settings_slider.cc): ручка
@@ -1247,8 +1320,8 @@
   -barlevel-height: 32px;
   -slider-handle-radius: 16px;
   -barlevel-background-color: rgba(0, 0, 0, 0.12);
-  -barlevel-active-background-color: st-mix(-st-accent-color, #ffffff, 45%);
-  color: st-mix(-st-accent-color, #ffffff, 45%);
+  -barlevel-active-background-color: st-mix(-st-accent-color, #000000, 85%);
+  color: st-mix(-st-accent-color, #000000, 85%);
 }
 
 /* Лаунчер: строка поиска — плоский заголовок пузыря с линией под ним */
@@ -1282,9 +1355,9 @@
 /* Кнопка лаунчера на полке: открытый лаунчер — залитый круг акцента */
 #panel.hypede-shelf .panel-button.hypede-launcher-button:active,
 #panel.hypede-shelf .panel-button.hypede-launcher-button:checked {
-  background-color: st-mix(-st-accent-color, #ffffff, 45%);
+  background-color: st-mix(-st-accent-color, #000000, 85%);
 }
 #panel.hypede-shelf .panel-button.hypede-launcher-button:active .hypede-launcher-ring,
 #panel.hypede-shelf .panel-button.hypede-launcher-button:checked .hypede-launcher-ring {
-  border-color: st-mix(-st-accent-color, #000000, 30%);
+  border-color: #ffffff;
 }

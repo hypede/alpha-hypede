@@ -45,11 +45,14 @@ PALETTES = {
         "result_selected": "rgba(255, 255, 255, 0.10)",
         "tile_off": "rgba(255, 255, 255, 0.08)",
         "tile_off_hover": "rgba(255, 255, 255, 0.14)",
-        "tile_on": f"st-mix({ACCENT}, #ffffff, 45%)",
-        "tile_on_hover": f"st-mix({ACCENT}, #ffffff, 38%)",
-        "tile_on_fg": f"st-mix({ACCENT}, #000000, 30%)",
+        # primary-container: при синем акценте ≈ #a8c7fa с текстом #041e49.
+        "tile_on": f"st-mix({ACCENT}, #ffffff, 40%)",
+        "tile_on_hover": f"st-mix({ACCENT}, #ffffff, 34%)",
+        "tile_on_fg": f"st-mix({ACCENT}, #000000, 25%)",
         "snap_zone": "rgba(255, 255, 255, 0.16)",
-        "slider": f"st-mix({ACCENT}, #ffffff, 45%)",
+        "shelf_solid": "#000000",
+        "plate_shadow": "rgba(0, 0, 0, 0.45)",
+        "slider": f"st-mix({ACCENT}, #ffffff, 40%)",
         "slider_track": "rgba(255, 255, 255, 0.14)",
         "focus_ring": f"st-mix({ACCENT}, #ffffff, 55%)",
         "accent_fg_on_surface": f"st-mix({ACCENT}, #ffffff, 55%)",
@@ -68,7 +71,8 @@ PALETTES = {
         "tray_checked": "rgba(0, 0, 0, 0.13)",
         "tooltip_bg": "rgba(48, 49, 52, 0.96)",
         "tooltip_fg": "#f1f1f1",
-        "bubble_bg": "rgba(248, 250, 253, 0.98)",
+        # surface3: пузырь чуть темнее плиток, чтобы те читались.
+        "bubble_bg": "rgba(233, 238, 246, 0.94)",
         "fullscreen_bg": "rgba(236, 240, 246, 0.62)",
         "bubble_border": "rgba(0, 0, 0, 0.06)",
         "submenu_bg": "rgba(0, 0, 0, 0.04)",
@@ -81,13 +85,17 @@ PALETTES = {
         # Как в ChromeOS (cros.sys): выключенная плитка светлее пузыря
         # (system-on-base), включённая — светлый тон акцента с тёмным текстом
         # (primary-container), в обеих темах одинаково.
-        "tile_off": "rgba(255, 255, 255, 0.6)",
-        "tile_off_hover": "rgba(255, 255, 255, 0.85)",
-        "tile_on": f"st-mix({ACCENT}, #ffffff, 45%)",
-        "tile_on_hover": f"st-mix({ACCENT}, #ffffff, 38%)",
-        "tile_on_fg": f"st-mix({ACCENT}, #000000, 30%)",
+        "tile_off": "rgba(255, 255, 255, 0.85)",
+        "tile_off_hover": "rgba(255, 255, 255, 1.0)",
+        # primary: при синем акценте ≈ #0b57d0 с белым текстом.
+        "tile_on": f"st-mix({ACCENT}, #000000, 85%)",
+        "tile_on_hover": f"st-mix({ACCENT}, #000000, 78%)",
+        "tile_on_fg": "#ffffff",
         "snap_zone": "rgba(0, 0, 0, 0.12)",
-        "slider": f"st-mix({ACCENT}, #ffffff, 45%)",
+        # Полка при развёрнутом окне — сплошная, как в ChromeOS.
+        "shelf_solid": "#e1e3e1",
+        "plate_shadow": "rgba(0, 0, 0, 0.30)",
+        "slider": f"st-mix({ACCENT}, #000000, 85%)",
         "slider_track": "rgba(0, 0, 0, 0.12)",
         "focus_ring": f"st-mix({ACCENT}, #000000, 80%)",
         "accent_fg_on_surface": f"st-mix({ACCENT}, #000000, 80%)",
