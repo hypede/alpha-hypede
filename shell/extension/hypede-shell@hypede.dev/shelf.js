@@ -34,6 +34,7 @@ import {appImageEntry} from './appimage.js';
 import {WindowPreviews} from './windowpreviews.js';
 import {addSecondaryClick, blurOn, openApp, PRIMARY_AND_MIDDLE} from './util.js';
 import {Backdrop} from './backdrop.js';
+import {appIcon} from './iconplate.js';
 import {toggleFloat} from './extras.js';
 
 const TOOLTIP_DELAY = 350;
@@ -335,7 +336,7 @@ class ShelfIcon extends St.Button {
 
     // Для DND: иконка, которую тянут за указателем.
     getDragActor() {
-        return this.app.create_icon_texture(this._shelfApps.iconSize);
+        return appIcon(this.app, this._shelfApps.iconSize);
     }
 
     getDragActorSource() {
@@ -343,7 +344,7 @@ class ShelfIcon extends St.Button {
     }
 
     updateIcon() {
-        this._icon.child = this.app.create_icon_texture(this._shelfApps.iconSize);
+        this._icon.child = appIcon(this.app, this._shelfApps.iconSize);
     }
 
     updateSide() {

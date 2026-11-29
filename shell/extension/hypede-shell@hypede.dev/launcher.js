@@ -28,6 +28,7 @@ import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js'
 import {evaluate as calculate, looksLikeMath} from './calculator.js';
 import {loadRecentFiles, describeWhen} from './recent.js';
 import {getFileIndex, destroyFileIndex, normalize as normalizeName} from './filesearch.js';
+import {appIcon as plateIcon} from './iconplate.js';
 import {addSecondaryClick, blurOn, openApp, PRIMARY_AND_MIDDLE} from './util.js';
 import {getAssistant} from './assistant.js';
 import {findActions, prefetchActions} from './actions.js';
@@ -129,7 +130,7 @@ class AppTile extends St.Button {
         });
         this._icon = new St.Bin({
             style_class: 'hypede-launcher-app-icon',
-            child: app.create_icon_texture(iconSize),
+            child: plateIcon(app, iconSize),
             x_align: Clutter.ActorAlign.CENTER,
         });
         box.add_child(this._icon);
@@ -155,7 +156,7 @@ class AppTile extends St.Button {
     }
 
     getDragActor() {
-        return this.app.create_icon_texture(this._iconSize);
+        return plateIcon(this.app, this._iconSize);
     }
 
     getDragActorSource() {
