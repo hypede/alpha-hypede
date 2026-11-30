@@ -80,7 +80,7 @@ Item {
             visible: block.loading && block.themes.length === 0
             width: parent.width
             height: 120
-            QQC2.BusyIndicator { anchors.centerIn: parent; running: parent.visible }
+            ShapeLoader { anchors.centerIn: parent; running: parent.visible }
         }
 
         Flow {

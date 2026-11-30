@@ -23,6 +23,7 @@ gi.require_version("Gdk", "4.0")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 from . import __version__, logic  # noqa: E402
+from .shapes import ShapeLoader  # noqa: E402
 
 APP_ID = "dev.hypede.Installer"
 INSTALL = os.environ.get("HYPEDE_INSTALL_BIN", "/usr/local/bin/hypede-install")
@@ -473,7 +474,10 @@ class Installer(Adw.ApplicationWindow):
 
     def _progress_page(self) -> Adw.NavigationPage:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18, valign=Gtk.Align.CENTER, vexpand=True)
-        box.append(Gtk.Image(icon_name="hypede", pixel_size=72))
+        # Логотип на перетекающих фигурах — как заставка запуска в оболочке.
+        loader = Gtk.Overlay(child=ShapeLoader(112), halign=Gtk.Align.CENTER)
+        loader.add_overlay(Gtk.Image(icon_name="hypede", pixel_size=56, halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER))
+        box.append(loader)
         box.append(Gtk.Label(label=_("Installing HypeOS"), css_classes=["title-1"]))
         self.bar = Gtk.ProgressBar(show_text=True, margin_top=8)
         box.append(self.bar)

@@ -86,6 +86,7 @@ qt_add_qml_module(hypede-settings
         qml/ModesBlock.qml
         qml/WidgetsBlock.qml
         qml/StoreBlock.qml
+        qml/ShapeLoader.qml
         qml/ColorRow.qml
         qml/TextRow.qml
         qml/PictureRow.qml

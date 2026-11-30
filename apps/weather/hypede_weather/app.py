@@ -29,6 +29,7 @@ gi.require_version("Soup", "3.0")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Soup  # noqa: E402
 
 from . import __version__  # noqa: E402
+from .shapes import ShapeLoader  # noqa: E402
 
 APP_ID = "dev.hypede.Weather"
 SCHEMA = "dev.hypede.weather"
@@ -256,7 +257,7 @@ class Window(Adw.ApplicationWindow):
         self.stack.add_named(Adw.StatusPage(icon_name="find-location-symbolic", title=_("Where are you?"),
                                             description=_("Choose a city to see its weather here "
                                                           "and in the desktop widget."), child=add), "empty")
-        self.stack.add_named(Adw.Spinner(), "loading")
+        self.stack.add_named(ShapeLoader(56, halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER), "loading")
         retry = Gtk.Button(label=_("Try again"), halign=Gtk.Align.CENTER, css_classes=["pill"])
         retry.connect("clicked", lambda *_: self.load())
         self.stack.add_named(Adw.StatusPage(icon_name="network-offline-symbolic", title=_("No connection"),

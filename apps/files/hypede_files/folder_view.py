@@ -15,6 +15,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, GObject, Graphene, Gsk, Gtk, Pang
 
 from . import icons, thumbnails
 from .search import Search
+from .shapes import ShapeLoader
 from .util import _, format_size
 
 ATTRIBUTES = ",".join((
@@ -216,8 +217,7 @@ class FolderView(Gtk.Box):
             self.stack.add_named(scroller, name)
 
         self.status_page = Adw.StatusPage(visible=False, vexpand=True, css_classes=["compact"])
-        self.spinner = Adw.Spinner(width_request=32, height_request=32,
-                                   halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER, visible=False)
+        self.spinner = ShapeLoader(40, halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER, visible=False)
 
         # Плашка внизу справа: «Выбрано 3 объекта (12 МБ)», как в Nautilus.
         self.floating_bar = Gtk.Label(css_classes=["hypede-floating-bar"], halign=Gtk.Align.END,
