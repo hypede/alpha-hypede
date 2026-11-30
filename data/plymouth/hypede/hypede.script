@@ -1,7 +1,10 @@
 # Заставка загрузки HypeDE.
 #
 # Логотип проявляется в центре, под ним перетекают одна в другую фигуры
-# Material — тот же индикатор загрузки, что в оболочке HypeDE. Для зашифрованного диска — поле пароля в стиле экрана блокировки.
+# Material — тот же индикатор загрузки, что в оболочке HypeDE. В конце
+# загрузки фигуры гаснут, логотип отъезжает влево, из-за него выезжает
+# название HypeDE, и всё плавно исчезает. Для зашифрованного диска — поле
+# пароля в стиле экрана блокировки.
 
 Window.SetBackgroundTopColor(0.043, 0.063, 0.125);
 Window.SetBackgroundBottomColor(0.078, 0.110, 0.200);
@@ -16,6 +19,16 @@ logo.sprite = Sprite(logo.image);
 logo.sprite.SetX(X + W / 2 - logo.image.GetWidth() / 2);
 logo.sprite.SetY(Y + H / 2 - logo.image.GetHeight() / 2 - 40);
 logo.sprite.SetOpacity(0);
+logo.sprite.SetZ(2);
+
+# Название прячется за логотипом (он выше по Z), пока не начнётся концовка.
+word.image = Image("wordmark.png");
+word.sprite = Sprite(word.image);
+word.sprite.SetY(Y + H / 2 - 40 - word.image.GetHeight() / 2);
+word.sprite.SetOpacity(0);
+word.sprite.SetZ(1);
+LOGO = 136;  # сам знак в logo.png, без свечения
+GAP = 24;
 
 # Кадры фигур по 50 мс (tools/gen-plymouth.py); refresh идёт 50 раз в
 # секунду, поэтому кадр меняется каждые 2,5 обновления.
@@ -31,6 +44,7 @@ shape.SetOpacity(0);
 
 time = 0;
 mode = "boot";
+outro = -1;  # с какого обновления идёт концовка; -1 — ещё нет
 
 fun place_shape(alpha) {
     shape.SetImage(shape_frames[Math.Int(time / 2.5) % FRAMES]);
@@ -39,17 +53,46 @@ fun place_shape(alpha) {
     shape.SetOpacity(alpha);
 }
 
+fun ease(p) {
+    p = Math.Min(Math.Max(p, 0), 1);
+    return 1 - (1 - p) * (1 - p) * (1 - p);
+}
+
+# slide 0→1: логотип и название расходятся из центра в пару;
+# gone 1→0: пара гаснет.
+fun place_outro(slide, gone) {
+    cx = X + W / 2 - slide * (word.image.GetWidth() + GAP) / 2;
+    logo.sprite.SetX(cx - logo.image.GetWidth() / 2);
+    logo.sprite.SetOpacity(gone);
+    word.sprite.SetX(cx - word.image.GetWidth() / 2 + slide * (LOGO / 2 + GAP + word.image.GetWidth() / 2));
+    word.sprite.SetOpacity(slide * gone);
+}
+
 fun refresh() {
     time++;
     # Логотип проявляется за первую секунду.
     fade = Math.Min(time / 50, 1);
-    logo.sprite.SetOpacity(fade);
-    if (mode == "boot")
-        place_shape(fade);
-    else
-        place_shape(0);
+    if (outro >= 0) {
+        # 0,7 с — выезд названия, 0,9 с — пауза, 0,7 с — всё гаснет.
+        t = (time - outro) / 50;
+        place_outro(ease(t / 0.7), 1 - ease((t - 1.6) / 0.7));
+        place_shape(fade * (1 - ease(t / 0.3)));
+    } else {
+        logo.sprite.SetOpacity(fade);
+        if (mode == "boot")
+            place_shape(fade);
+        else
+            place_shape(0);
+    }
 }
 Plymouth.SetRefreshFunction(refresh);
+
+# Концовка — когда загрузка почти закончилась, и только при включении.
+fun boot_progress(duration, progress) {
+    if (outro < 0 && progress > 0.85 && mode == "boot" && Plymouth.GetMode() == "boot")
+        outro = time;
+}
+Plymouth.SetBootProgressFunction(boot_progress);
 
 # Пароль
 

@@ -9,7 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "apps/common"))
@@ -45,6 +45,23 @@ def rounded(w: int, h: int, r: int, fill, outline=None) -> Image.Image:
     return big.resize((w, h), Image.LANCZOS)
 
 
+def wordmark(height: int) -> Image.Image:
+    """Название «HypeDE»: «Hype» белым, «DE» фиолетовым, как в branding/hypede-wordmark.svg.
+    Шрифт — Roboto Bold через fontconfig (если его нет, fontconfig даст замену)."""
+    path = subprocess.run(["fc-match", "-f", "%{file}", "Roboto:bold"], capture_output=True, text=True, check=True).stdout
+    font = ImageFont.truetype(path, height * SCALE)
+    parts = (("Hype", (245, 242, 255, 255)), ("DE", (178, 140, 255, 255)))
+    widths = [font.getlength(text) for text, _ in parts]
+    ascent, descent = font.getmetrics()
+    big = Image.new("RGBA", (int(sum(widths)) + 2 * SCALE, ascent + descent))
+    draw, x = ImageDraw.Draw(big), 0
+    for (text, color), w in zip(parts, widths):
+        draw.text((x, 0), text, font=font, fill=color)
+        x += w
+    big = big.crop(big.getbbox())
+    return big.resize((big.width // SCALE, big.height // SCALE), Image.LANCZOS)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     # Логотип с мягким свечением.
@@ -67,6 +84,8 @@ def main() -> None:
         big = Image.new("RGBA", (SHAPE * SCALE, SHAPE * SCALE))
         ImageDraw.Draw(big).polygon(points, fill=color + (255,))
         big.resize((SHAPE, SHAPE), Image.LANCZOS).save(OUT / f"shape-{k:02d}.png")
+    # Название, которое в конце загрузки выезжает из-за логотипа.
+    wordmark(56).save(OUT / "wordmark.png")
     # Поле пароля, точки ввода и замок.
     rounded(380, 52, 26, (255, 255, 255, 26), (255, 255, 255, 60)).save(OUT / "entry.png")
     circle(10, (255, 255, 255, 235)).save(OUT / "bullet.png")
