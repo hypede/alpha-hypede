@@ -13,7 +13,11 @@ RU = {
     "Window previews on hover": "Эскизы окон при наведении",
     "Thumbnails of an app's windows above its icon: click to switch, × to close": "Уменьшенные окна приложения над его значком: щелчок — переключиться, × — закрыть",
     "Save battery": "Экономия заряда",
-    "Lite mode turns on by itself; plug in and the effects come back": "Лёгкий режим включается сам; подключите зарядку — и эффекты вернутся",
+    "Battery Saver at 20 %": "Экономия заряда при 20 %",
+    "Power saver mode and dimmer screen when the battery runs low, as in ChromeOS": "Энергосбережение и приглушённый экран при низком заряде, как в ChromeOS",
+    "Sign-in and lock sounds": "Звуки входа и блокировки",
+    "Off by default, as in ChromeOS": "По умолчанию выключены, как в ChromeOS",
+    "Blur and live wallpapers turn off; window corners and animations stay": "Размытие и живые обои выключаются; скругления и анимации окон остаются",
     "On battery": "От батареи",
     "In power saver mode": "В режиме энергосбережения",
     "Only pictures can be wallpapers: PNG, JPEG, WebP, SVG…": "Обоями может быть только картинка: PNG, JPEG, WebP, SVG…",
@@ -625,8 +629,8 @@ RU.update({
 })
 
 RU.update({
-    'Four-finger gestures': 'Жесты четырьмя пальцами',
-    'Up — launcher, down — desktop. Three fingers: up — overview, sideways — desks': 'Вверх — лаунчер, вниз — рабочий стол. Тремя пальцами: вверх — обзор, вбок — рабочие столы',
+    'Touchpad gestures like ChromeOS': 'Жесты тачпада как в ChromeOS',
+    'Three fingers: up — overview, down — desktop, sideways — browser tabs or desks. Four fingers: up — launcher, sideways — desks': 'Три пальца: вверх — обзор, вниз — рабочий стол, вбок — вкладки браузера или столы. Четыре пальца: вверх — лаунчер, вбок — столы',
 })
 
 RU.update({

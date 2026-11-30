@@ -1,20 +1,17 @@
-// Лёгкий режим на батарее, как «Экономия заряда» в Chrome OS.
+// Экономия эффектов на батарее, как Battery Saver в Chrome OS.
 //
-// Пока ноутбук работает от батареи (или включён профиль «Энергосбережение»),
-// оболочка ведёт себя как в лёгком режиме: без размытия, «жидкого стекла»,
-// живых обоев, снега и тяжёлых анимаций окон. Подключили зарядку — всё
-// возвращается. Сам ключ lite-mode не меняется: модули оболочки спрашивают
-// его у общего объекта настроек, и этот объект отвечает «включён», пока
-// действует экономия, и сообщает им об изменении обычным сигналом.
+// Пока действует экономия, оболочка обходится без размытия, «жидкого
+// стекла», живых обоев и снега. Скругления, тени и анимации окон остаются:
+// они дешёвые, а без них ноутбук на батарее выглядит хуже. Их выключает
+// только явный лёгкий режим (explicitLite()). Сам ключ lite-mode не
+// меняется: общий объект настроек отвечает «включён», пока действует
+// экономия, и сообщает модулям об изменении обычным сигналом.
 //
-// dev.hypede.shell battery-lite: battery — от батареи или в энергосбережении,
-// saver — только в энергосбережении, never — никогда.
+// dev.hypede.shell battery-lite: saver (по умолчанию) — в профиле
+// «Энергосбережение» (его включает и автоэкономия при низком заряде,
+// lowbattery.js), battery — ещё и при любой работе от батареи, never — никогда.
 
 import Gio from 'gi://Gio';
-
-import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
-
-import {showOsd} from './util.js';
 
 const UPOWER = ['org.freedesktop.UPower', '/org/freedesktop/UPower', 'org.freedesktop.UPower'];
 // power-profiles-daemon: новое имя и прежнее (его до сих пор отдают все версии).
@@ -23,13 +20,17 @@ const PROFILES = [
     ['net.hadess.PowerProfiles', '/net/hadess/PowerProfiles', 'net.hadess.PowerProfiles'],
 ];
 
+// Включён ли лёгкий режим самим пользователем, без учёта экономии.
+export function explicitLite(settings) {
+    return Gio.Settings.prototype.get_boolean.call(settings, 'lite-mode');
+}
+
 export class BatterySaver {
     constructor(settings) {
         this._settings = settings;
         this._onBattery = false;
         this._saver = false;
         this._active = false;
-        this._ready = false;
         this._proxies = [];
 
         // Ответ на «включён ли лёгкий режим» — с учётом батареи.
@@ -45,7 +46,6 @@ export class BatterySaver {
         });
         this._watchProfiles(0);
         this._sync();
-        this._ready = true;
     }
 
     get active() {
@@ -96,12 +96,8 @@ export class BatterySaver {
         this._active = active;
         if (this._settings.get_boolean('lite-mode') === before)
             return;
+        // Без всплывающих сообщений: экономия меняет только размытие.
         this._settings.emit('changed::lite-mode', 'lite-mode');
-        // При входе в сеанс молчим: сообщаем только о переключении.
-        if (this._ready) {
-            showOsd(Gio.ThemedIcon.new(active ? 'battery-level-50-symbolic' : 'battery-full-charging-symbolic'),
-                active ? _('Saving battery: effects are off') : _('Effects are back on'));
-        }
     }
 
     destroy() {

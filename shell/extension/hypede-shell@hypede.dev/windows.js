@@ -21,12 +21,12 @@ import GObject from 'gi://GObject';
 import Graphene from 'gi://Graphene';
 import Meta from 'gi://Meta';
 import Mtk from 'gi://Mtk';
-import Shell from 'gi://Shell';
 import St from 'gi://St';
 
 import * as BoxPointer from 'resource:///org/gnome/shell/ui/boxpointer.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {explicitLite} from './battery.js';
 import {stopSpring} from './spring.js';
 import {isDesktopWindow} from './util.js';
 
@@ -38,8 +38,6 @@ const MINIMIZE_TIME = 200;
 const DROP_SCALE = 0.95;
 const MENU_TIME = 150;
 const GENIE_TIME = 460;
-const LAUNCH_TIME = 420;
-const LAUNCH_WAIT = 8 * 1000 * 1000; // мкс: сколько ждать окно после запуска
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const smooth = t => t * t * (3 - 2 * t);
@@ -160,20 +158,6 @@ export class WindowAnimations {
         this._injections = new InjectionManager();
         const self = this;
 
-        // Запуск приложения: запоминаем значок, по которому щёлкнули (на полке
-        // или в лаунчере), — новое окно вырастет из него, как в HyperOS и One UI.
-        this._launches = new Map();
-        for (const method of ['activate', 'open_new_window', 'activate_full', 'launch']) {
-            this._injections.overrideMethod(Shell.App.prototype, method, original => function (...args) {
-                // activate() у запущенного приложения лишь поднимает его окно:
-                // новое окно не ждём, иначе через пару секунд «вырастет из
-                // значка» какое-нибудь его другое окно.
-                if (method === 'open_new_window' || method === 'launch' || this.get_n_windows() === 0)
-                    self._noteLaunch(this);
-                return original.apply(this, args);
-            });
-        }
-
         // Окна, которые сейчас открываются нашей анимацией.
         this._opening = new Set();
         this._injections.overrideMethod(Main.wm, '_mapWindow',
@@ -188,11 +172,6 @@ export class WindowAnimations {
                 // нельзя — некому будет вернуть его в исходный вид, и оно
                 // застрянет уменьшенным или сжатым.
                 const mapping = () => wm._mapping?.has(actor) ?? true;
-                const launch = self._takeLaunch(actor);
-                if (launch) {
-                    return tweakNextEase(actor, params => mapping() ? self._launchParams(actor, launch, params) : params,
-                        () => original.call(this, shellwm, actor));
-                }
                 return tweakNextEase(actor, params => {
                     if (!mapping())
                         return params;
@@ -299,79 +278,9 @@ export class WindowAnimations {
             this);
     }
 
-    // Значок под указателем в момент запуска: кнопка полки или плитка лаунчера.
-    _noteLaunch(app) {
-        if (!this._enabled || this._settings.get_boolean('lite-mode'))
-            return;
-        const [px, py] = global.get_pointer();
-        let actor = global.stage.get_actor_at_pos(Clutter.PickMode.REACTIVE, px, py);
-        let icon = null;
-        for (let i = 0; actor && i < 8 && !icon; i++, actor = actor.get_parent()) {
-            const cls = actor.style_class ?? '';
-            if (/hypede-(shelf-item|launcher-app|launcher-result)/.test(cls) || actor.app === app)
-                icon = actor;
-        }
-        // Запуск не щелчком по значку (с клавиатуры, из уведомления…) —
-        // окно открывается обычной анимацией.
-        if (!icon)
-            return;
-        actor = icon;
-        const [x, y] = actor.get_transformed_position();
-        const [w, h] = actor.get_transformed_size();
-        if (!(w > 0 && h > 0))
-            return;
-        this._launches.set(app.get_id(), {x, y, w, h, time: GLib.get_monotonic_time()});
-    }
-
-    _takeLaunch(actor) {
-        const app = Shell.WindowTracker.get_default().get_window_app(actor.meta_window);
-        const id = app?.get_id();
-        const launch = id && this._launches.get(id);
-        if (!launch)
-            return null;
-        this._launches.delete(id);
-        return GLib.get_monotonic_time() - launch.time < LAUNCH_WAIT ? launch : null;
-    }
-
-    // Окно стартует размером со значок на его месте и разворачивается в своё.
-    _launchParams(actor, launch, params) {
-        const rect = actor.meta_window.get_buffer_rect();
-        const w = actor.width || rect.width, h = actor.height || rect.height;
-        const scale = Math.max(launch.w / w, launch.h / h, 0.04);
-        actor.set_pivot_point(0, 0);
-        actor.scale_x = scale;
-        actor.scale_y = scale;
-        actor.translation_x = launch.x + launch.w / 2 - w * scale / 2 - rect.x;
-        actor.translation_y = launch.y + launch.h / 2 - h * scale / 2 - rect.y;
-        actor.opacity = 0;
-        // Окно сразу становится видимым и растёт из значка; завершение
-        // анимации (onStopped GNOME) — по окончании роста, самой длинной части.
-        // ease() сам учитывает скорость анимаций.
-        const {scale_x: _x, scale_y: _y, onStopped, ...rest} = params;
-        this._opening.add(actor);
-        actor.ease({
-            scale_x: 1,
-            scale_y: 1,
-            translation_x: 0,
-            translation_y: 0,
-            duration: LAUNCH_TIME,
-            mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
-            onStopped: (...a) => {
-                this._opening.delete(actor);
-                onStopped?.(...a);
-            },
-        });
-        return {
-            ...rest,
-            opacity: 255,
-            duration: Math.round(LAUNCH_TIME / 3),
-            mode: Clutter.AnimationMode.EASE_OUT_QUAD,
-        };
-    }
-
     _genie(wm, shellwm, actor, minimize) {
         const win = actor.meta_window;
-        if (!this._enabled || !this._settings.get_boolean('minimize-genie') || this._settings.get_boolean('lite-mode') ||
+        if (!this._enabled || !this._settings.get_boolean('minimize-genie') || explicitLite(this._settings) ||
             !wm._shouldAnimate() || win.get_window_type() !== Meta.WindowType.NORMAL || win.is_monitor_sized())
             return false;
         const [ok, geom] = win.get_icon_geometry();
@@ -449,7 +358,7 @@ export class WindowAnimations {
     _grabBegin(win, op) {
         this._grabEnd();
         if (!win || !this._enabled || !this._settings.get_boolean('window-wobbly') ||
-            this._settings.get_boolean('lite-mode') || !St.Settings.get().enable_animations ||
+            explicitLite(this._settings) || !St.Settings.get().enable_animations ||
             (op !== Meta.GrabOp.MOVING && op !== Meta.GrabOp.MOVING_UNCONSTRAINED) ||
             win.get_window_type() !== Meta.WindowType.NORMAL)
             return;

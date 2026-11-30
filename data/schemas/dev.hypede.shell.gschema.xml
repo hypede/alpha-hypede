@@ -434,7 +434,7 @@
       </choices>
       <default>'tiles'</default>
       <summary>Вид быстрых настроек</summary>
-      <description>tiles — плитки в две колонки, как в новых Chrome OS (Material 3); round — круглые кнопки по три в ряд, как в Chrome OS 2022 года.</description>
+      <description>Больше не используется: быстрые настройки всегда плитками, как в новых Chrome OS. Ключ оставлен, чтобы не ломать сохранённые настройки.</description>
     </key>
 
     <key name="calendar-events" type="b">
@@ -449,7 +449,7 @@
         <choice value="always"/>
         <choice value="never"/>
       </choices>
-      <default>'december'</default>
+      <default>'never'</default>
       <summary>Снег</summary>
       <description>december — снег идёт весь декабрь, always — всегда, never — никогда. Хлопья ложатся на верх окон, курсор их сбивает, внизу они тают. В лёгком режиме снег идёт, только если выбрано always.</description>
     </key>
@@ -499,9 +499,24 @@
         <choice value="saver"/>
         <choice value="never"/>
       </choices>
-      <default>'battery'</default>
-      <summary>Лёгкий режим на батарее</summary>
-      <description>battery — пока компьютер работает от батареи или включено энергосбережение; saver — только в режиме энергосбережения; never — никогда. Оболочка ведёт себя как в лёгком режиме, сам ключ lite-mode не меняется.</description>
+      <default>'saver'</default>
+      <summary>Экономия эффектов на батарее</summary>
+      <description>saver — в режиме энергосбережения (его включает и автоэкономия при низком заряде); battery — ещё и при любой работе от батареи; never — никогда. Выключаются только размытие, живые обои и снег; скругления и анимации окон остаются. Сам ключ lite-mode не меняется.</description>
+    </key>
+    <key name="battery-saver-auto" type="b">
+      <default>true</default>
+      <summary>Автоэкономия при низком заряде</summary>
+      <description>Как в Chrome OS: при 20 % заряда включается профиль «Энергосбережение», яркость уменьшается на 20 %, появляется уведомление с кнопкой «Выключить». Подключили зарядку — всё возвращается.</description>
+    </key>
+    <key name="scale-initialized" type="b">
+      <default>false</default>
+      <summary>Масштаб встроенного экрана уже подобран</summary>
+      <description>При первом входе HypeDE ставит дробный масштаб встроенной панели ноутбука по плотности точек (около 125 % у 14″ FHD), как Chrome OS. Сбросьте ключ, чтобы подобрать заново.</description>
+    </key>
+    <key name="lock-sounds" type="b">
+      <default>false</default>
+      <summary>Звуки входа, блокировки и разблокировки</summary>
+      <description>Как в Chrome OS, по умолчанию выключены.</description>
     </key>
     <key name="greeting" type="s">
       <choices>
@@ -509,7 +524,7 @@
         <choice value="first"/>
         <choice value="never"/>
       </choices>
-      <default>'always'</default>
+      <default>'first'</default>
       <summary>Приветствие при входе</summary>
       <description>always — при каждом входе; first — только при первом; never — не показывать.</description>
     </key>
@@ -551,8 +566,8 @@
 
     <key name="touchpad-gestures" type="b">
       <default>true</default>
-      <summary>Жесты четырьмя пальцами</summary>
-      <description>Вверх — лаунчер, вниз — рабочий стол. Движение идёт за пальцами.</description>
+      <summary>Жесты тачпада как в Chrome OS</summary>
+      <description>Три пальца: вверх — обзор, вниз — рабочий стол, вбок — вкладки браузера или столы. Четыре пальца: вверх — лаунчер, вниз — рабочий стол, вбок — столы. Движение идёт за пальцами.</description>
     </key>
 
     <key name="animation-speed" type="d">
@@ -564,7 +579,7 @@
 
     <key name="corner-radius" type="i">
       <range min="0" max="32"/>
-      <default>20</default>
+      <default>16</default>
       <summary>Скругление углов лаунчера, меню и уведомлений</summary>
     </key>
 

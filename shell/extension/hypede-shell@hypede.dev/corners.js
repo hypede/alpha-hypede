@@ -16,6 +16,7 @@ import GObject from 'gi://GObject';
 import Meta from 'gi://Meta';
 import St from 'gi://St';
 
+import {explicitLite} from './battery.js';
 import {SHADOW_MARGIN, shadowStyle} from './shadows.js';
 import {isDesktopWindow} from './util.js';
 
@@ -165,8 +166,10 @@ class WindowShadow extends St.Widget {
         this._radius = radius;
         this._focused = focused;
         this._square = square;
-        const [blur, dy, strength] = focused ? [22, 6, 0.30] : [12, 2, 0.16];
-        this.style = square ? null : shadowStyle(radius, blur, dy, strength);
+        // Как в Chrome OS: ключевая тень и рассеянная (Material elevation),
+        // у неактивного окна вдвое слабее.
+        const k = focused ? 1 : 0.5;
+        this.style = square ? null : shadowStyle(radius, [[3, 1, 0.3 * k], [10, 4, 0.16 * k]]);
     }
 });
 
@@ -296,7 +299,7 @@ export class WindowCorners {
         for (const rounded of this._windows.values())
             rounded.destroy();
         this._windows.clear();
-        if (!this._settings.get_boolean('window-corners') || this._settings.get_boolean('lite-mode'))
+        if (!this._settings.get_boolean('window-corners') || explicitLite(this._settings))
             return;
         for (const actor of global.get_window_actors())
             this._track(actor);
@@ -315,7 +318,7 @@ export class WindowCorners {
 
     _track(actor) {
         const window = actor.meta_window;
-        if (!this._settings.get_boolean('window-corners') || this._settings.get_boolean('lite-mode') || !window ||
+        if (!this._settings.get_boolean('window-corners') || explicitLite(this._settings) || !window ||
             this._windows.has(actor) || !needsCorners(window))
             return;
         this._windows.set(actor, new RoundedWindow(actor, this));

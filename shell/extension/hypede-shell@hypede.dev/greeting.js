@@ -196,7 +196,6 @@ export class Greeting {
     }
 
     _play() {
-        playSound('hypede-swoosh');
         this._animateWipe(0, 1, duration(WIPE_TIME), () => this._type());
     }
 
@@ -215,7 +214,7 @@ export class Greeting {
         this._timeline.start();
     }
 
-    // Буквы появляются одна за другой и чуть подпрыгивают.
+    // Буквы появляются одна за другой и мягко поднимаются на место.
     _type() {
         let i = 0;
         this._typeId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, duration(LETTER_STEP), () => {
@@ -231,8 +230,6 @@ export class Greeting {
                 });
                 return GLib.SOURCE_REMOVE;
             }
-            if (letter.text.trim())
-                playSound('hypede-type');
             // Прозрачность — без «пружины»: перелёт за 255 дал бы мерцание.
             letter.ease({
                 opacity: 255,
@@ -241,8 +238,8 @@ export class Greeting {
             });
             letter.ease({
                 translation_y: 0,
-                duration: duration(420),
-                mode: Clutter.AnimationMode.EASE_OUT_BACK,
+                duration: duration(300),
+                mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
             });
             return GLib.SOURCE_CONTINUE;
         });
@@ -258,7 +255,9 @@ export class Greeting {
                 GLib.source_remove(id);
         }
         this._typeId = this._holdId = 0;
-        playSound('desktop-login');
+        // Как в Chrome OS, вход по умолчанию беззвучен (ключ lock-sounds).
+        if (this._settings.get_boolean('lock-sounds'))
+            playSound('desktop-login');
         if (this._grab) {
             Main.popModal(this._grab);
             this._grab = null;

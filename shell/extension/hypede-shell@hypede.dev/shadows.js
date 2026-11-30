@@ -11,9 +11,10 @@ import GLib from 'gi://GLib';
 export const SHADOW_MARGIN = 28;
 const files = new Map();
 
-// blur — ширина размытия, dy — сдвиг вниз, strength — непрозрачность.
-export function shadowFile(radius, blur, dy, strength) {
-    const key = `${radius}-${blur}-${dy}-${strength}`;
+// layers — слои тени [blur, dy, strength]: ширина размытия, сдвиг вниз,
+// непрозрачность. Два слоя — ключевая и рассеянная тени, как в Material.
+export function shadowFile(radius, layers) {
+    const key = `${radius}-${layers.flat().join('-')}`;
     if (files.has(key))
         return files.get(key);
     const dir = GLib.build_filenamev([GLib.get_user_cache_dir(), 'hypede', 'shadows']);
@@ -35,14 +36,16 @@ export function shadowFile(radius, blur, dy, strength) {
         };
         const inner = size - 2 * m;
         cr.setFillRule(Cairo.FillRule.EVEN_ODD); // закрашивается только кольцо снаружи
-        for (let i = blur; i > 0; i--) {
-            // Каждый слой шире предыдущего; прозрачность убывает по гауссу.
-            const t = i / blur;
-            const alpha = strength * Math.exp(-4 * t * t) / blur * 3;
-            cr.setSourceRGBA(0, 0, 0, alpha);
-            roundRect(m - i, m - i + dy * (1 - t), inner + 2 * i, inner + 2 * i, r + i);
-            roundRect(m, m, inner, inner, r);
-            cr.fill();
+        for (const [blur, dy, strength] of layers) {
+            for (let i = blur; i > 0; i--) {
+                // Каждое кольцо шире предыдущего; прозрачность убывает по гауссу.
+                const t = i / blur;
+                const alpha = strength * Math.exp(-4 * t * t) / blur * 3;
+                cr.setSourceRGBA(0, 0, 0, alpha);
+                roundRect(m - i, m - i + dy * (1 - t), inner + 2 * i, inner + 2 * i, r + i);
+                roundRect(m, m, inner, inner, r);
+                cr.fill();
+            }
         }
         cr.$dispose();
         surface.writeToPNG(path);
@@ -55,7 +58,9 @@ export function shadowFile(radius, blur, dy, strength) {
 
 // Строка стиля для St.Widget, который лежит под предметом и шире его на
 // SHADOW_MARGIN с каждой стороны.
+// Один слой (blur, dy, strength) или несколько: shadowStyle(radius, [[…], […]]).
 export function shadowStyle(radius, blur, dy, strength) {
+    const layers = Array.isArray(blur) ? blur : [[blur, dy, strength]];
     const slice = SHADOW_MARGIN + radius + 1;
-    return `border-image: url("${shadowFile(radius, blur, dy, strength)}") ${slice} ${slice} ${slice} ${slice};`;
+    return `border-image: url("${shadowFile(radius, layers)}") ${slice} ${slice} ${slice} ${slice};`;
 }

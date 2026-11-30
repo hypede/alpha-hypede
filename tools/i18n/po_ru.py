@@ -3,6 +3,14 @@
 # Для строк с числами — три формы: 1 файл, 2 файла, 5 файлов.
 RU = {
     "Arch repositories": "Репозитории Arch",
+    "Do Not Disturb": "Не беспокоить",
+    "Battery Saver is on": "Экономия заряда включена",
+    "Battery at %d %%. Brightness and effects are reduced until you plug in.":
+        "Заряд %d %%. Яркость и эффекты уменьшены, пока не подключена зарядка.",
+    "Turn off": "Выключить",
+    "Charging": "Зарядка",
+    "%s · %s left": "%s · осталось %s",
+    "%s · %s until full": "%s · до полной %s",
     "Could not open the task manager": "Не удалось открыть диспетчер задач",
     "%s is using a lot of processor": "%s сильно нагружает процессор",
     "Task Manager": "Диспетчер задач",
@@ -15,8 +23,6 @@ RU = {
     "End process": "Завершить",
     "CPU is the share of the whole processor: all cores are 100 %.": "ЦП — доля всего процессора: все ядра — это 100 %.",
     "Processor: %(cpu)s · Memory: %(used)s of %(total)s": "Процессор: %(cpu)s · Память: %(used)s из %(total)s",
-    "Saving battery: effects are off": "Экономия заряда: эффекты выключены",
-    "Effects are back on": "Эффекты снова включены",
     "Could not run “%s”: %s": "Не удалось запустить «%s»: %s",
     "Run “%s”?": "Запустить «%s»?",
     "This is a program. Run it only if you trust where it came from.":

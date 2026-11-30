@@ -1669,13 +1669,13 @@
     </message>
     <message>
         <location filename="../qml/Catalog.qml" line="122" />
-        <source>Four-finger gestures</source>
-        <translation>Жесты четырьмя пальцами</translation>
+        <source>Touchpad gestures like ChromeOS</source>
+        <translation>Жесты тачпада как в ChromeOS</translation>
     </message>
     <message>
         <location filename="../qml/Catalog.qml" line="123" />
-        <source>Up — launcher, down — desktop. Three fingers: up — overview, sideways — desks</source>
-        <translation>Вверх — лаунчер, вниз — рабочий стол. Тремя пальцами: вверх — обзор, вбок — рабочие столы</translation>
+        <source>Three fingers: up — overview, down — desktop, sideways — browser tabs or desks. Four fingers: up — launcher, sideways — desks</source>
+        <translation>Три пальца: вверх — обзор, вниз — рабочий стол, вбок — вкладки браузера или столы. Четыре пальца: вверх — лаунчер, вбок — столы</translation>
     </message>
     <message>
         <location filename="../qml/Catalog.qml" line="146" />
@@ -2502,13 +2502,33 @@
     </message>
     <message>
         <location filename="../qml/Catalog.qml" line="351" />
+        <source>Battery Saver at 20 %</source>
+        <translation>Экономия заряда при 20 %</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="352" />
+        <source>Power saver mode and dimmer screen when the battery runs low, as in ChromeOS</source>
+        <translation>Энергосбережение и приглушённый экран при низком заряде, как в ChromeOS</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="351" />
         <source>Save battery</source>
         <translation>Экономия заряда</translation>
     </message>
     <message>
         <location filename="../qml/Catalog.qml" line="352" />
-        <source>Lite mode turns on by itself; plug in and the effects come back</source>
-        <translation>Лёгкий режим включается сам; подключите зарядку — и эффекты вернутся</translation>
+        <source>Blur and live wallpapers turn off; window corners and animations stay</source>
+        <translation>Размытие и живые обои выключаются; скругления и анимации окон остаются</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="370" />
+        <source>Sign-in and lock sounds</source>
+        <translation>Звуки входа и блокировки</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="371" />
+        <source>Off by default, as in ChromeOS</source>
+        <translation>По умолчанию выключены, как в ChromeOS</translation>
     </message>
     <message>
         <location filename="../qml/Catalog.qml" line="356" />
