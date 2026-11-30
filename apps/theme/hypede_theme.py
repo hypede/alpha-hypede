@@ -1,25 +1,4 @@
-"""Темы HypeDE: применить, сохранить, импортировать и экспортировать.
-
-Тема — JSON-файл (расширение .json или .txt — всё равно). В нём только
-внешний вид: цвета, обои, полка, лаунчер, окна, экран блокировки, шрифты и
-значки. Чужая тема не может поменять ничего, кроме ключей из TABLE ниже, и
-значения проверяются по типам схемы.
-
-    hypede-theme list                 темы (JSON) — встроенные и свои
-    hypede-theme apply ID|ФАЙЛ        применить
-    hypede-theme save "Название"      сохранить текущий вид как свою тему
-    hypede-theme export ФАЙЛ [--name N] [--author A] [--no-embed]
-    hypede-theme import ФАЙЛ          добавить тему в свои (не применяя)
-    hypede-theme delete ID            удалить свою тему
-    hypede-theme current              текущий вид в формате темы
-    hypede-theme store                каталог тем с GitHub (JSON)
-    hypede-theme install РЕПОЗИТОРИЙ  установить тему из репозитория GitHub
-    hypede-theme install site:ИМЯ     установить тему из каталога extensions.hypede.xyz
-    hypede-theme check РЕПОЗИТОРИЙ    проверить репозиторий перед публикацией
-
-Обои, которых нет в системе, при экспорте встраиваются в файл (base64),
-поэтому тему можно просто переслать.
-"""
+"""Темы HypeDE."""
 
 import base64
 import json
@@ -33,7 +12,7 @@ SHELL = "dev.hypede.shell"
 IFACE = "org.gnome.desktop.interface"
 BG = "org.gnome.desktop.background"
 
-# Группа в файле → [(имя в файле, схема, ключ), …]
+# Группа в файле → [ 
 TABLE = {
     "colors": [
         ("scheme", IFACE, "color-scheme"),
@@ -115,7 +94,7 @@ TABLE = {
     ],
 }
 
-# Ключи-адреса картинок и видео: их можно встроить в файл.
+# Ключи-адреса картинок и видео
 MEDIA_KEYS = {("wallpaper", "light"), ("wallpaper", "dark"), ("wallpaper", "live"),
               ("lockscreen", "wallpaper")}
 MEDIA_EXT = {".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif", ".mp4", ".webm", ".mkv", ".mov"}
@@ -234,10 +213,7 @@ def _variant_for(schema, key, value):
 
 
 def _safe_uri(value, strict=False):
-    """Обои — только локальные файлы, ресурсы GNOME и встроенные живые обои.
-
-    Чужой теме (магазин, импорт) можно брать файлы только из системных
-    каталогов и из папок тем, а не откуда угодно с диска."""
+    """Обои — только локальные файлы, ресурсы GNOME и встроенные живые обои."""
     if value == "" or value.startswith("resource:///") or re.fullmatch(r"hypede:[a-z-]+", value):
         return True
     if not value.startswith("file:///"):
@@ -256,7 +232,6 @@ def _safe_uri(value, strict=False):
         return True
     if strict:
         return False
-    # Своя тема: любой файл из домашней папки, кроме скрытых каталогов.
     home = Path.home().resolve()
     return real.is_relative_to(home) and not any(p.startswith(".") for p in real.relative_to(home).parts[:-1])
 
@@ -282,12 +257,7 @@ def parse(text, name):
     return data
 
 
-# Проверка файлов из чужих тем. Тема — данные, но картинки и видео разбирают
-# системные библиотеки, и испорченный файл может бить по их уязвимостям.
-# Поэтому: сигнатура должна совпасть с расширением; картинки пересобираются
-# заново в отдельном процессе с лимитами памяти и времени (из файла остаются
-# только пиксели); SVG — без скриптов, внешних ссылок и сущностей; видео
-# проверяется разбором контейнера; если есть ClamAV — ещё и им.
+# Проверка файлов из чужих тем
 
 MAGIC = {
     ".png": [(0, b"\x89PNG\r\n\x1a\n")],
@@ -304,7 +274,7 @@ PIXBUF_FORMAT = {".png": "png", ".jpg": "jpeg", ".jpeg": "jpeg", ".gif": "gif", 
 MAX_PIXELS = 64_000_000
 MAX_SVG = 8 * 1024 * 1024
 
-# Отдельный процесс: падение или зависание декодера не трогает hypede-theme.
+# Отдельный процесс
 _REBUILD = r"""
 import resource, sys
 resource.setrlimit(resource.RLIMIT_AS, (1 << 30, 1 << 30))
@@ -336,7 +306,6 @@ else:
 def _limited(argv, timeout=30):
     import subprocess
     env = dict(os.environ)
-    # Декодеры (glycin, GStreamer) ищут свои модули в системных каталогах.
     env["XDG_DATA_DIRS"] = ":".join(filter(None, [env.get("XDG_DATA_DIRS"), "/usr/local/share", "/usr/share"]))
     try:
         return subprocess.run(argv, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -484,8 +453,6 @@ def apply(theme):
             settings.set_value(key, variant)
             changed.append(settings)
             count += 1
-    # Цвета и картинки, которых в теме нет, — по умолчанию: иначе от
-    # прошлой темы остался бы, например, розовый акцент.
     for group, field in RESET_IF_MISSING:
         if field in (theme.get(group) or {}):
             continue
@@ -530,7 +497,6 @@ def _summary(path, builtin):
 def themes():
     out, seen = [], set()
     for d in system_dirs():
-        # Тема по умолчанию — первой.
         for p in sorted(d.glob("*.json"), key=lambda p: (p.stem != "hypede", p.stem)):
             if p.stem not in seen:
                 seen.add(p.stem)
@@ -589,7 +555,6 @@ def save(name, author=""):
     base = slug(name)
     path = USER_DIR / f"{base}.json"
     theme = current(name, author)
-    # Свои картинки — копией рядом, чтобы тема не зависела от «Загрузок».
     media_dir = USER_DIR / base
     theme = _extract_media(_embed(theme), media_dir, check=False)
     path.write_text(json.dumps(theme, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -643,10 +608,7 @@ def delete(ref):
         media.rmdir()
 
 
-# Магазин тем. Каталог — список репозиториев в store/themes.json репозитория
-# HypeDE; сами темы лежат в репозиториях авторов (theme.json и preview.png
-# в корне). Публикация — issue с адресом репозитория: GitHub Actions
-# проверяет тему и дописывает её в каталог.
+# Магазин тем
 STORE_INDEX = os.environ.get("HYPEDE_STORE_INDEX") or \
     "https://raw.githubusercontent.com/hypede/hypede/main/store/themes.json"
 STORE_ISSUE = "https://github.com/hypede/hypede/issues/new?template=theme.yml&title=Theme:+{repo}&repo={repo}"
@@ -721,7 +683,6 @@ def _store_entry(entry):
     repo = parse_repo(str(entry.get("repo", "")))
     path = str(entry.get("path") or "theme.json")
     commit = str(entry.get("commit") or "")
-    # Тема в каталоге закреплена за коммитом: автор не может тихо подменить её.
     if not SHA.match(commit) and repo.lower() != OFFICIAL:
         raise ThemeError(f"{repo}: в каталоге нет коммита")
     ref = commit or "HEAD"
@@ -760,8 +721,7 @@ def _store_entry(entry):
     }
 
 
-# Каталог extensions.hypede.xyz: темы, которые авторы загрузили на сайт.
-# Каждая прошла антивирус и ручную проверку, поэтому они «проверенные».
+# Каталог extensions.hypede.xyz
 SITE_API = (os.environ.get("HYPEDE_SITE_API") or "https://api.extensions.hypede.xyz").rstrip("/")
 SITE_PAGE = "https://extensions.hypede.xyz/catalog/#/item/theme/{slug}"
 SLUG = re.compile(r"^[a-z0-9-]{1,60}$")
@@ -849,9 +809,7 @@ def _install_site(ref):
 
 
 def store():
-    """Магазин тем: каталог с GitHub и темы с extensions.hypede.xyz. Если один
-    источник недоступен, показывается другой (и сохранённые с прошлого раза
-    темы с GitHub)."""
+    """Магазин тем."""
     from concurrent.futures import ThreadPoolExecutor
     cache = CACHE_DIR / "store.json"
     cached = []
@@ -888,7 +846,6 @@ def store():
     out += site if site is not None else [t for t in cached if not t.get("repo")]
     installed = {t["source"] for t in themes() if t.get("source")}
     for t in out:
-        # Тема с GitHub помнит «репозиторий:путь», с сайта — «site:имя».
         source = f"{t['repo']}:{t['path']}" if t["repo"] else t["id"]
         t["installed"] = source in installed
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -962,7 +919,6 @@ def main(argv=None):
             elif args.theme.startswith(("builtin:", "user:")):
                 theme = _extract_media(theme, path.parent / path.stem)
             else:
-                # Файл со стороны: сначала в свои темы, потом применить.
                 theme = load(resolve(import_(path)))
             print(apply(theme))
         elif args.cmd == "save":

@@ -1,17 +1,4 @@
-"""Главное окно «Файлов».
-
-    ┌──────────────┬──────────────────────────────────────────────┬───────────┐
-    │  Файлы    ☰  │ ‹ ›  ⌂ Домашняя › Документы       🔍 ▦ ⋯    │           │
-    │──────────────│ [вкладка 1] [вкладка 2]                      │  сведения │
-    │ Недавние     │                                              │  о файле  │
-    │ Домашняя     │         сетка или список файлов              │  (COSMIC) │
-    │ Документы    │                                              │           │
-    │ …            │                          «Выбрано: 2 (4 МБ)» │           │
-    └──────────────┴──────────────────────────────────────────────┴───────────┘
-
-Раскладка и поведение — от Nautilus (боковая панель, крошки пути, поиск,
-плашка выделения, двойной клик), вкладки и панель сведений — от COSMIC Files.
-"""
+"""Главное окно «Файлов»."""
 
 from __future__ import annotations
 
@@ -50,7 +37,6 @@ class Window(Adw.ApplicationWindow):
         if self.prefs["window-maximized"]:
             self.maximize()
         self.add_css_class("hypede-files")
-        # Тёмная палитра Chrome OS — классом: @media в CSS приложения GTK не везде понимает.
         style = Adw.StyleManager.get_default()
         sync_dark = lambda *_: (self.add_css_class if style.get_dark() else self.remove_css_class)("hypede-dark")
         self._dark_handler = style.connect("notify::dark", lambda *_: (sync_dark(), self._refresh_icons()))
@@ -70,7 +56,6 @@ class Window(Adw.ApplicationWindow):
     # Интерфейс
 
     def _build_ui(self) -> None:
-        # Боковая панель
         self.sidebar = Sidebar()
         self.sidebar.connect("open-location", lambda _s, f, new_tab: self.open_location(f, new_tab))
         self.sidebar.connect("drop-files", lambda _s, files, dest, copy: self.drop_files(files, dest, copy))
@@ -96,7 +81,6 @@ class Window(Adw.ApplicationWindow):
         sidebar_view = Adw.ToolbarView(content=self.sidebar, css_classes=["hypede-sidebar-pane"])
         sidebar_view.add_top_bar(sidebar_header)
 
-        # Заголовок содержимого
         self.header = Adw.HeaderBar(css_classes=["hypede-content-header"])
         self.sidebar_button = Gtk.ToggleButton(icon_name="sidebar-show-symbolic", tooltip_text=_("Show Sidebar"),
                                                visible=False)
@@ -113,7 +97,6 @@ class Window(Adw.ApplicationWindow):
         self.pathbar = PathBar()
         self.pathbar.connect("open-location", lambda _p, f: self.open_location(f))
         self.pathbar.connect("drop-files", lambda _p, files, dest, copy: self.drop_files(files, dest, copy))
-        # Путь — слева, сразу за кнопками навигации, как в Chrome OS.
         self.header.pack_start(self.pathbar)
         self.header.set_title_widget(Gtk.Box())
 
@@ -156,8 +139,6 @@ class Window(Adw.ApplicationWindow):
         self.search_button = Gtk.ToggleButton(icon_name="system-search-symbolic", tooltip_text=_("Search"))
         self.header.pack_end(self.search_button)
 
-        # «Спросить Claude» — о выбранных файлах или о текущей папке. Кнопка
-        # есть, только если ИИ-помощник включён в «Настройках».
         self.ask_button = Gtk.Button(icon_name="hypede-assistant-symbolic", visible=False)
         self.ask_button.connect("clicked", lambda *_: self._ask_assistant())
         self.header.pack_end(self.ask_button)
@@ -171,13 +152,11 @@ class Window(Adw.ApplicationWindow):
         self.header.pack_end(self.ops_button)
         self.operations.store.connect("items-changed", lambda *_: self._sync_ops_button())
 
-        # Вкладки, поиск, баннер корзины
         self.tab_view = Adw.TabView()
         self.tab_view.connect("notify::selected-page", lambda *_: self._on_tab_switched())
         self.tab_view.connect("page-detached", lambda *_: self._on_page_detached())
         self.tab_view.connect("create-window", self._on_create_window)
         self.tab_bar = Adw.TabBar(view=self.tab_view, autohide=True)
-        # Файл, брошенный на вкладку, переезжает в её папку.
         self.tab_bar.setup_extra_drop_target(Gdk.DragAction.COPY | Gdk.DragAction.MOVE, [Gdk.FileList])
         self.tab_bar.connect("extra-drag-drop", self._on_tab_drop)
 
@@ -195,15 +174,12 @@ class Window(Adw.ApplicationWindow):
         self.trash_banner = Adw.Banner(title=_("Trash"), button_label=_("Empty Trash…"), revealed=False)
         self.trash_banner.connect("button-clicked", lambda *_: self.activate_action("win.empty-trash"))
 
-        # Панель сведений
         self.details = DetailsPane()
         details_box = Gtk.Box()
         details_box.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL))
         details_box.append(self.details)
         self.details_revealer = Gtk.Revealer(child=details_box, reveal_child=self.prefs["show-details"],
                                              transition_type=Gtk.RevealerTransitionType.SLIDE_LEFT)
-        # Явный hexpand=False не даёт растягивающимся подписям внутри панели
-        # отобрать у списка файлов половину окна.
         self.details_revealer.set_hexpand(False)
 
         body = Gtk.Box(vexpand=True)
@@ -212,7 +188,6 @@ class Window(Adw.ApplicationWindow):
         body.append(self.details_revealer)
 
         self.toasts = Adw.ToastOverlay(child=body)
-        # Содержимое — скруглённая карточка на фоне окна, как в «Файлах» Chrome OS.
         content_view = Adw.ToolbarView(content=self.toasts, top_bar_style=Adw.ToolbarStyle.FLAT,
                                        css_classes=["hypede-content-card"])
         content_view.add_top_bar(self.header)
@@ -269,7 +244,6 @@ class Window(Adw.ApplicationWindow):
     # Вкладки
 
     def _refresh_icons(self) -> None:
-        # Плитки типов файлов рисуются цветами темы — перерисовать.
         for index in range(self.tab_view.get_n_pages()):
             self.tab_view.get_nth_page(index).get_child().refresh_items()
         self._update_details()
@@ -359,8 +333,6 @@ class Window(Adw.ApplicationWindow):
 
     def _on_create_window(self, _tab_view) -> Adw.TabView:
         window = Window(self.app, Gio.File.new_for_path(GLib.get_home_dir()))
-        # Новое окно создаётся с домашней вкладкой — убираем её, туда
-        # переедет перетащенная.
         first = window.tab_view.get_nth_page(0)
         window.present()
         GLib.idle_add(lambda: window.tab_view.close_page(first) and False)
@@ -436,8 +408,6 @@ class Window(Adw.ApplicationWindow):
             self._update_details()
 
     def _queue_details_update(self, view: FolderView) -> None:
-        # Пока папка грузится, состав меняется десятки раз — обновляем
-        # панель сведений не чаще раза в 200 мс.
         if view is not self.view or not self.details_revealer.get_reveal_child():
             return
         if getattr(self, "_details_timeout", 0):
@@ -770,7 +740,6 @@ class Window(Adw.ApplicationWindow):
             self.transfer(files, destination, copy=not cut)
             return
 
-        # Файлы, скопированные в другой программе.
         clipboard = self.get_clipboard()
 
         def read(clipboard, result):
@@ -1089,6 +1058,5 @@ class Window(Adw.ApplicationWindow):
             self.prefs["window-width"] = width
             self.prefs["window-height"] = height
         self.prefs["window-maximized"] = self.is_maximized()
-        # Менеджер стилей общий для всех окон — не звать закрытое.
         Adw.StyleManager.get_default().disconnect(self._dark_handler)
         return False

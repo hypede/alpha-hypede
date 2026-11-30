@@ -1,12 +1,4 @@
-"""«Пароли» HypeDE — связки ключей и сохранённые пароли.
-
-Работает со стандартом freedesktop Secret Service через libsecret, поэтому
-показывает те же связки, что GNOME Keyring (и Seahorse), KeePassXC с
-включённой интеграцией Secret Service или KWallet: программа ничего не хранит
-сама. Пароль от связки спрашивает сама служба (в HypeDE — окно оболочки).
-
-    hypede-passwords
-"""
+"""«Пароли» HypeDE — связки ключей и сохранённые пароли."""
 
 from __future__ import annotations
 
@@ -39,10 +31,10 @@ def N_(text: str) -> str:
 
 
 _DATA_DIR = os.path.dirname(os.path.abspath(__file__))
-# Скопированный пароль стирается из буфера обмена через столько секунд.
+# Скопированный пароль стирается из буфера обмена через столько секунд
 CLIPBOARD_SECONDS = 45
 
-# Понятные названия частых схем: по ним видно, чей это пароль.
+# Понятные названия частых схем
 SCHEMAS = {
     "org.gnome.keyring.NetworkPassword": N_("Network password"),
     "org.freedesktop.NetworkManager.connection": N_("Wi‑Fi or VPN"),
@@ -206,7 +198,6 @@ class Window(Adw.ApplicationWindow):
         self.toasts.set_child(self.split)
         self.set_content(self.toasts)
 
-        # Слева — связки ключей.
         sidebar = Adw.ToolbarView()
         side_header = Adw.HeaderBar()
         add_keyring = Gtk.Button(icon_name="list-add-symbolic", tooltip_text=_("New keyring"))
@@ -218,7 +209,6 @@ class Window(Adw.ApplicationWindow):
         sidebar.set_content(Gtk.ScrolledWindow(child=self.keyrings, vexpand=True))
         self.split.set_sidebar(Adw.NavigationPage(title=_("Keyrings"), child=sidebar))
 
-        # Справа — пароли выбранной связки.
         content = Adw.ToolbarView(css_classes=["hypede-content-card"])
         header = Adw.HeaderBar()
         self.add_button = Gtk.Button(icon_name="list-add-symbolic", tooltip_text=_("Add password"))
@@ -278,7 +268,6 @@ class Window(Adw.ApplicationWindow):
         if not self.service:
             self.stack.set_visible_child_name("unavailable")
             return
-        # Связки добавились, удалились, заблокировались — перерисовать.
         self.service.connect("notify::collections", lambda *_: self.reload_keyrings())
         self.reload_keyrings()
 
@@ -295,7 +284,6 @@ class Window(Adw.ApplicationWindow):
         while (row := self.keyrings.get_first_child()) is not None:
             self.keyrings.remove(row)
         collections = self.service.get_collections() or []
-        # Сеансовая связка живёт только до выхода — в конец.
         collections.sort(key=lambda c: (c.get_object_path().endswith("/session"), c.get_label().lower()))
         select_row = None
         for collection in collections:
@@ -314,7 +302,6 @@ class Window(Adw.ApplicationWindow):
             box.append(texts)
             row.set_child(box)
             self.keyrings.append(row)
-            # Выбирается прежняя связка, иначе основная, иначе первая.
             if select_row is None or collection.get_object_path() == (selected or default):
                 select_row = row
         if select_row is not None:
@@ -420,7 +407,6 @@ class Window(Adw.ApplicationWindow):
                     self.toast(error.message)
             self.reload_keyrings()
 
-        # Пароль от связки спрашивает сама служба.
         if collection.get_locked():
             self.service.unlock([collection], None, done, False)
         else:

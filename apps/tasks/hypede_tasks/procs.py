@@ -1,16 +1,4 @@
-"""Процессы пользователя, собранные в задачи — по одной на программу.
-
-Программу процесса подсказывает systemd: GNOME запускает каждую программу
-в своём юните (app-gnome-firefox-1234.scope, app-flatpak-….scope,
-app-gnome-…@autostart.service), а /proc/PID/cgroup называет этот юнит.
-Внутри юнитов оболочки и служб сеанса, а также там, где systemd нет
-(контейнер), задачи — отдельные программы по имени.
-
-Процессор — доля всей мощности компьютера (все ядра — 100 %), как в
-диспетчере задач Chrome OS; память — RSS процессов задачи.
-
-Модуль не зависит от GTK — его проверяют тесты.
-"""
+"""Процессы пользователя, собранные в задачи."""
 
 from __future__ import annotations
 
@@ -28,8 +16,8 @@ class Proc:
     comm: str
     cmdline: list[str]
     unit: str | None
-    ticks: int  # utime + stime
-    rss: int  # байты
+    ticks: int
+    rss: int
 
 
 @dataclass
@@ -39,7 +27,7 @@ class Task:
     app_id: str | None
     program: str
     pids: list[int] = field(default_factory=list)
-    cpu: float = 0.0  # доля всех ядер, 0…100
+    cpu: float = 0.0
     memory: int = 0
 
     @property
@@ -64,11 +52,7 @@ def unit_from_cgroup(text: str) -> str | None:
 
 
 def app_id_from_unit(unit: str | None) -> str | None:
-    """Идентификатор программы (имя .desktop-файла без расширения) по
-    соглашению systemd о юнитах программ:
-    app[-<запускатель>]-<ID>-<случайное>.scope и
-    app[-<запускатель>]-<ID>[@<случайное>].service. Дефисы внутри ID
-    экранированы (\\x2d), поэтому части разделяются по «-»."""
+    """Идентификатор программы по соглашению systemd о юнитах программ."""
     if not unit or not unit.startswith("app-"):
         return None
     if unit.endswith(".scope"):
@@ -100,12 +84,10 @@ def program_name(comm: str, cmdline: list[str]) -> str:
 
 
 def parse_stat(text: str) -> tuple[str, int]:
-    """(comm, utime + stime) из /proc/PID/stat; имя может содержать
-    пробелы и скобки, поэтому делим по последней «)»."""
+    """пробелы и скобки, поэтому делим по последней «)»."""
     start, end = text.index("("), text.rindex(")")
     comm = text[start + 1:end]
     fields = text[end + 2:].split()
-    # После имени: state ppid … utime(14) stime(15) — с третьего поля.
     return comm, int(fields[11]) + int(fields[12])
 
 
@@ -133,16 +115,15 @@ def read_procs(proc_dir: str = "/proc", uid: int | None = None) -> list[Proc]:
                 unit = None
             cmdline = [a for a in _read(os.path.join(base, "cmdline")).split("\0") if a]
         except (OSError, ValueError, IndexError):
-            continue  # процесс завершился, пока его читали
+            continue
         if not cmdline and rss == 0:
-            continue  # потоки ядра и зомби
+            continue
         result.append(Proc(int(entry), comm, cmdline, unit, ticks, rss))
     return result
 
 
 def group(procs: list[Proc], previous: dict[int, int], seconds: float, cpus: int) -> list[Task]:
-    """Задачи с загрузкой процессора за последние seconds секунд.
-    previous — тики процессов при прошлом замере (pid → тики)."""
+    """Задачи с загрузкой процессора за последние seconds секунд."""
     tasks: dict[str, Task] = {}
     capacity = max(seconds, 1e-6) * CLOCK_TICKS * max(cpus, 1)
     for proc in procs:

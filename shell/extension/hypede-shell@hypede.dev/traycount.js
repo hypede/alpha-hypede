@@ -1,9 +1,4 @@
-// Пилюля-счётчик уведомлений в трее, как в Chrome OS.
-//
-// Слева от даты — круг с числом уведомлений; при «Не беспокоить» — значок
-// перечёркнутого колокольчика. Щелчок открывает меню даты, где лежит
-// список уведомлений, а точка GNOME у даты прячется. Нет уведомлений и «Не беспокоить» выключено —
-// пилюли нет. Всё на сигналах источников уведомлений, без опроса.
+// Пилюля-счётчик уведомлений в трее
 
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
@@ -23,7 +18,6 @@ export class TrayNotifications {
             can_focus: true,
         });
         this._pill.connect('clicked', () => Main.panel.statusArea.dateMenu?.menu.toggle());
-        // Обёртка: пилюля 20 px по центру полки, а не на всю её высоту.
         this.actor = new St.Bin({child: this._pill, y_align: Clutter.ActorAlign.CENTER, visible: false});
 
         const dateMenu = Main.panel.statusArea.dateMenu?.container;
@@ -37,8 +31,6 @@ export class TrayNotifications {
         this._notifications.connectObject('changed::show-banners', () => this._sync(), this);
         Main.sessionMode.connectObject('updated', () => this._sync(), this);
 
-        // Точка «есть непрочитанные» у даты GNOME больше не нужна: счётчик
-        // рядом. Её _sync() подменяется на время работы пилюли.
         this._dot = Main.panel.statusArea.dateMenu?._indicator ?? null;
         if (this._dot?._sync) {
             this._dot._sync = () => this._dot.hide();
@@ -79,7 +71,6 @@ export class TrayNotifications {
     }
 
     destroy() {
-        // Значок и подпись не всегда внутри пилюли — уничтожаются отдельно.
         this._pill.child = null;
         this._icon.destroy();
         this._label.destroy();

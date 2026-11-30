@@ -1,8 +1,4 @@
-// Index (идея из LunariaOS): отдельный быстрый поиск файлов по Super+F.
-// Окно по центру экрана: строка поиска, фильтры по типу (всё, документы,
-// изображения, музыка, видео, архивы, папки) и список совпадений. Enter
-// открывает файл, Ctrl+Enter — папку с ним, стрелки ходят по списку.
-// Ищет по тому же индексу имён, что и лаунчер (filesearch.js).
+// Index
 
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
@@ -49,7 +45,7 @@ function matches(filter, result) {
     return true;
 }
 
-// Коробка с детьми: у St.BoxLayout нет свойства children.
+// Коробка с детьми
 function box(params, children) {
     const layout = new St.BoxLayout(params);
     for (const child of children)
@@ -110,8 +106,6 @@ class IndexDialog extends ModalDialog.ModalDialog {
         this._status = new St.Label({style_class: 'hypede-index-status'});
         this.contentLayout.add_child(this._status);
 
-        // Индекс мог устареть — обновляем в фоне; новые файлы появятся при
-        // следующем поиске.
         getFileIndex().refresh();
         this._search();
     }
@@ -200,8 +194,6 @@ class IndexDialog extends ModalDialog.ModalDialog {
         const context = global.create_app_launch_context(0, -1);
         try {
             if (inFolder) {
-                // Папка с файлом, файл выделен (FileManager1 понимают и
-                // «Файлы» HypeDE, и Nautilus).
                 Gio.DBus.session.call('org.freedesktop.FileManager1', '/org/freedesktop/FileManager1',
                     'org.freedesktop.FileManager1', 'ShowItems',
                     new GLib.Variant('(ass)', [[file.get_uri()], '']), null, Gio.DBusCallFlags.NONE, -1, null, null);

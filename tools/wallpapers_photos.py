@@ -1,20 +1,7 @@
-"""Фотообои с природой и живопись: откуда взяты и под какой лицензией.
-
-Фотографии — из каталога WordPress Photo Directory (wordpress.org/photos),
-все под CC0. Картины — из открытой коллекции Метрополитен-музея (Open
-Access, CC0): сами работы давно в общественном достоянии.
-
-Файлы лежат в assets/wallpapers/ как <name>.jpg. Скачать их заново:
-python3 tools/fetch-wallpapers.py; список для GNOME собирает
-tools/gen-wallpapers.py, список авторов — assets/wallpapers/CREDITS.md.
-
-Поле trim у картин — сколько ещё отрезать с каждого края после
-автоматической обрезки рамки (доля стороны); None — не обрезать (фото).
-"""
+"""Фотообои с природой и живопись."""
 
 from __future__ import annotations
 
-# (имя файла, название, автор, страница источника, файл, лицензия, trim, цвет для GNOME)
 PHOTOS = [
     ("nature-alpine-lake", "Alpine lake", "Francois Thibaud",
      "https://wordpress.org/photos/photo/258666032f/",

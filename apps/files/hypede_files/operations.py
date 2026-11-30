@@ -1,10 +1,4 @@
-"""Файловые операции в фоне: копирование, перемещение, корзина, удаление.
-
-Каждая операция работает в своём потоке через синхронные вызовы Gio (они
-отпускают GIL и понимают любые адреса GVfs — trash://, sftp://, smb://…),
-а о ходе дел сообщает в главный поток через GLib.idle_add. Ничего не
-затирается: при совпадении имён новое получает суффикс « (2)», как в COSMIC.
-"""
+"""Файловые операции в фоне."""
 
 from __future__ import annotations
 
@@ -36,7 +30,7 @@ def _unique_child(directory: Gio.File, name: str) -> Gio.File:
     return directory.get_child(unique_name("", name, exists=exists))
 
 
-# Архивы, которые умеет распаковать bsdtar (libarchive).
+# Архивы, которые умеет распаковать bsdtar
 ARCHIVE_SUFFIXES = (".tar.gz", ".tar.xz", ".tar.zst", ".tar.bz2", ".tar.lz", ".tar", ".tgz", ".tbz2", ".txz",
                     ".zip", ".7z", ".rar", ".cab", ".iso", ".cpio", ".xar", ".jar", ".apk", ".deb", ".rpm")
 
@@ -90,7 +84,6 @@ class Operation(GObject.Object):
         self.destination = destination
         self.cancellable = Gio.Cancellable()
         self.error: str | None = None
-        # Пары (откуда, куда) для отмены действия.
         self.results: list[tuple[Gio.File, Gio.File | None]] = []
         self._bytes_total = 0
         self._bytes_done = 0
@@ -232,7 +225,7 @@ class Operation(GObject.Object):
         for source in self.sources:
             parent = source.get_parent()
             if parent and parent.equal(self.destination):
-                continue  # уже на месте
+                continue
             if self.destination.has_prefix(source) or self.destination.equal(source):
                 raise GLib.Error(_("Cannot move a folder into itself"))
             target = _unique_child(self.destination, source.get_basename())
@@ -241,7 +234,6 @@ class Operation(GObject.Object):
                 source.move(target, Gio.FileCopyFlags.NOFOLLOW_SYMLINKS | Gio.FileCopyFlags.ALL_METADATA,
                             self.cancellable, self._progress_callback(self._bytes_done))
             except GLib.Error as error:
-                # Каталог на другой файловой системе Gio целиком не переносит.
                 if not error.matches(Gio.io_error_quark(), Gio.IOErrorEnum.WOULD_RECURSE):
                     raise
                 self._copy_tree(source, target)
@@ -293,8 +285,7 @@ def _delete_tree(file: Gio.File, cancellable: Gio.Cancellable) -> None:
 
 
 def find_in_trash(original_paths: set[str], since: float) -> list[Gio.File]:
-    """Файлы в корзине, выброшенные из original_paths не раньше since —
-    для отмены «Переместить в корзину»."""
+    """Файлы в корзине, выброшенные из original_paths не раньше since."""
     found = []
     trash = Gio.File.new_for_uri("trash:///")
     try:
@@ -339,7 +330,6 @@ class OperationsManager(GObject.Object):
     def _on_finished(self, operation: Operation) -> None:
         self.emit("operation-finished", operation)
 
-        # Завершённые операции исчезают из списка через несколько секунд.
         def remove():
             found, position = self.store.find(operation)
             if found:

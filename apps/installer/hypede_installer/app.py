@@ -1,11 +1,4 @@
-"""Установщик HypeOS: ставит систему с живого ISO на диск.
-
-Шаги, как при настройке Chromebook: приветствие → диск → учётная запись
-(имя, фото, пароль) → проверка → установка → готово. Саму установку делает
-/usr/local/bin/hypede-install --batch (с ISO); окно показывает её ход.
-
-    hypede-installer [--dry-run]   --dry-run — пройти всё, не трогая диски
-"""
+"""Установщик HypeOS."""
 
 from __future__ import annotations
 
@@ -50,7 +43,7 @@ CSS = """
 
 
 def human_size(size: int) -> str:
-    gb = size / 1000 ** 3  # как пишут производители дисков
+    gb = size / 1000 ** 3
     return _("%d GB") % round(gb) if gb < 1000 else _("%.1f TB") % (gb / 1000)
 
 
@@ -128,8 +121,6 @@ class Installer(Adw.ApplicationWindow):
         self.nav.add(self._welcome_page())
         self.connect("close-request", lambda *_a: self.installing)
 
-    # 1. Приветствие
-
     def _welcome_page(self) -> Adw.NavigationPage:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, valign=Gtk.Align.CENTER, vexpand=True)
         box.append(Gtk.Image(icon_name="hypede", pixel_size=112, margin_bottom=8))
@@ -156,8 +147,6 @@ class Installer(Adw.ApplicationWindow):
         buttons.append(later)
         box.append(buttons)
         return page(_("Welcome"), "welcome", box)
-
-    # 2. Диск
 
     def _show_disks(self):
         disks = logic.list_disks()
@@ -208,8 +197,6 @@ class Installer(Adw.ApplicationWindow):
             first.set_active(True)
         return page(_("Disk"), "disk", box, cont)
 
-    # 3. Учётная запись
-
     def _account_page(self) -> Adw.NavigationPage:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         top = Gtk.Box(spacing=20)
@@ -233,7 +220,6 @@ class Installer(Adw.ApplicationWindow):
         self.problem = Gtk.Label(css_classes=["error"], wrap=True, xalign=0)
         box.append(self.problem)
 
-        # Картинка учётной записи — те же 20 аватаров, что в «Настройках».
         pictures = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=10,
                                min_children_per_line=5, column_spacing=4, row_spacing=4,
                                homogeneous=True)
@@ -272,7 +258,6 @@ class Installer(Adw.ApplicationWindow):
         if not button.get_active():
             return
         self.avatar.set_custom_image(texture)
-        # PNG для AccountsService: экраны входа SVG не всегда показывают.
         out = os.path.join(GLib.get_tmp_dir(), "hypede-installer-avatar.png")
         try:
             texture.save_to_png(out)
@@ -324,8 +309,6 @@ class Installer(Adw.ApplicationWindow):
             (row.add_css_class if bad else row.remove_css_class)("error")
         ok = (logic.valid_username(user) and logic.valid_hostname(host) and p1 and p1 == p2)
         self.account_next.set_sensitive(bool(ok))
-
-    # 4. Рабочие столы
 
     DESCRIPTIONS = {
         "hypede": N_("Chrome OS–style desktop made for HypeOS"),
@@ -426,8 +409,6 @@ class Installer(Adw.ApplicationWindow):
         if 0 <= index < len(getattr(self, "_session_ids", [])):
             self.session = self._session_ids[index]
 
-    # 5. Проверка
-
     def _summary_page(self) -> Adw.NavigationPage:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         box.append(heading(_("Ready to install"), _("Check everything once more. After this, the disk is erased.")))
@@ -470,11 +451,8 @@ class Installer(Adw.ApplicationWindow):
         dialog.connect("response", lambda _d, r: r == "erase" and self._install())
         dialog.present(self)
 
-    # 5. Установка
-
     def _progress_page(self) -> Adw.NavigationPage:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18, valign=Gtk.Align.CENTER, vexpand=True)
-        # Логотип на перетекающих фигурах — как заставка запуска в оболочке.
         loader = Gtk.Overlay(child=ShapeLoader(112), halign=Gtk.Align.CENTER)
         loader.add_overlay(Gtk.Image(icon_name="hypede", pixel_size=56, halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER))
         box.append(loader)
@@ -591,8 +569,6 @@ class Installer(Adw.ApplicationWindow):
             self.nav.push(self._done_page())
         else:
             self._failed(self.error or _("The installer stopped with an error."))
-
-    # 6. Готово или ошибка
 
     def _done_page(self) -> Adw.NavigationPage:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, valign=Gtk.Align.CENTER, vexpand=True)

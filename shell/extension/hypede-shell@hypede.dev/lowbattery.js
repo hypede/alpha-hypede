@@ -1,13 +1,4 @@
-// Автоэкономия и звуки зарядки, как Battery Saver в Chrome OS.
-//
-// При разряде до 20 % (ключ battery-saver-auto) HypeDE включает профиль
-// «Энергосбережение» power-profiles-daemon, уменьшает яркость экрана на
-// 20 % и показывает уведомление с кнопкой «Выключить». Профиль, в свою
-// очередь, выключает размытие и живые обои (battery.js). Подключили
-// зарядку — профиль и яркость возвращаются, звучит звук зарядки по уровню
-// заряда (hypede-charge-high/medium/low), если не включено «Не беспокоить».
-//
-// Всё — по сигналам UPower, без опроса.
+// Автоэкономия и звуки зарядки
 
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -21,7 +12,7 @@ const PROFILES = [
     ['org.freedesktop.UPower.PowerProfiles', '/org/freedesktop/UPower/PowerProfiles', 'org.freedesktop.UPower.PowerProfiles'],
     ['net.hadess.PowerProfiles', '/net/hadess/PowerProfiles', 'net.hadess.PowerProfiles'],
 ];
-// Яркость в GNOME 48 — у gsd-power; в 49+ — у самой оболочки.
+// Яркость в GNOME 48
 const GSD_SCREEN = ['org.gnome.SettingsDaemon.Power', '/org/gnome/SettingsDaemon/Power', 'org.gnome.SettingsDaemon.Power.Screen'];
 
 const LOW = 20;
@@ -62,7 +53,7 @@ export class LowBattery {
         this._settings = settings;
         this._notifications = new Gio.Settings({schema_id: 'org.gnome.desktop.notifications'});
         this._state = null;
-        this._saver = null; // {profile, brightness} — что вернуть
+        this._saver = null;
         this._dismissed = false;
         this._init().catch(e => console.warn(`HypeDE: автоэкономия: ${e.message}`));
     }
@@ -103,7 +94,6 @@ export class LowBattery {
                 this._enable(percent);
             return;
         }
-        // Зарядка подключена: всё вернуть и (только при переходе) сыграть звук.
         this._dismissed = false;
         this._disable();
         if (previous === DISCHARGING && (state === CHARGING || state === FULL))
@@ -119,7 +109,7 @@ export class LowBattery {
         this._notify(percent);
     }
 
-    // Яркость −20 %: шкала оболочки (GNOME 49+) или gsd-power (48).
+    // Яркость −20 %
     async _dim() {
         const scale = Main.brightnessManager?.globalScale;
         if (scale && typeof scale.value === 'number') {
@@ -142,7 +132,6 @@ export class LowBattery {
             return;
         this._notification?.destroy();
         this._notification = null;
-        // Профиль возвращаем, только если его не сменили после нас.
         if (this._profiles && saver.profile && saver.profile !== 'power-saver' &&
             this._get(this._profiles, 'ActiveProfile') === 'power-saver')
             setProperty(this._profiles, 'ActiveProfile', new GLib.Variant('s', saver.profile));

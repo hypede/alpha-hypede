@@ -1,27 +1,4 @@
-// Распознавание встряхивания мыши — «встряхни, чтобы найти курсор».
-//
-// Модуль без зависимостей от GNOME: ему по одной подают точки (x, y, время),
-// он отвечает, было ли это встряхивание. Так его можно проверить тестами на
-// записанных траекториях (shell/tests/shake.test.mjs).
-//
-// Встряхивание — это когда указатель несколько раз подряд быстро ходит
-// туда-обратно. Обычная работа мышью так не выглядит, и чтобы курсор не
-// раздувался от каждого резкого движения, должны выполниться все условия:
-//
-// * не меньше MIN_TURNS разворотов по одной оси за WINDOW мс;
-// * каждый размах (между разворотами) не короче MIN_STROKE пикселей и
-//   занимает не дольше MAX_STROKE_TIME мс — медленные покачивания и
-//   дрожание руки не считаются;
-// * путь указателя в MIN_RATIO раз длиннее диагонали области, по которой
-//   он ходил (так считает и KDE Plasma): прямой бросок через экран и
-//   перемещение между двумя кнопками дают отношение около 1–2;
-// * средняя скорость не ниже MIN_SPEED пикселей в секунду;
-// * указатель не телепортировался: игры и удалённые рабочие столы
-//   возвращают его в центр экрана, и такие скачки сбрасывают распознавание
-//   на COOLDOWN мс.
-//
-// Расстояния задаются в логических пикселях и умножаются на масштаб
-// монитора.
+// Распознавание встряхивания мыши
 
 export const DEFAULTS = {
     window: 1000,
@@ -31,11 +8,8 @@ export const DEFAULTS = {
     minRatio: 3.2,
     minSpan: 110,
     minSpeed: 900,
-    // Сдвиг назад, после которого разворот засчитывается (дрожание руки).
     jitter: 10,
-    // Пауза, после которой встряхивание начинается заново.
     maxGap: 220,
-    // Доля диагонали монитора: скачок больше — телепорт, а не движение.
     warp: 0.3,
     cooldown: 2500,
 };
@@ -54,7 +28,7 @@ class Axis {
         this.turns = [];
     }
 
-    // Возвращает время разворота, если он засчитан.
+    // Возвращает время разворота
     feed(value, t, o, scale) {
         if (this.start === null) {
             this.start = this.extreme = value;
@@ -78,7 +52,6 @@ class Axis {
         if (Math.abs(delta) < o.jitter * scale)
             return null;
 
-        // Разворот: размах — от начала до крайней точки.
         const stroke = Math.abs(this.extreme - this.start);
         const time = this.extremeTime - this.startTime;
         const turn = this.extremeTime;
@@ -89,7 +62,6 @@ class Axis {
         this.extreme = value;
         this.extremeTime = t;
         if (!counted) {
-            // Медленный или короткий размах рвёт серию.
             this.turns = [];
             return null;
         }
@@ -120,15 +92,11 @@ export class ShakeDetector {
         this.speed = 0;
     }
 
-    // Не распознавать до момента t (например, после телепорта).
     block(t, duration = this.options.cooldown) {
         this._blockedUntil = Math.max(this._blockedUntil, t + duration);
         this.reset();
     }
 
-    // x, y — положение указателя; t — время в мс (монотонное);
-    // scale — масштаб монитора; diagonal — диагональ монитора в пикселях.
-    // Возвращает true, если это встряхивание.
     feed(x, y, t, scale = 1, diagonal = 2200) {
         const o = this.options;
         const points = this._points;
@@ -161,7 +129,6 @@ export class ShakeDetector {
         if (Math.max(this._x.turns.length, this._y.turns.length) < o.minTurns)
             return false;
 
-        // Путь, охват и скорость за окно.
         let path = 0;
         let minX = points[0].x, maxX = minX, minY = points[0].y, maxY = minY;
         for (let i = 1; i < points.length; i++) {

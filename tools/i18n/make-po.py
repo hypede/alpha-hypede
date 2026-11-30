@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Собирает po/ru.po из po/hypede.pot и словаря tools/i18n/po_ru.py.
-
-    python3 tools/i18n/make-po.py
-Шаблон обновляется командой `make pot` (xgettext по «Файлам» и оболочке).
-"""
+"""Собирает po/ru.po из po/hypede.pot и словаря tools/i18n/po_ru.py."""
 import re
 import sys
 from pathlib import Path

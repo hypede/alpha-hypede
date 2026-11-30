@@ -1,23 +1,5 @@
 #!/bin/bash
-# Устанавливает HypeOS (систему с рабочим столом HypeDE) с живого ISO на диск. Диск стирается целиком:
-# GPT с разделом для GRUB в режиме BIOS, разделом EFI и ext4 с системой,
-# поэтому установленная система грузится и в BIOS, и в UEFI (VirtualBox по
-# умолчанию — BIOS). Система копируется с живого образа как есть, сеть не
-# нужна.
-#
-# Без аргументов — вопросы в терминале. Графический установщик
-# (hypede-installer) запускает режим без вопросов:
-#
-#   hypede-install --batch --disk /dev/sda --user anna --host anna-pc \
-#                  [--fullname 'Анна'] [--avatar картинка.png] \
-#                  [--packages 'plasma-meta niri …'] [--session plasma]  < пароль
-#
-# и читает из stdout строки «STEP имя», «PROGRESS 0–100» (копирование),
-# «WARN текст» (не всё получилось, но система стоит) и «ERROR текст».
-# --packages — пакеты других рабочих столов: они скачиваются, поэтому без
-# сети установка идёт дальше без них. --session — сеанс входа по умолчанию.
-# HYPEDE_INSTALL_DRY_RUN=1 — сухой прогон: те же строки, но диски не
-# трогаются (для проверки установщика вне ISO).
+# Устанавливает HypeOS с живого ISO на диск
 set -euo pipefail
 
 dry=${HYPEDE_INSTALL_DRY_RUN:-}
@@ -54,7 +36,7 @@ fail() {
 }
 ask() { local reply; read -rp "$1" reply; echo "${reply:-$2}"; }
 
-# Диск, с которого загружен ISO (флешка): его не предлагаем.
+# Диск, с которого загружен ISO
 boot_disk() {
     local src parent
     src=$(findmnt -no SOURCE "$bootmnt" 2>/dev/null) || return 0
@@ -62,7 +44,7 @@ boot_disk() {
     echo "/dev/${parent:-${src#/dev/}}"
 }
 
-# Только настоящие диски от 8 ГБ: без дисководов, CD, zram и загрузочной флешки.
+# Только настоящие диски от 8 ГБ
 disks() {
     local boot
     boot=$(boot_disk)
@@ -112,13 +94,12 @@ else
     host=$(ask 'Имя компьютера [hypede]: ' hypede)
     valid_host "$host" || { echo 'Имя компьютера: латинские буквы, цифры и -.'; exit 1; }
 fi
-# В GECOS нельзя «:» и переводы строк, а «,» делит поля.
 fullname=${fullname//[:,$'\n']/}
 fullname=${fullname:-$user}
-# Любая упавшая команда — понятная строка ERROR для графического установщика.
+# Любая упавшая команда
 [[ -n $batch ]] && trap 'say "ERROR Шаг установки не удался (строка $LINENO), подробности — в журнале."' ERR
 
-# Сухой прогон: те же шаги, без дисков.
+# Сухой прогон
 if [[ -n $dry ]]; then
     steps=(partition copy configure)
     [[ -n $packages ]] && steps+=(desktops)
@@ -162,7 +143,6 @@ excludes=(
     --exclude={/etc/xdg/autostart/hypede-installer.desktop}
 )
 if [[ -n $batch ]]; then
-    # rsync пишет общий процент через \r; отдаём его строками PROGRESS.
     rsync -aAXH --info=progress2 --no-inc-recursive "${excludes[@]}" / "$target/" |
         tr '\r' '\n' |
         awk '{ for (i = 1; i <= NF; i++) if ($i ~ /^[0-9]+%$/) { p = $i + 0; if (p != last) { print "PROGRESS " p; fflush(); last = p } } }'
@@ -177,7 +157,7 @@ arch-chroot "$target" /bin/bash -s "$user" "$host" "$fullname" "$session" <<'CHR
 set -euo pipefail
 user=$1 host=$2 fullname=$3 session=$4
 
-# Обычный initramfs вместо живого.
+# Обычный initramfs вместо живого
 rm -f /etc/mkinitcpio.conf.d/archiso.conf
 pacman -Rdd --noconfirm mkinitcpio-archiso >/dev/null 2>&1 || true
 mkinitcpio -P >/dev/null
@@ -189,7 +169,7 @@ userdel -f hypede 2>/dev/null || true
 useradd -m -G wheel -c "$fullname" -s /bin/bash "$user"
 echo '%wheel ALL=(ALL:ALL) ALL' > /etc/sudoers.d/wheel
 chmod 440 /etc/sudoers.d/wheel
-# Вход по паролю, сеанс HypeDE по умолчанию.
+# Вход по паролю, сеанс HypeDE по умолчанию
 rm -f /var/lib/AccountsService/users/hypede /var/lib/AccountsService/icons/hypede
 printf '[User]\nSession=%s\nSystemAccount=false\n' "$session" > "/var/lib/AccountsService/users/$user"
 printf '[daemon]\n' > /etc/gdm/custom.conf
@@ -198,15 +178,13 @@ pacman-key --init >/dev/null 2>&1
 pacman-key --populate archlinux >/dev/null 2>&1
 CHROOT
 printf '%s:%s\n' "$user" "$pass" | arch-chroot "$target" chpasswd
-# Фото учётной записи: его покажут экраны входа и блокировки.
+# Фото учётной записи
 if [[ -n $avatar ]]; then
     install -Dm644 "$avatar" "$target/var/lib/AccountsService/icons/$user"
     printf 'Icon=/var/lib/AccountsService/icons/%s\n' "$user" >> "$target/var/lib/AccountsService/users/$user"
 fi
 
-# Другие рабочие столы — из интернета. Сначала свежие списки пакетов, затем
-# одним обновлением всей системы (-Su), чтобы не было частичного обновления.
-# Чего нет в репозиториях или что не скачалось, — пропускаем с WARN.
+# Другие рабочие столы
 if [[ -n $packages ]]; then
     step desktops 'Другие рабочие столы'
     if arch-chroot "$target" pacman -Sy --noconfirm >/dev/null 2>&1; then
@@ -226,7 +204,7 @@ if [[ -n $packages ]]; then
         say 'WARN Нет связи с репозиториями: другие рабочие столы не поставлены.'
     fi
 fi
-# Выбранного сеанса нет (не скачался) — входим в HypeDE, а не в пустоту.
+# Выбранного сеанса нет
 if [[ ! -e $target/usr/share/wayland-sessions/$session.desktop && ! -e $target/usr/share/xsessions/$session.desktop ]]; then
     [[ $session != hypede ]] && say "WARN Сеанса $session нет, при входе откроется HypeDE."
     sed -i 's/^Session=.*/Session=hypede/' "$target/var/lib/AccountsService/users/$user"

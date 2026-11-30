@@ -1,4 +1,4 @@
-// Свёрнутый остров: маленькие виджеты слева / по центру / справа + индикаторы.
+// Свёрнутый остров
 
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
@@ -27,21 +27,19 @@ export const WIDGET_NAMES = {
     keyboard: 'Раскладка',
 };
 
-/** Базовый класс маленького виджета. */
+// Базовый класс маленького виджета
 class CompactWidget {
     constructor(ctx) {
         this.ctx = ctx;
         this.subs = new Subscriptions();
         this.actor = W.hbox({style_class: 'di-cw', y_align: Clutter.ActorAlign.CENTER});
-        // Актёра могут уничтожить «снаружи» (например, при остановке оболочки) —
-        // подписки на сервисы снимаем сразу, чтобы не трогать мёртвые объекты
         this.actor.connect('destroy', () => {
             this._destroyed = true;
             this.subs.clear();
         });
     }
 
-    /** Повторно применить состояние (Clutter показывает актёра при добавлении в родителя). */
+    // Повторно применить состояние
     refresh() {
         this._update?.();
         this._sync?.();
@@ -159,7 +157,6 @@ class StatWidget extends CompactWidget {
         const sys = ctx.services.sysmon;
         if (kind === 'fps')
             sys.acquireFps();
-        // Батарее хватает редкого опроса, остальным показателям нужен частый.
         this._live = ['cpu', 'ram', 'temp', 'fps', 'net'].includes(kind);
         if (this._live)
             sys.acquire();
@@ -217,33 +214,28 @@ class StatWidget extends CompactWidget {
     }
 }
 
-/** Индикаторы активных процессов: запись, таймер, голос, загрузки, ИИ. */
+// Индикаторы активных процессов
 class Indicators extends CompactWidget {
     constructor(ctx) {
         super(ctx);
         const t = ctx.theme;
         this.actor.add_style_class_name('di-indicators');
-        // Запись экрана
         this._rec = W.hbox({style_class: 'di-ind'});
         this._recDot = new St.Widget({style_class: 'di-rec-dot', width: 8, height: 8, y_align: Clutter.ActorAlign.CENTER});
         this._recLabel = W.label('', {cls: 'di-cw-text di-mono', style: `color: ${t.danger};`});
         W.add(this._rec, this._recDot, this._recLabel);
-        // Голос
         this._voice = W.hbox({style_class: 'di-ind'});
         this._voiceIcon = W.icon('audio-input-microphone-symbolic', 14, `color: ${t.danger};`);
         this._voiceLabel = W.label('', {cls: 'di-cw-text di-mono'});
         W.add(this._voice, this._voiceIcon, this._voiceLabel);
-        // Таймер
         this._timer = W.hbox({style_class: 'di-ind'});
         this._timerIcon = W.icon('alarm-symbolic', 13, `color: ${t.warning};`);
         this._timerLabel = W.label('', {cls: 'di-cw-text di-mono', style: `color: ${t.warning};`});
         W.add(this._timer, this._timerIcon, this._timerLabel);
-        // Загрузки
         this._dl = W.hbox({style_class: 'di-ind'});
         this._dlIcon = W.icon('folder-download-symbolic', 13, `color: ${t.accent};`);
         this._dlLabel = W.label('', {cls: 'di-cw-text di-mono'});
         W.add(this._dl, this._dlIcon, this._dlLabel);
-        // ИИ думает
         this._ai = W.label('✦', {cls: 'di-cw-text', style: `color: ${t.accent};`});
 
         W.add(this.actor, this._rec, this._voice, this._timer, this._dl, this._ai);
@@ -313,7 +305,7 @@ const FACTORIES = {
     keyboard: ctx => new StatWidget(ctx, 'keyboard'),
 };
 
-/** Разбирает настройку compact-layout. */
+// Разбирает настройку compact-layout
 export function parseLayout(json) {
     let layout = {};
     try {
@@ -344,7 +336,6 @@ export class CompactView extends Emitter {
         this._left = W.hbox({style_class: 'di-slot di-slot-left', x_align: Clutter.ActorAlign.START, y_align: Clutter.ActorAlign.CENTER});
         this._center = W.hbox({style_class: 'di-slot di-slot-center', x_expand: true, x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER});
         this._right = W.hbox({style_class: 'di-slot di-slot-right', x_align: Clutter.ActorAlign.END, y_align: Clutter.ActorAlign.CENTER});
-        // Боковые слоты в St.Bin одинаковой ширины — так центр всегда по центру
         this._leftBin = new St.Bin({child: this._left, y_align: Clutter.ActorAlign.CENTER});
         this._rightBin = new St.Bin({child: this._right, y_align: Clutter.ActorAlign.CENTER});
         W.add(this._box, this._leftBin, this._center, this._rightBin);
@@ -352,7 +343,6 @@ export class CompactView extends Emitter {
 
         this._build();
         ctx.settings.connectObject('changed::compact-layout', () => this._rebuild(), this);
-        // Содержимое слотов изменилось (новый текст, показ/скрытие виджета) — пересчитываем ширину
         for (const slot of [this._left, this._center, this._right])
             slot.connect('queue-relayout', () => this.queueSize());
     }
@@ -373,7 +363,6 @@ export class CompactView extends Emitter {
                 console.error(`[dynamic-island] compact widget ${id}: ${e.message}`);
             }
         }
-        // Индикаторы всегда в правом слоте, первыми
         this._indicators = new Indicators(this.ctx);
         this._right.insert_child_at_index(this._indicators.actor, 0);
         this._indicators.refresh();
@@ -388,9 +377,8 @@ export class CompactView extends Emitter {
         this._build();
     }
 
-    /** Естественная ширина содержимого. */
+    // Естественная ширина содержимого
     measure() {
-        // Левая и правая части должны быть одинаковой ширины, чтобы центр был по центру
         const [, l] = this._left.get_preferred_width(-1);
         const [, c] = this._center.get_preferred_width(-1);
         const [, r] = this._right.get_preferred_width(-1);

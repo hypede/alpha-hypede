@@ -62,7 +62,7 @@ class Desktops(unittest.TestCase):
         for d in logic.DESKTOPS:
             self.assertTrue(d.included or d.packages, d.id)
         self.assertEqual(logic.packages_for(["hypede", "gnome"]), [])
-        self.assertEqual(logic.packages_for(["mango"]), [])  # только в AUR
+        self.assertEqual(logic.packages_for(["mango"]), [])
         self.assertEqual(logic.packages_for(["xfce", "openbox"]).count("xorg-server"), 1)
         self.assertEqual(logic.download_mb(["gnome", "niri"]), logic.BY_ID["niri"].size_mb)
 

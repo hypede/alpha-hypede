@@ -1,5 +1,4 @@
-"""Логика установщика без интерфейса: диски, имя пользователя, проверки,
-ход установки. Отдельно от окна, чтобы её можно было проверить тестами."""
+"""Логика установщика без интерфейса."""
 
 from __future__ import annotations
 
@@ -11,7 +10,7 @@ from dataclasses import dataclass, field
 MIN_DISK = 8 * 1024 ** 3
 BOOT_MOUNT = "/run/archiso/bootmnt"
 
-# Доли общего хода установки: копирование — самое долгое.
+# Доли общего хода установки
 STEPS = {
     "partition": (0, 3),
     "copy": (3, 75),
@@ -24,10 +23,7 @@ STEPS = {
 
 @dataclass(frozen=True)
 class Desktop:
-    """Рабочий стол на выбор: id для движка, имя сеанса на экране входа
-    (wayland-sessions или xsessions) и пакеты Arch. included — уже есть в
-    образе, скачивать не нужно; expert — тайловые и минималистичные, для
-    тех, кто привык к клавиатуре."""
+    """Рабочий стол на выбор."""
     id: str
     name: str
     session: str
@@ -36,7 +32,7 @@ class Desktop:
     included: bool = False
     expert: bool = False
     x11: bool = False
-    aur: bool = False  # только в AUR: установщик его не ставит, подсказывает, как поставить потом
+    aur: bool = False
 
 
 DESKTOPS = (
@@ -74,7 +70,7 @@ def download_mb(ids) -> int:
 USER_RE = re.compile(r"^[a-z_][a-z0-9_-]{0,31}$")
 HOST_RE = re.compile(r"^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?$")
 
-# Кириллица → латиница для имени пользователя («Анна» → «anna»).
+# Кириллица → латиница для имени пользователя
 _TRANSLIT = dict(zip(
     "абвгдеёжзийклмнопрстуфхцчшщъыьэюяіїєґ",
     ["a", "b", "v", "g", "d", "e", "e", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p",
@@ -90,7 +86,7 @@ class Disk:
     model: str = ""
     transport: str = ""
     removable: bool = False
-    systems: list[str] = field(default_factory=list)  # что уже стоит: Windows, Linux…
+    systems: list[str] = field(default_factory=list)
 
 
 def username_from(fullname: str) -> str:
@@ -137,8 +133,7 @@ def _systems(node: dict) -> list[str]:
 
 
 def parse_disks(lsblk_json: str, boot_disk: str = "") -> list[Disk]:
-    """Диски для установки из вывода `lsblk -J -b -o …`: от 8 ГБ, не только
-    для чтения, не zram и не загрузочная флешка."""
+    """Диски для установки из вывода `lsblk -J -b -o …`."""
     disks = []
     for node in json.loads(lsblk_json).get("blockdevices", []):
         path = node.get("path") or "/dev/" + node.get("name", "")

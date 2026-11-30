@@ -1,15 +1,4 @@
-"""«Терминал» HypeDE.
-
-Движок — VTE (как у GNOME Terminal и Ptyxis), а из других терминалов взято:
-вкладки и их перетаскивание — из Konsole, разделение окна на панели — из
-kitty и Konsole, прозрачный фон — из Alacritty, быстрый запуск нового окна
-уже запущенной программой — из foot (сервер) и kitty. Новая вкладка и
-панель открываются в каталоге текущей.
-
-    hypede-terminal                          новое окно
-    hypede-terminal --working-directory DIR  окно в каталоге
-    hypede-terminal -e команда аргументы…    выполнить команду
-"""
+"""«Терминал» HypeDE."""
 
 from __future__ import annotations
 
@@ -88,9 +77,7 @@ def _setup_i18n() -> None:
 
 
 def shell_command() -> list[str]:
-    """Оболочка пользователя. bash — со своим rc-файлом HypeDE: он читает
-    обычный ~/.bashrc и подключает исправление опечаток в командах (fish
-    подключает его сам, через vendor_conf.d)."""
+    """Оболочка пользователя."""
     shell = user_shell()
     rcfile = os.path.join(_PREFIX, "share", "hypede", "typofix", "bashrc")
     if os.path.basename(shell) == "bash" and os.path.isfile(rcfile):
@@ -168,7 +155,6 @@ class Pane(Vte.Terminal):
         button = gesture.get_current_button()
         state = gesture.get_current_event_state()
         link = self.link_at(x, y)
-        # Ctrl+щелчок по ссылке — открыть, как в kitty и Konsole.
         if button == 1 and link and state & Gdk.ModifierType.CONTROL_MASK:
             Gtk.UriLauncher(uri=link).launch(self.window, None, None, None)
             gesture.set_state(Gtk.EventSequenceState.CLAIMED)
@@ -180,8 +166,6 @@ class Pane(Vte.Terminal):
 class Window(Adw.ApplicationWindow):
     def __init__(self, app: "Application"):
         super().__init__(application=app, title=_("Terminal"), default_width=900, default_height=560)
-        # add_css_class, а не css_classes=[…]: тот стёр бы стандартные классы
-        # окна, и у него пропал бы фон.
         self.add_css_class("hypede-terminal")
         self.app = app
         self.active: Pane | None = None
@@ -213,7 +197,6 @@ class Window(Adw.ApplicationWindow):
         overview_button.set_action_name("win.overview")
         header.pack_end(overview_button)
 
-        # Поиск по выводу.
         self.search_entry = Gtk.SearchEntry(placeholder_text=_("Find in terminal"), hexpand=True)
         self.search_entry.connect("search-changed", self._search_changed)
         self.search_entry.connect("activate", lambda *_: self._search(False))
@@ -276,7 +259,6 @@ class Window(Adw.ApplicationWindow):
         if directory is None and self.active is not None:
             directory = self.active.directory()
         pane = Pane(self, directory, argv)
-        # Вкладка держит коробку: внутри неё панель или дерево Gtk.Paned.
         box = Gtk.Box()
         box.append(pane)
         page = self.tabs.append(box)
@@ -521,8 +503,6 @@ def center(widget: Gtk.Widget, window: Gtk.Widget) -> Graphene.Point | None:
 
 class Application(Adw.Application):
     def __init__(self, dropdown: bool = False):
-        # Выпадающий терминал (F12 в HypeDE) — отдельное приложение со своим
-        # app_id: по нему оболочка узнаёт окно и выдвигает его сверху.
         super().__init__(application_id=APP_ID + (".Dropdown" if dropdown else ""),
                          flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
         self.settings: Gio.Settings | None = None
@@ -579,7 +559,6 @@ class Application(Adw.Application):
             argv = args[args.index("--") + 1:]
         if argv and len(argv) == 1 and " " in argv[0]:
             argv = shlex.split(argv[0])
-        # Путь (OptionArg.FILENAME) приходит строкой байтов «ay» — списком чисел.
         directory = options.get("working-directory")
         if isinstance(directory, list):
             directory = bytes(directory)
@@ -719,9 +698,6 @@ def main() -> int:
     _setup_i18n()
     dropdown = "--dropdown" in sys.argv
     argv = [a for a in sys.argv if a != "--dropdown"]
-    # «-e КОМАНДА…», как у xterm (так терминал открывают оболочка, «Файлы»
-    # и лаунчер). GApplication не знает ключа -e и отказывался запускаться,
-    # поэтому до разбора ключей он становится «--».
     if "-e" in argv and ("--" not in argv or argv.index("-e") < argv.index("--")):
         i = argv.index("-e")
         argv = argv[:i] + ["--"] + argv[i + 1:]

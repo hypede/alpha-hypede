@@ -6,7 +6,7 @@ import unittest
 
 try:
     import numpy as np
-except ImportError:  # генератору нужен numpy; без него проверку пропускаем
+except ImportError:
     np = None
 
 GEN = Path(__file__).resolve().parent.parent / "gen-sounds.py"
@@ -30,7 +30,6 @@ class SoundsTest(unittest.TestCase):
             self.assertLessEqual(np.max(np.abs(s)), self.gen.PEAK + 1e-6, name)
 
     def test_register(self):
-        # Самая сильная частота спектра — основной тон или «тело» щелчка.
         for name, s in self.rendered.items():
             mono = s.mean(axis=1)
             spec = np.abs(np.fft.rfft(mono))
@@ -41,7 +40,6 @@ class SoundsTest(unittest.TestCase):
         for name in ("hypede-charge-high", "hypede-charge-medium", "hypede-charge-low",
                      "audio-volume-change", "hypede-type"):
             self.assertIn(name, self.gen.SOUNDS)
-        # Звуки, которые играют часто, — заметно тише обычных.
         quiet = self.gen.loudness(self.rendered["hypede-type"])
         self.assertLess(quiet, -40)
 

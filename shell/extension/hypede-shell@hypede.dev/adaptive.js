@@ -1,11 +1,4 @@
-// Адаптивные обои (идея из LunariaOS): обои подстраиваются под обстановку.
-// Поверх них плавно ложится оттенок по положению солнца — тёплый на
-// рассвете и закате, глубокий синий ночью, ничего днём — и по погоде:
-// серая дымка в дождь и пасмурно, белая в снег. По желанию тёмная тема
-// включается на закате и выключается на рассвете.
-//
-// Место — первый город из «Погоды» (dev.hypede.weather); если его нет,
-// солнце считается по часовому поясу, а погода не учитывается.
+// Адаптивные обои
 
 import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
@@ -19,7 +12,7 @@ const UPDATE_SECONDS = 5 * 60;
 const WEATHER_SECONDS = 30 * 60;
 const FADE_MS = 3000;
 
-// Высота солнца над горизонтом в градусах (упрощённая формула NOAA).
+// Высота солнца над горизонтом в градусах
 export function sunElevation(date, lat, lon) {
     const rad = Math.PI / 180;
     const start = Date.UTC(date.getUTCFullYear(), 0, 0);
@@ -37,29 +30,29 @@ export function sunElevation(date, lat, lon) {
     return 90 - Math.acos(Math.max(-1, Math.min(1, cosZenith))) / rad;
 }
 
-// Оттенок по высоте солнца: [r, g, b, непрозрачность].
+// Оттенок по высоте солнца
 export function skyTint(elevation) {
     if (elevation < -8)
-        return [0.04, 0.07, 0.22, 0.34];       // ночь
+        return [0.04, 0.07, 0.22, 0.34];
     if (elevation < -2)
-        return [0.30, 0.16, 0.38, 0.24];       // сумерки
+        return [0.30, 0.16, 0.38, 0.24];
     if (elevation < 4)
-        return [1.00, 0.45, 0.22, 0.18];       // рассвет и закат
+        return [1.00, 0.45, 0.22, 0.18];
     if (elevation < 12)
-        return [1.00, 0.72, 0.38, 0.09];       // золотой час
-    return [1, 1, 1, 0];                       // день
+        return [1.00, 0.72, 0.38, 0.09];
+    return [1, 1, 1, 0];
 }
 
-// Погода по коду WMO: [r, g, b, непрозрачность] дымки.
+// Погода по коду WMO
 export function weatherTint(code) {
     if (code === undefined || code === null)
         return null;
     if ([71, 73, 75, 77, 85, 86].includes(code))
-        return [0.92, 0.95, 1.0, 0.16];        // снег
+        return [0.92, 0.95, 1.0, 0.16];
     if (code >= 51 && code <= 99)
-        return [0.36, 0.42, 0.50, 0.16];       // дождь, гроза
+        return [0.36, 0.42, 0.50, 0.16];
     if (code === 3 || code === 45 || code === 48)
-        return [0.55, 0.58, 0.62, 0.10];       // пасмурно, туман
+        return [0.55, 0.58, 0.62, 0.10];
     return null;
 }
 
@@ -101,7 +94,6 @@ export class AdaptiveWallpaper {
             if (Number.isFinite(place.lat) && Number.isFinite(place.lon))
                 return place;
         } catch {}
-        // Без города — долгота по часовому поясу, широта средняя.
         const offset = GLib.DateTime.new_now_local().get_utc_offset() / 3.6e9;
         return {lat: 50, lon: offset * 15};
     }
@@ -135,14 +127,10 @@ export class AdaptiveWallpaper {
                 group.add_child(actor);
                 this._actors.push(actor);
             }
-            // Новые обои и живые обои GNOME кладёт поверх — оттенок
-            // возвращается наверх.
             group.connectObject('child-added', (_g, child) => {
                 if (!this._actors.includes(child))
                     this._raise();
             }, this);
-            // Живые обои поднимают себя наверх, когда появляется новый
-            // слой (в том числе этот) — оттенок поднимается после них.
             GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
                 this._raise();
                 return GLib.SOURCE_REMOVE;
@@ -198,8 +186,6 @@ export class AdaptiveWallpaper {
                 blue: Math.round(b * 255), alpha: 255});
             actor.ease({opacity: Math.round(a * 255), duration: FADE_MS, mode: Clutter.AnimationMode.EASE_IN_OUT_QUAD});
         }
-        // Тёмная тема — от заката до рассвета; меняется только на границе,
-        // чтобы не спорить с ручным переключателем днём.
         if (this._settings.get_boolean('adaptive-dark-style')) {
             const night = elevation < -2;
             if (night !== this._wasNight) {

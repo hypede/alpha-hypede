@@ -3,8 +3,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Effects
 import HypeSettings
 
-// Магазин тем: каталог с GitHub, установка в один клик и публикация своей
-// темы по ссылке на репозиторий. Сеть и проверки — в hypede-theme.
+// Магазин тем
 Item {
     id: block
     property var themes: []

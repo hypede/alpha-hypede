@@ -1,9 +1,4 @@
-"""Школа Linux HypeOS: короткие уроки по терминалу для новичков.
-
-Уроки идут по шагам, как в Duolingo: объяснение, команда с кнопкой
-«Попробовать в терминале», задание набрать команду самому (с проверкой и
-подсказкой) и вопрос с вариантами. Прогресс сохраняется.
-"""
+"""Школа Linux HypeOS."""
 
 from __future__ import annotations
 
@@ -27,7 +22,7 @@ from . import lessons  # noqa: E402
 APP_ID = "dev.hypede.School"
 _ = gettext.gettext
 
-# Команды, которые можно запустить из урока: они ничего не меняют.
+# Команды, которые можно запустить из урока
 SAFE = {"fastfetch", "clear", "pwd", "ls", "less", "free", "df", "lsblk", "ip", "ping", "uname", "man", "tldr",
         "btop", "htop", "tastgrtch", "find", "cat", "head", "tail", "grep"}
 
@@ -53,8 +48,7 @@ def safe(command: str) -> bool:
 
 
 def terminal_argv(command: str) -> list[str] | None:
-    """Открыть терминал HypeDE и выполнить в нём команду в оболочке
-    пользователя (с исправлением опечаток)."""
+    """Открыть терминал HypeDE и выполнить в нём команду в оболочке пользователя."""
     terminal = shutil.which("hypede-terminal")
     if not terminal:
         return None

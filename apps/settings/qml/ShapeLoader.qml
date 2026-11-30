@@ -1,9 +1,7 @@
 import QtQuick
 import HypeSettings
 
-// Индикатор загрузки HypeDE: фигуры Material 3 Expressive, перетекающие одна
-// в другую, — та же математика, что в оболочке (shapes.js) и программах
-// (apps/common/shapes.py).
+// Индикатор загрузки HypeDE
 Canvas {
     id: canvas
     property bool running: visible
@@ -16,7 +14,7 @@ Canvas {
     implicitWidth: 48
     implicitHeight: 48
 
-    // 90 с — целое число фигур и оборотов, поэтому петля без скачка.
+    // 90 с — целое число фигур и оборотов, поэтому петля без скачка
     NumberAnimation on ms {
         from: 0; to: 90000; duration: 90000
         loops: Animation.Infinite

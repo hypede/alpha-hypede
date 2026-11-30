@@ -1,11 +1,4 @@
-// Лаунчер в духе Chrome OS.
-//
-// Два вида: «пузырь» у угла полки (как в новых Chrome OS) и полноэкранный
-// (как в старых). Сверху — строка поиска, под ней «Продолжить с того же
-// места» (недавние файлы) и сетка приложений. Как только в строке появляется
-// текст, сетка сменяется результатами: калькулятор, приложения, разделы
-// настроек, файлы, поиск в интернете — что именно и в каком порядке,
-// выбирается в настройках.
+// Лаунчер в духе Chrome OS
 
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
@@ -40,9 +33,6 @@ const MAX_APP_RESULTS = 6;
 const MAX_FILE_RESULTS = 5;
 const MAX_SETTINGS_RESULTS = 3;
 const MAX_CONTINUE_ITEMS = 4;
-// Как в ChromeOS (continue_section_view.cc, recent_apps_view.cc): блок
-// «Продолжить» — от трёх файлов (в полноэкранном виде — от двух), ряд
-// недавних приложений — от четырёх и не больше пяти.
 const MIN_CONTINUE_ITEMS = 3;
 const MIN_CONTINUE_ITEMS_FULLSCREEN = 2;
 const MIN_RECENT_APPS = 4;
@@ -60,8 +50,7 @@ const MENU_SIDE = {
     right: St.Side.RIGHT,
 };
 
-// Разделы «Настроек» HypeDE, которые можно найти прямо из лаунчера.
-// id совпадает с аргументом hypede-settings --page.
+// Разделы «Настроек» HypeDE, которые можно найти прямо из лаунчера
 const SETTINGS_PAGES = [
     {id: 'network', icon: 'network-wireless-symbolic',
         name: () => _('Network'), keywords: 'network wifi wi-fi ethernet vpn internet proxy сеть интернет'},
@@ -108,8 +97,7 @@ function _spawnApp(appId, args) {
     Util.spawn([exe ?? appId.replace(/\.desktop$/, ''), ...args]);
 }
 
-// Одна плитка приложения в сетке. Плитку можно перетащить на полку —
-// приложение закрепится.
+// Одна плитка приложения в сетке
 const AppTile = GObject.registerClass(
 class AppTile extends St.Button {
     _init(app, launcher, iconSize, showLabel) {
@@ -181,8 +169,7 @@ class AppTile extends St.Button {
     }
 });
 
-// Папки режима «По папкам»: категории из .desktop-файлов. Всё, что не
-// подошло никуда, попадает в «Утилиты».
+// Папки режима «По папкам»
 const N_ = x => x;
 const FOLDERS = [
     [N_('Internet'), ['Network', 'WebBrowser', 'Email', 'Chat', 'InstantMessaging']],
@@ -200,7 +187,7 @@ function folderOf(app) {
     return (FOLDERS.find(([, keys]) => keys.some(k => cats.includes(k))) ?? FOLDERS[FOLDERS.length - 1])[0];
 }
 
-// Папка: четыре маленьких значка в скруглённом квадрате, как на телефоне.
+// Папка
 const FolderTile = GObject.registerClass(
 class FolderTile extends St.Button {
     _init(name, apps, iconSize, showLabel, open) {
@@ -218,7 +205,7 @@ class FolderTile extends St.Button {
     }
 });
 
-// Строка результата поиска: значок, заголовок и подпись.
+// Строка результата поиска
 const ResultRow = GObject.registerClass(
 class ResultRow extends St.Button {
     _init({icon, gicon, iconName, title, subtitle, activate}) {
@@ -234,8 +221,6 @@ class ResultRow extends St.Button {
         const box = new St.BoxLayout({style_class: 'hypede-launcher-result-box', x_expand: true});
         let iconActor = icon;
         if (!iconActor) {
-            // Передаём только одно из gicon/icon_name: пустое icon_name
-            // сбрасывает уже выставленный gicon.
             iconActor = new St.Icon({icon_size: RESULT_ICON_SIZE});
             if (gicon)
                 iconActor.gicon = gicon;
@@ -272,7 +257,7 @@ class ResultRow extends St.Button {
     }
 });
 
-// Раздел выдачи с заголовком («Приложения», «Файлы»…).
+// Раздел выдачи с заголовком
 function _section(title) {
     const box = new St.BoxLayout({
         style_class: 'hypede-launcher-section',
@@ -288,7 +273,7 @@ function _section(title) {
     return box;
 }
 
-// Содержимое лаунчера.
+// Содержимое лаунчера
 const LauncherView = GObject.registerClass(
 class LauncherView extends St.BoxLayout {
     _init(launcher, settings) {
@@ -304,7 +289,6 @@ class LauncherView extends St.BoxLayout {
         this._selected = -1;
         this._fullscreen = false;
 
-        // Строка поиска
         this._entry = new St.Entry({
             style_class: 'hypede-launcher-search',
             hint_text: _('Search your device, apps, settings, web…'),
@@ -315,7 +299,6 @@ class LauncherView extends St.BoxLayout {
                 style_class: 'hypede-launcher-search-icon',
             }),
         });
-        // Кнопка ИИ-помощника справа в строке поиска — если он включён.
         this._askIcon = new St.Icon({
             icon_name: 'hypede-assistant-symbolic',
             style_class: 'hypede-launcher-ask',
@@ -333,11 +316,9 @@ class LauncherView extends St.BoxLayout {
             x_expand: true,
         });
         this.add_child(this._entryBin);
-        // Линия под поиском, как в новых Chrome OS (в полноэкранном виде её нет).
         this._searchLine = new St.Widget({style_class: 'hypede-launcher-search-line', x_expand: true});
         this.add_child(this._searchLine);
 
-        // Домашняя страница: «Продолжить» + сетка приложений
         this._home = new St.BoxLayout({
             orientation: Clutter.Orientation.VERTICAL,
             x_expand: true,
@@ -355,7 +336,6 @@ class LauncherView extends St.BoxLayout {
         this._continueSection.add_child(this._continueGrid);
         this._home.add_child(this._continueSection);
 
-        // Ряд недавних приложений под «Продолжить», как в ChromeOS.
         this._recentApps = new St.Widget({
             style_class: 'hypede-launcher-recent-apps',
             layout_manager: new Clutter.GridLayout({column_homogeneous: true}),
@@ -366,7 +346,6 @@ class LauncherView extends St.BoxLayout {
         this._separator = new St.Widget({style_class: 'hypede-launcher-separator', x_expand: true});
         this._home.add_child(this._separator);
 
-        // «Все | По папкам» и заголовок открытой папки (щелчок — назад).
         this._arrange = new St.BoxLayout({style_class: 'hypede-launcher-arrange', x_align: Clutter.ActorAlign.CENTER});
         for (const [label, value] of [[_('All'), false], [_('Folders'), true]]) {
             const button = new St.Button({style_class: 'hypede-launcher-arrange-button', label, toggle_mode: true});
@@ -397,7 +376,6 @@ class LauncherView extends St.BoxLayout {
         });
         this.add_child(this._homeScroll);
 
-        // Страница результатов поиска
         this._resultsBox = new St.BoxLayout({
             orientation: Clutter.Orientation.VERTICAL,
             x_expand: true,
@@ -441,8 +419,6 @@ class LauncherView extends St.BoxLayout {
             this.remove_style_class_name('fullscreen');
         this._searchLine.visible = !this._fullscreen;
 
-        // Что бы ни сломалось при подготовке (например, испорченный список
-        // недавних файлов), лаунчер всё равно должен появиться.
         try {
             this._updateSize();
             if (this._appsDirty || this._layoutFullscreen !== this._fullscreen || this._orderChanged())
@@ -463,7 +439,7 @@ class LauncherView extends St.BoxLayout {
         this._warmLater();
     }
 
-    // Сетку собираем заранее, в простое, — чтобы открытие было мгновенным.
+    // Сетку собираем заранее, в простое
     _warmLater(delay = 2) {
         if (this._warmId)
             return;
@@ -502,12 +478,9 @@ class LauncherView extends St.BoxLayout {
             this._folder = null;
             this._appsDirty = true;
         }
-        // Жест, который не дошёл до конца, не должен оставлять лаунчер
-        // невидимым при следующем открытии.
         this._gesture = false;
     }
 
-    // В полноэкранном виде строка поиска и сетка стоят по центру экрана.
     _layoutForStyle() {
         const full = this._fullscreen;
         this._layoutFullscreen = full;
@@ -532,7 +505,7 @@ class LauncherView extends St.BoxLayout {
         global.stage.set_key_focus(this._entry);
     }
 
-    // «Спросить Claude»: подпись и видимость — по настройкам помощника.
+    // «Спросить Claude»
     _syncAssistant() {
         const assistant = getAssistant();
         const enabled = !!assistant?.enabled;
@@ -546,11 +519,7 @@ class LauncherView extends St.BoxLayout {
         getAssistant()?.ask(text.trim());
     }
 
-    // Появление вместе с пузырём: содержимое видно сразу и только чуть
-    // поднимается — без пустого кадра и «волны» плиток. Полноэкранный
-    // лаунчер выезжает снизу, как в Chrome OS.
-    // Как в ChromeOS (app_list_bubble_presenter.cc): пузырь появляется за
-    // 150 мс, поднимаясь на 8 dp, без отскока; полноэкранный — за 200 мс.
+    // Появление вместе с пузырём
     _animateIn() {
         const rise = this._fullscreen ? 16 : 8;
         for (const actor of [this._entryBin, this._homeScroll, this._resultsScroll]) {
@@ -564,8 +533,6 @@ class LauncherView extends St.BoxLayout {
         this.set_scale(this._fullscreen ? 1.02 : 0.95, this._fullscreen ? 1.02 : 0.95);
         if (this._gesture)
             return;
-        // Старт — после первого кадра: первая раскладка меню бывает долгой,
-        // и анимация, начатая до неё, успела бы пройти незаметно.
         if (this._paintId)
             global.stage.disconnect(this._paintId);
         if (this._paintTimeout)
@@ -582,9 +549,6 @@ class LauncherView extends St.BoxLayout {
                 mode: Clutter.AnimationMode.EASE_OUT_CUBIC});
         };
         this._paintId = global.stage.connect('after-paint', start);
-        // Кадра может не быть (экран не перерисовывается, например под
-        // полноэкранной игрой) — тогда стартуем сами, иначе лаунчер так и
-        // остался бы прозрачным.
         this._paintTimeout = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 120, () => {
             this._paintTimeout = 0;
             start();
@@ -592,7 +556,7 @@ class LauncherView extends St.BoxLayout {
         });
     }
 
-    // Жест тачпада: лаунчер идёт за пальцами, p от 0 до 1.
+    // Жест тачпада
     gestureProgress(p) {
         const rise = this._fullscreen ? 16 : 8;
         const from = this._fullscreen ? 1.02 : 0.95;
@@ -620,12 +584,8 @@ class LauncherView extends St.BoxLayout {
         const workArea = Main.layoutManager.getWorkAreaForMonitor(monitor.index);
         const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
         if (this._fullscreen) {
-            // На весь рабочий стол, кроме полки.
             this.set_size(workArea.width, workArea.height);
         } else {
-            // Chrome OS держит пузырь не выше ~688 px и оставляет зазор сверху,
-            // а на рабочей области не шире 1200 сужает его до 544
-            // (ash/app_list/app_list_bubble_presenter.cc). Иначе ширина — из CSS.
             this.set_width(workArea.width / scale <= 1200 ? BUBBLE_NARROW_WIDTH * scale : -1);
             this.height = Math.min(BUBBLE_MAX_HEIGHT * scale, workArea.height - 48 * scale);
         }
@@ -649,8 +609,6 @@ class LauncherView extends St.BoxLayout {
             seen.add(app.get_id());
             apps.push(app);
         }
-        // Intl.Collator создаётся долго (загрузка локали) — один на класс,
-        // а не новый при каждой перестройке сетки приложений.
         LauncherView._collator ??= new Intl.Collator(undefined, {sensitivity: 'base', numeric: true});
         const byName = (a, b) => LauncherView._collator.compare(a.get_name(), b.get_name());
         if (this._settings.get_string('launcher-sort') === 'usage') {
@@ -666,15 +624,13 @@ class LauncherView extends St.BoxLayout {
         const columns = this._settings.get_int('launcher-columns');
         if (!this._fullscreen)
             return columns;
-        // В полноэкранном виде — столько колонок, сколько поместится.
         const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
         const tile = (this._settings.get_int('launcher-icon-size') + 80) * scale;
         const fit = Math.floor((this.width * 0.8) / tile);
         return Math.max(columns, Math.min(fit, 10));
     }
 
-    // Первые ряды — сразу, остальное — порциями в простое: так открытие
-    // не замирает даже при сотнях приложений.
+    // Первые ряды — сразу, остальное
     _rebuildGrid() {
         this._appsDirty = false;
         if (this._gridChunkId)
@@ -695,7 +651,6 @@ class LauncherView extends St.BoxLayout {
         this._folderHeader.label = this._folder ? `‹  ${_(this._folder)}` : '';
         let apps = this._folder ? all.filter(a => folderOf(a) === this._folder) : all;
         if (arrange && !this._folder) {
-            // Папки из двух и больше приложений, одиночки — как есть.
             const groups = new Map(FOLDERS.map(([name]) => [name, []]));
             for (const app of all)
                 groups.get(folderOf(app)).push(app);
@@ -711,7 +666,6 @@ class LauncherView extends St.BoxLayout {
             return i < apps.length;
         };
         add(columns * 4);
-        // В короткой папке значки не должны расползаться на всю ширину.
         for (let c = apps.length; c < columns; c++)
             layout.attach(new St.Widget(), c, 0, 1, 1);
         if (i < apps.length) {
@@ -724,8 +678,7 @@ class LauncherView extends St.BoxLayout {
         }
     }
 
-    // Открыть папку (name) или вернуться к общему виду (null). Значки
-    // проявляются с лёгким увеличением 0,9 → 1 за 200 мс, без пружины.
+    // Открыть папку или вернуться к общему виду
     _openFolder(name) {
         this._folder = name;
         this._rebuildGrid();
@@ -763,7 +716,6 @@ class LauncherView extends St.BoxLayout {
                 const iconSize = this._settings.get_int('launcher-icon-size');
                 const showLabels = this._settings.get_boolean('launcher-show-labels');
                 apps.forEach((app, i) => layout.attach(new AppTile(app, this._launcher, iconSize, showLabels), i, 0, 1, 1));
-                // Те же колонки, что у сетки ниже: значки стоят ровно над ней.
                 for (let c = apps.length; c < this._columns(); c++)
                     layout.attach(new St.Widget(), c, 0, 1, 1);
             }
@@ -843,7 +795,6 @@ class LauncherView extends St.BoxLayout {
         else
             this._clearResults();
 
-        // Смена страницы — лёгкий «наплыв».
         if (searching !== wasSearching) {
             const page = searching ? this._resultsScroll : this._homeScroll;
             page.opacity = 0;
@@ -858,7 +809,7 @@ class LauncherView extends St.BoxLayout {
         this._selected = -1;
     }
 
-    // Установка программ (appstore.js)
+    // Установка программ
 
     _cancelInstallSearch() {
         if (this._installTimer)
@@ -868,8 +819,7 @@ class LauncherView extends St.BoxLayout {
         this._installCancel = null;
     }
 
-    // Программы для установки ищутся в фоне и дописываются в выдачу, когда
-    // найдутся, — сразу после раздела «Приложения».
+    // Программы для установки ищутся в фоне и дописываются в выдачу, когда найдутся
     _searchInstall(text) {
         this._cancelInstallSearch();
         if (text.length < 3 || !this._settings.get_strv('launcher-search-providers').includes('install'))
@@ -892,14 +842,10 @@ class LauncherView extends St.BoxLayout {
                         },
                     }));
                 }
-                // После «Приложений», а если их нет — после поиска в
-                // интернете (он тогда наверху, и Enter по-прежнему ищет там).
                 const after = this._sections?.get('apps') ?? this._sections?.get('web');
                 const children = this._resultsBox.get_children();
                 const index = after ? children.indexOf(after) + 1 : children.length;
                 this._resultsBox.insert_child_at_index(section, index);
-                // Порядок строк для стрелок и Enter — как на экране;
-                // выделенная строка остаётся выделенной.
                 const selected = this._results[this._selected];
                 this._results = this._resultsBox.get_children()
                     .flatMap(child => child.get_children().filter(c => c instanceof ResultRow));
@@ -920,9 +866,6 @@ class LauncherView extends St.BoxLayout {
             if (section)
                 sections.set(provider, section);
         }
-        // Если ни приложений, ни разделов настроек, ни файлов не нашлось,
-        // поиск в интернете поднимается наверх: тогда Enter ищет в
-        // интернете, а не открывает «Файлы».
         let order = [...sections.keys()];
         if (sections.has('web') && !sections.has('apps') && !sections.has('settings') &&
             !sections.get('files')?._matches)
@@ -934,7 +877,6 @@ class LauncherView extends St.BoxLayout {
             if (!section)
                 continue;
             this._resultsBox.add_child(section);
-            // Порядок строк для стрелок и Enter — как на экране.
             this._results.push(...section.get_children().filter(c => c instanceof ResultRow));
         }
         this._sections = sections;
@@ -956,7 +898,7 @@ class LauncherView extends St.BoxLayout {
         return section;
     }
 
-    // Калькулятор — первым, как в Chrome OS.
+    // Калькулятор — первым
     _search_calculator(text) {
         if (!looksLikeMath(text))
             return null;
@@ -976,8 +918,7 @@ class LauncherView extends St.BoxLayout {
         return section;
     }
 
-    // Вопрос ИИ-помощнику — последней строкой: Enter по-прежнему открывает
-    // найденное или ищет в интернете.
+    // Вопрос ИИ-помощнику — последней строкой
     _search_assistant(text) {
         const assistant = getAssistant();
         if (!assistant?.enabled)
@@ -1043,7 +984,7 @@ class LauncherView extends St.BoxLayout {
         return section;
     }
 
-    // Файлы: недавние и найденные в домашней папке, плюс поиск в «Файлах».
+    // Файлы
     _search_files(text, query) {
         const seen = new Set();
         const found = [];
@@ -1102,12 +1043,10 @@ class LauncherView extends St.BoxLayout {
         const template = this._settings.get_string('web-search-url');
         const url = template.replace('%s', encodeURIComponent(text));
         const browser = Gio.AppInfo.get_default_for_uri_scheme('https');
-        // «Google», «Duckduckgo», «Yandex» — из адреса поисковика.
         let engine = '';
         try {
             engine = GLib.Uri.parse(url, GLib.UriFlags.NONE).get_host() ?? '';
         } catch {
-            // адрес без хоста — подпись будет общей
         }
         engine = engine.replace(/^www\./, '').replace(/\.[a-z]+$/, '');
         engine = engine.charAt(0).toUpperCase() + engine.slice(1);
@@ -1141,7 +1080,6 @@ class LauncherView extends St.BoxLayout {
         const row = this._results[index];
         row.add_style_pseudo_class('selected');
 
-        // Прокрутить так, чтобы выбранная строка была видна.
         const adj = this._resultsScroll.vadjustment;
         const [, y] = row.get_transformed_position();
         const [, boxY] = this._resultsBox.get_transformed_position();
@@ -1171,7 +1109,6 @@ class LauncherView extends St.BoxLayout {
             return Clutter.EVENT_STOP;
         }
         if (!searching && symbol === Clutter.KEY_Down) {
-            // Из пустой строки стрелка вниз уводит фокус в сетку.
             const first = this._continueSection.visible
                 ? this._continueGrid.get_first_child()
                 : this._grid.get_first_child();
@@ -1182,7 +1119,7 @@ class LauncherView extends St.BoxLayout {
     }
 });
 
-// Кнопка-кольцо в углу полки. Её меню — это и есть лаунчер.
+// Кнопка-кольцо в углу полки
 const LauncherButton = GObject.registerClass(
 class LauncherButton extends PanelMenu.Button {
     _init(launcher, settings) {
@@ -1203,7 +1140,6 @@ class LauncherButton extends PanelMenu.Button {
         this.view = new LauncherView(launcher, settings);
         this.menu.box.add_child(this.view);
 
-        // Под фоном пузыря — размытые обои (см. backdrop.js).
         const bin = this.menu._boxPointer.bin;
         bin.set_child(null);
         this._stack = new St.Widget({layout_manager: new Clutter.BinLayout()});
@@ -1221,8 +1157,6 @@ class LauncherButton extends PanelMenu.Button {
         });
 
         this.menu.connect('open-state-changed', (_menu, open) => {
-            // Пока лаунчер открыт, круг кнопки подсвечен (:checked в CSS),
-            // без «сжатия» с отскоком.
             if (open)
                 this._ring.add_style_pseudo_class('checked');
             else
@@ -1237,8 +1171,6 @@ class LauncherButton extends PanelMenu.Button {
                 prefetchActions();
                 try {
                     this._prepareOpen();
-                    // Экранная клавиатура (режим планшета) должна быть поверх
-                    // лаунчера, а не под ним.
                     const {uiGroup, keyboardBox} = Main.layoutManager;
                     if (keyboardBox?.get_parent() === uiGroup && this.menu.actor.get_parent() === uiGroup)
                         uiGroup.set_child_above_sibling(keyboardBox, this.menu.actor);
@@ -1247,7 +1179,6 @@ class LauncherButton extends PanelMenu.Button {
                     logError(e, 'HypeDE: launcher');
                 }
                 this.view.onOpen();
-                // Фокус в строку поиска — после того, как меню заберёт ввод.
                 GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
                     this.view.focusEntry();
                     return GLib.SOURCE_REMOVE;
@@ -1267,8 +1198,6 @@ class LauncherButton extends PanelMenu.Button {
 
     _prepareOpen() {
         const boxPointer = this.menu._boxPointer;
-        // Лаунчер привязан не к кнопке, а к краю всей полки: так пузырь
-        // стоит ровно у её угла, как в Chrome OS.
         if (this._shelf?.actor)
             boxPointer.setPosition(this._shelf.actor, 0.0);
 
@@ -1306,8 +1235,6 @@ export class Launcher {
         this.button = new LauncherButton(this, settings);
         Main.panel.addToStatusArea('hypede-launcher', this.button, 0, 'left');
 
-        // Лаунчер закрывается, как только появляется или меняется активное
-        // окно — например, запущенное из меню значка.
         global.display.connectObject('notify::focus-window', () => {
             if (global.display.focus_window)
                 this.close();
@@ -1340,7 +1267,7 @@ export class Launcher {
             this.button.menu.close(BoxPointer.PopupAnimation.FULL);
     }
 
-    // Жест: begin → update(p) → end(open). Возвращает false, если лаунчер уже открыт.
+    // Жест
     gestureBegin() {
         if (this.isOpen || Main.sessionMode.isLocked)
             return false;

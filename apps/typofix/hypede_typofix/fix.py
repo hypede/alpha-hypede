@@ -1,19 +1,4 @@
-"""Исправление опечаток в командах терминала.
-
-Оболочка вызывает этот помощник, когда команда не найдена (fish —
-fish_command_not_found, bash — command_not_found_handle):
-
-    hypede-did-you-mean КОМАНДА [АРГУМЕНТЫ…]
-
-Если среди установленных команд есть похожая («tastgrtch» → «fastfetch»),
-помощник спрашивает, запустить ли её, и печатает в stdout исправленную
-строку — оболочка её выполняет. Если такой программы нет, но она известна
-(htop, btop, neovim…), предлагает поставить её через pacman. Код выхода 0 —
-выполнить напечатанное, иначе ничего не делать.
-
-Как вести себя, задаёт ключ terminal-typo-fix в «Настройках»: ask —
-спросить (по умолчанию), auto — сразу исправить, off — выключено.
-"""
+"""Исправление опечаток в командах терминала."""
 
 from __future__ import annotations
 
@@ -24,7 +9,7 @@ import sys
 
 _ = gettext.gettext
 
-# Частые команды: при равной похожести побеждает та, что выше в списке.
+# Частые команды
 POPULAR = [
     "ls", "cd", "cat", "cp", "mv", "rm", "mkdir", "grep", "find", "sudo", "pacman", "git", "nano",
     "fastfetch", "htop", "btop", "ping", "ip", "df", "du", "free", "top", "man", "less", "tail", "head",
@@ -33,7 +18,7 @@ POPULAR = [
     "uname", "history", "kill", "pkill", "ps", "lsblk", "mount", "umount", "exit", "tree", "yay",
 ]
 
-# Команда → пакет Arch для тех, что часто ищут, но которых может не быть.
+# Команда → пакет Arch для тех, что часто ищут, но которых может не быть
 PACKAGES = {
     "fastfetch": "fastfetch", "neofetch": "fastfetch", "htop": "htop", "btop": "btop", "git": "git",
     "vim": "vim", "nvim": "neovim", "micro": "micro", "tldr": "tealdeer", "curl": "curl", "wget": "wget",
@@ -118,8 +103,6 @@ def mode() -> str:
 
 
 def ask(question: str, default_yes: bool) -> bool:
-    # Вопрос — прямо в терминал: stdout оболочка забирает себе.
-    # (Режим «r+» для /dev/tty не годится: файл нельзя перематывать.)
     try:
         with open("/dev/tty", "w", encoding="utf-8") as out, open("/dev/tty", encoding="utf-8") as inp:
             out.write(question)
@@ -150,7 +133,6 @@ def main(argv: list[str] | None = None) -> int:
         return not_found(word)
 
     commands = path_commands()
-    # Настоящая программа, которую просто не поставили (btop), — не опечатка.
     fixed = None if word in PACKAGES else suggest(word, commands)
     if fixed:
         line = shlex.join([fixed, *args])
@@ -161,7 +143,6 @@ def main(argv: list[str] | None = None) -> int:
         print(line)
         return 0
 
-    # Нет такой программы: может, её просто не поставили?
     known = word if word in PACKAGES else suggest(word, PACKAGES.keys())
     if known and known not in commands:
         package = PACKAGES[known]

@@ -1,12 +1,4 @@
-// Эскизы окон над значком полки, как в Chrome OS и Windows.
-//
-// Наведите указатель на значок запущенного приложения — над ним появятся
-// уменьшенные окна этого приложения с заголовками. Щелчок по эскизу
-// поднимает окно, крестик закрывает его. Эскиз — живой клон окна (видео в
-// нём идёт), и рисуется он, только пока панель открыта.
-//
-// Ключ shelf-window-previews включает эскизы; без них у значка только
-// подсказка с названием.
+// Эскизы окон над значком полки
 
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
@@ -17,7 +9,6 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const SHOW_DELAY = 400;
-// Если панель уже открыта у соседнего значка — переключаемся быстрее.
 const SWITCH_DELAY = 120;
 const HIDE_DELAY = 300;
 const THUMB_W = 220;
@@ -29,8 +20,6 @@ const WindowPreview = class {
         this._previews = previews;
         this.win = win;
 
-        // Кнопка эскиза и крестик — соседи в общем контейнере: вложенный
-        // крестик срабатывал бы ещё и как щелчок по эскизу.
         this.actor = new St.Widget({layout_manager: new Clutter.BinLayout(), track_hover: true, reactive: true});
         this._button = new St.Button({
             style_class: 'hypede-window-preview',
@@ -54,7 +43,6 @@ const WindowPreview = class {
             const rect = win.get_frame_rect();
             const buffer = win.get_buffer_rect();
             const scale = Math.min(THUMB_W / rect.width, THUMB_H / rect.height, 1);
-            // Клон всего актора окна (с тенью), но видна только рамка окна.
             const clip = new St.Widget({
                 width: Math.round(rect.width * scale),
                 height: Math.round(rect.height * scale),
@@ -69,7 +57,6 @@ const WindowPreview = class {
             clip.add_child(clone);
             thumb.add_child(clip);
         } else {
-            // Свёрнутое окно не рисуется — показываем значок приложения.
             const app = previews.appFor(win);
             const icon = app?.create_icon_texture(64) ?? new St.Icon({icon_name: 'application-x-executable', icon_size: 64});
             icon.x_align = icon.y_align = Clutter.ActorAlign.CENTER;
@@ -155,7 +142,7 @@ export class WindowPreviews {
         return this._settings.get_boolean('shelf-window-previews');
     }
 
-    // Будут ли у значка эскизы (тогда подсказка с названием не нужна).
+    // Будут ли у значка эскизы
     wants(icon) {
         return this.enabled && icon.previewWindows().length > 0;
     }
@@ -258,8 +245,6 @@ export class WindowPreviews {
         const index = this._items.indexOf(item);
         if (index < 0)
             return;
-        // Панель не сжимается, пока открыта: иначе указатель, только что
-        // закрывший окно крестиком, оказался бы снаружи и она бы спряталась.
         this.actor.set_size(this.actor.width, this.actor.height);
         this._items.splice(index, 1);
         item.destroy();
@@ -267,7 +252,7 @@ export class WindowPreviews {
             this.hide(true);
     }
 
-    // Окна могли закрыться или уйти на другой стол, пока панель открыта.
+    // Окна могли закрыться или уйти на другой стол, пока панель открыта
     _prune() {
         if (!this.isOpen || !this._owner)
             return;
@@ -288,8 +273,6 @@ export class WindowPreviews {
         });
     }
 
-    // По координатам, а не по hover: когда под указателем исчезает эскиз
-    // (закрыли окно крестиком), St сбрасывает hover у всей панели.
     _pointerInside() {
         const [px, py] = global.get_pointer();
         const inside = actor => {

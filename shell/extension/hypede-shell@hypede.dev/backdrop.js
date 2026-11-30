@@ -1,11 +1,4 @@
-// Размытые обои под полупрозрачной полкой и лаунчером.
-//
-// Shell.BlurEffect размывает заново при каждой отрисовке — на слабой графике
-// это половина времени кадра. Под полку и лаунчер окна почти не заходят,
-// поэтому хватает размытых обоев. Обои один раз уменьшаются до крошечной
-// картинки, а видеокарта растягивает её с плавной фильтрацией: выходит мягкое
-// размытие ценой одной маленькой текстуры. Картинка общая для всех подложек и
-// пересчитывается, только когда меняются обои или схема.
+// Размытые обои под полупрозрачной полкой и лаунчером
 
 import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
@@ -20,7 +13,7 @@ import {CornersEffect} from './corners.js';
 
 const SMALL = 48;
 
-// Файл кэша для обоев: имя — по адресу и времени изменения картинки.
+// Файл кэша для обоев
 function cacheFile(uri) {
     try {
         const time = Gio.File.new_for_uri(uri).query_info('time::modified', 0, null).get_modification_date_time().to_unix();
@@ -75,8 +68,6 @@ class Wallpaper {
             this._notify();
             return;
         }
-        // Уменьшенная копия обоев лежит в кэше: при входе и смене схемы не
-        // нужно заново разбирать большую картинку.
         const cached = cacheFile(uri);
         const source = cached?.query_exists(null) ? cached : Gio.File.new_for_uri(uri);
         source.read_async(GLib.PRIORITY_LOW, cancel, (f, res) => {
@@ -108,8 +99,7 @@ class Wallpaper {
         });
     }
 
-    // Обои «по размеру экрана» (как zoom): обрезка под пропорции монитора,
-    // потом уменьшение до SMALL точек по ширине.
+    // Обои «по размеру экрана»
     _small(pixbuf, aspect) {
         let w = pixbuf.width, h = pixbuf.height;
         if (w / h > aspect)
@@ -156,7 +146,7 @@ class Backdrop extends St.Widget {
         this.update();
     }
 
-    // Подложка подстраивается под соседей и сама размер не задаёт.
+    // Подложка подстраивается под соседей и сама размер не задаёт
     vfunc_get_preferred_width() {
         return [0, 0];
     }
@@ -172,14 +162,13 @@ class Backdrop extends St.Widget {
         this.sync();
     }
 
-    // Картинка лежит так, чтобы под подложкой были ровно те обои, что за ней на экране.
+    // Картинка лежит так
     sync() {
         const monitor = Main.layoutManager.primaryMonitor;
         if (!monitor || !this.mapped)
             return;
         const [x, y] = this.get_transformed_position();
         const [sw] = this.get_transformed_size();
-        // Во время анимации масштаб бывает почти нулевым — тогда ждём следующего раза.
         const k = this.width / sw;
         if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(k) || k <= 0 || k > 100)
             return;
@@ -192,7 +181,7 @@ class Backdrop extends St.Widget {
         this._syncEffect();
     }
 
-    // Один шейдер и скругляет углы, и рисует «жидкое стекло».
+    // Один шейдер и скругляет углы, и рисует «жидкое стекло»
     _syncEffect() {
         const glass = this._wallpaper._shell.get_boolean('liquid-glass');
         if (this._radius <= 0 && !glass) {

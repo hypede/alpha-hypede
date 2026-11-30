@@ -1,15 +1,14 @@
-// Тесты распознавания встряхивания: node shell/tests/shake.test.mjs
+// Тесты распознавания встряхивания
 import assert from 'node:assert/strict';
 import {ShakeDetector} from '../extension/hypede-shell@hypede.dev/shake.js';
 
-// Пропускает траекторию через детектор; true — если где-то было встряхивание.
+// Пропускает траекторию через детектор
 function detect(points, scale = 1) {
     const detector = new ShakeDetector();
     return points.some(([x, y, t]) => detector.feed(x, y, t, scale, 1835));
 }
 
-// Синусоида вдоль оси: размах amplitude в каждую сторону, hz колебаний в
-// секунду, события мыши каждые step мс.
+// Синусоида вдоль оси
 function wave({amplitude, hz, seconds = 1.5, step = 8, axis = 'x', cx = 800, cy = 450}) {
     const points = [];
     for (let t = 0; t <= seconds * 1000; t += step) {
@@ -19,7 +18,7 @@ function wave({amplitude, hz, seconds = 1.5, step = 8, axis = 'x', cx = 800, cy 
     return points;
 }
 
-// Перемещение по прямой за duration мс, потом пауза.
+// Перемещение по прямой за duration мс, потом пауза
 function moves(stops, duration, pause, step = 8) {
     const points = [];
     let t = 0;
@@ -27,7 +26,6 @@ function moves(stops, duration, pause, step = 8) {
         const [x0, y0] = stops[i - 1], [x1, y1] = stops[i];
         for (let s = 0; s <= duration; s += step) {
             const k = s / duration;
-            // Плавный разгон и торможение, как у руки.
             const e = k * k * (3 - 2 * k);
             points.push([x0 + (x1 - x0) * e, y0 + (y1 - y0) * e, t + s]);
         }
@@ -42,7 +40,6 @@ function check(name, value, expected) {
     checks++;
 }
 
-// Настоящее встряхивание.
 check('быстрое широкое встряхивание', detect(wave({amplitude: 150, hz: 4})), true);
 check('встряхивание поменьше', detect(wave({amplitude: 90, hz: 3.5})), true);
 check('вертикальное встряхивание', detect(wave({amplitude: 120, hz: 4, axis: 'y'})), true);
@@ -50,7 +47,6 @@ check('редкие события мыши (60 Гц)', detect(wave({amplitude: 
 check('экран 2x: размах в физических пикселях вдвое больше',
     detect(wave({amplitude: 240, hz: 4}), 2), true);
 
-// Обычная работа мышью.
 check('медленное покачивание', detect(wave({amplitude: 200, hz: 1, seconds: 3})), false);
 check('мелкое дрожание руки', detect(wave({amplitude: 5, hz: 8})), false);
 check('мелкое быстрое покачивание', detect(wave({amplitude: 30, hz: 5})), false);
@@ -64,7 +60,6 @@ check('встряхивание с паузами посередине',
     detect([...wave({amplitude: 150, hz: 4, seconds: 0.35}),
         ...wave({amplitude: 150, hz: 4, seconds: 0.35}).map(([x, y, t]) => [x, y, t + 700])]), false);
 
-// Игра, которая возвращает указатель в центр после каждого кадра.
 {
     const points = [];
     for (let t = 0, i = 0; t < 2000; t += 8, i++) {
@@ -76,7 +71,6 @@ check('встряхивание с паузами посередине',
     check('игра телепортирует указатель', detect(points), false);
 }
 
-// После телепорта встряхивание какое-то время не распознаётся.
 {
     const detector = new ShakeDetector();
     detector.feed(10, 10, 0);

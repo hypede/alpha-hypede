@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
-"""Эмодзи HypeOS: рисует набор в data/emoji/svg.
-
-    python3 tools/gen-emoji.py            # SVG в data/emoji/svg
-    python3 tools/gen-emoji.py --png DIR  # ещё PNG 128 (Discord) и 512 (стикеры), нужен rsvg-convert
-
-Все эмодзи — 128 × 128, плоские, с мягкой тенью снизу, в цветах HypeDE.
-Лицензия — GPL-3.0-or-later (указана в каждом файле).
-"""
+"""Эмодзи HypeOS."""
 
 from __future__ import annotations
 

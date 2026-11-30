@@ -1,12 +1,4 @@
-// Снег в декабре: хлопья падают сверху, на верху окон копятся сугробы,
-// внизу экрана снег лежит и потихоньку тает.
-//
-// Сугроб — карта высот с шагом в несколько точек: каждая снежинка добавляет
-// немного снега, и он осыпается, пока склон не станет пологим. Рисуется
-// одной волнистой шапкой со свесом по краям. Шапка окна лежит в стопке окон
-// прямо над своим окном, поэтому окно повыше её закрывает. Курсор выбивает
-// из сугроба ямку — снег падает комочками; сдвинутое, свёрнутое или закрытое
-// окно роняет весь свой снег.
+// Снег в декабре
 
 import Clutter from 'gi://Clutter';
 import Cairo from 'cairo';
@@ -18,13 +10,13 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {isDesktopWindow} from './util.js';
 
-const STEP = 3;            // px, шаг карты высот
-const MAX_H = 22;          // px, самый высокий сугроб
-const OVER = 7;            // px, свес шапки за край окна
-const REPOSE = 0.7;        // px, разница соседних столбиков, при которой снег осыпается
-const MELT_TIME = 50;      // с, за сколько тает снег внизу (экспонента)
-const DIG_RADIUS = 26;     // px, ямка от курсора
-const GRAVITY = 900;       // px/с²
+const STEP = 3;
+const MAX_H = 22;
+const OVER = 7;
+const REPOSE = 0.7;
+const MELT_TIME = 50;
+const DIG_RADIUS = 26;
+const GRAVITY = 900;
 const MAX_CHUNKS = 90;
 const LANDABLE = [Meta.WindowType.NORMAL, Meta.WindowType.DIALOG, Meta.WindowType.MODAL_DIALOG];
 
@@ -37,7 +29,7 @@ function dot(size, alpha) {
     });
 }
 
-// Сугроб над линией y шириной width: на окне или внизу экрана.
+// Сугроб над линией y шириной width
 class Drift {
     constructor(parent, above = null) {
         this.h = new Float32Array(0);
@@ -58,7 +50,6 @@ class Drift {
             this.h.set(old.subarray(0, Math.min(cols, old.length)));
         }
         [this.x, this.y, this.width] = [x, y, width];
-        // Низ шапки на пару точек заходит на окно — снег лежит, а не висит.
         this.area.set_position(Math.round(x - OVER), Math.round(y - MAX_H - 2));
         this.area.set_size(Math.round(width + 2 * OVER), MAX_H + 10);
     }
@@ -71,7 +62,7 @@ class Drift {
         return this.h[this._col(x)] ?? 0;
     }
 
-    // Снег осыпается вокруг столбика i, пока склон не станет пологим.
+    // Снег осыпается вокруг столбика i, пока склон не станет пологим
     _settle(i) {
         const h = this.h, a = Math.max(0, i - 24), b = Math.min(h.length - 1, i + 24);
         for (let pass = 0; pass < 8; pass++) {
@@ -93,7 +84,7 @@ class Drift {
         this._settle(i);
     }
 
-    // Выбить ямку: сколько снега убрали.
+    // Выбить ямку
     dig(x, radius) {
         let taken = 0;
         for (let i = Math.max(0, this._col(x - radius)); i <= Math.min(this.h.length - 1, this._col(x + radius)); i++) {
@@ -121,8 +112,7 @@ class Drift {
         return this.h.reduce((s, v) => s + v, 0);
     }
 
-    // Волнистая шапка: верх — сглаженная кривая по столбикам, края свисают
-    // и закругляются, низ лежит на линии; белый сверху, голубоватый в тени.
+    // Волнистая шапка
     _draw(area) {
         const cr = area.get_context();
         const [w, ah] = area.get_surface_size();
@@ -131,12 +121,10 @@ class Drift {
             cr.$dispose();
             return;
         }
-        // Сглаживание: снег лежит мягкими волнами, а не зубцами.
         let sm = h;
         sm = sm.map((_v, i) => { let a = 0, c = 0; for (let k = i - 3; k <= i + 3; k++) if (k >= 0 && k < n) { a += sm[k]; c++; } return a / c; });
         const wave = i => 1 + 0.12 * Math.sin(i * 0.21 + this.seed) + 0.06 * Math.sin(i * 0.57 + this.seed * 2);
         const px = i => OVER + i * STEP, py = i => base - Math.min(MAX_H, sm[i] * wave(i));
-        // Края свисают за угол окна и закругляются вниз.
         cr.moveTo(1, base + 5);
         cr.curveTo(0, base - sm[0] * 0.7, OVER * 0.3, py(0), px(0), py(0));
         for (let i = 0; i < n - 1; i++)
@@ -166,13 +154,12 @@ export class Snow {
         this._settings = settings;
         this._flakes = [];
         this._chunks = [];
-        this._drifts = new Map(); // окно → сугроб
-        this._floors = [];        // сугробы внизу мониторов
+        this._drifts = new Map();
+        this._floors = [];
         this._layer = null;
         settings.connectObject('changed::snow', () => this._sync(),
             'changed::snow-amount', () => this._sync(),
             'changed::lite-mode', () => this._sync(), this);
-        // Декабрь наступает сам — проверяем раз в час.
         this._monthId = GLib.timeout_add_seconds(GLib.PRIORITY_LOW, 3600, () => {
             this._sync();
             return GLib.SOURCE_CONTINUE;
@@ -215,7 +202,7 @@ export class Snow {
         this._syncVisible();
     }
 
-    // Снежинка заново над экраном; в первый раз — где угодно по высоте.
+    // Снежинка заново над экраном
     _respawn(f, first = false) {
         f.x = rand(0, global.stage.width);
         f.y = first ? rand(-global.stage.height, 0) : rand(-40, -8);
@@ -232,7 +219,7 @@ export class Snow {
         });
     }
 
-    // Под обзором и на экране блокировки снег не идёт и не тратит кадры.
+    // Под обзором и на экране блокировки снег не идёт и не тратит кадры
     _syncVisible() {
         const on = !Main.overview.visible && !Main.sessionMode.isLocked;
         this._layer.visible = on;
@@ -251,7 +238,7 @@ export class Snow {
         }
     }
 
-    // Окна сверху вниз по стопке — на них ложится снег.
+    // Окна сверху вниз по стопке
     _windows() {
         const wins = global.get_window_actors().map(a => a.meta_window).filter(w =>
             LANDABLE.includes(w.get_window_type()) && !isDesktopWindow(w) && !w.minimized &&
@@ -271,14 +258,14 @@ export class Snow {
         return d;
     }
 
-    // Куда упадёт снежинка: на сугроб окна, мимо (перед окном) или дальше вниз.
+    // Куда упадёт снежинка
     _land(f, prevY, wins) {
         for (const {win, rect: r} of wins) {
             if (f.x < r.x || f.x > r.x + r.width)
                 continue;
             const top = r.y - (this._drifts.get(win)?.heightAt(f.x) ?? 0);
             if (prevY > top && prevY < r.y + r.height)
-                return false; // летит перед окном — окна ниже здесь не видны
+                return false;
             if (prevY <= top && f.y >= top) {
                 this._drift(win, r).add(f.x, f.size * 1.4);
                 return true;
@@ -291,7 +278,7 @@ export class Snow {
         return this._floors.find(d => x >= d.x && x < d.x + d.width) ?? this._floors[0];
     }
 
-    // Комочек снега: падает с ускорением и ложится внизу.
+    // Комочек снега
     _chunk(x, y, vx, vy) {
         if (this._chunks.length >= MAX_CHUNKS)
             return;
@@ -301,7 +288,7 @@ export class Snow {
         this._chunks.push(c);
     }
 
-    // Окно сдвинули, свернули или закрыли — его сугроб падает.
+    // Окно сдвинули, свернули или закрыли
     _collapse(d) {
         const n = Math.min(40, Math.round(d.total() / 4));
         for (let k = 0; k < n; k++) {
@@ -326,7 +313,6 @@ export class Snow {
                 this._drifts.delete(win);
                 this._collapse(d);
             } else if (px > d.x - OVER && px < d.x + d.width + OVER && py > d.y - d.heightAt(px) - 10 && py < d.y + 6) {
-                // Курсор выбивает ямку; выбитый снег отлетает и падает.
                 const taken = d.dig(px, DIG_RADIUS);
                 for (let k = 0; k < Math.min(8, Math.round(taken / 3)); k++)
                     this._chunk(px + rand(-DIG_RADIUS, DIG_RADIUS) / 2, d.y - 4, rand(-220, 220), rand(-280, -120));

@@ -1,10 +1,4 @@
-// Поиск файлов для лаунчера.
-//
-// Индексатор GNOME (localsearch) в HypeDE по умолчанию выключен — он
-// заметно грузит диск. Вместо него лаунчер держит в памяти список имён
-// файлов домашней папки: он собирается в фоне при первом открытии
-// лаунчера и обновляется, если устарел. Скрытые папки и тяжёлые каталоги
-// сборки (node_modules, .git, target…) пропускаются.
+// Поиск файлов для лаунчера
 
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -18,9 +12,8 @@ Gio._promisify(Gio.File.prototype, 'replace_contents_async');
 const MAX_ENTRIES = 80000;
 const MAX_DEPTH = 10;
 const BATCH = 200;
-const REFRESH_AFTER = 5 * 60 * 1000 * 1000; // мкс
-// Кэш индекса на диске: после входа поиск работает сразу, а свежий обход
-// идёт в фоне при первом открытии лаунчера.
+const REFRESH_AFTER = 5 * 60 * 1000 * 1000;
+// Кэш индекса на диске
 const CACHE = GLib.build_filenamev([GLib.get_user_cache_dir(), 'hypede', 'file-index.json']);
 const SKIP_DIRS = new Set([
     'node_modules', '__pycache__', 'target', 'build', 'dist', 'venv', 'env',
@@ -31,10 +24,7 @@ export function normalize(text) {
     return text.toLocaleLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
 }
 
-// Индекс хранится компактно: все имена — одна строка через «\n», пути —
-// другая, начала записей — в типизированных массивах. Десятки тысяч мелких
-// массивов и строк сборщик мусора GJS обходил бы при каждой полной сборке,
-// а это заметные паузы всей оболочки.
+// Индекс хранится компактно
 class Packed {
     constructor(names = [], paths = [], dirs = []) {
         this.count = names.length;
@@ -54,7 +44,7 @@ class Packed {
         this.pathStarts[this.count] = q;
     }
 
-    // Номер записи, в имени которой лежит позиция pos.
+    // Номер записи, в имени которой лежит позиция pos
     entryAt(pos) {
         let lo = 0, hi = this.count - 1;
         while (lo < hi) {
@@ -89,7 +79,7 @@ class FileIndex {
             const {names, paths, dirs} = JSON.parse(new TextDecoder().decode(bytes));
             if (!this._builtAt && names.length > 2)
                 this._cached = this._packed = new Packed(names.slice(1, -1).split('\n'), paths.split('\n'), [...dirs].map(Number));
-        } catch {} // кэша ещё нет — соберём при открытии лаунчера
+        } catch {}
     }
 
     _saveCache() {
@@ -99,8 +89,7 @@ class FileIndex {
         Gio.File.new_for_path(CACHE).replace_contents_async(data, null, false, Gio.FileCreateFlags.PRIVATE, null).catch(() => {});
     }
 
-    // Обновить индекс, если он пустой или устарел. Поиск работает и по
-    // неполному индексу — результаты добавляются по мере обхода.
+    // Обновить индекс
     refresh() {
         if (this._building)
             return;
@@ -119,7 +108,6 @@ class FileIndex {
         const cancellable = this._cancellable;
         const home = GLib.get_home_dir();
         const acc = {names: [], paths: [], dirs: []};
-        // Обход в ширину: сначала то, что лежит близко к домашней папке.
         let level = [Gio.File.new_for_path(home)];
         for (let depth = 0; depth < MAX_DEPTH && level.length > 0; depth++) {
             const next = [];
@@ -130,8 +118,6 @@ class FileIndex {
                 await this._scan(dir, acc, next, cancellable);
             }
             level = next;
-            // Промежуточный результат — чтобы поиск работал уже во время обхода.
-            // С кэшем полный старый список лучше неполного нового.
             if (depth < 3 && !this._cached)
                 this._packed = new Packed(acc.names, acc.paths, acc.dirs);
         }
@@ -149,7 +135,7 @@ class FileIndex {
         } catch (e) {
             if (e.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))
                 throw e;
-            return; // нет доступа — пропускаем
+            return;
         }
         const dirPath = dir.get_path();
         try {
@@ -175,24 +161,21 @@ class FileIndex {
         }
     }
 
-    // Лучшие совпадения: имя начинается с запроса, потом слово в имени
-    // начинается с запроса, потом просто содержит его. При равенстве —
-    // то, что лежит ближе к домашней папке (оно раньше в списке).
+    // Лучшие совпадения
     search(query, limit) {
         if (!query || query.includes('\n'))
             return [];
         const packed = this._packed;
-        const best = new Map(); // запись → лучшая оценка
+        const best = new Map();
         let first = 0;
         for (let pos = packed.names.indexOf(query, 1); pos >= 0; pos = packed.names.indexOf(query, pos + 1)) {
             const i = packed.entryAt(pos);
             if (pos + query.length >= packed.nameStarts[i + 1])
-                continue; // совпадение захватило перевод строки
+                continue;
             const at = pos - packed.nameStarts[i];
             const score = at === 0 ? 0 : WORD_BREAK.has(packed.names[pos - 1]) ? 1 : 2;
             if (!best.has(i) || score < best.get(i))
                 best.set(i, score);
-            // Лучше уже не будет — дальше можно не искать.
             if (score === 0 && ++first > limit * 50)
                 break;
         }

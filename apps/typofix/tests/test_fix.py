@@ -9,7 +9,7 @@ INSTALLED = {"fastfetch", "firefox", "fish", "ls", "lsblk", "cd", "git", "grep",
 class Distance(unittest.TestCase):
     def test_distance(self):
         self.assertEqual(fix.distance("tastgrtch", "fastfetch"), 3)
-        self.assertEqual(fix.distance("gti", "git"), 1)  # перестановка
+        self.assertEqual(fix.distance("gti", "git"), 1)
         self.assertEqual(fix.distance("same", "same"), 0)
         self.assertEqual(fix.distance("", "abc"), 3)
 
@@ -27,10 +27,9 @@ class Suggest(unittest.TestCase):
     def test_no_wild_guesses(self):
         self.assertIsNone(fix.suggest("x", INSTALLED))
         self.assertIsNone(fix.suggest("qwertyuiop", INSTALLED))
-        self.assertIsNone(fix.suggest("fastfetch", INSTALLED))  # сама команда — не опечатка
+        self.assertIsNone(fix.suggest("fastfetch", INSTALLED))
 
     def test_popular_wins_ties(self):
-        # «gerp» одинаково близко к grep и gzip? нет: grep — 1 перестановка
         self.assertEqual(fix.suggest("gerp", INSTALLED), "grep")
 
 

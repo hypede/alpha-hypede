@@ -4,8 +4,7 @@ import QtQuick.Dialogs
 import QtQuick.Effects
 import HypeSettings
 
-// Темы: галерея встроенных и своих, сохранение текущего вида, импорт и
-// экспорт в файл (.json или .txt). Всю работу делает hypede-theme.
+// Темы
 Item {
     id: block
     readonly property var shell: GSettingsHub.schema("dev.hypede.shell")
@@ -186,7 +185,7 @@ Item {
                             cursorShape: Qt.PointingHandCursor
                             onClicked: block.apply(card.modelData)
                         }
-                        // Своя тема: удалить и экспортировать.
+                        // Своя тема
                         Row {
                             visible: cardMouse.containsMouse || delMouse.containsMouse || expMouse.containsMouse
                             anchors.left: parent.left

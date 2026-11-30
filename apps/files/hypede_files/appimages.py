@@ -1,17 +1,4 @@
-"""AppImage как обычная программа — примерно как AppImageLauncher.
-
-Перед запуском AppImage «Файлы» достают из него .desktop-файл и значок
-(ключ --appimage-extract есть у всех AppImage второго типа) и пишут запись
-программы в ~/.local/share/applications. Запускается AppImage уже по этой
-записи, поэтому оболочка узнаёт его окно: на полке у него настоящее имя и
-значок, его можно закрепить, а в лаунчере он появляется среди программ.
-Без записи окно AppImage для GNOME — безымянное временное приложение.
-
-Запись привязана к пути файла: TryExec прячет её, когда файл удалён или
-перенесён, а при следующем запуске с нового места появляется новая.
-
-Модуль не зависит от GTK — его проверяют тесты.
-"""
+"""AppImage."""
 
 from __future__ import annotations
 
@@ -24,13 +11,12 @@ import tempfile
 
 PREFIX = "hypede-appimage-"
 LIBFUSE2 = "/usr/lib/libfuse.so.2"
-# Ключи из .desktop-файла внутри AppImage, которые переносим в свою запись.
+# Ключи из .desktop-файла внутри AppImage, которые переносим в свою запись
 _KEEP = re.compile(r"^(Name|GenericName|Comment|Keywords|Categories|StartupWMClass|MimeType)(\[[^\]]+\])?$")
 
 
 def is_type2(path: str) -> bool:
-    """AppImage второго типа: подпись «AI\\x02» в заголовке ELF. Только они
-    понимают --appimage-extract; первый тип запустил бы саму программу."""
+    """AppImage второго типа."""
     try:
         with open(path, "rb") as f:
             head = f.read(11)
@@ -45,10 +31,8 @@ def entry_id(path: str) -> str:
 
 
 def app_name(filename: str) -> str:
-    """Имя из имени файла: «Obsidian-1.5.3.AppImage» → «Obsidian»,
-    «Telegram_Desktop-x86_64.AppImage» → «Telegram Desktop»."""
+    """Имя из имени файла."""
     stem = re.sub(r"\.appimage$", "", os.path.basename(filename), flags=re.I)
-    # Всё после версии или архитектуры — не имя.
     cut = re.search(r"[-_ .](?:v?\d|x86|amd64|aarch64|arm64|armhf|i[36]86|linux\b)", stem, re.I)
     name = stem[:cut.start()] if cut else stem
     name = " ".join(w for w in re.split(r"[-_ ]+", name) if w)
@@ -95,7 +79,6 @@ def compose(path: str, meta: dict[str, str], icon: str, extract_and_run: bool, s
         lines.append(f"{key}={kept[key]}")
     command = [exec_quote(path), "%U"]
     if extract_and_run:
-        # Без libfuse2 старые AppImage не монтируются — распаковываются.
         command = ["env", "APPIMAGE_EXTRACT_AND_RUN=1", *command]
     lines += [
         "Exec=" + keyfile_escape(" ".join(command)),
@@ -151,7 +134,6 @@ def extract_metadata(path: str) -> tuple[dict[str, str], bytes | None, str]:
             names += [f"{icon_name}.png", f"{icon_name}.svg"]
         for name in names:
             _extract(path, name, work)
-        # .DirIcon часто — ссылка на значок в глубине usr/share/icons.
         dir_icon = os.path.join(root, ".DirIcon")
         if os.path.islink(dir_icon) and not os.path.exists(dir_icon):
             target = os.path.normpath(os.path.join(root, os.readlink(dir_icon)))
@@ -170,18 +152,13 @@ def extract_metadata(path: str) -> tuple[dict[str, str], bytes | None, str]:
         return meta, None, ""
 
 
-# Классы окон, общие для многих программ: по ним нельзя узнать AppImage.
+# Классы окон, общие для многих программ
 _GENERIC_CLASSES = {"", "apprun", "electron", "python", "python3", "java", "wine", "chromium",
                     "chrome", "google-chrome", "qt", "qtwebengine", "zenity"}
 
 
 def integrate(path: str, extract_and_run: bool, data_dir: str, wm_class: str = "") -> str | None:
-    """Создать или обновить запись программы для AppImage. Возвращает путь
-    к .desktop-файлу или None, если записать не удалось.
-
-    wm_class — класс окна запущенного AppImage (его сообщает оболочка): если
-    в самом AppImage нет StartupWMClass, он запоминается, и GNOME узнаёт
-    окна этой программы сам."""
+    """Создать или обновить запись программы для AppImage."""
     try:
         stamp = _stamp(path)
     except OSError:
@@ -196,7 +173,6 @@ def integrate(path: str, extract_and_run: bool, data_dir: str, wm_class: str = "
     except OSError:
         pass
     if old.get("X-HypeDE-AppImage-Stamp") == stamp:
-        # Файл не менялся — значок и имя те же, обновить только команду.
         meta = {k: v for k, v in old.items() if _KEEP.match(k)}
         icon = old.get("Icon", "")
     else:

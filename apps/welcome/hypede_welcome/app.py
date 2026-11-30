@@ -1,16 +1,4 @@
-"""«Добро пожаловать в HypeDE» — короткий тур при первом входе.
-
-Шесть страниц с анимированными сценами: что такое HypeDE, полка и лаунчер,
-окна и рабочие столы, Dynamic Island, оформление и ИИ-помощник. На странице
-помощника можно сразу поставить локальный ИИ (hypede-ai install) — ход
-загрузки виден там же. После тура появляется ~/.config/hypede/welcome-done,
-и при следующих входах тур не открывается; повторить — «Тур по HypeDE» в
-лаунчере.
-
-    hypede-welcome               тур
-    hypede-welcome --first-run   тур, только если его ещё не проходили
-    hypede-welcome --page ai     сразу страница ИИ-помощника
-"""
+"""«Добро пожаловать в HypeDE»."""
 
 from __future__ import annotations
 
@@ -173,8 +161,7 @@ class Window(Adw.ApplicationWindow):
     # Тема
 
     def _theme_choice(self) -> Gtk.Widget:
-        """Светлая, тёмная или «Авто» (от заката до рассвета), как на экране
-        выбора темы при настройке Chromebook."""
+        """Светлая, тёмная или «Авто»."""
         interface = Gio.Settings(schema_id="org.gnome.desktop.interface")
         source = Gio.SettingsSchemaSource.get_default()
         shell = Gio.Settings(schema_id="dev.hypede.shell") \
@@ -238,8 +225,6 @@ class Window(Adw.ApplicationWindow):
         box.append(self.progress)
         self.ai_status = Gtk.Label(wrap=True, css_classes=["caption", "dim-label"], visible=False)
         box.append(self.ai_status)
-        # Если llama.cpp не встал из-за устаревшей системы — обновить её в
-        # терминале (pacman спросит пароль и покажет, что меняется).
         self.update_system = Gtk.Button(label=_("Update the system"), halign=Gtk.Align.CENTER, visible=False,
                                         css_classes=["pill"])
         self.update_system.connect("clicked", lambda *_: self._run(
@@ -349,8 +334,6 @@ class Window(Adw.ApplicationWindow):
                 "missing": _("llama.cpp is not in this system's package repositories."),
             }.get(code)
             text = _("Could not install: %s") % (message or _("unknown error"))
-            # Совет — на странице, сообщение pacman — в подсказке: окно тура
-            # не должно вырастать выше экрана.
             self.ai_status.set_label(advice or text)
             self.ai_status.set_tooltip_text(text if advice and code != "cancelled" else None)
             self.update_system.set_visible(code == "outdated")

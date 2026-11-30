@@ -1,14 +1,5 @@
 #!/bin/bash
-# Собирает живой ISO HypeOS (система с рабочим столом HypeDE) для x86_64 (VirtualBox, VMware, QEMU и
-# обычные компьютеры): полный HypeDE со всеми разделами «Настроек»,
-# автовход в живой сеанс и установщик на диск (значок «Install HypeOS»).
-#
-#   tools/iso/build.sh КАТАЛОГ-РЕПОЗИТОРИЯ ВЫХОДНОЙ-КАТАЛОГ
-#
-# Запускается от root внутри Arch Linux в привилегированном контейнере.
-# КАТАЛОГ-РЕПОЗИТОРИЯ — то, что сделал tools/repo/build.sh. Основа —
-# профиль baseline из archiso; сверху ложатся пакеты отсюда и файлы из
-# tools/iso/airootfs.
+# Собирает живой ISO HypeOS для x86_64
 set -euo pipefail
 
 repo=$(realpath "$1")
@@ -18,26 +9,20 @@ work=${WORK:-/var/tmp/hypede-iso}
 profile=$work/profile
 
 PACKAGES=(
-    # живой образ и установщик
     linux mkinitcpio mkinitcpio-archiso syslinux grub efibootmgr
     arch-install-scripts rsync dosfstools sudo nano less man-db
-    # рабочий стол
     gdm gnome-shell gnome-session gnome-keyring gnome-control-center
     xdg-user-dirs-gtk xdg-desktop-portal-gnome ptyxis
     gnome-text-editor gnome-calculator gnome-weather loupe papers firefox
     noto-fonts noto-fonts-emoji
     pipewire pipewire-pulse pipewire-alsa wireplumber gst-plugins-good gst-libav
-    # разделы «Настроек» и ИИ-помощник (необязательные зависимости HypeDE)
     plasma-nm plasma-pa bluedevil bluez kde-cli-tools kinfocenter plasma-desktop
     power-profiles-daemon webkitgtk-6.0
-    # VirtualBox: общий буфер обмена, подстройка экрана
     virtualbox-guest-utils
-    # сеть и разработка
     networkmanager openssh git base-devel
     hypede-git
 )
 
-# В контейнере Docker песочница pacman (Landlock) недоступна.
 [[ -f /.dockerenv ]] && ! grep -q '^DisableSandbox' /etc/pacman.conf &&
     sed -i '/^\[options\]/a DisableSandbox' /etc/pacman.conf
 pacman-key --init >/dev/null
@@ -48,34 +33,30 @@ rm -rf "$work"
 mkdir -p "$work" "$out"
 cp -r /usr/share/archiso/configs/baseline "$profile"
 
-# Пакеты: baseline (base, гостевые агенты) плюс наши.
+# Пакеты
 printf '%s\n' "${PACKAGES[@]}" >> "$profile/packages.x86_64"
-# Консольный вариант гостевых утилит VirtualBox заменяем полным.
+# Консольный вариант гостевых утилит VirtualBox заменяем полным
 sed -i '/^virtualbox-guest-utils-nox$/d; /^cloud-init$/d' "$profile/packages.x86_64"
 
-# Сборка берёт HypeDE из локального репозитория, а в систему кладём адрес
-# опубликованного — так HypeDE обновляется вместе с системой.
+# Сборка берёт HypeDE из локального репозитория
 sed -i '/^\[core\]/i [hypede]\nSigLevel = Optional TrustAll\nServer = file://'"$repo"'\n' "$profile/pacman.conf"
 mkdir -p "$profile/airootfs/etc"
-# Адрес — тот репозиторий, где идёт сборка (альфа ставит пакеты альфы).
+# Адрес — тот репозиторий, где идёт сборка
 sed '/^\[core\]/i [hypede]\nSigLevel = Optional TrustAll\nServer = https://github.com/'"${GITHUB_REPOSITORY:-hypede/hypede}"'/releases/download/repo-$arch\n' \
     /etc/pacman.conf | sed '/^DisableSandbox/d' > "$profile/airootfs/etc/pacman.conf"
 
-# Сеть в baseline — systemd-networkd, у рабочего стола — NetworkManager.
-# cloud-init не нужен, SSH живому образу тоже: у root там пустой пароль.
+# Сеть в baseline
 a=$profile/airootfs
 rm -rf "$a/etc/systemd/system/cloud-init.target.wants" "$a/etc/systemd/network" \
     "$a/etc/systemd/networkd.conf.d" "$a/etc/systemd/resolved.conf.d" \
     "$a/etc/systemd/system/network-online.target.wants" "$a/etc/systemd/system/sockets.target.wants" \
     "$a/etc/systemd/system/systemd-networkd-wait-online.service.d" "$a/etc/ssh/sshd_config.d/10-archiso.conf"
 rm -f "$a"/etc/systemd/system/multi-user.target.wants/{systemd-networkd,systemd-resolved,sshd}.service
-# Его включает и сам пакет systemd — маскируем, чтобы не спорил с NetworkManager.
+# Его включает и сам пакет systemd
 ln -s /dev/null "$a/etc/systemd/system/systemd-networkd.service"
 ln -s /dev/null "$a/etc/systemd/system/systemd-networkd.socket"
 cp -r "$here/airootfs/." "$a/"
-# Имя системы — HypeOS (рабочий стол в ней — HypeDE). /etc/os-release
-# главнее /usr/lib/os-release из пакета filesystem и при обновлениях не
-# перезаписывается; ID_LIKE=arch — для программ, которые ищут Arch.
+# Имя системы — HypeOS
 version=$(grep -m1 -o 'HYPEDE_RELEASE "[^"]*"' "$here/../../apps/settings/CMakeLists.txt" | cut -d'"' -f2)
 cat > "$a/etc/os-release" <<OSRELEASE
 NAME="HypeOS"
@@ -97,7 +78,7 @@ for unit in /usr/lib/systemd/system/NetworkManager.service /etc/systemd/system/h
     ln -s "$unit" "$a/etc/systemd/system/multi-user.target.wants/"
 done
 
-# Имя образа и пункты меню загрузки.
+# Имя образа и пункты меню загрузки
 sed -i 's/^iso_name=.*/iso_name="hypeos"/;
         s/^iso_label=.*/iso_label="HYPEOS_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"/;
         s|^iso_publisher=.*|iso_publisher="HypeOS <https://hypede.xyz>"|;

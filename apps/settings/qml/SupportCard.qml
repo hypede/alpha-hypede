@@ -3,9 +3,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Effects
 import HypeSettings
 
-// Карточка «Support Me!» внизу левого меню. Ведёт на страницу Ko-fi.
-// Правый щелчок → «Убрать»: карточка сворачивается и больше не
-// показывается (вернуть — «О HypeDE → Поддержать проект»).
+// Карточка «Support Me!» внизу левого меню
 Item {
     id: card
     readonly property var settings: GSettingsHub.schema("dev.hypede.settings")
@@ -111,7 +109,7 @@ Item {
         }
     }
 
-    // Контекстное меню в стиле остальных всплывающих окон «Настроек».
+    // Контекстное меню в стиле остальных всплывающих окон «Настроек»
     QQC2.Popup {
         id: menu
         parent: body

@@ -1,8 +1,4 @@
-// Недавние файлы для раздела «Продолжить с того же места».
-//
-// Источник — стандартный список ~/.local/share/recently-used.xbel, который
-// ведут GTK- и Qt-приложения (и «Файлы» HypeDE). Читаем его через
-// GLib.BookmarkFile, отбрасываем удалённые и нелокальные файлы.
+// Недавние файлы для раздела «Продолжить с того же места»
 
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
@@ -14,8 +10,6 @@ const RECENT_PATH = GLib.build_filenamev([GLib.get_user_data_dir(), 'recently-us
 let _cache = null;
 
 function _visited(bookmarks, uri) {
-    // В GLib ≥ 2.66 есть варианты с GDateTime; старые методы с time_t
-    // объявлены устаревшими.
     try {
         const date = bookmarks.get_visited_date_time(uri) ??
             bookmarks.get_modified_date_time(uri);
@@ -62,9 +56,6 @@ function _read() {
     return items;
 }
 
-// filter(name) отбирает файлы по имени до проверки, что файл ещё есть:
-// поиск в лаунчере вызывает это на каждую букву, а проверка — обращение к
-// диску (на уснувшем сетевом диске — долгое).
 export function loadRecentFiles(limit, filter = null) {
     const result = [];
     for (const item of _read()) {
@@ -88,7 +79,7 @@ export function loadRecentFiles(limit, filter = null) {
     return result;
 }
 
-// «Открыто сегодня», «Открыто вчера», «Открыто 3 дня назад», дата.
+// «Открыто сегодня», «Открыто вчера», «Открыто 3 дня назад»
 export function describeWhen(unixTime) {
     if (!unixTime)
         return '';

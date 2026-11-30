@@ -1,17 +1,4 @@
-// Меню раскладок, как в Chrome OS: если задержать указатель на кнопке
-// «во весь экран» в заголовке окна на 2 секунды (просто навести или
-// зажать кнопку), под ней появляется меню. В нём — схемы экрана
-// («пополам», «2/3 и 1/3», «три колонки», «четверти»…): щелчок по
-// части схемы ставит окно на это место. Ниже — «Во весь экран» и
-// «Плавающее окно».
-//
-// Кнопки заголовка рисует само приложение (GTK, Qt) или Mutter, и
-// оболочка не получает событий от них. Поэтому место кнопки вычисляется:
-// порядок кнопок берётся из org.gnome.desktop.wm.preferences
-// button-layout, а размеры — типичные для Adwaita, GTK 3 и рамок Mutter.
-// Положение указателя опрашивается раз в 100 мс (PointerWatcher из
-// GNOME 51 убрали); окно под ним ищется, только если указатель сдвинулся.
-// Задержку отсчитывает отдельный таймер.
+// Меню раскладок
 
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
@@ -27,18 +14,17 @@ import {toggleFloat} from './extras.js';
 import {isDesktopWindow, maximizeWindow, unmaximizeWindow} from './util.js';
 
 const WATCH_INTERVAL = 100;
-// Заголовок и кнопки в логических пикселях: высота полосы заголовка,
-// ширина места под одну кнопку, отступ от края окна и допуск.
+// Заголовок и кнопки в логических пикселях
 const TITLEBAR = 50;
 const BUTTON = 37;
 const EDGE = 6;
 const SLACK = 4;
-// Схема экрана в меню.
+// Схема экрана в меню
 const CARD_W = 92;
 const CARD_H = 58;
 const INSET = 4;
 
-// Части экрана: [x, y, ширина, высота] в долях рабочей области.
+// Части экрана
 function layouts() {
     return [
         {label: _('Halves'), zones: [[0, 0, 1 / 2, 1], [1 / 2, 0, 1 / 2, 1]]},
@@ -54,7 +40,7 @@ function scaleFactor() {
     return St.ThemeContext.get_for_stage(global.stage).scale_factor;
 }
 
-// Поставить окно в часть рабочей области монитора.
+// Поставить окно в часть рабочей области монитора
 export function placeWindow(win, [fx, fy, fw, fh]) {
     if (win._hypedeFloat) {
         win._hypedeFloat = null;
@@ -65,17 +51,14 @@ export function placeWindow(win, [fx, fy, fw, fh]) {
     if (win.maximized_horizontally || win.maximized_vertically)
         unmaximizeWindow(win);
     const area = Main.layoutManager.getWorkAreaForMonitor(win.get_monitor());
-    // Края считаем от долей, чтобы соседние части сходились без щелей.
     const x1 = area.x + Math.round(area.width * fx), x2 = area.x + Math.round(area.width * (fx + fw));
     const y1 = area.y + Math.round(area.height * fy), y2 = area.y + Math.round(area.height * (fy + fh));
     win.move_resize_frame(true, x1, y1, x2 - x1, y2 - y1);
     win.activate(global.get_current_time());
-    // Окно Wayland меняет размер не сразу — вызывающему нужен запрошенный.
     return {x: x1, y: y1, width: x2 - x1, height: y2 - y1};
 }
 
-// Где у окна кнопка «во весь экран»: прямоугольник в координатах экрана
-// или null, если кнопки нет.
+// Где у окна кнопка «во весь экран»
 function maximizeButtonRect(win, layout) {
     const [left = '', right = ''] = layout.split(':');
     const names = side => side.split(',').map(s => s.trim()).filter(s => ['minimize', 'maximize', 'close'].includes(s));
@@ -100,7 +83,7 @@ function inside(r, x, y) {
     return r && x >= r.x && x < r.x + r.width && y >= r.y && y < r.y + r.height;
 }
 
-// Верхнее обычное окно под указателем на текущем столе.
+// Верхнее обычное окно под указателем на текущем столе
 function windowAt(x, y) {
     const ws = global.workspace_manager.get_active_workspace();
     const windows = global.display.sort_windows_by_stacking(
@@ -120,11 +103,8 @@ class SnapMenu {
         this._more = more;
         this._openedAt = GLib.get_monotonic_time();
 
-        // Прозрачная подложка на весь экран: щелчок мимо меню закрывает его.
         this._backdrop = new St.Widget({reactive: true, x: 0, y: 0, width: global.stage.width, height: global.stage.height});
         this._backdrop.connect('button-press-event', (_a, event) => {
-            // Нажатия на меню сюда тоже доходят: их не трогаем, иначе
-            // кнопки (в GNOME 51 — жесты щелчка) не сработают.
             const target = global.stage.get_event_actor(event);
             if (this.actor && target && this.actor.contains(target))
                 return Clutter.EVENT_PROPAGATE;
@@ -139,8 +119,6 @@ class SnapMenu {
             return Clutter.EVENT_PROPAGATE;
         });
 
-        // Меню лежит внутри подложки: модальный захват отдаёт события только
-        // ей и её детям.
         this.actor = new St.BoxLayout({
             style_class: 'hypede-snap-menu',
             orientation: Clutter.Orientation.VERTICAL,
@@ -150,8 +128,6 @@ class SnapMenu {
         this.actor.add_child(new St.Label({text: _('Window layout'), style_class: 'hypede-snap-title'}));
 
         const grid = new St.BoxLayout({style_class: 'hypede-snap-grid', orientation: Clutter.Orientation.VERTICAL});
-        // Как в ChromeOS: половины, 2/3 + 1/3, весь экран и плавающее окно.
-        // Три колонки и четверти — по настройке snap-menu-more.
         const all = this._more ? layouts() : layouts().slice(0, 2);
         for (let row = 0; row < all.length; row += 3) {
             const line = new St.BoxLayout({style_class: 'hypede-snap-row'});
@@ -176,7 +152,6 @@ class SnapMenu {
         this._position(anchor);
 
         this._grab = Main.pushModal(this._backdrop);
-        // Окно закрылось или ушло на другой стол — меню больше не нужно.
         win.connectObject('unmanaged', () => this.close(), 'workspace-changed', () => this.close(), this);
 
         this.actor.set_pivot_point(0.5, 0);
@@ -185,7 +160,7 @@ class SnapMenu {
         this._backdrop.grab_key_focus();
     }
 
-    // Схема экрана; каждая её часть — кнопка.
+    // Схема экрана
     _card(layout) {
         const scale = scaleFactor();
         const card = new St.Widget({
@@ -199,7 +174,6 @@ class SnapMenu {
             const [fx, fy, fw, fh] = zone;
             const x1 = Math.round(INSET * scale + w * fx), x2 = Math.round(INSET * scale + w * (fx + fw));
             const y1 = Math.round(INSET * scale + h * fy), y2 = Math.round(INSET * scale + h * (fy + fh));
-            // Половина зазора с каждой внутренней стороны.
             const left = fx > 0 ? gap / 2 : 0, right = fx + fw < 1 ? gap / 2 : 0;
             const top = fy > 0 ? gap / 2 : 0, bottom = fy + fh < 1 ? gap / 2 : 0;
             const button = new St.Button({
@@ -227,7 +201,6 @@ class SnapMenu {
     }
 
     _choose(callback) {
-        // Отпускание кнопки, которой держали «во весь экран», — не выбор.
         if (GLib.get_monotonic_time() - this._openedAt < 250000)
             return;
         const win = this._win;
@@ -236,7 +209,7 @@ class SnapMenu {
             callback();
     }
 
-    // Под кнопкой «во весь экран», не выходя за монитор.
+    // Под кнопкой «во весь экран», не выходя за монитор
     _position(anchor) {
         const [, natW] = this.actor.get_preferred_width(-1);
         const [, natH] = this.actor.get_preferred_height(natW);
@@ -281,7 +254,6 @@ export class SnapLayouts {
             this._layout = this._wm.get_string('button-layout');
         }, this);
         settings.connectObject('changed::snap-menu', () => this._sync(), this);
-        // Пока окно перетаскивают или тянут за край, меню не нужно.
         this._dragging = false;
         global.display.connectObject(
             'grab-op-begin', () => {
@@ -294,9 +266,7 @@ export class SnapLayouts {
         this._sync();
     }
 
-    // Указатель отслеживается по событиям курсора, а не опросом: опрос
-    // 10 раз в секунду будил оболочку весь сеанс, даже когда мышь лежит.
-    // На каждое движение — не больше одной проверки за WATCH_INTERVAL мс.
+    // Указатель отслеживается по событиям курсора, а не опросом
     _sync() {
         const enabled = this._settings.get_boolean('snap-menu');
         const tracker = global.backend.get_cursor_tracker();
@@ -365,7 +335,6 @@ export class SnapLayouts {
             this._cancel();
             return;
         }
-        // Указатель гуляет по той же кнопке — отсчёт продолжается.
         if (this._pending?.win === target.win)
             return;
         this._cancel();

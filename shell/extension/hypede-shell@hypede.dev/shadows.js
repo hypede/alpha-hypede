@@ -1,9 +1,4 @@
-// Тени с пустой серединой: под самим окном или виджетом их нет, поэтому
-// они не просвечивают сквозь вырезанные углы и полупрозрачный фон.
-//
-// Тень рисуется слоями один раз в маленькую картинку (углы и по пикселю
-// края), а на предмет растягивается как border-image: при перемещении и
-// изменении размера ничего не перерисовывается.
+// Тени с пустой серединой
 
 import Cairo from 'cairo';
 import GLib from 'gi://GLib';
@@ -11,8 +6,6 @@ import GLib from 'gi://GLib';
 export const SHADOW_MARGIN = 28;
 const files = new Map();
 
-// layers — слои тени [blur, dy, strength]: ширина размытия, сдвиг вниз,
-// непрозрачность. Два слоя — ключевая и рассеянная тени, как в Material.
 export function shadowFile(radius, layers) {
     const key = `${radius}-${layers.flat().join('-')}`;
     if (files.has(key))
@@ -35,10 +28,9 @@ export function shadowFile(radius, layers) {
             cr.closePath();
         };
         const inner = size - 2 * m;
-        cr.setFillRule(Cairo.FillRule.EVEN_ODD); // закрашивается только кольцо снаружи
+        cr.setFillRule(Cairo.FillRule.EVEN_ODD);
         for (const [blur, dy, strength] of layers) {
             for (let i = blur; i > 0; i--) {
-                // Каждое кольцо шире предыдущего; прозрачность убывает по гауссу.
                 const t = i / blur;
                 const alpha = strength * Math.exp(-4 * t * t) / blur * 3;
                 cr.setSourceRGBA(0, 0, 0, alpha);
@@ -56,9 +48,7 @@ export function shadowFile(radius, layers) {
     return uri;
 }
 
-// Строка стиля для St.Widget, который лежит под предметом и шире его на
-// SHADOW_MARGIN с каждой стороны.
-// Один слой (blur, dy, strength) или несколько: shadowStyle(radius, [[…], […]]).
+// Строка стиля для St.Widget
 export function shadowStyle(radius, blur, dy, strength) {
     const layers = Array.isArray(blur) ? blur : [[blur, dy, strength]];
     const slice = SHADOW_MARGIN + radius + 1;

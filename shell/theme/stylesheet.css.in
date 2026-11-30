@@ -1,24 +1,12 @@
-/*
- * HypeDE — оформление оболочки в духе Chrome OS.
- *
- * Файл-шаблон: tools/gen-shell-css.py подставляет сюда цвета светлой и
- * тёмной схемы и пишет stylesheet-light.css и stylesheet-dark.css в папку
- * расширения. GNOME сам выбирает нужный файл по системной схеме.
- * Правьте этот шаблон, а не сгенерированные файлы.
- */
+/* HypeDE — оформление оболочки в духе Chrome OS */
 
-/* Шрифт как в ChromeOS: Google Sans, если он есть, иначе Roboto
-   (зависимость пакета). */
+/* Шрифт */
 stage {
   font-family: "Google Sans Flex", "Google Sans", "Roboto", "Noto Sans", sans-serif;
 }
 
-/* ------------------------------------------------------------------ */
-/* Полка                                                               */
-/* ------------------------------------------------------------------ */
+/* Полка */
 
-/* Толщину полки, прозрачность фона и скругление «островка» задаёт
-   style.js по настройкам — здесь только то, что от них не зависит. */
 #panel.hypede-shelf {
   font-weight: normal;
   font-size: 10.5pt;
@@ -28,7 +16,6 @@ stage {
   transition-duration: 300ms;
 }
 
-/* В обзоре и на экране блокировки полка остаётся полупрозрачной подложкой */
 #panel.hypede-shelf:overview {
   background-color: @shelf_bg_overview@;
   transition-duration: 300ms;
@@ -40,29 +27,26 @@ stage {
   padding: 0 6px;
 }
 
-/* «Островок»: полка с отступом от края и скруглёнными углами */
+/* «Островок» */
 #panel.hypede-shelf.floating {
   margin: 8px;
-  /* Material elevation 2: короткая и мягкая тень */
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
   transition-duration: 300ms;
 }
 
-/* Развёрнутое окно: полка сплошная и без размытия, смена за 250 мс.
-   Класс .maximized ставит shelf.js; двойной класс сильнее правил style.js. */
+/* Развёрнутое окно */
 #panel.hypede-shelf.hypede-shelf.maximized {
   background-color: @shelf_solid@;
   box-shadow: none;
   transition-duration: 250ms;
 }
 
-/* На экране блокировки у полки нет фона — только кнопки и трей */
 #panel.hypede-shelf.locked {
   background-color: transparent;
   box-shadow: none;
 }
 
-/* Вертикальная полка (слева или справа) */
+/* Вертикальная полка */
 #panel.hypede-shelf.vertical #panelLeft,
 #panel.hypede-shelf.vertical #panelRight {
   padding: 6px 0;
@@ -113,7 +97,7 @@ stage {
   background-color: @pressed@;
 }
 
-/* Кнопка лаунчера: кольцо в круге, как в Chrome OS (ash/shelf/home_button.cc) */
+/* Кнопка лаунчера */
 #panel.hypede-shelf .panel-button.hypede-launcher-button {
   margin: 8px 4px 8px 2px;
   -natural-hpadding: 9px;
@@ -159,7 +143,6 @@ stage {
   background-color: @fg@;
 }
 
-/* На вертикальной полке точка стоит сбоку */
 .vertical .hypede-shelf-dot {
   margin-bottom: 0;
   margin-left: 1px;
@@ -170,7 +153,7 @@ stage {
   height: 12px;
 }
 
-/* Отметка запущенного приложения — чёрточкой */
+/* Отметка запущенного приложения */
 .indicator-line .hypede-shelf-dot {
   width: 6px;
   height: 2px;
@@ -231,7 +214,7 @@ stage {
   transition-duration: 150ms;
 }
 
-/* Эскизы окон над значком полки (windowpreviews.js) */
+/* Эскизы окон над значком полки */
 .hypede-window-previews {
   color: @fg@;
   background-color: @bubble_bg@;
@@ -281,7 +264,7 @@ stage {
   background-color: #c5221f;
 }
 
-/* Трей: дата и «пилюля» статуса со временем */
+/* Трей */
 #panel.hypede-shelf .panel-button.hypede-tray-date-button,
 #panel.hypede-shelf .panel-button.hypede-tray-status {
   background-color: @tray_bg@;
@@ -300,15 +283,14 @@ stage {
   background-color: @tile_on@;
   color: @tile_on_fg@;
 }
-/* Дата и статус — две части одной «таблетки»: снаружи скругление 16, между
-   ними 4, как сегменты трея ChromeOS (tray_background_view.cc) */
+/* Дата и статус */
 #panel.hypede-shelf .panel-button.hypede-tray-date-button:ltr { border-radius: 16px 4px 4px 16px; margin-right: 2px; }
 #panel.hypede-shelf .panel-button.hypede-tray-date-button:rtl { border-radius: 4px 16px 16px 4px; margin-left: 2px; }
 #panel.hypede-shelf .panel-button.hypede-tray-status:ltr { border-radius: 4px 16px 16px 4px; margin-left: 2px; }
 #panel.hypede-shelf .panel-button.hypede-tray-status:rtl { border-radius: 16px 4px 4px 16px; margin-right: 2px; }
 #panel.hypede-shelf.vertical .panel-button.hypede-tray-date-button { border-radius: 16px 16px 4px 4px; margin: 0 0 2px 0; }
 #panel.hypede-shelf.vertical .panel-button.hypede-tray-status { border-radius: 4px 4px 16px 16px; margin: 2px 0 0 0; }
-/* Родная подсветка кнопки даты рисуется на внутренней метке — убираем */
+/* Родная подсветка кнопки даты рисуется на внутренней метке */
 #panel.hypede-shelf .panel-button.clock-display .clock,
 #panel.hypede-shelf .panel-button.clock-display:hover .clock,
 #panel.hypede-shelf .panel-button.clock-display:checked .clock {
@@ -322,10 +304,6 @@ stage {
 .hypede-tray-clock {
   padding-left: 6px;
 }
-/* На нажатой «таблетке» (открыты быстрые настройки или календарь,
-   у кнопки при этом :active) текст и
-   значки берут цвет включённой плитки, иначе белое время пропадает на
-   светлом акценте тёмной темы */
 #panel.hypede-shelf .panel-button:active .hypede-tray-date,
 #panel.hypede-shelf .panel-button:checked .hypede-tray-date,
 #panel.hypede-shelf .panel-button:active .hypede-tray-clock,
@@ -343,9 +321,7 @@ stage {
   spacing: 6px;
 }
 
-/* ------------------------------------------------------------------ */
-/* Всплывающие «пузыри»: меню, быстрые настройки, календарь            */
-/* ------------------------------------------------------------------ */
+/* Всплывающие «пузыри» */
 
 .popup-menu-boxpointer {
   -arrow-rise: 8px;
@@ -394,12 +370,10 @@ stage {
 .quick-toggle-has-menu {
   border-radius: 20px;
   min-height: 3.6em;
-  /* У GNOME 12em — под шрифт Cantarell. Roboto шире, и подписи плиток
-     («Не беспокоить», «Do Not Disturb») обрезались многоточием. */
   min-width: 13em;
   max-width: 13em;
 }
-/* Ширина плитки с меню — у неё целиком, а не у кнопки внутри. */
+/* Ширина плитки с меню */
 .quick-toggle-has-menu .quick-toggle {
   min-width: auto;
   max-width: auto;
@@ -465,7 +439,7 @@ stage {
   background-color: @tile_off_hover@;
 }
 
-/* Меню раскладок у кнопки «во весь экран» (snaplayouts.js) */
+/* Меню раскладок у кнопки «во весь экран» */
 .hypede-snap-menu {
   background-color: @bubble_bg@;
   border: 1px solid @bubble_border@;
@@ -571,11 +545,9 @@ stage {
   transition-duration: 200ms;
 }
 
-/* ------------------------------------------------------------------ */
-/* Лаунчер                                                             */
-/* ------------------------------------------------------------------ */
+/* Лаунчер */
 
-/* Боковая панель (Edge Panel из One UI) */
+/* Боковая панель */
 .hypede-edge-handle {
   width: 7px;
   height: 84px;
@@ -616,7 +588,7 @@ stage {
 .hypede-edge-tools .hypede-edge-tile-icon { icon-size: 22px; padding: 9px; border-radius: 999px; background-color: @tray_bg@; }
 .hypede-edge-tile-label { font-size: 9pt; max-width: 84px; }
 
-/* Обзор окон: затемнение поверх размытых обоев */
+/* Обзор окон */
 .hypede-overview-shade {
   background-color: rgba(0, 0, 0, 0.28);
 }
@@ -626,7 +598,7 @@ stage {
   border-radius: 24px;
 }
 
-/* Полноэкранный лаунчер: без зазора от полки, без рамки и углов */
+/* Полноэкранный лаунчер */
 .hypede-launcher-menu.fullscreen {
   -arrow-rise: 0;
   -boxpointer-gap: 0;
@@ -746,7 +718,7 @@ stage {
 .hypede-launcher-app-icon {
   padding-bottom: 8px;
 }
-/* «По папкам»: переключатель и папки-категории */
+/* «По папкам» */
 .hypede-launcher-arrange {
   margin: 0 12px 10px 12px;
   padding: 3px;
@@ -820,9 +792,7 @@ stage {
   color: @dim@;
 }
 
-/* ------------------------------------------------------------------ */
-/* Обзор                                                               */
-/* ------------------------------------------------------------------ */
+/* Обзор */
 
 .workspace-thumbnails .workspace-thumbnail {
   border-radius: 12px;
@@ -837,16 +807,14 @@ stage {
   border-radius: 8px;
 }
 
-/* Загрузка рабочего стола (loading.js): подложка в цвет заставки Plymouth,
-   чтобы от загрузки системы до рабочего стола был один экран */
+/* Загрузка рабочего стола */
 .hypede-startup {
   background-gradient-direction: vertical;
   background-gradient-start: #0b1020;
   background-gradient-end: #141c33;
 }
 
-/* Тост громкости и яркости над треем, как в ChromeOS: пузырь с радиусом 28
-   и ползунок-«пилюля» 32 (класс ставит модуль оболочки). */
+/* Тост громкости и яркости над треем */
 .hypede-osd-bubble {
   border-radius: 28px;
   padding: 8px 16px 8px 12px;
@@ -868,7 +836,7 @@ stage {
   min-width: 220px;
 }
 
-/* Счётчик уведомлений в трее: круг 20 с числом 11 px */
+/* Счётчик уведомлений в трее */
 .hypede-tray-notifications {
   min-width: 20px;
   height: 20px;
@@ -883,13 +851,13 @@ stage {
 .hypede-tray-notifications StIcon {
   icon-size: 14px;
 }
-/* «Не беспокоить»: вместо числа значок, без заливки */
+/* «Не беспокоить» */
 .hypede-tray-notifications.dnd {
   background-color: transparent;
   color: @fg@;
 }
 
-/* Белый круг под некруглым значком программы (стандартизация значков) */
+/* Белый круг под некруглым значком программы */
 .hypede-icon-plate {
   border-radius: 999px;
   background-color: #ffffff;
@@ -905,11 +873,8 @@ stage {
   transition-duration: 200ms;
 }
 
-/* ------------------------------------------------------------------ */
-/* Экран блокировки                                                    */
-/* ------------------------------------------------------------------ */
-/* Одинаков в светлой и тёмной схеме: светлый текст на затемнённых
-   размытых обоях. */
+/* Экран блокировки */
+/* Одинаков в светлой и тёмной схеме */
 
 .hypede-lock-dim {
   background-color: rgb(8, 10, 14);
@@ -1011,7 +976,7 @@ stage {
   color: rgba(255, 255, 255, 0.66);
 }
 
-/* Поле пароля GNOME — в духе Chrome OS: крупный аватар и «пилюля» */
+/* Поле пароля GNOME */
 .hypede-lock-dialog .login-dialog-prompt-entry,
 .hypede-lock-dialog StPasswordEntry {
   border-radius: 999px;
@@ -1034,8 +999,7 @@ stage {
   color: #ffffff;
 }
 
-/* Вид «Chrome OS» (ash/login/ui): аватар 96, имя, поле 204 + кнопка 32
-   с радиусом 8, кнопка «отправить» цвета primary-container. */
+/* Вид «Chrome OS» */
 .unlock-dialog.hypede-lock-chromeos .user-widget.vertical {
   spacing: 20px;
 }
@@ -1050,8 +1014,6 @@ stage {
   font-weight: 400;
   margin-bottom: 4px;
 }
-/* По бокам от поля GNOME держит по 60 px под кнопку «Отмена» и её пару:
-   372 = 252 + 2 × 60. */
 .unlock-dialog.hypede-lock-chromeos .login-dialog-prompt-layout {
   width: 372px;
 }
@@ -1082,9 +1044,7 @@ stage {
   color: rgba(255, 255, 255, 0.5);
 }
 
-/* ------------------------------------------------------------------ */
-/* Приветствие при входе (greeting.js)                                 */
-/* ------------------------------------------------------------------ */
+/* Приветствие при входе */
 
 .hypede-greeting {
   color: #ffffff;
@@ -1136,7 +1096,7 @@ stage {
 .hypede-index-row-path { color: @dim@; font-size: 9pt; }
 .hypede-index-status { color: @dim@; font-size: 9pt; padding: 2px 4px; }
 
-/* Шпаргалка с сочетаниями клавиш (keyboard.js) */
+/* Шпаргалка с сочетаниями клавиш */
 .hypede-shortcuts .modal-dialog-content-box { padding: 20px 22px 10px 22px; spacing: 14px; width: 920px; }
 .hypede-shortcuts-header { spacing: 16px; }
 .hypede-shortcuts-title { font-size: 16pt; font-weight: 500; }
@@ -1200,12 +1160,9 @@ stage {
 .hypede-widget-button StIcon { icon-size: 16px; }
 .hypede-widget-note-entry { min-height: 60px; padding: 4px 0; border: none; background-color: transparent; color: @fg@; font-size: 11pt; box-shadow: none; caret-color: @fg@; }
 
-/* ================================================================
-   Material 3, как в новых Chrome OS (quick-settings-style = tiles)
-   ================================================================ */
+/* Material 3 */
 
-/* Быстрые настройки: панель 400, плитки 180×64 в две колонки, скругление 16
-   (ash/system/unified/feature_tile.cc) */
+/* Быстрые настройки */
 .quick-settings.hypede-m3 {
   width: 368px;
 }
@@ -1225,8 +1182,7 @@ stage {
 .quick-settings.hypede-m3 .quick-toggle:hover {
   background-color: @tile_off_hover@;
 }
-/* Включённая плитка: класс повторён, чтобы правило было сильнее
-   родного .quick-toggle:checked GNOME 49 и его подписей. */
+/* Включённая плитка */
 .quick-settings.hypede-m3 .quick-toggle.quick-toggle:checked {
   background-color: @tile_on@;
   color: @tile_on_fg@;
@@ -1267,8 +1223,7 @@ stage {
   color: @tile_on_fg@;
 }
 
-/* Ползунки-«пилюли» 32 px, как в ChromeOS (quick_settings_slider.cc): ручка
-   того же цвета, что заполненная часть, и служит её скруглённым концом */
+/* Ползунки-«пилюли» 32 px */
 .quick-settings.hypede-m3 .slider {
   -barlevel-height: 32px;
   -slider-handle-radius: 16px;
@@ -1277,7 +1232,7 @@ stage {
   color: @slider@;
 }
 
-/* Лаунчер: строка поиска — плоский заголовок пузыря с линией под ним */
+/* Лаунчер */
 .hypede-launcher {
   padding: 4px 12px 12px 12px;
 }
@@ -1298,14 +1253,13 @@ stage {
   box-shadow: none;
   font-size: 11.5pt;
 }
-/* В полноэкранном виде поиск остаётся «пилюлей» по центру */
 .hypede-launcher.fullscreen .hypede-launcher-search {
   padding: 0 16px;
   border-radius: 999px;
   background-color: @search_bg@;
 }
 
-/* Кнопка лаунчера на полке: открытый лаунчер — залитый круг акцента */
+/* Кнопка лаунчера на полке */
 #panel.hypede-shelf .panel-button.hypede-launcher-button:active,
 #panel.hypede-shelf .panel-button.hypede-launcher-button:checked {
   background-color: @tile_on@;

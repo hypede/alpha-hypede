@@ -21,7 +21,7 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/avatars"
 
-# Тона палитры Material You (container / on-container).
+# Тона палитры Material You
 TONES = {
     "blue": ("#d3e3fd", "#0b57d0"),
     "green": ("#c4eed0", "#146c2e"),
@@ -33,7 +33,7 @@ TONES = {
     "pink": ("#ffd8ec", "#8e2e64"),
 }
 
-# Имя файла → (значок Material Symbols, тон).
+# Имя файла →
 AVATARS = [
     ("cat", "pets", "orange"),
     ("rocket", "rocket_launch", "blue"),
@@ -58,7 +58,7 @@ AVATARS = [
 ]
 
 SIZE = 512
-GLYPH = 288  # сторона картинки в центре
+GLYPH = 288
 
 
 def glyph_paths(svg):
@@ -76,7 +76,6 @@ def avatar(box, paths, bg, fg):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{SIZE}" height="{SIZE}" viewBox="0 0 {SIZE} {SIZE}">'
         f'<rect width="{SIZE}" height="{SIZE}" fill="{bg}"/>'
-        # Мягкий круг того же тона: даёт глубину, как у аватаров Chrome OS.
         f'<circle cx="{SIZE * 0.5}" cy="{SIZE * 0.5}" r="{SIZE * 0.36}" fill="{fg}" fill-opacity="0.08"/>'
         f'<g fill="{fg}" transform="translate({offset} {offset}) scale({scale:.5f}) translate({-x} {-y})">{body}</g>'
         "</svg>\n"

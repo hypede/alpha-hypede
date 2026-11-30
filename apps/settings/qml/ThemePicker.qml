@@ -1,8 +1,7 @@
 import QtQuick
 import HypeSettings
 
-// Тема: светлая, тёмная или «Авто» (от заката до рассвета) — три
-// карточки-превью, как в «Обоях и стиле» ChromeOS.
+// Тема
 Item {
     id: picker
     property bool showDivider: true
@@ -55,15 +54,15 @@ Item {
                     Rectangle { x: 22; y: 24; width: 40; height: 8; radius: 4; color: Theme.accentBase }
                     Rectangle { x: 22; y: 40; width: 34; height: 6; radius: 3; color: option.modelData.bar }
                     Rectangle { x: 22; y: 52; width: 38; height: 6; radius: 3; color: option.modelData.bar }
-                    // «Авто»: правая половина превью — тёмная.
+                    // «Авто»
                     Rectangle {
                         visible: option.modelData.value === "auto"
-                        // Внутри рамки выделения (3 px), чтобы она была видна целиком.
+                        // Внутри рамки выделения
                         x: parent.width / 2; y: 3
                         width: parent.width / 2 - 3; height: parent.height - 6
                         radius: 11
                         color: "#1b1c1f"
-                        // Левый край половины — прямой, скруглён только внешний.
+                        // Левый край половины
                         Rectangle { width: 14; height: parent.height; color: "#1b1c1f" }
                         Rectangle { x: 4; y: 11; width: 66; height: 34; radius: 8; color: "#2d2e32" }
                         Rectangle { x: 4; y: 53; width: 66; height: 34; radius: 8; color: "#2d2e32" }

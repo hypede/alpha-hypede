@@ -101,7 +101,6 @@ class IntegrateTest(unittest.TestCase):
         self.assertEqual(entry["StartupWMClass"], "FooEditor")
         self.assertTrue(entry["Icon"].endswith(".png") and os.path.isfile(entry["Icon"]))
         self.assertEqual(entry["Exec"], self.image + " %U")
-        # Второй запуск того же файла ничего не распаковывает.
         self.calls.clear()
         self.assertEqual(appimages.integrate(self.image, False, data), desktop)
         self.assertEqual(self.calls, [])

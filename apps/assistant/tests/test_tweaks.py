@@ -1,8 +1,4 @@
-"""Настройка HypeDE помощником (hypede_assistant.tweaks).
-
-Схемы HypeDE компилируются во временный каталог, настройки — в памяти, так
-что тест ничего не меняет в системе.
-"""
+"""Настройка HypeDE помощником."""
 
 import os
 import shutil
@@ -59,11 +55,11 @@ class ValidateTest(unittest.TestCase):
 
     def test_rejects_bad_values_and_unknown_keys(self):
         changes, errors = tweaks.validate({
-            "shelf-position": "diagonal",       # нет такого варианта
-            "shelf-size": 500,                  # вне диапазона схемы
-            "accent-custom": "red",             # не #rrggbb
-            "web-search-url": "http://evil",    # не в списке
-            "launcher-hidden-apps": ["x"],      # не в списке
+            "shelf-position": "diagonal",
+            "shelf-size": 500,
+            "accent-custom": "red",
+            "web-search-url": "http://evil",
+            "launcher-hidden-apps": ["x"],
         })
         self.assertEqual(changes, [])
         self.assertEqual(len(errors), 5)

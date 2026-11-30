@@ -1,18 +1,4 @@
-"""Значки файлов: цветные плитки по типу, как в Chrome OS.
-
-Плитка — скруглённый квадрат, залитый цветом типа файла (светлым оттенком),
-с глифом Material Symbols того же цвета и подписью расширения снизу. В
-списке и на мелком масштабе остаётся только цветной глиф. Классификация —
-в filetypes.py.
-
-Плитка собирается из узлов отрисовки GTK (Gtk.Snapshot), а не картинкой:
-она чёткая при любом масштабе экрана. Готовые плитки кэшируются по типу,
-подписи, размеру, масштабу и теме.
-
-Папкам и файлам неизвестных типов значок даёт тема — но без «ловушки»
-Adwaita: берётся самое точное имя, которое есть хоть в одной теме цепочки
-(application-x-blender у Blender, а не общий лист).
-"""
+"""Значки файлов."""
 
 from __future__ import annotations
 
@@ -22,7 +8,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, Graphene, Gsk, Gtk, Pango
 
 from .filetypes import CATEGORIES, classify, extension_label
 
-# Общие значки, которые хуже нашей плитки.
+# Общие значки, которые хуже нашей плитки
 _GENERIC = {
     "application-x-generic", "text-x-generic", "unknown", "application-octet-stream",
     "text-plain", "text-x-preview", "x-office-document", "application-x-executable",
@@ -71,8 +57,6 @@ def themed_icon(widget: Gtk.Widget, info: Gio.FileInfo, symbolic: bool = False) 
 
 
 def _ensure_glyphs(theme: Gtk.IconTheme) -> None:
-    # Глифы лежат в теме HypeDE; если выбрана другая тема значков, они
-    # всё равно находятся — по пути поиска.
     if getattr(theme, "_hypede_glyphs", False):
         return
     theme._hypede_glyphs = True
@@ -100,7 +84,6 @@ def file_tile(widget: Gtk.Widget, category: str, label: str | None, size: int) -
     _ensure_glyphs(theme)
 
     if size < 32:
-        # Мелкий масштаб (список): только цветной глиф.
         _glyph(snapshot, theme, glyph_name, 0, 0, size, scale, color)
     else:
         tile = round(size * 0.9)
@@ -147,8 +130,7 @@ def _glyph(snapshot: Gtk.Snapshot, theme: Gtk.IconTheme, name: str, x: float, y:
 
 
 def set_file_icon(image: Gtk.Image, info: Gio.FileInfo, size: int, is_folder: bool) -> None:
-    """Значок файла в Gtk.Image: у папок — значок темы, у файлов — плитка
-    типа (или точный значок приложения, если тип неизвестен)."""
+    """Значок файла в Gtk.Image."""
     image.set_pixel_size(size)
     if is_folder:
         icon = info.get_icon() if size >= 32 else (info.get_symbolic_icon() or info.get_icon())

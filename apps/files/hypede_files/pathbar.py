@@ -1,9 +1,4 @@
-"""Строка пути: «хлебные крошки», которые по клику превращаются в поле ввода.
-
-Как в Nautilus: путь внутри домашней папки начинается с кнопки «Домашняя
-папка», корень показан значком диска. Ctrl+L или клик по пустому месту —
-ввод адреса (понимаются и пути, и ~, и адреса вида sftp://).
-"""
+"""Строка пути."""
 
 from __future__ import annotations
 
@@ -74,7 +69,6 @@ class PathBar(Gtk.Box):
                                          max_width_chars=24 if not last else 40))
             button.set_child(content)
             button.connect("clicked", lambda _b, f=file: self.emit("open-location", f))
-            # Файл можно бросить на любую папку пути — например, на уровень выше.
             if not last and file.get_uri_scheme() not in ("recent", "trash"):
                 drop = file_drop_target()
                 drop.connect("drop", self._on_crumb_drop, file)
@@ -84,7 +78,6 @@ class PathBar(Gtk.Box):
                                              pixel_size=12))
             self.crumbs.append(button)
 
-        # Прокрутить к концу пути, если он не помещается.
         def scroll_end():
             adjustment = self._crumbs_scroller.get_hadjustment()
             adjustment.set_value(adjustment.get_upper())
@@ -109,7 +102,6 @@ class PathBar(Gtk.Box):
 
         path = location.get_path()
         if path is None:
-            # Удалённые адреса: корень монтирования и путь внутри.
             segments = []
             file = location
             while file is not None:
@@ -151,7 +143,6 @@ class PathBar(Gtk.Box):
         self.stack.set_visible_child_name("crumbs")
 
     def _on_frame_clicked(self, gesture, _n, x, _y) -> None:
-        # Клик мимо кнопок — редактирование адреса.
         picked = gesture.get_widget().pick(x, 1, Gtk.PickFlags.DEFAULT)
         while picked is not None and not isinstance(picked, Gtk.Button):
             picked = picked.get_parent() if picked is not gesture.get_widget() else None

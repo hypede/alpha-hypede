@@ -1,10 +1,4 @@
-// Быстрые настройки в духе Chrome OS 15x (Material 3): плитки в две
-// колонки, включённая залита акцентом, толстые ползунки. Родные плитки
-// GNOME устроены так же, поэтому стили меняет класс hypede-m3 (см. stylesheet), а порядок — _arrange(): как в ChromeOS, сверху
-// плитки, под ними ползунки, внизу ряд «питание … заряд, настройки»
-// (ash/system/unified/quick_settings_view.cc, quick_settings_footer.cc).
-// Кнопки снимка экрана и блокировки из ряда убраны: снимок — в плитках
-// GNOME 49 и по Print, «Заблокировать» — в меню питания.
+// Быстрые настройки в духе Chrome OS 15x
 
 import GLib from 'gi://GLib';
 
@@ -26,12 +20,10 @@ export class ChromeQuickSettings {
         this._arrange();
     }
 
-    // Порядок как в ChromeOS. Родной порядок запоминаем, чтобы вернуть.
+    // Порядок
     _arrange() {
         const grid = this._menu._grid;
         this._tilesGrid = grid;
-        // ChromeOS: плитки, ползунки, фоновые приложения, ряд внизу. Родной
-        // порядок GNOME — ряд, ползунки, плитки, фоновые приложения.
         const sort = chrome => {
             const overlay = grid.layout_manager._overlay;
             const kids = [...grid];
@@ -54,7 +46,6 @@ export class ChromeQuickSettings {
             if (item && !this._footer)
                 this._arrangeFooter(item);
         };
-        // Плитка «Снимок экрана» вместо кнопки в нижнем ряду, как в ChromeOS.
         this._capture = new QuickToggle({title: _('Screen capture'), iconName: 'screenshot-recorded-symbolic', toggleMode: false});
         this._capture.connect('clicked', () => {
             Main.panel.closeQuickSettings();
@@ -63,8 +54,6 @@ export class ChromeQuickSettings {
         this._menu.addItem(this._capture);
         reorder();
         footer();
-        // GNOME добавляет системный ряд и часть плиток асинхронно, плитки
-        // других программ — позже: расставляем их по мере появления.
         grid.connectObject('child-added', () => {
             GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
                 if (this._tilesGrid === grid) {
@@ -76,7 +65,7 @@ export class ChromeQuickSettings {
         }, this);
     }
 
-    // Ряд внизу: слева меню питания, справа заряд и шестерёнка.
+    // Ряд внизу
     _arrangeFooter(item) {
         const row = item.child;
         const kids = [...row];
@@ -85,8 +74,6 @@ export class ChromeQuickSettings {
         if (!shutdown)
             return;
         this._footer = {row, order: kids, hidden: [screenshot, lock].filter(Boolean)};
-        // Питание — слева, растягивающийся промежуток, затем заряд и настройки.
-        // Промежутков два; растягивается последний (у первого GNOME прячет его вместе с зарядом).
         const spacer = kids.filter(c => c.x_expand && c.constructor.name === 'Clutter_Actor').at(-1);
         const rest = kids.filter(c => c !== shutdown && c !== spacer);
         for (const child of [shutdown, spacer, ...rest].filter(Boolean))
@@ -99,7 +86,6 @@ export class ChromeQuickSettings {
                     button.hide();
             }, this);
         }
-        // «Заблокировать» — в меню питания, как в ChromeOS.
         if (lock && shutdown.menu?.addAction) {
             this._lockAction = shutdown.menu.addAction(_('Lock'), () => {
                 Main.panel.closeQuickSettings();

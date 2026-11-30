@@ -18,9 +18,7 @@ function spawn(argv) {
     } catch {}
 }
 
-// Вывод программы — в фоне: синхронный запуск подвешивал всю оболочку,
-// пока программа не ответит. Зависшая программа (bluetoothctl без
-// bluetoothd ждёт вечно) через несколько секунд завершается.
+// Вывод программы — в фоне
 function output(argv) {
     return new Promise(resolve => {
         try {
@@ -46,11 +44,10 @@ function output(argv) {
 const readWifi = () => output(['nmcli', 'radio', 'wifi']).then(out => out.trim() === 'enabled');
 const readBluetooth = () => output(['bluetoothctl', 'show']).then(out => /Powered: yes/.test(out));
 
-// Последнее известное состояние Wi-Fi и Bluetooth для подписей в поиске,
-// чтобы не запускать nmcli и bluetoothctl на каждую букву.
+// Последнее известное состояние Wi-Fi и Bluetooth для подписей в поиске
 const radios = {wifi: false, bluetooth: false};
 
-// Вызывается при открытии лаунчера: к вводу запроса состояние уже известно.
+// Вызывается при открытии лаунчера
 export function prefetchActions() {
     if (has('nmcli'))
         readWifi().then(on => (radios.wifi = on));
@@ -116,7 +113,7 @@ function matches(query, key) {
     return WORDS[key].some(w => w.startsWith(query) || query.startsWith(w));
 }
 
-// Действия, подходящие к запросу: [{iconName, title, subtitle, activate}].
+// Действия, подходящие к запросу
 export function findActions(text) {
     const q = text.trim().toLowerCase().replaceAll('ё', 'е');
     if (q.length < 2)
@@ -180,7 +177,6 @@ export function findActions(text) {
     }
     if (matches(q, 'wifi') && has('nmcli')) {
         const on = radios.wifi;
-        // Переключается по свежему состоянию, а не по подписи.
         add('network-wireless-symbolic', on ? _('Turn off Wi‑Fi') : _('Turn on Wi‑Fi'), _('Wireless network'),
             () => readWifi().then(now => spawn(['nmcli', 'radio', 'wifi', now ? 'off' : 'on'])));
     }

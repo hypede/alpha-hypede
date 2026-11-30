@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Вписывает русский перевод в .ts-файл «Настроек» (после lupdate).
-
-    python3 tools/i18n/fill-ts.py apps/settings/translations/hypede-settings_ru.ts
-"""
+"""Вписывает русский перевод в .ts-файл «Настроек»."""
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path

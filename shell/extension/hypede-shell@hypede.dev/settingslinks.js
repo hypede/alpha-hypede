@@ -1,12 +1,4 @@
-// Ссылки «Настройки VPN», «Все сети», «Настройки Bluetooth», «Настройки
-// звука»… в меню быстрых настроек и индикаторов GNOME открывают панели
-// GNOME Control Center. В HypeDE его нет, и такие пункты ничего не делали.
-// Здесь они заменяются пунктами с тем же названием, которые открывают
-// нужную страницу «Настроек» HypeDE. Если Control Center установлен и
-// пользователь хочет его — достаточно выключить расширение.
-//
-// В меню VPN добавляется «Добавить VPN…»: импорт файла WireGuard, OpenVPN и
-// других — на странице «Сеть».
+// Ссылки «Настройки VPN», «Все сети», «Настройки Bluetooth»
 
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -39,10 +31,8 @@ export function openSettings(page) {
 
 export class SettingsLinks {
     constructor() {
-        this._patched = new Map(); // меню → [{original, replacement}]
+        this._patched = new Map();
         this._scan();
-        // Плитки сети появляются, когда находятся адаптеры, — проверяем
-        // после каждого изменения сетки и при открытии меню.
         const quickSettings = Main.panel.statusArea.quickSettings;
         quickSettings?.menu?._grid?.connectObject('child-added', () => this._queueScan(), this);
         quickSettings?.menu?.connectObject('open-state-changed', (_m, open) => open && this._scan(), this);
@@ -58,7 +48,7 @@ export class SettingsLinks {
         });
     }
 
-    // Все меню, где GNOME мог добавить ссылку на свои настройки: [меню, владелец].
+    // Все меню, где GNOME мог добавить ссылку на свои настройки
     _menus() {
         const menus = [];
         const grid = Main.panel.statusArea.quickSettings?.menu?._grid;
@@ -80,7 +70,6 @@ export class SettingsLinks {
             const records = [];
             for (const [desktopFile, original] of Object.entries(menu._settingsActions)) {
                 const page = PAGES[desktopFile];
-                // Свой Control Center — пусть открывается он.
                 if (!page || !original || Shell.AppSystem.get_default().lookup_app(desktopFile))
                     continue;
                 const replacement = menu.addAction(original.label.text, () => openSettings(page));
@@ -92,8 +81,6 @@ export class SettingsLinks {
                     menu.moveMenuItem(add, menu._getMenuItems().indexOf(replacement));
                     records.push({original: null, replacement: add});
                 }
-                // Показывать ли ссылку, решает GNOME (на экране блокировки —
-                // нет); сам его пункт всегда скрыт.
                 const sync = () => {
                     if (this._hiding)
                         return;

@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
-"""Скачивает фотообои и картины из tools/wallpapers_photos.py.
-
-Каждый файл уменьшается до 2560 пикселей по ширине и сохраняется как
-JPEG в assets/wallpapers/<name>.jpg; у картин обрезаются поля и рамка.
-Заодно пишется assets/wallpapers/CREDITS.md. Нужен Pillow.
-
-Запуск: python3 tools/fetch-wallpapers.py [имя …]
-"""
+"""Скачивает фотообои и картины из tools/wallpapers_photos.py."""
 
 from pathlib import Path
 import io
@@ -52,7 +45,6 @@ def trim(im: Image.Image, extra: float, tol: int = 28) -> Image.Image:
 
 
 def fetch(url: str) -> bytes:
-    # curl, а не urllib: он сам берёт настройки прокси и сертификатов.
     return subprocess.run(["curl", "-fsSL", "-A", USER_AGENT, url],
                           check=True, capture_output=True).stdout
 

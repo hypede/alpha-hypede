@@ -1,23 +1,10 @@
-# HypeDE — сборка и установка.
-#
-#   make                 собрать «Настройки» (C++/Qt), hypede-auth и переводы
-#   sudo make install    установить всё в /usr
-#   make install-user    поставить только оболочку в ~/.local (для пробы
-#                        в обычном сеансе GNOME, без sudo)
-#   make pot             обновить шаблон переводов po/hypede.pot
-#   make check           проверки: синтаксис JS/Python, тесты «Файлов»
-#
-# Переменные: PREFIX (по умолчанию /usr), DESTDIR (для пакетов), BUILD.
-# Все пути в командах взяты в кавычки: каталог может называться как угодно,
-# например «devHypeDE(1)» или «Мои проекты».
+# HypeDE — сборка и установка
 
 PREFIX  ?= /usr
 DESTDIR ?=
 BUILD   ?= build
 
-# Сколько файлов компилировать одновременно. Каждый компилятор с заголовками
-# Qt и KDE занимает ~400 МБ, поэтому считаем от свободной памяти (по 700 МБ
-# на задание с запасом), но не больше числа ядер. Переопределить: make JOBS=2
+# Сколько файлов компилировать одновременно
 JOBS ?= $(shell awk -v cpus="$$(nproc 2>/dev/null || echo 1)" \
 	'/^MemAvailable:/ { j = int($$2 / 700000); if (j > cpus) j = cpus; if (j < 1) j = 1; print j }' \
 	/proc/meminfo 2>/dev/null || echo 1)
@@ -31,9 +18,7 @@ BINDIR    := $(PREFIX)/bin
 LIBDIR    := $(PREFIX)/lib
 LIBEXECDIR := $(LIBDIR)/hypede
 UUID      := hypede-shell@hypede.dev
-# Оболочка HypeDE лежит в собственном каталоге данных: hypede-session
-# добавляет его в XDG_DATA_DIRS только для сеанса HypeDE, поэтому обычный
-# GNOME не видит ни режима hypede, ни компонентов оболочки.
+# Оболочка HypeDE лежит в собственном каталоге данных
 SHELLDATADIR := $(DATADIR)/hypede/shell
 EXTDIR    := $(SHELLDATADIR)/gnome-shell/extensions/$(UUID)
 MODESDIR  := $(SHELLDATADIR)/gnome-shell/modes
@@ -51,14 +36,11 @@ TYPOFIXDIR := $(DATADIR)/hypede/typofix
 SCHOOLDIR := $(DATADIR)/hypede/school
 SYSTEMDUSERDIR := $(LIBDIR)/systemd/user
 
-# Версия HypeDE — та же, что у «Настроек» (apps/settings/CMakeLists.txt).
+# Версия HypeDE — та же, что у «Настроек»
 VERSION := $(shell grep -m1 -o 'HYPEDE_RELEASE "[^"]*"' apps/settings/CMakeLists.txt | cut -d'"' -f2)
-# Настройки чужих программ для сеанса HypeDE (fastfetch…): hypede-session
-# добавляет этот каталог в XDG_CONFIG_DIRS.
+# Настройки чужих программ для сеанса HypeDE
 XDGDIR := $(DATADIR)/hypede/xdg
-# «Файлы» как org.freedesktop.FileManager1: файл службы D-Bus лежит в
-# своём каталоге, сеанс HypeDE подключает его через $XDG_RUNTIME_DIR, а
-# обычный GNOME по-прежнему открывает Nautilus.
+# «Файлы»
 FM1SERVICE := $(DATADIR)/hypede/dbus-1/services/org.freedesktop.FileManager1.service
 
 # Подстановка путей в файлы сеанса
@@ -97,7 +79,7 @@ settings:
 	@echo "Сборка «Настроек», одновременных заданий: $(JOBS)"
 	cmake --build '$(BUILD)/settings' --parallel $(JOBS)
 
-# Проверка пароля для экрана блокировки без GDM (см. session/hypede-auth.c).
+# Проверка пароля для экрана блокировки без GDM
 auth: $(BUILD)/hypede-auth
 
 $(BUILD)/hypede-auth: session/hypede-auth.c
@@ -108,8 +90,7 @@ mo:
 	mkdir -p '$(BUILD)/locale/ru/LC_MESSAGES'
 	msgfmt --check -o '$(BUILD)/locale/ru/LC_MESSAGES/hypede.mo' po/ru.po
 
-# Стили оболочки генерируются из шаблона (результат лежит в репозитории,
-# чтобы расширение можно было поставить и без сборки).
+# Стили оболочки генерируются из шаблона
 css:
 	python3 tools/gen-shell-css.py
 
@@ -141,8 +122,7 @@ check:
 
 install: install-shell install-island install-session install-data install-files install-assistant install-passwords install-weather install-tasks install-terminal install-welcome install-theme install-desktop install-installer install-typofix install-school install-settings
 
-# Динамический остров (DynamicLinux, shell/island). Схема — в системные, чтобы
-# работали умолчания HypeDE из 90_hypede.gschema.override.
+# Динамический остров
 ISLAND    := dynamic-island@dynamiclinux
 ISLANDDIR := $(SHELLDATADIR)/gnome-shell/extensions/$(ISLAND)
 install-island:
@@ -228,7 +208,7 @@ install-files:
 	$(SUBST) data/dbus/org.freedesktop.FileManager1.service.in > '$(BUILD)/org.freedesktop.FileManager1.service'
 	$(INSTALL) -Dm644 '$(BUILD)/org.freedesktop.FileManager1.service' '$(DESTDIR)$(FM1SERVICE)'
 
-# ИИ-помощник: встроенный браузер (WebKitGTK) с чатом провайдера.
+# ИИ-помощник
 install-assistant:
 	$(INSTALL) -d '$(DESTDIR)$(ASSISTANTDIR)'/hypede_assistant
 	$(INSTALL_DATA) $(ASSISTANT_PY) '$(DESTDIR)$(ASSISTANTDIR)'/hypede_assistant/
@@ -248,7 +228,7 @@ install-assistant:
 		'sys.exit(main())' > '$(BUILD)/hypede-ai'
 	$(INSTALL) -Dm755 '$(BUILD)/hypede-ai' '$(DESTDIR)$(BINDIR)'/hypede-ai
 
-# «Пароли» (связки ключей через Secret Service) и «Погода» (Open-Meteo).
+# «Пароли» и «Погода»
 install-passwords:
 	$(INSTALL) -d '$(DESTDIR)$(PASSWORDSDIR)'/hypede_passwords
 	$(INSTALL_DATA) $(PASSWORDS_PY) '$(DESTDIR)$(PASSWORDSDIR)'/hypede_passwords/
@@ -259,7 +239,7 @@ install-passwords:
 	$(INSTALL) -Dm755 '$(BUILD)/hypede-passwords' '$(DESTDIR)$(BINDIR)'/hypede-passwords
 	$(INSTALL) -Dm644 data/applications/dev.hypede.Passwords.desktop '$(DESTDIR)$(DATADIR)'/applications/dev.hypede.Passwords.desktop
 
-# «Диспетчер задач» (Ctrl+Shift+Esc).
+# «Диспетчер задач»
 install-school:
 	$(INSTALL) -d '$(DESTDIR)$(SCHOOLDIR)'/hypede_school/lessons
 	$(INSTALL_DATA) $(SCHOOL_PY) '$(DESTDIR)$(SCHOOLDIR)'/hypede_school/
@@ -326,7 +306,7 @@ install-terminal:
 	$(INSTALL) -Dm755 '$(BUILD)/hypede-terminal' '$(DESTDIR)$(BINDIR)'/hypede-terminal
 	$(INSTALL) -Dm644 data/applications/dev.hypede.Terminal.desktop '$(DESTDIR)$(DATADIR)'/applications/dev.hypede.Terminal.desktop
 
-# Тур при первом входе: автозапуск в сеансе HypeDE, повтор — из лаунчера.
+# Тур при первом входе
 install-welcome:
 	$(INSTALL) -d '$(DESTDIR)$(WELCOMEDIR)'/hypede_welcome
 	$(INSTALL_DATA) $(WELCOME_PY) '$(DESTDIR)$(WELCOMEDIR)'/hypede_welcome/
@@ -338,7 +318,7 @@ install-welcome:
 	$(INSTALL) -Dm644 data/applications/dev.hypede.Welcome.desktop '$(DESTDIR)$(DATADIR)'/applications/dev.hypede.Welcome.desktop
 	$(INSTALL) -Dm644 data/autostart/dev.hypede.Welcome.desktop '$(DESTDIR)$(SYSCONFDIR)'/xdg/autostart/dev.hypede.Welcome.desktop
 
-# Темы: hypede-theme (применить, сохранить, импорт и экспорт) и встроенные темы.
+# Темы
 install-theme:
 	$(INSTALL) -Dm644 apps/theme/hypede_theme.py '$(DESTDIR)$(THEMEDIR)'/hypede_theme.py
 	$(INSTALL) -d '$(DESTDIR)$(DATADIR)'/hypede/themes
@@ -352,7 +332,7 @@ install-theme:
 		'sys.exit(main())' > '$(BUILD)/hypede-theme'
 	$(INSTALL) -Dm755 '$(BUILD)/hypede-theme' '$(DESTDIR)$(BINDIR)'/hypede-theme
 
-# Рабочий стол: значки и живые обои из файла. Пользуется модулями «Файлов».
+# Рабочий стол
 install-desktop:
 	$(INSTALL) -d '$(DESTDIR)$(DESKTOPDIR)'/hypede_desktop
 	$(INSTALL_DATA) $(DESKTOP_PY) '$(DESTDIR)$(DESKTOPDIR)'/hypede_desktop/
@@ -368,9 +348,7 @@ install-desktop:
 install-settings:
 	DESTDIR='$(DESTDIR)' cmake --install '$(BUILD)/settings'
 
-# Только оболочка — в домашний каталог. Сеанс HypeDE так не появится
-# (для него нужны системные файлы), но расширение можно включить в
-# обычном GNOME: gnome-extensions enable hypede-shell@hypede.dev
+# Только оболочка — в домашний каталог
 install-user:
 	$(INSTALL) -d '$(HOME)/.local/share/gnome-shell/extensions/$(UUID)'/schemas
 	$(INSTALL_DATA) $(EXT_FILES) '$(HOME)/.local/share/gnome-shell/extensions/$(UUID)'/

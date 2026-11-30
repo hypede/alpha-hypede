@@ -1,10 +1,4 @@
-// События календаря в меню даты — по желанию.
-//
-// Ради них GNOME Shell запускает сервер календаря, а тот — Evolution Data
-// Server (реестр источников, календарь, адресная книга): три процесса,
-// которые без подключённых онлайн-аккаунтов только занимают память. В режиме
-// сеанса HypeDE события выключены (showCalendarEvents в modes/hypede.json),
-// и эти службы не запускаются. Ключ calendar-events включает их обратно.
+// События календаря в меню даты
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
@@ -12,7 +6,6 @@ export class CalendarEvents {
     constructor(settings) {
         this._settings = settings;
         settings.connectObject('changed::calendar-events', () => this._sync(), this);
-        // После снятия блокировки режим сеанса перечитывается — включаем снова.
         Main.sessionMode.connectObject('updated', () => this._sync(), this);
         this._sync();
     }

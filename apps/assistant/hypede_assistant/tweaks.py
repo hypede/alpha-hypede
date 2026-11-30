@@ -1,24 +1,4 @@
-"""Настройка HypeDE помощником — только с вашего подтверждения.
-
-Помощник — это сайт провайдера во встроенном браузере (или маленькая
-модель на этом компьютере), и вызывать функции системы он не может. Поэтому
-договорённость такая: когда нужно что-то поменять, помощник отвечает блоком
-
-    {"hypede": {"set": {"shelf-position": "left", "dark-style": "dark"}}}
-
-HypeDE находит такие блоки на странице чата, ставит под ними кнопку
-«Применить в HypeDE» и, прежде чем что-то менять, показывает окно со
-списком «было → станет». После изменения можно нажать «Отменить».
-
-Менять можно только настройки из списка CATALOG — внешний вид, полку,
-лаунчер, окна, часы, мышь и сенсорную панель. Значения проверяются по схеме
-GSettings (тип, диапазон, допустимые варианты). Команд помощник не
-выполняет, к паролям, сети, учётным записям и приложениям доступа нет.
-
-Частые просьбы («сделай тёмную тему», «полку слева», «включи ночной свет»)
-понимает и сам HypeDE, без ИИ, — interpret(): так работает и маленькая
-локальная модель, которой протокол не по силам.
-"""
+"""Настройка HypeDE помощником."""
 
 from __future__ import annotations
 
@@ -41,13 +21,13 @@ class Tweak:
     key: str
     en: str
     ru: str
-    # Понятные значения → значения ключа («dark» → «prefer-dark»).
+    # Понятные значения → значения ключа
     aliases: dict = field(default_factory=dict)
-    # Значение ключа наоборот (do-not-disturb = !show-banners).
+    # Значение ключа наоборот
     invert: bool = False
-    # Пределы для ключей без диапазона в схеме.
+    # Пределы для ключей без диапазона в схеме
     limits: tuple | None = None
-    # Строка — только цвет #rrggbb (или пустая).
+    # Строка — только цвет #rrggbb
     color: bool = False
 
     def label(self, ru: bool) -> str:
@@ -59,7 +39,6 @@ def _t(name, schema, key, en, ru, **kw) -> Tweak:
 
 
 CATALOG: dict[str, Tweak] = {t.name: t for t in (
-    # Внешний вид
     _t("dark-style", IFACE, "color-scheme", "Dark style", "Тёмная тема",
        aliases={"dark": "prefer-dark", "light": "default", "on": "prefer-dark", "off": "default",
                 "true": "prefer-dark", "false": "default"}),
@@ -87,7 +66,6 @@ CATALOG: dict[str, Tweak] = {t.name: t for t in (
     _t("night-light-temperature", "org.gnome.settings-daemon.plugins.color", "night-light-temperature",
        "Night light warmth, K (1700 warm — 4700 cool)", "Теплота ночного света, K (1700 тёплый — 4700 холодный)",
        limits=(1700, 4700)),
-    # Полка
     _t("shelf-position", SHELL, "shelf-position", "Shelf position", "Положение полки"),
     _t("shelf-alignment", SHELL, "shelf-alignment", "Shelf icons alignment", "Значки на полке"),
     _t("shelf-style", SHELL, "shelf-style", "Shelf style", "Вид полки",
@@ -100,7 +78,6 @@ CATALOG: dict[str, Tweak] = {t.name: t for t in (
     _t("shelf-running-indicator", SHELL, "shelf-running-indicator", "Running app mark", "Отметка запущенных"),
     _t("shelf-hover-zoom", SHELL, "shelf-hover-zoom", "Zoom icon under the pointer", "Увеличение значка под указателем"),
     _t("show-date", SHELL, "show-date", "Date on the shelf", "Дата на полке"),
-    # Лаунчер и меню
     _t("launcher-style", SHELL, "launcher-style", "Launcher style", "Вид лаунчера",
        aliases={"full": "fullscreen", "compact": "bubble"}),
     _t("launcher-columns", SHELL, "launcher-columns", "Launcher columns", "Колонок в лаунчере"),
@@ -113,7 +90,6 @@ CATALOG: dict[str, Tweak] = {t.name: t for t in (
        "Где всплывают уведомления"),
     _t("do-not-disturb", "org.gnome.desktop.notifications", "show-banners", "Do not disturb", "Не беспокоить",
        invert=True),
-    # Окна
     _t("window-corners", SHELL, "window-corners", "Round window corners", "Скругление углов окон"),
     _t("window-corner-radius", SHELL, "window-corner-radius", "Window corner radius", "Радиус углов окон"),
     _t("window-animations", SHELL, "window-animations", "Window animations", "Анимации окон"),
@@ -128,19 +104,16 @@ CATALOG: dict[str, Tweak] = {t.name: t for t in (
                                "close-only": "appmenu:close"}),
     _t("center-new-windows", "org.gnome.mutter", "center-new-windows", "Open windows in the center",
        "Новые окна по центру"),
-    # Рабочий стол
     _t("desktop-icons", SHELL, "desktop-icons", "Icons on the desktop", "Значки на рабочем столе"),
     _t("edge-panel", SHELL, "edge-panel", "Edge panel on the right", "Боковая панель справа"),
     _t("tablet-mode", SHELL, "tablet-mode", "Tablet mode", "Режим планшета"),
     _t("shake-to-find", SHELL, "shake-to-find", "Shake to find the pointer", "Встряхнуть, чтобы найти указатель"),
-    # Часы и батарея
     _t("clock-format", IFACE, "clock-format", "Clock format", "Формат часов",
        aliases={"12": "12h", "24": "24h"}),
     _t("clock-seconds", IFACE, "clock-show-seconds", "Seconds on the clock", "Секунды на часах"),
     _t("battery-percentage", IFACE, "show-battery-percentage", "Battery percentage", "Процент заряда"),
     _t("lock-clock-style", SHELL, "lock-clock-style", "Lock screen clock", "Часы на экране блокировки"),
     _t("lock-message", SHELL, "lock-message", "Message on the lock screen", "Надпись на экране блокировки"),
-    # Мышь и сенсорная панель
     _t("mouse-speed", "org.gnome.desktop.peripherals.mouse", "speed", "Mouse speed (-1 slow — 1 fast)",
        "Скорость мыши (-1 медленно — 1 быстро)"),
     _t("tap-to-click", "org.gnome.desktop.peripherals.touchpad", "tap-to-click", "Tap to click", "Касание — щелчок"),
@@ -273,7 +246,7 @@ class Change:
     tweak: Tweak
     old: GLib.Variant
     new: GLib.Variant
-    # Для обоев — второй ключ (picture-uri-dark).
+    # Для обоев — второй ключ
     extra: list = field(default_factory=list)
 
     def describe(self, ru: bool) -> str:
@@ -287,7 +260,6 @@ class TweakError(ValueError):
 def _coerce(tweak: Tweak, key: Gio.SettingsSchemaKey, value) -> GLib.Variant:
     kind = key.get_value_type().dup_string()
     if kind == "s" and isinstance(value, bool):
-        # «dark-style: true» — у таких ключей есть варианты on/off.
         value = "on" if value else "off"
     if isinstance(value, str):
         text = value.strip()
@@ -448,8 +420,7 @@ def _number(text: str) -> float | None:
 
 
 def interpret(text: str) -> dict:
-    """Частые просьбы на русском и английском → {имя: значение}. Пусто,
-    если просьба не про настройки или непонятна — тогда её решает ИИ."""
+    """Частые просьбы на русском и английском → {имя."""
     t = " " + text.lower().replace("ё", "е") + " "
     off = bool(_OFF.search(t))
     on = not off
@@ -474,7 +445,6 @@ def interpret(text: str) -> dict:
             if has(*words):
                 result["shelf-position"] = side
                 break
-        # «Скрой полку» — это автоскрытие, а не «выключить».
         if has("скрыва", "скрой", "скрыть", "прята", "прячь", "спряч", "автоскры", "autohide", "auto-hide",
                "auto hide", "hide"):
             result["shelf-autohide"] = not has("не скрыва", "не скрывай", "не прята", "не прячь", "всегда показ",

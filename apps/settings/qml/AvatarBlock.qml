@@ -4,10 +4,7 @@ import QtQuick.Dialogs
 import QtQuick.Effects
 import HypeSettings
 
-// Фото и имя, как в начале «Персонализации» Chrome OS: крупное фото и имя,
-// ниже — готовые картинки и «Своё фото…». Сохраняется в AccountsService,
-// поэтому фото видно на экранах блокировки и входа. Картинку можно и
-// перетащить на блок.
+// Фото и имя
 Item {
     id: block
     readonly property bool available: Account.available
@@ -17,7 +14,7 @@ Item {
     implicitHeight: column.implicitHeight + 32
     height: implicitHeight
 
-    // Круглая картинка; без картинки — силуэт на тональном фоне.
+    // Круглая картинка
     component Avatar: Item {
         id: avatar
         property string source: ""
@@ -100,7 +97,7 @@ Item {
                     }
                     onEditingFinished: Account.setRealName(text)
                 }
-                // Логин — под именем, если имя задано (иначе он и так в поле).
+                // Логин — под именем
                 Text {
                     visible: Account.realName !== "" && Account.realName !== Account.login
                     leftPadding: 14

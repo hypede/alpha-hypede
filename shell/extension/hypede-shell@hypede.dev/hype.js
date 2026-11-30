@@ -1,11 +1,4 @@
-// Фичи из других рабочих столов:
-//
-// * выпадающий терминал по F12 — как Yakuake (KDE), Guake и «scratchpad»
-//   в Hyprland: съезжает сверху, тем же сочетанием прячется;
-// * «встряхни мышь — найди курсор» — как в KDE Plasma 6: если быстро
-//   поводить мышью туда-сюда, курсор на миг становится большим;
-// * уведомление об обновлениях — как у Chrome OS: система сама проверяет
-//   обновления (checkupdates из pacman-contrib) и предлагает их поставить.
+// Фичи из других рабочих столов
 
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
@@ -24,15 +17,12 @@ const DROPDOWN_CLASS = 'dev.hypede.Terminal.Dropdown';
 const DROPDOWN_HEIGHT = 0.45;
 const SLIDE_MS = 220;
 
-// Встряхивание (распознаёт shake.js): курсор вырастает до SHAKE_SIZE и
-// возвращается через SHAKE_HOLD мс после того, как встряхивание кончилось.
+// Встряхивание
 const SHAKE_SIZE = 96;
 const SHAKE_HOLD = 900;
-// События мыши чаще, чем раз в столько мс, не разбираются (игровые мыши
-// шлют до 1000 событий в секунду).
+// События мыши чаще, чем раз в столько мс, не разбираются
 const SHAKE_MIN_STEP = 6;
-// Запасной вариант без сигнала position-invalidated: опрос, пока
-// пользователь что-то делает.
+// Запасной вариант без сигнала position-invalidated
 const SHAKE_POLL = 16;
 const SHAKE_IDLE = 500;
 const BUTTONS = Clutter.ModifierType.BUTTON1_MASK | Clutter.ModifierType.BUTTON2_MASK |
@@ -86,7 +76,6 @@ export class HypeFeatures {
 
     _maybeDropdown(win) {
         if (win.get_wm_class() !== DROPDOWN_CLASS) {
-            // wm_class приходит не сразу — ждём его у нового окна.
             if (this._launching)
                 win.connectObject('notify::wm-class', () => this._maybeDropdown(win), this);
             return;
@@ -94,8 +83,6 @@ export class HypeFeatures {
         this._launching = false;
         win.disconnectObject(this);
         const actor = win.get_compositor_private();
-        // Не внутри first-frame: менять окно посреди отрисовки кадра Mutter
-        // не разрешает (assert в compositor.c) — только после него.
         actor?.connectObject('first-frame', () => {
             GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
                 this._showDropdown(win);
@@ -147,18 +134,7 @@ export class HypeFeatures {
         });
     }
 
-    // Встряхни, чтобы найти курсор
-    //
-    // Указатель отслеживается по событиям курсора (сигнал position-invalidated
-    // у Meta.CursorTracker), а не опросом: в простое оболочка не просыпается.
-    // Встряхивание не ищется, когда курсора не видно или он занят:
-    //
-    // * курсор скрыт — его спрятала игра, видеоплеер или сам Mutter (ввод с
-    //   сенсорного экрана);
-    // * окно в фокусе во весь экран — игры и фильмы;
-    // * в фокусе игра (категория Game в .desktop или окно игры Steam);
-    // * зажата кнопка мыши или идёт перетаскивание — выделение, рисование,
-    //   перенос окна.
+    // Встряхни
 
     _syncShake() {
         const on = this._settings.get_boolean('shake-to-find');
@@ -246,7 +222,6 @@ export class HypeFeatures {
     }
 
     _isGame(win) {
-        // Ответ запоминается у окна: категории приложения не меняются.
         if (win._hypedeIsGame !== undefined)
             return win._hypedeIsGame;
         const wmClass = win.get_wm_class() ?? '';
@@ -263,8 +238,6 @@ export class HypeFeatures {
     _growCursor() {
         if (this._savedSize === undefined) {
             this._savedSize = this._interface.get_int('cursor-size');
-            // Исходный размер — и в своих настройках: если оболочка упадёт,
-            // пока курсор большой, при следующем запуске он вернётся.
             this._settings.set_int('shake-saved-cursor-size', this._savedSize);
             this._interface.set_int('cursor-size', Math.min(256, Math.max(SHAKE_SIZE, this._savedSize * 2)));
         }
@@ -294,7 +267,7 @@ export class HypeFeatures {
             this._settings.set_int('shake-saved-cursor-size', 0);
     }
 
-    // Курсор остался большим после падения оболочки — вернуть размер.
+    // Курсор остался большим после падения оболочки
     _recoverCursor() {
         const saved = this._settings.get_int('shake-saved-cursor-size');
         if (saved > 0) {
@@ -337,7 +310,6 @@ export class HypeFeatures {
                 return;
             }
             const packages = (out ?? '').split('\n').filter(line => line.trim());
-            // Тот же набор обновлений второй раз не показываем.
             const key = packages.join('|');
             if (!packages.length || key === this._notified)
                 return;

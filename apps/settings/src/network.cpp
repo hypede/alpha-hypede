@@ -42,14 +42,14 @@ const QString kSettings = QStringLiteral("org.freedesktop.NetworkManager.Setting
 const QString kConnection = QStringLiteral("org.freedesktop.NetworkManager.Settings.Connection");
 const QString kProperties = QStringLiteral("org.freedesktop.DBus.Properties");
 
-// Состояния NMDeviceState и NMActiveConnectionState.
+// Состояния NMDeviceState и NMActiveConnectionState
 constexpr uint kDeviceUnavailable = 20;
 constexpr uint kDeviceDisconnected = 30;
 constexpr uint kDeviceActivated = 100;
 constexpr uint kActiveActivating = 1;
 constexpr uint kActiveActivated = 2;
 
-// Флаги точки доступа: NM_802_11_AP_FLAGS_PRIVACY и NM_802_11_AP_SEC_KEY_MGMT_*.
+// Флаги точки доступа
 constexpr uint kApPrivacy = 0x1;
 constexpr uint kKeyMgmt8021x = 0x200;
 constexpr uint kKeyMgmtSae = 0x400;
@@ -70,7 +70,7 @@ QStringList pathsOf(const QVariant &value)
     return result;
 }
 
-// Имя адаптера из базы udev: «Wi-Fi 6 AX201», «RTL8111/8168 PCI Express…».
+// Имя адаптера из базы udev
 QString udevModel(const QString &interface)
 {
     static QHash<QString, QString> cache;
@@ -95,7 +95,7 @@ QString udevModel(const QString &interface)
     return model;
 }
 
-// Название вида VPN для человека.
+// Название вида VPN для человека
 QString vpnKind(const QString &type, const QString &service)
 {
     if (type == QLatin1String("wireguard"))
@@ -115,7 +115,7 @@ QString vpnKind(const QString &type, const QString &service)
     return names.value(plugin, QStringLiteral("VPN"));
 }
 
-// Какие виды VPN пробовать для файла: по расширению и содержимому.
+// Какие виды VPN пробовать для файла
 QStringList vpnTypesFor(const QString &path)
 {
     QFile file(path);
@@ -134,8 +134,7 @@ QStringList vpnTypesFor(const QString &path)
             QStringLiteral("fortisslvpn")};
 }
 
-// WireGuard берёт имя сетевого интерфейса из имени файла: не длиннее 15
-// символов и без пробелов — иначе импорт не удаётся.
+// WireGuard берёт имя сетевого интерфейса из имени файла
 QString interfaceName(const QString &name)
 {
     QString result;
@@ -149,7 +148,7 @@ QString interfaceName(const QString &name)
     return result.isEmpty() ? QStringLiteral("wg0") : result;
 }
 
-} // namespace
+}
 
 Network::Network(QObject *parent)
     : QObject(parent)
@@ -165,8 +164,6 @@ Network::Network(QObject *parent)
     connect(&m_timer, &QTimer::timeout, this, &Network::refresh);
 
     QDBusConnection bus = QDBusConnection::systemBus();
-    // Любое изменение свойств у NetworkManager — перечитать всё (раз в
-    // четверть секунды, сила сигнала меняется часто).
     bus.connect(kService, QString(), kProperties, QStringLiteral("PropertiesChanged"), this,
                 SLOT(scheduleRefresh()));
     bus.connect(kService, QStringLiteral("/org/freedesktop"), QStringLiteral("org.freedesktop.DBus.ObjectManager"),
@@ -276,7 +273,7 @@ void Network::refresh()
         if (ifaces.contains(kDevice)) {
             const QVariantMap props = ifaces.value(kDevice);
             const uint type = props.value(QStringLiteral("DeviceType")).toUInt();
-            if (type != 1 && type != 2) // только Ethernet и Wi‑Fi
+            if (type != 1 && type != 2)
                 continue;
             if (!props.value(QStringLiteral("Managed"), true).toBool())
                 continue;
@@ -307,7 +304,6 @@ void Network::refresh()
             const uint security = props.value(QStringLiteral("WpaFlags")).toUInt()
                                   | props.value(QStringLiteral("RsnFlags")).toUInt();
             ap.enterprise = security & kKeyMgmt8021x;
-            // OWE — шифрование без пароля, для человека это открытая сеть.
             ap.secure = ((flags & kApPrivacy) || security) && security != kKeyMgmtOwe;
             m_aps.insert(path, ap);
         }
@@ -345,8 +341,6 @@ void Network::refresh()
         };
     }
 
-    // VPN и WireGuard — по сохранённым подключениям, активность — по
-    // активным подключениям.
     for (const Saved &saved : std::as_const(m_saved)) {
         if (saved.type != QLatin1String("vpn") && saved.type != QLatin1String("wireguard"))
             continue;
@@ -355,8 +349,6 @@ void Network::refresh()
             if (pathOf(active.value(QStringLiteral("Connection"))) == saved.path)
                 state = active.value(QStringLiteral("State")).toUInt();
         }
-        // Не WireGuard подключается сам, если он во «вторичных» у какой-нибудь
-        // сохранённой сети.
         bool autoconnect = saved.autoconnect;
         if (saved.type == QLatin1String("vpn")) {
             autoconnect = std::any_of(m_saved.cbegin(), m_saved.cend(), [&](const Saved &primary) {
@@ -398,8 +390,6 @@ QString Network::savedFor(const QByteArray &ssid) const
 QVariantList Network::networks(const QString &devicePath) const
 {
     const Device device = m_rawDevices.value(devicePath);
-    // У одной сети бывает много точек доступа (2,4 и 5 ГГц, роуминг) —
-    // показываем сеть один раз, с самым сильным сигналом.
     QHash<QByteArray, AccessPoint> best;
     for (const QString &path : device.accessPoints) {
         const AccessPoint ap = m_aps.value(path);
@@ -444,7 +434,6 @@ bool Network::call(const QString &path, const QString &interface, const QString 
         *out = reply.arguments();
         return true;
     }
-    // Подключение может идти долго — ошибку ждём не блокируя окно.
     auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(message, 30000), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *w) {
         if (w->isError() && w->error().type() != QDBusError::NoReply)
@@ -481,7 +470,6 @@ void Network::connectTo(const QString &devicePath, const QString &ssid, const QS
               QVariant::fromValue(QDBusObjectPath(QStringLiteral("/")))});
         return;
     }
-    // Новый пароль к сохранённой сети — старое подключение заменяется новым.
     if (!saved.isEmpty())
         call(saved, kConnection, QStringLiteral("Delete"), {});
 
@@ -513,7 +501,7 @@ void Network::connectTo(const QString &devicePath, const QString &ssid, const QS
             wep = !security && (props.value(QStringLiteral("Flags")).toUInt() & kApPrivacy);
         }
     } else if (!password.isEmpty()) {
-        security = kKeyMgmtPsk; // скрытая сеть с паролем — скорее всего WPA2
+        security = kKeyMgmtPsk;
     }
 
     if (security & kKeyMgmt8021x) {
@@ -525,14 +513,12 @@ void Network::connectTo(const QString &devicePath, const QString &ssid, const QS
         secrets.insert(QStringLiteral("key-mgmt"), QStringLiteral("none"));
         if (!password.isEmpty()) {
             secrets.insert(QStringLiteral("wep-key0"), password);
-            // 5 или 13 символов, 10 или 26 hex — ключ; иначе парольная фраза.
             const int n = password.size();
             secrets.insert(QStringLiteral("wep-key-type"), uint(n == 5 || n == 13 || n == 10 || n == 26 ? 1 : 2));
         }
     } else if (security == kKeyMgmtOwe) {
         secrets.insert(QStringLiteral("key-mgmt"), QStringLiteral("owe"));
     } else if (security) {
-        // Только WPA3 — SAE, в остальных случаях WPA2 (смешанные сети тоже).
         const bool sae = (security & kKeyMgmtSae) && !(security & kKeyMgmtPsk);
         secrets.insert(QStringLiteral("key-mgmt"), sae ? QStringLiteral("sae") : QStringLiteral("wpa-psk"));
         if (!password.isEmpty())
@@ -554,7 +540,6 @@ void Network::disconnectDevice(const QString &device)
 void Network::setDeviceEnabled(const QString &device, bool enabled)
 {
     if (!enabled) {
-        // Disconnect заодно запрещает адаптеру подключаться самому.
         disconnectDevice(device);
         return;
     }
@@ -564,7 +549,6 @@ void Network::setDeviceEnabled(const QString &device, bool enabled)
 
 void Network::activateDevice(const QString &device)
 {
-    // «/» вместо подключения — NetworkManager выберет подходящее сам.
     call(kPath, kManager, QStringLiteral("ActivateConnection"),
          {QVariant::fromValue(QDBusObjectPath(QStringLiteral("/"))), QVariant::fromValue(QDBusObjectPath(device)),
           QVariant::fromValue(QDBusObjectPath(QStringLiteral("/")))});
@@ -631,8 +615,6 @@ void Network::addWireGuard(const QString &name, const QString &config)
         return;
     }
     const QString title = name.trimmed().isEmpty() ? QStringLiteral("WireGuard") : name.trimmed();
-    // Временный файл с ключом — только для владельца; каталог удаляется,
-    // как только импорт закончится.
     auto dir = std::make_shared<QTemporaryDir>();
     const QString path = dir->filePath(interfaceName(title) + QStringLiteral(".conf"));
     QFile out(path);
@@ -678,9 +660,6 @@ void Network::importFile(const QString &source, const QString &name, const QStri
             Q_EMIT changed();
             return;
         }
-        // «Connection 'имя' (uuid) successfully added.» — даём понятное имя.
-        // WireGuard после импорта NetworkManager подключал бы сам — пусть
-        // включается переключателем, а «Подключаться автоматически» — по желанию.
         const QString uuid = QRegularExpression(QStringLiteral("\\(([0-9a-fA-F-]{36})\\)")).match(output).captured(1);
         QStringList modify{QStringLiteral("connection"), QStringLiteral("modify"), uuid, QStringLiteral("connection.id"), name};
         if (types.constFirst() == QLatin1String("wireguard"))
@@ -703,8 +682,6 @@ void Network::removeVpn(const QString &connection)
     const auto it = std::find_if(m_saved.cbegin(), m_saved.cend(), [&](const Saved &s) { return s.path == connection; });
     if (it == m_saved.cend())
         return;
-    // Сначала убрать VPN из «вторичных» у сетей: с несуществующим вторичным
-    // подключением NetworkManager не поднял бы и саму сеть.
     QStringList primaries;
     for (const Saved &primary : std::as_const(m_saved)) {
         if (primary.secondaries.contains(it->uuid))
@@ -731,8 +708,6 @@ void Network::setVpnAutoconnect(const QString &connection, bool enabled)
         });
         return;
     }
-    // Остальные VPN NetworkManager поднимает вслед за основным подключением —
-    // каждой сохранённой сетью Wi‑Fi и Ethernet.
     QStringList primaries;
     for (const Saved &primary : std::as_const(m_saved)) {
         if (primary.type != QLatin1String("802-11-wireless") && primary.type != QLatin1String("802-3-ethernet"))

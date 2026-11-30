@@ -1,11 +1,4 @@
-// «Стандартизация» значков, как в Chrome OS: значок программы, который не
-// вписан в круг (квадрат GNOME, «лист» с углами), ставится на белый круг
-// (.hypede-icon-plate) и уменьшается до 70 %. Так на полке и в лаунчере
-// все значки одной формы.
-//
-// Форма определяется один раз на значок: картинка 32 px, четыре точки у
-// углов на 16 % от края. У круглого значка там прозрачно (даже у круга на
-// весь холст), у квадратного со скруглёнными углами — уже непрозрачно.
+// «Стандартизация» значков
 
 import Clutter from 'gi://Clutter';
 import St from 'gi://St';
@@ -21,7 +14,6 @@ function isSquare(gicon) {
     const key = gicon?.to_string?.();
     if (!key)
         return false;
-    // Сменилась тема значков — формы определяются заново.
     const name = St.Settings.get().gtk_icon_theme;
     if (name !== themeName) {
         cache.clear();
@@ -49,7 +41,7 @@ function isSquare(gicon) {
     return square;
 }
 
-// Значок программы размером size: сам значок или он же на белом круге.
+// Значок программы размером size
 export function appIcon(app, size) {
     if (!isSquare(app.get_icon()))
         return app.create_icon_texture(size);

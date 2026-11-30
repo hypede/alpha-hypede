@@ -1,9 +1,4 @@
-"""Боковая панель: места, закладки GTK и устройства.
-
-Закладки берутся из ~/.config/gtk-3.0/bookmarks — это общий файл, его
-читают и пишут Nautilus, диалоги открытия файлов GTK и сама «Файлы» HypeDE,
-поэтому закладка, добавленная где угодно, видна везде.
-"""
+"""Боковая панель."""
 
 from __future__ import annotations
 
@@ -173,8 +168,6 @@ class Sidebar(Gtk.Box):
     def _add(self, row: SidebarRow) -> None:
         self.listbox.append(row)
         location = row.location
-        # Файлы можно бросить на место или закладку (в корзину — удалить), а
-        # если подержать над ним, оно откроется.
         if location is None or location.get_uri_scheme() == "recent":
             return
         drop = file_drop_target()
@@ -254,9 +247,7 @@ class Sidebar(Gtk.Box):
             row.volume.mount(Gio.MountMountFlags.NONE, operation, None, mounted)
 
     def _mount_readonly(self, volume: Gio.Volume, new_tab: bool) -> bool:
-        """NTFS, который Windows не закрыла до конца (быстрый запуск или
-        гибернация), не монтируется для записи. Открываем его только для
-        чтения — файлы видны, а Windows при следующем запуске всё починит."""
+        """NTFS, который Windows не закрыла до конца , не монтируется для записи."""
         device = volume.get_identifier(Gio.VOLUME_IDENTIFIER_KIND_UNIX_DEVICE)
         if not device:
             return False

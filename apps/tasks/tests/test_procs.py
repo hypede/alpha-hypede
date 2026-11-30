@@ -54,13 +54,13 @@ class GroupTest(unittest.TestCase):
         self.assertEqual(firefox.app_id, "firefox")
         self.assertEqual(sorted(firefox.pids), [10, 11])
         self.assertEqual(firefox.memory, 500 << 20)
-        self.assertAlmostEqual(firefox.cpu, 50.0)  # 4 с процессора за 2 с на 4 ядрах
+        self.assertAlmostEqual(firefox.cpu, 50.0)
         self.assertTrue(firefox.can_stop_unit)
         shell_task = by_key[f"program:{shell}:gnome-shell"]
         self.assertAlmostEqual(shell_task.cpu, 12.5)
         self.assertFalse(shell_task.can_stop_unit)
         self.assertIn(f"program:{shell}:hypede-desktop", by_key)
-        self.assertEqual(tasks[0].key, f"unit:{unit}")  # по убыванию процессора
+        self.assertEqual(tasks[0].key, f"unit:{unit}")
 
 
 class ReadProcsTest(unittest.TestCase):

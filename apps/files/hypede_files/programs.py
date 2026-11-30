@@ -1,11 +1,4 @@
-"""Запуск программ из «Файлов» и с рабочего стола: AppImage, ELF и
-программы Windows (.exe, .msi, .bat — через Wine).
-
-Двойной щелчок по такому файлу запускает его, а не ищет программу для
-открытия. Если права на запуск нет, сначала спрашиваем разрешения и
-ставим его (как chmod +x). Если для программы Windows нет Wine, предлагаем
-его поставить.
-"""
+"""Запуск программ из «Файлов» и с рабочего стола."""
 
 from __future__ import annotations
 
@@ -24,8 +17,7 @@ LIBFUSE2 = appimages.LIBFUSE2
 
 
 def run_program(file: Gio.File, parent: Gtk.Widget, report: Callable[[str], None]) -> bool:
-    """True, если файл — программа и мы её запустили или спросили про
-    запуск. False — это обычный документ, открывайте как раньше."""
+    """True."""
     path = file.get_path()
     if not path:
         return False
@@ -74,9 +66,7 @@ def run_program(file: Gio.File, parent: Gtk.Widget, report: Callable[[str], None
     return True
 
 
-# Переменные, которые «Файлы» получили при своём запуске: запущенной
-# программе они не принадлежат (по GIO_LAUNCHED_DESKTOP_FILE её окно
-# приняли бы за окно «Файлов»).
+# Переменные, которые «Файлы» получили при своём запуске
 _OWN_LAUNCH_ENV = ("GIO_LAUNCHED_DESKTOP_FILE", "GIO_LAUNCHED_DESKTOP_FILE_PID",
                    "DESKTOP_STARTUP_ID", "XDG_ACTIVATION_TOKEN")
 
@@ -96,9 +86,7 @@ def spawn(file: Gio.File, env: dict[str, str], report: Callable[[str], None]) ->
 
 
 def run_appimage(file: Gio.File, parent: Gtk.Widget, report: Callable[[str], None]) -> None:
-    """AppImage запускается по своей записи программы (см. appimages.py):
-    так у его окна на полке настоящие имя и значок. Запись готовится в
-    фоне — распаковка .desktop-файла и значка занимает до секунды."""
+    """AppImage запускается по своей записи программы."""
     path = file.get_path()
     fuse2 = os.path.exists(LIBFUSE2)
     context = parent.get_display().get_app_launch_context()

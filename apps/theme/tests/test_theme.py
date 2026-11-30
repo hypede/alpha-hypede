@@ -15,7 +15,7 @@ TMP = Path(tempfile.mkdtemp(prefix="hypede-theme-test-"))
 schemas = TMP / "schemas"
 schemas.mkdir()
 shutil.copy(ROOT / "data/schemas/dev.hypede.shell.gschema.xml", schemas)
-# Схема интерфейса GNOME нужна не вся — хватит ключей, которые есть в TABLE.
+# Схема интерфейса GNOME нужна не вся
 (schemas / "iface.gschema.xml").write_text("""<schemalist>
   <schema id="org.gnome.desktop.interface" path="/org/gnome/desktop/interface/">
     <key name="color-scheme" type="s"><default>'default'</default></key>
@@ -67,7 +67,6 @@ class ThemeTest(unittest.TestCase):
         ht.apply(ht.load(ht.resolve("builtin:sakura")))
         self.assertEqual(shell().get_string("accent-custom"), "#d6337a")
         self.assertEqual(shell().get_string("theme-name"), "Sakura")
-        # У HypeDE нет своего акцента — розовый должен уйти.
         ht.apply(ht.load(ht.resolve("builtin:hypede")))
         self.assertEqual(shell().get_string("accent-custom"), "")
         self.assertEqual(shell().get_string("shelf-color"), "")

@@ -1,32 +1,13 @@
 #!/bin/sh
-# Запуск сеанса HypeDE. Экран входа вызывает этот скрипт, а он — gnome-session.
-#
-# Что здесь происходит:
-#
-# * DCONF_PROFILE=hypede — у HypeDE своя база настроек (~/.config/dconf/hypede).
-#   Обои, тема, шрифты, полка, расширения… не смешиваются с обычным GNOME.
-#   При первом входе в неё переносятся раскладки клавиатуры, настройки мыши,
-#   тачпада, специальных возможностей и сочетания клавиш.
-#
-# * Каталог @SHELLDATADIR@ добавляется в XDG_DATA_DIRS: там лежат режим
-#   оболочки hypede и её компоненты. Обычный GNOME их не видит.
-#
-# * Необязательные службы GNOME (индексатор файлов, центр обновлений…)
-#   подключаются по списку dev.hypede.session optional-services.
-#
-# Переменные окружения уходят в systemd вместе со всем окружением сеанса;
-# при выходе служба hypede-session.service убирает их обратно.
+# Запуск сеанса HypeDE
 
 export DCONF_PROFILE=hypede
 export HYPEDE_SESSION=1
 export XDG_DATA_DIRS="@SHELLDATADIR@:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
-# Цвета программ KDE в тон теме HypeDE (их пишет оболочка, apptheme.js) и
-# настройки чужих программ для HypeDE: fastfetch пишет «HypeDE», а не
-# «GNOME». Сеанс Plasma и обычный GNOME этих каталогов не видят.
+# Цвета программ KDE в тон теме HypeDE и настройки чужих программ для HypeDE
 export XDG_CONFIG_DIRS="${XDG_CONFIG_HOME:-$HOME/.config}/hypede/xdg:@XDGDIR@:${XDG_CONFIG_DIRS:-/etc/xdg}"
 
-# Приложения Qt без декораций Adwaita рисуют заголовок в стиле Windows 95.
-# Если пакет qadwaitadecorations стоит — заголовок как у GTK-приложений.
+# Приложения Qt без декораций Adwaita рисуют заголовок в стиле Windows 95
 for dir in /usr/lib/qt6/plugins /usr/lib64/qt6/plugins; do
     if [ -e "$dir/wayland-decoration-client/libqadwaitadecorations.so" ]; then
         export QT_WAYLAND_DECORATION=adwaita
@@ -36,7 +17,7 @@ done
 
 config_home=${XDG_CONFIG_HOME:-$HOME/.config}
 
-# Первый вход: перенос настроек из обычного GNOME
+# Первый вход
 
 import_from_gnome() {
     for dir in \
@@ -57,7 +38,6 @@ import_from_gnome() {
     do
         env -u DCONF_PROFILE dconf dump "$dir" 2>/dev/null | dconf load "$dir" 2>/dev/null
     done
-    # Крупный шрифт и курсор — тоже специальные возможности.
     for key in text-scaling-factor cursor-size cursor-theme clock-format; do
         value=$(env -u DCONF_PROFILE dconf read "/org/gnome/desktop/interface/$key" 2>/dev/null)
         [ -n "$value" ] && dconf write "/org/gnome/desktop/interface/$key" "$value" 2>/dev/null
@@ -86,7 +66,7 @@ unit_for() {
     esac
 }
 
-# Записать файл, если он изменился; 0 — записан.
+# Записать файл
 write_changed() {
     [ "$(cat "$1" 2>/dev/null)" = "$2" ] && return 1
     mkdir -p "$(dirname "$1")"
@@ -107,29 +87,12 @@ Wants=$unit"
     write_changed "$XDG_RUNTIME_DIR/systemd/user/gnome-session@hypede.target.d/optional-services.conf" \
         "$content" && reload=1
 
-    # Меньше памяти оболочке: glibc заводит до 8 областей malloc на ядро,
-    # оболочке хватает двух. Только ей: многопоточным программам (браузеры,
-    # Telegram) двух мало, они ждут друг друга. Файл убирает
-    # hypede-session-cleanup.
     write_changed "$XDG_RUNTIME_DIR/systemd/user/org.gnome.Shell@wayland.service.d/hypede.conf" \
         "# Создано hypede-session, только для сеанса HypeDE
 [Service]
 Environment=MALLOC_ARENA_MAX=2" && reload=1
     [ -n "$reload" ] && systemctl --user daemon-reload 2>/dev/null
 
-    # Индексатор файлов GNOME (LocalSearch) запускает не только сеанс: его
-    # будит по D-Bus любая программа с окном выбора файлов или поиском по
-    # файлам, и он заново обходит всю домашнюю папку — десятки процентов
-    # процессора и постоянная запись базы на диск (на btrfs особенно
-    # заметно), а потом переиндексирует всё, что меняется: сборки, git,
-    # node_modules. Если индексация в «Настройках» выключена, в сеансе
-    # HypeDE его нельзя запустить совсем. Маска --runtime живёт до выхода из
-    # системы, а hypede-session-cleanup снимает её раньше — для обычного
-    # GNOME. Окно выбора файлов без индексатора ищет само.
-    # «Показать в папке» из браузеров и мессенджеров (D-Bus-имя
-    # org.freedesktop.FileManager1) открывает «Файлы», а не Nautilus:
-    # каталог $XDG_RUNTIME_DIR/dbus-1/services шина читает раньше системных.
-    # Ссылку убирает hypede-session-cleanup.
     if [ -e "@FM1SERVICE@" ]; then
         mkdir -p "$XDG_RUNTIME_DIR/dbus-1/services"
         ln -sf "@FM1SERVICE@" "$XDG_RUNTIME_DIR/dbus-1/services/org.freedesktop.FileManager1.service"
@@ -148,20 +111,13 @@ Environment=MALLOC_ARENA_MAX=2" && reload=1
 fi
 
 # Службы, запущенные до входа
-#
-# systemd пользователя переживает выход из сеанса на несколько секунд, а
-# порталы запускаются по первому запросу. Если они остались от обычного
-# GNOME, то читают его базу настроек: приложения GTK получают от них кнопки
-# заголовка («только закрыть»), тему и шрифты GNOME, а не HypeDE. Передаём
-# им окружение HypeDE и останавливаем: при первом запросе они запустятся
-# заново, уже с настройками HypeDE.
 
 if command -v dconf >/dev/null 2>&1 && [ -z "$(dconf read /org/gnome/desktop/wm/preferences/button-layout 2>/dev/null)" ]; then
     dconf write /org/gnome/desktop/wm/preferences/button-layout "':minimize,maximize,close'" 2>/dev/null
 fi
 
 hypede_env="DCONF_PROFILE HYPEDE_SESSION XDG_DATA_DIRS XDG_CONFIG_DIRS XDG_CURRENT_DESKTOP"
-# Прежние версии HypeDE отдавали всему сеансу настройки malloc — убираем.
+# Прежние версии HypeDE отдавали всему сеансу настройки malloc
 systemctl --user unset-environment MALLOC_ARENA_MAX MALLOC_MMAP_THRESHOLD_ 2>/dev/null
 systemctl --user import-environment $hypede_env 2>/dev/null
 dbus-update-activation-environment $hypede_env 2>/dev/null

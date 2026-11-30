@@ -3,22 +3,16 @@ import QtQuick.Dialogs
 import QtQuick.Effects
 import HypeSettings
 
-// Сетка обоев. Для пар «…-light» / «…-dark» ставится пара: светлая —
-// для светлой темы, тёмная — для тёмной, как у обоев Chrome OS.
-//
-// Первая плитка — «Своя картинка»: выбранный файл копируется в
-// ~/.local/share/hypede/wallpapers и сразу ставится на рабочий стол.
-// Картинки можно и просто перетащить на сетку. Свои обои удаляются
-// крестиком на плитке.
+// Сетка обоев
 Item {
     id: grid
     readonly property var bg: GSettingsHub.schema("org.gnome.desktop.background")
     readonly property bool available: bg.valid
     readonly property string currentUri: bg.revision >= 0 ? bg.value(Theme.dark ? "picture-uri-dark" : "picture-uri") : ""
-    // Растёт, когда обои добавили или удалили: список читается заново.
+    // Растёт, когда обои добавили или удалили
     property int revision: 0
     readonly property var all: revision >= 0 ? System.wallpapers() : []
-    // Свои обои — первыми, сразу за плиткой «Своя картинка».
+    // Свои обои — первыми, сразу за плиткой «Своя картинка»
     readonly property var files: {
         const list = all.filter(f => !/-dark\.[a-z]+$/.test(f) || !all.includes(f.replace(/-dark(\.[a-z]+)$/, "-light$1")))
         const own = list.filter(f => System.isUserWallpaper(f))
@@ -40,7 +34,7 @@ Item {
         bg.setValue("picture-uri-dark", dark)
     }
 
-    // Добавить картинки (url) и поставить последнюю.
+    // Добавить картинки и поставить последнюю
     function add(urls) {
         let last = ""
         let failed = 0
@@ -63,7 +57,6 @@ Item {
         if (!System.removeWallpaper(path))
             return
         revision++
-        // Удалили те, что стоят, — ставим первые из оставшихся.
         if (current && files.length)
             apply(files[0])
     }
@@ -135,11 +128,10 @@ Item {
                 }
                 width: (flow.width - 2 * flow.spacing) / 3
                 height: width * 0.62
-                // Картинку не открыть (битый файл, нет декодера) — плитку
-                // не показываем, а не оставляем пустую рамку.
+                // Картинку не открыть
                 visible: image.status !== Image.Error
 
-                // Подложка, пока картинка грузится.
+                // Подложка, пока картинка грузится
                 Rectangle {
                     anchors.fill: parent
                     radius: 12
@@ -197,7 +189,7 @@ Item {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: grid.apply(tile.modelData)
                 }
-                // Свои обои можно убрать.
+                // Свои обои можно убрать
                 Rectangle {
                     visible: tile.own && (tileMouse.containsMouse || removeMouse.containsMouse)
                     width: 24; height: 24; radius: 12
@@ -237,7 +229,7 @@ Item {
         wrapMode: Text.Wrap
     }
 
-    // Картинки можно перетащить из «Файлов» прямо на сетку.
+    // Картинки можно перетащить из «Файлов» прямо на сетку
     DropArea {
         id: drop
         anchors.fill: parent

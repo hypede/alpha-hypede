@@ -1,9 +1,4 @@
-// Время работы от батареи в нижнем ряду быстрых настроек, как в Chrome OS:
-// «85 % · 4:10 осталось» или «85 % · 1:05 до полной зарядки».
-//
-// Кнопка заряда — родная GNOME (powerToggle в SystemItem). После её
-// _sync() к подписи добавляется время из того же прокси UPower
-// (TimeToEmpty / TimeToFull, в секундах). Обновляется по сигналам UPower.
+// Время работы от батареи в нижнем ряду быстрых настроек
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
@@ -19,8 +14,6 @@ function clock(seconds) {
 
 export class BatteryTime {
     constructor() {
-        // Индикаторы быстрых настроек GNOME добавляет асинхронно: кнопки
-        // может ещё не быть — тогда ждём появления индикаторов.
         const quickSettings = Main.panel.statusArea.quickSettings;
         if (!this._patch())
             quickSettings?._indicators?.connectObject('child-added', () => this._patch(), this);

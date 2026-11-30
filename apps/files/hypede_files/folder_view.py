@@ -1,11 +1,4 @@
-"""Содержимое одной вкладки: папка в виде сетки или списка.
-
-Модель собрана из готовых кирпичей GTK: Gtk.DirectoryList читает каталог
-асинхронно и следит за изменениями, дальше фильтр скрытых файлов,
-сортировка «папки сначала» и множественное выделение. Сетка — Gtk.GridView
-(с выделением рамкой), список — Gtk.ColumnView. Оба вида работают на одной
-модели, поэтому переключение мгновенное и выделение сохраняется.
-"""
+"""Содержимое одной вкладки."""
 
 from __future__ import annotations
 
@@ -59,7 +52,7 @@ def format_date(date: GLib.DateTime | None) -> str:
     return local.format(_("%-d %b %Y, %H:%M"))
 
 
-# Сколько держать файл над папкой, чтобы она открылась (как в macOS и Nautilus).
+# Сколько держать файл над папкой
 SPRING_DELAY = 1200
 
 
@@ -76,8 +69,7 @@ def drop_files_from(value) -> list[Gio.File]:
 
 
 def can_drop_into(files: list[Gio.File], destination: Gio.File) -> bool:
-    """Можно ли бросить файлы в папку: не в саму себя, не в свою же
-    подпапку и не туда, где они и так лежат."""
+    """Можно ли бросить файлы в папку."""
     if not files or destination is None:
         return False
     for file in files:
@@ -87,12 +79,7 @@ def can_drop_into(files: list[Gio.File], destination: Gio.File) -> bool:
 
 
 def drop_is_copy(target: Gtk.DropTarget, files: list[Gio.File], destination: Gio.File) -> bool:
-    """Копировать или переносить: Ctrl — копия, Shift — перенос, а без
-    клавиш — как в Nautilus: внутри одного диска перенос, на другой диск
-    (флешку, сеть) — копия. Файлы из других приложений копируются.
-
-    Gdk.Drop.get_actions() тут не помогает: на Wayland это уже выбранное
-    композитором действие, а приёмник GTK по умолчанию выбирает копию."""
+    """Копировать или переносить."""
     state = target.get_current_event_state()
     if state & Gdk.ModifierType.CONTROL_MASK:
         return True
@@ -109,7 +96,6 @@ def drop_is_copy(target: Gtk.DropTarget, files: list[Gio.File], destination: Gio
 
 
 def _preferred_action(target: Gtk.DropTarget, _x: float, _y: float) -> Gdk.DragAction:
-    # Значок у указателя: перенос или копия — по тем же правилам.
     state = target.get_current_event_state()
     drop = target.get_current_drop()
     internal = drop is not None and drop.get_drag() is not None
@@ -181,7 +167,6 @@ class FolderView(Gtk.Box):
         self.search = Search(ATTRIBUTES)
         self.search.connect("notify::running", lambda *_: self._update_status())
 
-        # Модель
         self.dirlist = Gtk.DirectoryList(attributes=ATTRIBUTES, monitored=True)
         self.dirlist.connect("notify::loading", self._on_loading_changed)
         self.dirlist.connect("notify::error", lambda *_: self._update_status())
@@ -193,7 +178,6 @@ class FolderView(Gtk.Box):
         self.selection.connect("selection-changed", lambda *_: self._on_selection_changed())
         self.sort_model.connect("items-changed", lambda *_: self._on_items_changed())
 
-        # Виды
         self.grid = Gtk.GridView(
             model=self.selection, factory=self._grid_factory(), max_columns=64,
             enable_rubberband=True, css_classes=["hypede-grid"],
@@ -210,7 +194,6 @@ class FolderView(Gtk.Box):
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=120)
         for name, view in (("grid", self.grid), ("list", self.list)):
             if view is self.list:
-                # Ширина списка меняется вместе с окном и панелью сведений.
                 scroller = _SizedScroller(self._fit_columns, child=view, hexpand=True, vexpand=True)
             else:
                 scroller = Gtk.ScrolledWindow(child=view, hexpand=True, vexpand=True)
@@ -219,7 +202,6 @@ class FolderView(Gtk.Box):
         self.status_page = Adw.StatusPage(visible=False, vexpand=True, css_classes=["compact"])
         self.spinner = ShapeLoader(40, halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER, visible=False)
 
-        # Плашка внизу справа: «Выбрано 3 объекта (12 МБ)», как в Nautilus.
         self.floating_bar = Gtk.Label(css_classes=["hypede-floating-bar"], halign=Gtk.Align.END,
                                       valign=Gtk.Align.END, visible=False, margin_end=12, margin_bottom=12,
                                       ellipsize=Pango.EllipsizeMode.MIDDLE)
@@ -230,10 +212,6 @@ class FolderView(Gtk.Box):
         overlay.add_overlay(self.floating_bar)
         self.append(overlay)
 
-        # Правый клик и перетаскивание на пустое место — действия с папкой.
-        # Приёмники — на общем контейнере, а не на самом виде: у пустой
-        # папки вид закрыт надписью «Папка пуста», и в неё нельзя было ни
-        # бросить файл, ни вызвать меню.
         self._background = overlay
         background_click = Gtk.GestureClick(button=Gdk.BUTTON_SECONDARY)
         background_click.connect("pressed", self._on_background_secondary)
@@ -356,8 +334,7 @@ class FolderView(Gtk.Box):
         return first is not None
 
     def reveal(self, uris: list[str]) -> None:
-        """Показать файлы в папке (FileManager1.ShowItems): выделить сразу
-        или, если папка ещё читается, когда дочитается."""
+        """Показать файлы в папке."""
         if self.dirlist.is_loading():
             self._select_after_load = list(uris)
         else:
@@ -497,9 +474,7 @@ class FolderView(Gtk.Box):
         self._list_width = 0
 
     def _fit_columns(self, width: int) -> None:
-        """Узкий список (маленькое окно, открыта панель сведений) теряет
-        сначала колонку «Тип», потом «Размер», потом «Изменён»: иначе
-        колонки фиксированной ширины сжимали имя до «… E»."""
+        """Узкий список теряет сначала колонку «Тип», потом «Размер», потом «Изменён»."""
         if width <= 0 or width == self._list_width:
             return
         self._list_width = width
@@ -507,7 +482,6 @@ class FolderView(Gtk.Box):
         columns = (self._type_column, self._size_column, self._modified_column)
         if tuple(c.get_visible() for c in columns) == shown:
             return
-        # Не посреди раскладки: смена колонок заново раскладывает список.
         def apply():
             for column, visible in zip(columns, shown):
                 column.set_visible(visible)
@@ -523,13 +497,6 @@ class FolderView(Gtk.Box):
         click.connect("pressed", self._on_item_pressed, widget)
         widget.add_controller(click)
 
-        # Перетаскивание файла. Рамка выделения сетки начинается, как только
-        # указатель сдвинулся на 8 пикселей, а Gtk.DragSource разрешает
-        # начать перенос только через 100 мс после нажатия, — поэтому рамка
-        # всегда успевала первой и файлы не перетаскивались. Жест claim в
-        # фазе захвата забирает движение у рамки, когда тянут сам файл;
-        # DragSource в той же группе начинает перенос. С пустого места
-        # рамка работает как прежде.
         drag = Gtk.DragSource(actions=Gdk.DragAction.COPY | Gdk.DragAction.MOVE)
         drag.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
         drag.connect("prepare", self._on_drag_prepare, widget)
@@ -582,8 +549,6 @@ class FolderView(Gtk.Box):
             gesture.set_state(Gtk.EventSequenceState.CLAIMED)
 
     def _on_drag_begin(self, source: Gtk.DragSource, _drag, widget) -> None:
-        # Значок переноса — сам значок файла; если файлов несколько, со
-        # счётчиком, как в Chrome OS.
         image = getattr(widget, "image", None)
         paintable = image.get_paintable() if image is not None else None
         if paintable is None and image is not None:
@@ -668,7 +633,6 @@ class FolderView(Gtk.Box):
     def _apply_view_mode(self) -> None:
         mode = self.prefs["view-mode"]
         self.stack.set_visible_child_name(mode)
-        # Перепривязать элементы, чтобы новые размеры значков вступили в силу.
         self.grid.set_factory(self._grid_factory())
         self.list.set_model(None)
         self.list.set_model(self.selection)
@@ -764,8 +728,7 @@ def gtk_drag_threshold_passed(widget: Gtk.Widget, dx: float, dy: float) -> bool:
 
 
 def drag_icon(paintable: Gdk.Paintable, size: int, count: int, widget: Gtk.Widget) -> Gdk.Paintable:
-    """Значок под указателем при переносе: значок файла и, если файлов
-    несколько, кружок с их числом."""
+    """Значок под указателем при переносе."""
     snapshot = Gtk.Snapshot()
     paintable.snapshot(snapshot, size, size)
     if count > 1:

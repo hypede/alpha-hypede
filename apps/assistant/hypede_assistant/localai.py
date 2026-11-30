@@ -31,8 +31,7 @@ SCHEMA = "dev.hypede.assistant"
 SERVICE = "hypede-ai.service"
 PORT = 8765
 
-# Модели: маленькая быстрая и побольше, поумнее. Обе — Gemma 3, без
-# регистрации на Hugging Face (выкладка ggml-org).
+# Модели
 MODELS = {
     "small": {
         "name": "Gemma 3 270M",
@@ -75,11 +74,7 @@ def engine() -> str | None:
 
 
 def engine_problem() -> str | None:
-    """Почему llama-server не запускается, или None, если запускается.
-
-    Обычно — частичное обновление: llama-cpp собран под новые библиотеки
-    (например, libssl.so.4), а в системе ещё старые.
-    """
+    """Почему llama-server не запускается, или None."""
     server = engine()
     if not server:
         return "llama-server is not installed"
@@ -100,11 +95,7 @@ def report(step: str, **fields) -> None:
     print(json.dumps({"step": step, **fields}), flush=True)
 
 
-# Почему pacman не поставил пакет — по его сообщениям в локали C. Тур
-# «Добро пожаловать» по коду даёт совет. Чаще всего система давно не
-# обновлялась: устарели ключи (пакет «повреждён» — не сходится подпись),
-# база ссылается на файлы, которых на зеркале уже нет (404), или новый
-# пакет требует новых библиотек.
+# Почему pacman не поставил пакет
 PACMAN_PROBLEMS = (
     ("locked", ("unable to lock database",)),
     ("missing", ("target not found",)),
@@ -120,8 +111,6 @@ def pacman_problem(stderr: str) -> tuple[str, str]:
     lines = [line.strip() for line in stderr.splitlines() if line.strip()]
     text = stderr.lower()
     code = next((code for code, needles in PACMAN_PROBLEMS if any(n in text for n in needles)), "other")
-    # Итоговое «failed to commit transaction» ничего не объясняет — нужна
-    # строка о самом пакете.
     reasons = [line for line in lines if line.startswith(("error:", "::")) and
                "failed to commit transaction" not in line and "failed to prepare transaction" not in line]
     return code, (reasons or lines or ["llama-cpp was not installed"])[0]
@@ -131,21 +120,17 @@ def install_engine() -> bool:
     if engine():
         problem = engine_problem()
         if problem:
-            # Пакет стоит, но не запускается: поможет только полное обновление.
             report("error", code="outdated", message=problem)
             return False
         return True
     report("engine")
-    # Пакет есть в репозитории Arch (extra/llama-cpp) и Arch Linux ARM.
     if not shutil.which("pacman"):
         report("error", code="missing", message="llama.cpp is not installed and pacman is missing")
         return False
-    # pkexec передаёт LC_ALL дальше: сообщения pacman — по-английски, их и разбираем.
     result = subprocess.run(["pkexec", "pacman", "-S", "--needed", "--noconfirm", "llama-cpp"],
                             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
                             env={**os.environ, "LC_ALL": "C.UTF-8"})
     if result.returncode in (126, 127):
-        # Окно пароля закрыли или пароль не подошёл.
         report("error", code="cancelled", message="authentication was cancelled")
         return False
     if result.returncode != 0 or not engine():
@@ -247,7 +232,6 @@ def install(model: str) -> int:
     report("service")
     write_service()
     systemctl("daemon-reload")
-    # Не при входе: модель занимает до гигабайта, службу запускает помощник.
     systemctl("disable", SERVICE)
     systemctl("restart", SERVICE)
     if s:
@@ -258,17 +242,13 @@ def install(model: str) -> int:
 
 
 def start_for_assistant() -> None:
-    """Помощник открылся с локальным ИИ: запустить сервер (не дожидаясь
-    загрузки модели — чат сам ждёт /health). Службу, включённую при входе
-    прежними версиями, выключаем: дальше её запускает только помощник."""
+    """Помощник открылся с локальным ИИ."""
     if not os.path.exists(os.path.join(GLib.get_user_config_dir(), "systemd", "user", SERVICE)):
         return
-    # Служба от прежней версии перезапускалась без конца — обновим её.
     if write_service():
         systemctl("daemon-reload")
     if systemctl("is-enabled", "--quiet", SERVICE):
         systemctl("disable", SERVICE)
-    # После неудачных запусков systemd не даёт запустить снова, пока не сбросить.
     systemctl("reset-failed", SERVICE)
     systemctl("start", "--no-block", SERVICE)
 

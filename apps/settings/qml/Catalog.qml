@@ -2,30 +2,7 @@ pragma Singleton
 
 import QtQuick
 
-// Каталог «Настроек»: разделы левого меню, их карточки и строки.
-//
-// Строка описывается объектом; поле type выбирает вид:
-//   toggle     — переключатель GSettings    {schema, key, invert}
-//   strvToggle — есть ли элемент в списке   {schema, key, item, invert}
-//   slider     — ползунок GSettings         {schema, key, from, to, step, unit, integer}
-//   combo      — выбор из списка            {schema, key, options: [{value, label}]}
-//   font       — шрифт «Семейство Размер»   {schema, key}
-//   themeList  — тема из установленных      {schema, key, source: iconThemes|cursorThemes|gtkThemes}
-//   kcm        — модуль настроек KDE        {kcm, icon, package}
-//   run        — запуск программы           {argv, program}
-//   note       — поясняющий текст
-//   power, wifi, ntp, locale, language, timezone, clearHistory, searchEngine
-//              — строки с особой логикой (см. RowDelegate.qml)
-//   wallpaper, theme, accent, inputSources, about, displays, storage,
-//   appList, autostart, configActions — целые блоки
-// Необязательные поля: subtitle, icon, keywords (для поиска),
-//   visibleWhen: {schema, key, value} — показывать только при значении ключа.
-//
-// Модули KDE выбраны те, что работают вне Plasma: они говорят со
-// стандартными службами (NetworkManager, BlueZ, PipeWire, CUPS,
-// AccountsService, mimeapps.list, XDG autostart, Flatpak). То, что в KDE
-// завязано на KWin или PowerDevil (экраны, мышь, питание, раскладки),
-// сделано здесь на GSettings и D-Bus GNOME — ими управляет GNOME.
+// Каталог «Настроек»
 QtObject {
     readonly property string iface: "org.gnome.desktop.interface"
     readonly property string wm: "org.gnome.desktop.wm.preferences"
@@ -805,7 +782,7 @@ QtObject {
         return pages[0]
     }
 
-    // Плоский индекс всех строк — для поиска в заголовке окна.
+    // Плоский индекс всех строк
     function search(text) {
         const words = text.toLocaleLowerCase().split(/\s+/).filter(w => w.length > 0)
         if (words.length === 0)

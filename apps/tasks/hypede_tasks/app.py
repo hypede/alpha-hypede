@@ -1,14 +1,4 @@
-"""«Диспетчер задач» HypeDE, как в Chrome OS (Ctrl+Shift+Esc).
-
-Программы и фоновые процессы пользователя: сколько каждая берёт
-процессора и памяти. Выделите строку и нажмите «Завершить» — программа
-закроется целиком, со всеми своими процессами. Данные обновляются раз в
-две секунды, пока окно открыто.
-
-    hypede-tasks [--select ID]   ID — программа (.desktop без расширения),
-                                 которую выделить: так открывает окно
-                                 уведомление оболочки о нагрузке
-"""
+"""«Диспетчер задач» HypeDE."""
 
 from __future__ import annotations
 
@@ -43,8 +33,7 @@ def format_bytes(size: int) -> str:
 
 
 def known_program(program: str) -> tuple[str | None, str | None]:
-    """Свои программы HypeDE без отдельного юнита — их запускает сама
-    оболочка, и живут они в её юните: (название, .desktop для значка)."""
+    """Свои программы HypeDE без отдельного юнита."""
     return {
         "gnome-shell": (_("HypeDE shell"), "dev.hypede.Settings"),
         "hypede-desktop": (_("HypeDE desktop"), "dev.hypede.Files"),
@@ -202,9 +191,6 @@ class TaskWindow(Adw.ApplicationWindow):
         self._previous = {p.pid: p.ticks for p in current}
         self._previous_time = now
 
-        # Строки обновляются на месте, а порядок (по процессору, потом по
-        # памяти — его уже задал procs.group) меняется только если
-        # изменился: так не мигает список и не теряется выделение.
         rows = []
         for task in tasks:
             row = self._rows.get(task.key)
@@ -225,9 +211,6 @@ class TaskWindow(Adw.ApplicationWindow):
                 self.selection.set_selected(rows.index(selected))
             else:
                 self.selection.set_selected(Gtk.INVALID_LIST_POSITION)
-            # Список держит на месте прежнюю верхнюю строку, и новые
-            # лидеры уезжали бы выше видимой части. Если список не листали —
-            # остаёмся наверху.
             if at_top and rows:
                 self._view.scroll_to(0, None, Gtk.ListScrollFlags.NONE, None)
 
@@ -257,7 +240,6 @@ class TaskWindow(Adw.ApplicationWindow):
 
     def _sync_button(self) -> None:
         row = self.selection.get_selected_item()
-        # Саму оболочку не завершаем: вместе с ней закончился бы сеанс.
         self.end_button.set_sensitive(row is not None and row.task.program != "gnome-shell")
 
     def _end(self) -> None:
@@ -266,7 +248,6 @@ class TaskWindow(Adw.ApplicationWindow):
             return
         task = row.task
         if task.can_stop_unit:
-            # Юнит программы — целиком, со всеми её процессами.
             try:
                 Gio.Subprocess.new(["systemctl", "--user", "stop", task.unit], Gio.SubprocessFlags.NONE)
                 return

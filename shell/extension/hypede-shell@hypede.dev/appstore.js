@@ -1,11 +1,4 @@
-// Программы, которые можно установить, — в поиске лаунчера.
-//
-// Набрали «obsidian», а его нет — лаунчер предлагает поставить его из
-// репозиториев Arch (по каталогу AppStream: только программы с окнами, а
-// не библиотеки) или из Flathub. Поиск идёт в фоне по локальным каталогам
-// (appstreamcli за десятки миллисекунд, flatpak search) и не задерживает
-// выдачу. Установка — в терминале: pacman спросит пароль, а прогресс
-// загрузки виден.
+// Программы, которые можно установить
 
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -19,7 +12,7 @@ const MAX_RESULTS = 4;
 const PACMAN_LOCAL = '/var/lib/pacman/local';
 const ICON_DIRS = ['/usr/share/swcatalog/icons', '/var/cache/swcatalog/icons'];
 
-// Разобрать вывод appstreamcli search: блоки «Ключ: значение», через «---».
+// Разобрать вывод appstreamcli search
 export function parseAppstream(text) {
     const result = [];
     for (const block of text.split(/^---$/m)) {
@@ -38,7 +31,6 @@ export function parseAppstream(text) {
     return result;
 }
 
-// flatpak search --columns=application,name,description,remotes: через табуляцию.
 export function parseFlatpak(text) {
     const result = [];
     for (const line of text.split('\n')) {
@@ -60,7 +52,7 @@ async function run(argv, cancellable) {
     }
 }
 
-// Установленные пакеты pacman: каталоги «имя-версия-выпуск».
+// Установленные пакеты pacman
 let installed = {time: 0, names: null};
 function installedPackages() {
     const now = GLib.get_monotonic_time();
@@ -86,7 +78,6 @@ function isInstalled(app) {
 
 export function appIcon(app) {
     if (app.source === 'pacman' && app.icon && !app.icon.includes('/')) {
-        // Значки каталога AppStream: <каталог>/<источник>/<размер>/<файл>.
         for (const base of ICON_DIRS) {
             const origins = [];
             try {
@@ -125,7 +116,6 @@ export async function searchApps(query, cancellable) {
     const words = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
     return found
         .filter(app => !isInstalled(app))
-        // Сначала те, у кого запрос — в названии.
         .sort((a, b) => Number(words.every(w => b.name.toLocaleLowerCase().includes(w))) -
             Number(words.every(w => a.name.toLocaleLowerCase().includes(w))))
         .filter(app => !names.has(app.name.toLocaleLowerCase()) && names.add(app.name.toLocaleLowerCase()))
@@ -133,8 +123,6 @@ export async function searchApps(query, cancellable) {
 }
 
 export function installApp(app) {
-    // Имена — отдельными аргументами sh, а не в тексте команды.
-    // $0 — имя в сообщениях об ошибках, $1 — подсказка, дальше — имена.
     const [script, args] = app.source === 'flatpak'
         ? ['flatpak install -y "$2" "$3"', [app.remote, app.id]]
         : ['sudo pacman -S --needed "$2"', [app.pkg]];

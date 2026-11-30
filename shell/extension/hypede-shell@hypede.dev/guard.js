@@ -1,18 +1,4 @@
-// Расширения GNOME в сеансе HypeDE.
-//
-// HypeDE сам собирает облик оболочки, и сторонние расширения, включённые
-// для обычного GNOME, здесь только мешали бы: двигали бы панель, меняли бы
-// стили, ломали бы полку. Поэтому в сеансе HypeDE оболочка включает только
-// свои компоненты — а в «Настройках» это можно разрешить
-// (dev.hypede.session allow-gnome-extensions).
-//
-// Заодно компоненты HypeDE остаются включёнными на экране блокировки: у
-// режима блокировки собственный (пустой) список расширений.
-//
-// И ещё: копия расширения в домашней папке заслоняет встроенную с тем же
-// uuid. Если там лежит, например, DynamicLinux с GitHub, написанный для
-// старых GNOME, на новом GNOME он не загружается — и острова нет совсем.
-// Такую копию HypeDE заменяет встроенной.
+// Расширения GNOME в сеансе HypeDE
 
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -29,9 +15,6 @@ export class ExtensionGuard {
         this._injections = new InjectionManager();
         const manager = Main.extensionManager;
         this._manager = manager;
-        // Расширения из режима hypede запоминаются сразу: у режима
-        // блокировки свой, пустой список, а на экране блокировки они
-        // должны остаться (если поддерживают его).
         this._modeExtensions = [...manager._getModeExtensions()];
 
         const guard = this;
@@ -58,10 +41,6 @@ export class ExtensionGuard {
             this._checkCopy(manager.lookup(uuid));
     }
 
-    // Своя копия компонента HypeDE в домашней папке не работает или
-    // написана не для этой версии GNOME (в сеансе HypeDE проверка версий
-    // выключена, см. 90_hypede.gschema.override) — загрузить встроенную из
-    // системного каталога.
     _checkCopy(extension) {
         if (!extension || extension.type !== ExtensionType.PER_USER || extension.uuid === this._uuid ||
             !this._modeExtensions.includes(extension.uuid) || this._replaced.has(extension.uuid))
@@ -84,8 +63,6 @@ export class ExtensionGuard {
     async _replace(extension, dir) {
         const manager = this._manager;
         await manager.unloadExtension(extension);
-        // GNOME не даёт загрузить «другую версию» расширения, которое уже
-        // было импортировано, — но встроенная копия лежит по другому пути.
         manager._unloadedExtensions?.delete(extension.uuid);
         const bundled = manager.createExtensionObject(extension.uuid, dir, ExtensionType.SYSTEM);
         await manager.loadExtension(bundled);
@@ -101,7 +78,7 @@ export class ExtensionGuard {
             this._manager._getModeExtensions().includes(uuid);
     }
 
-    // Выключить то, что уже успело включиться, или включить разрешённое.
+    // Выключить то, что уже успело включиться, или включить разрешённое
     _sync() {
         this._manager._onEnabledExtensionsChanged().catch(logError);
     }

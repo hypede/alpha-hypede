@@ -1,15 +1,4 @@
-// «Диспетчер задач» по Ctrl+Shift+Esc и предупреждение о программах,
-// которые долго грузят процессор, — как в Chrome OS.
-//
-// Раз в минуту оболочка читает счётчики процессора systemd у программ
-// пользователя (cpu.stat юнитов в app.slice: по файлу на программу, без
-// обхода всех процессов). Если программа в фоне три минуты подряд занимает
-// целое ядро, приходит уведомление: открыть диспетчер задач или завершить
-// её. Программу, с окном которой сейчас работают (игра, сборка в
-// терминале, видеоредактор), не трогаем. Об одной программе — не чаще раза
-// в полчаса.
-//
-// dev.hypede.shell task-manager — сочетание клавиш, cpu-alerts — уведомления.
+// «Диспетчер задач» по Ctrl+Shift+Esc и предупреждение о программах
 
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -21,10 +10,10 @@ import * as MessageTray from 'resource:///org/gnome/shell/ui/messageTray.js';
 import {gettext as _, ngettext} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const CHECK_SECONDS = 60;
-// Доля одного ядра, начиная с которой программа «грузит процессор».
+// Доля одного ядра, начиная с которой программа «грузит процессор»
 const BUSY_CORE = 0.9;
 const BUSY_CHECKS = 3;
-const REPEAT_AFTER = 30 * 60 * 1000 * 1000; // мкс
+const REPEAT_AFTER = 30 * 60 * 1000 * 1000;
 
 Gio._promisify(Gio.File.prototype, 'load_contents_async');
 Gio._promisify(Gio.File.prototype, 'enumerate_children_async');
@@ -34,8 +23,6 @@ function unescape(text) {
     return text.replace(/\\x([0-9a-fA-F]{2})/g, (_m, hex) => String.fromCharCode(parseInt(hex, 16)));
 }
 
-// Как в hypede_tasks/procs.py: app[-<запускатель>]-<ID>-<случайное>.scope,
-// app[-<запускатель>]-<ID>[@<случайное>].service.
 export function appIdFromUnit(unit) {
     if (!unit?.startsWith('app-'))
         return null;
@@ -50,7 +37,7 @@ export function appIdFromUnit(unit) {
     return id ? unescape(id) : null;
 }
 
-// Каталог программ пользователя в cgroup: …/user@UID.service/app.slice.
+// Каталог программ пользователя в cgroup
 function appSlice() {
     try {
         const [, bytes] = GLib.file_get_contents('/proc/self/cgroup');
@@ -68,9 +55,9 @@ function appSlice() {
 export class TaskWatch {
     constructor(settings) {
         this._settings = settings;
-        this._usage = new Map(); // юнит → usage_usec при прошлой проверке
-        this._busy = new Map(); // юнит → сколько проверок подряд занят
-        this._told = new Map(); // юнит → когда предупредили
+        this._usage = new Map();
+        this._busy = new Map();
+        this._told = new Map();
         this._cpus = GLib.get_num_processors();
 
         Main.wm.addKeybinding('task-manager', settings, Meta.KeyBindingFlags.NONE,
@@ -166,7 +153,6 @@ export class TaskWatch {
             return;
         const id = appIdFromUnit(unit);
         const app = id ? Shell.AppSystem.get_default().lookup_app(`${id}.desktop`) : null;
-        // С программой сейчас работают — значит, нагрузка ожидаемая.
         if (app && Shell.WindowTracker.get_default().focus_app === app)
             return;
         this._told.set(unit, now);

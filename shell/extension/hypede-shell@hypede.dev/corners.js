@@ -1,13 +1,4 @@
-// Скруглённые углы и тень у окон, которые не рисуют их сами.
-//
-// Окна GTK и libadwaita сами рисуют скругления и тень (их буфер больше
-// самого окна — по краям лежит тень). У остальных — приложения Qt без
-// декораций Adwaita, Firefox, окна без рамки — углы острые, а тени нет:
-// Mutter не рисует тень окнам Wayland. Таким окнам HypeDE скругляет углы
-// шейдером и подкладывает под них тень, как в Chrome OS.
-//
-// Развёрнутые, прикреплённые к краю и полноэкранные окна остаются
-// прямоугольными.
+// Скруглённые углы и тень у окон, которые не рисуют их сами
 
 import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
@@ -20,14 +11,7 @@ import {explicitLite} from './battery.js';
 import {SHADOW_MARGIN, shadowStyle} from './shadows.js';
 import {isDesktopWindow} from './util.js';
 
-// Координаты пикселя на актёре считаются не из одних текстурных координат:
-// Clutter рисует снимок актёра в текстуру с полями (на 3 пикселя больше и со
-// сдвигом, см. _clutter_actor_box_enlarge_for_effects в Mutter). Если этого
-// не учесть, дуга сдвигается наружу, скругление выходит в 2–3 раза меньше
-// заданного, и белые углы окна торчат из-под скруглённой тени.
-//   hd_origin — где на актёре лежит левый верхний угол снимка;
-//   hd_span   — сколько снимок занимает на актёре;
-//   hd_scale  — пикселей снимка на логический пиксель (для сглаживания).
+// Координаты пикселя на актёре считаются не из одних текстурных координат
 const DECLARATIONS = `
 uniform vec2 hd_size;
 uniform vec2 hd_origin;
@@ -42,9 +26,7 @@ vec2 hd_p = hd_origin + cogl_tex_coord0_in.xy * hd_span;
 vec2 hd_q = min(hd_p, hd_size - hd_p);
 `;
 
-// «Жидкое стекло» (только у подложек, см. backdrop.js): у края картинка
-// преломляется внутрь, как в толстой линзе, цвета насыщеннее, по кромке —
-// блик, ярче сверху.
+// «Жидкое стекло»
 const GLASS = `
 if (hd_glass > 0.5) {
     vec2 hd_g = cogl_tex_coord0_in.xy;
@@ -57,9 +39,7 @@ if (hd_glass > 0.5) {
 }
 `;
 
-// Пиксель в углу за дугой радиуса становится прозрачным; край дуги
-// сглаживается на ширину одного пикселя экрана. Цвет в Cogl уже умножен на
-// прозрачность, поэтому умножается весь цвет.
+// Пиксель в углу за дугой радиуса становится прозрачным
 const CODE = `
 if (hd_q.x < hd_radius && hd_q.y < hd_radius) {
     float hd_d = length(vec2(hd_radius) - hd_q);
@@ -67,9 +47,7 @@ if (hd_q.x < hd_radius && hd_q.y < hd_radius) {
 }
 `;
 
-// Где на актёре лежит снимок OffscreenEffect — так же, как считает Clutter
-// (clutter_offscreen_effect_pre_paint): ограничивающий прямоугольник объёма
-// отрисовки, расширенный _clutter_actor_box_enlarge_for_effects.
+// Где на актёре лежит снимок OffscreenEffect
 function snapshotGeometry(actor, texture) {
     let x1, y1, width, height, baseX = 0, baseY = 0;
     const volume = actor.get_paint_volume();
@@ -80,8 +58,6 @@ function snapshotGeometry(actor, texture) {
         width = volume.get_width();
         height = volume.get_height();
     } else {
-        // Без объёма Clutter берёт прямоугольник актёра в координатах
-        // родителя, а сдвиг считает от него.
         const box = actor.get_allocation_box();
         x1 = baseX = box.x1;
         y1 = baseY = box.y1;
@@ -99,9 +75,7 @@ function snapshotGeometry(actor, texture) {
     };
 }
 
-// Шейдер добавляется в конвейер, которым OffscreenEffect рисует снимок
-// актёра: Shell.GLSLEffect в GNOME 51 убрали, а Cogl.Snippet и
-// get_pipeline() есть во всех поддерживаемых версиях.
+// Шейдер добавляется в конвейер, которым OffscreenEffect рисует снимок актёра
 export const CornersEffect = GObject.registerClass(
 class CornersEffect extends Clutter.OffscreenEffect {
     _init(radius, glass = false) {
@@ -122,8 +96,6 @@ class CornersEffect extends Clutter.OffscreenEffect {
     }
 
     vfunc_paint_target(node, paintContext) {
-        // Конвейер пересоздаётся, когда меняется размер снимка, — тогда
-        // шейдер добавляется заново.
         const pipeline = this.get_pipeline();
         if (pipeline && pipeline !== this._pipeline) {
             pipeline.add_snippet(Cogl.Snippet.new(Cogl.SnippetHook.FRAGMENT, DECLARATIONS, POSITION + GLASS + CODE));
@@ -142,7 +114,6 @@ class CornersEffect extends Clutter.OffscreenEffect {
             this._pipeline.set_uniform_float(this._originLocation, 2, 1, origin);
             this._pipeline.set_uniform_float(this._spanLocation, 2, 1, span);
             this._pipeline.set_uniform_1f(this._scaleLocation, scale);
-            // Радиус не больше половины стороны — у маленьких окон тоже.
             const radius = Math.min(this._radius, actor.width / 2, actor.height / 2);
             this._pipeline.set_uniform_1f(this._radiusLocation, radius);
             this._pipeline.set_uniform_1f(this._glassLocation, this._glass ? 1 : 0);
@@ -166,14 +137,12 @@ class WindowShadow extends St.Widget {
         this._radius = radius;
         this._focused = focused;
         this._square = square;
-        // Как в Chrome OS: ключевая тень и рассеянная (Material elevation),
-        // у неактивного окна вдвое слабее.
         const k = focused ? 1 : 0.5;
         this.style = square ? null : shadowStyle(radius, [[3, 1, 0.3 * k], [10, 4, 0.16 * k]]);
     }
 });
 
-// Окно без собственной тени и скруглений?
+// Окно без собственной тени и скруглений
 function needsCorners(window) {
     if (isDesktopWindow(window))
         return false;
@@ -181,8 +150,6 @@ function needsCorners(window) {
     if (type !== Meta.WindowType.NORMAL && type !== Meta.WindowType.DIALOG &&
         type !== Meta.WindowType.MODAL_DIALOG)
         return false;
-    // Окна X11 с рамкой Mutter: рамку со скруглёнными углами и тень
-    // рисует сам Mutter.
     if (window.get_client_type() === Meta.WindowClientType.X11 && window.decorated)
         return false;
     const buffer = window.get_buffer_rect();
@@ -190,7 +157,7 @@ function needsCorners(window) {
     return buffer.width === frame.width && buffer.height === frame.height;
 }
 
-// Окно во весь экран или у края: без скруглений.
+// Окно во весь экран или у края
 function isSquare(window) {
     return window.fullscreen || window.maximized_horizontally ||
         window.maximized_vertically || window.minimized;
@@ -218,7 +185,6 @@ class RoundedWindow {
             actor.bind_property(prop, this._shadow, prop,
                 GObject.BindingFlags.SYNC_CREATE);
         }
-        // Точка масштабирования — та же, что у окна.
         const syncPivot = () => {
             const pivot = actor.pivot_point;
             const w = actor.width, h = actor.height;
@@ -305,7 +271,7 @@ export class WindowCorners {
             this._track(actor);
     }
 
-    // Размеры буфера и рамки известны только после первой отрисовки.
+    // Размеры буфера и рамки известны только после первой отрисовки
     _watch(window) {
         const actor = window.get_compositor_private();
         if (!actor)

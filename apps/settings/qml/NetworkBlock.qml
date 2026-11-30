@@ -3,8 +3,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Dialogs
 import HypeSettings
 
-// Сеть: Wi‑Fi (каждый адаптер отдельно, если их несколько), Ethernet и VPN.
-// Всё берётся у NetworkManager через Network.
+// Сеть
 Column {
     id: block
     readonly property bool available: Network.available
@@ -18,7 +17,7 @@ Column {
     property string notice: ""
     property bool hiddenForm: false
     property string expandedVpn: ""
-    // "", "choose" — выбрать способ, "wireguard" — вставить настройки.
+    // "", "choose" — выбрать способ, "wireguard"
     property string vpnForm: ""
 
     width: parent ? parent.width : 0
@@ -41,8 +40,7 @@ Column {
         target: Network
         function onFailed(message) { block.error = message; block.notice = "" }
     }
-    // Список сетей обновляется при каждом изменении в NetworkManager, а
-    // раз в 20 секунд адаптер ищет новые.
+    // Список сетей обновляется при каждом изменении в NetworkManager
     Timer {
         interval: 20000
         repeat: true
@@ -63,7 +61,7 @@ Column {
         }
     }
 
-    // Несколько адаптеров — выбор адаптера и его собственный переключатель.
+    // Несколько адаптеров — выбор адаптера и его собственный переключатель
     SettingRow {
         visible: block.wifi.length > 1 && Network.wifiEnabled
         title: qsTr("Adapter")
@@ -159,8 +157,7 @@ Column {
                 }
             }
 
-            // Раскрытая сеть: пароль для новой защищённой или действия
-            // для подключённой и сохранённой.
+            // Раскрытая сеть
             Item {
                 visible: net.open
                 width: parent.width
@@ -204,7 +201,7 @@ Column {
         }
     }
 
-    // Скрытая сеть: имени нет в списке, его вводят вручную.
+    // Скрытая сеть
     SettingRow {
         visible: block.device !== null && Network.wifiEnabled
         title: qsTr("Hidden network…")
@@ -264,8 +261,7 @@ Column {
         }
     }
 
-    // VPN: включить, подключаться автоматически, удалить; добавить из файла
-    // (WireGuard, OpenVPN, Cisco…) или вставив настройки WireGuard.
+    // VPN
     SectionHeader { visible: block.available; text: qsTr("VPN") }
     Repeater {
         model: Network.vpns
@@ -465,7 +461,7 @@ Column {
         font.weight: Font.Medium
     }
 
-    // Поле в стиле настроек; echo: false — обычный текст, а не пароль.
+    // Поле в стиле настроек
     component PasswordField: QQC2.TextField {
         id: field
         property bool echo: true

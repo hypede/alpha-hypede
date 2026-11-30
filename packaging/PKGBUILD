@@ -1,16 +1,8 @@
-# Пакет HypeDE для Arch Linux и CachyOS.
-#
-# Сборка и установка из каталога с исходниками:
-#   git clone https://github.com/hypede/alpha-hypede && cd alpha-hypede/packaging && makepkg -si
-#
-# После установки выйдите из системы: в списке сеансов экрана входа
-# (GDM, SDDM, greetd…) появится «HypeDE».
+# Пакет HypeDE для Arch Linux и CachyOS
 
 pkgname=hypede-git
 pkgver=8.0.0ALPHA
 pkgrel=1
-# epoch: однажды версия сбрасывалась с 2.1.0 на 0.3; убрать его нельзя —
-# pacman счёл бы новые пакеты старее уже установленных.
 epoch=1
 pkgdesc="HypeDE — рабочий стол в стиле Chrome OS на основе GNOME Shell"
 backup=('etc/pam.d/hypede')
@@ -67,15 +59,12 @@ optdepends=(
   'archlinux-appstream-data: каталог программ из репозиториев Arch для поиска в лаунчере'
   'flatpak: программы из Flathub в поиске лаунчера'
 )
-# LTO и отладочные символы только раздувают память при сборке, а выигрыша
-# для окна настроек не дают. Число заданий Makefile считает сам по свободной
-# памяти; вручную: JOBS=2 makepkg -si
+# LTO и отладочные символы только раздувают память при сборке
 options=('!lto' '!debug')
 provides=('hypede')
 conflicts=('hypede')
 
-# Версия из git: 8.0.0ALPHA.r<число коммитов>.g<хеш>, чтобы пакет из
-# репозитория hypede обновлялся с каждым коммитом. Без git — как есть.
+# Версия из git
 pkgver() {
   cd "$startdir/.."
   local base=${pkgver%%.r*}

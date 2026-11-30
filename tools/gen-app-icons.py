@@ -1,21 +1,5 @@
 #!/usr/bin/env python3
-"""Рисует цветные значки программ HypeDE в стиле Chrome OS.
-
-Все значки на одной сетке, как «Material product icons» Google:
-
-- холст 128, круг 112 (keyline 87,5 %), центр 64;
-- мягкая тень под кругом (0 2 3, α 0,25) — радиальным градиентом, без
-  фильтров SVG, чтобы значок одинаково рисовали librsvg, GTK и браузер;
-- внутри — плотный знак из 2–3 цветов Google с лёгким градиентом.
-
-    python3 tools/gen-app-icons.py          # SVG и PNG 16–256
-
-Значки своих программ ложатся в assets/icons/hicolor (dev.hypede.*), а
-значки частых программ GNOME, домашней папки и корзины — в тему HypeDE
-(data/icons/HypeDE/apps), чтобы лаунчер и рабочий стол не смешивали
-стили. PNG рисует cairosvg (pip install cairosvg); без него пишутся
-только SVG.
-"""
+"""Рисует цветные значки программ HypeDE в стиле Chrome OS."""
 
 from pathlib import Path
 import math
@@ -79,7 +63,7 @@ def folder(front: str, back: str, glyph: str = "") -> str:
             f'<rect x="30" y="52" width="68" height="38" rx="7" fill="{front}"/>{glyph}')
 
 
-# Свои программы: имя значка → SVG
+# Свои программы
 APPS = {}
 
 APPS["dev.hypede.Files"] = icon(folder("url(#f)", BLUE_D), defs=grad("f", BLUE_L, BLUE))
@@ -130,12 +114,12 @@ APPS["dev.hypede.Weather"] = icon(
     '<circle cx="84" cy="74" r="11"/><rect x="39" y="71" width="56" height="14" rx="7"/></g>',
     base="url(#sky)", defs=grad("sky", "#8ab4f8", BLUE) + grad("s", "#fde293", "#f9ab00"))
 
-# Тур и знак HypeDE: два окна и «шов» из логотипа, в круге акцента.
+# Тур и знак HypeDE
 MARK = ('<rect x="36.3" y="36.3" width="18.5" height="55.4" rx="5.9" fill="#fff"/>'
         '<rect x="73.2" y="36.3" width="18.5" height="55.4" rx="5.9" fill="#fff" opacity="0.82"/>'
         '<rect x="50.6" y="57.3" width="26.9" height="13.4" rx="5" fill="#fff"/>')
 APPS["dev.hypede.Welcome"] = icon(MARK, base="url(#w)", defs=grad("w", "#5e97f6", BLUE_D))
-# Знак системы (Icon=hypede, установщик, «О системе») — тот же круг.
+# Знак системы — тот же круг
 APPS["hypede"] = APPS["dev.hypede.Welcome"]
 
 APPS["dev.hypede.Assistant"] = icon(
@@ -160,14 +144,14 @@ APPS["dev.hypede.TypoFix"] = icon(
     defs=grad("c", BLUE_L, BLUE))
 
 
-# Частые программы GNOME и места: те же круги, чтобы лаунчер не пестрил.
+# Частые программы GNOME и места
 GNOME = {}
 
 GNOME["org.gnome.Nautilus"] = APPS["dev.hypede.Files"]
 GNOME["user-home"] = icon(folder("url(#f)", BLUE_D,
                                  '<path d="M64 60 52 70v12h8v-7h8v7h8V70Z" fill="#fff"/>'),
                           defs=grad("f", BLUE_L, BLUE))
-# Папки в «Файлах» рисуются сеткой, поэтому без круга: только сама папка.
+# Папки в «Файлах» рисуются сеткой, поэтому без круга
 BARE_FOLDER = ('<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">'
                f'<defs>{grad("f", BLUE_L, BLUE)}</defs>'
                f'<g transform="translate(-38 -40) scale(1.6)">{folder("url(#f)", BLUE_D)}</g></svg>\n')

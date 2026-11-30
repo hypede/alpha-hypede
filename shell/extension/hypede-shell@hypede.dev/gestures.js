@@ -1,16 +1,4 @@
-// Жесты тачпада как в Chrome OS, 1:1 — всё идёт за пальцами и отменяется
-// движением назад:
-//   три пальца вверх   — обзор (жест GNOME), вниз — закрыть обзор, а вне
-//                        обзора — свернуть окна (показать рабочий стол);
-//   три пальца вбок    — вкладки в браузере (Ctrl+Tab), иначе столы;
-//   четыре пальца вверх — лаунчер (или вернуть окна, убранные жестом вниз),
-//                        вниз — свернуть окна, вбок — столы (жест GNOME).
-//
-// Жесты GNOME (обзор и столы) остаются родными, но события тачпада им
-// раздаёт этот модуль: он отключает их обработчики от сцены и вызывает
-// _handleEvent() сам, если жест не его. Так порядок обработчиков не
-// важен ни в GNOME 48–50 (captured-event), ни в 51 (event). Выключен
-// ключ touchpad-gestures — всё уходит GNOME как есть.
+// Жесты тачпада
 
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
@@ -23,13 +11,13 @@ import {isDesktopWindow} from './util.js';
 const DISTANCE = 300;
 const THRESHOLD = 0.3;
 const TIME = 220;
-// Свой жест решается раньше, чем GNOME начинает свой (16 px).
+// Свой жест решается раньше, чем GNOME начинает свой
 const DECIDE = 12;
-// Сколько пикселей тачпада на одну вкладку.
+// Сколько пикселей тачпада на одну вкладку
 const TAB_STEP = 110;
 const BROWSERS = /chrom|firefox|brave|vivaldi|edge|opera|epiphany|webkit|zen|librewolf|floorp|yandex/i;
 
-// Сигнал, на котором жесты GNOME слушают тачпад (зависит от версии).
+// Сигнал, на котором жесты GNOME слушают тачпад
 function gnomeTouchpadSignal() {
     try {
         const bytes = Gio.resources_lookup_data('/org/gnome/shell/ui/swipeTracker.js', 0);
@@ -53,7 +41,6 @@ export class Gestures {
         this._settings = settings;
         this._launcher = launcher;
         this._hidden = [];
-        // Жесты GNOME: обзор (вертикальный) и столы (горизонтальный).
         this._gnome = [
             Main.overview._swipeTracker?._touchpadGesture,
             Main.wm._workspaceAnimation?._swipeTracker?._touchpadGesture,
@@ -82,7 +69,6 @@ export class Gestures {
         };
         if (!this._skip && this.swipe(phases[phase], dx, dy, fingers))
             return Clutter.EVENT_STOP;
-        // Не наш жест — жестам GNOME, как если бы они слушали сами.
         let result = Clutter.EVENT_PROPAGATE;
         for (const gesture of this._gnome) {
             if (gesture._handleEvent(actor, event) === Clutter.EVENT_STOP)
@@ -91,7 +77,6 @@ export class Gestures {
         return result;
     }
 
-    // dx, dy в пикселях тачпада: dy < 0 — пальцы идут вверх. true — жест наш.
     swipe(phase, dx = 0, dy = 0, fingers = 4) {
         if (phase === 'begin') {
             this._end(false);
@@ -123,18 +108,18 @@ export class Gestures {
         return !!mine;
     }
 
-    // Чей жест: свой или GNOME.
+    // Чей жест
     _decide() {
         const vertical = Math.abs(this._sumY) > Math.abs(this._sumX);
         const up = this._sumY < 0;
         const three = this._fingers === 3;
         this._mine = false;
         if (vertical && Main.overview.visible)
-            return; // обзор: вверх и вниз — жест GNOME
+            return;
         if (vertical && three && up)
-            return; // три вверх — обзор GNOME
+            return;
         if (!vertical && !(three && focusedBrowser()))
-            return; // столы — жест GNOME
+            return;
         if (!vertical) {
             this._mine = true;
             this._kind = 'tabs';
@@ -147,7 +132,7 @@ export class Gestures {
         this._start(up ? 'up' : 'down');
     }
 
-    // Вкладки: по шагу на каждые TAB_STEP пикселей, туда и обратно.
+    // Вкладки
     _tabs() {
         const steps = Math.trunc(-this._sumX / TAB_STEP);
         while (this._tabSteps !== steps) {
@@ -174,7 +159,6 @@ export class Gestures {
 
     _start(direction) {
         this._up = direction === 'up';
-        // Окна, убранные жестом, ещё свёрнуты — жест вверх вернёт их.
         this._hidden = this._hidden.filter(e => e.win.minimized && e.win.get_compositor_private() === e.actor);
         if (direction === 'up' && this._hidden.length) {
             this._kind = 'restore';
@@ -203,7 +187,6 @@ export class Gestures {
         const monitor = Main.layoutManager.primaryMonitor;
         for (const e of this._windows) {
             e.actor.remove_all_transitions();
-            // Каждое окно уходит к ближнему боковому краю и вниз.
             const center = e.actor.x + e.actor.width / 2;
             e.dx = (center < monitor.x + monitor.width / 2 ? -1 : 1) * monitor.width * 0.35;
             e.dy = monitor.height * 0.45;
@@ -292,7 +275,6 @@ export class Gestures {
     destroy() {
         this._end(false);
         global.stage.disconnectObject(this);
-        // Вернуть жестам GNOME их обработчики.
         for (const gesture of this._gnome)
             global.stage.connectObject(this._signal, gesture._handleEvent.bind(gesture), gesture);
         this._gnome = [];

@@ -1,17 +1,4 @@
-// Управление с клавиатуры, как в Chrome OS.
-//
-// * Alt+Shift+L — фокус на полку (скрытая полка выезжает): стрелки ходят
-//   по значкам, Enter открывает, Shift+F10 или клавиша меню — меню значка,
-//   Esc возвращает фокус окну.
-// * Alt+Shift+S — быстрые настройки, Alt+Shift+N — уведомления и календарь.
-// * Alt+[ и Alt+] — окно к левому или правому краю; повторное нажатие
-//   меняет ширину: половина → две трети → треть.
-// * Alt+= — развернуть или вернуть окно, Alt+− — свернуть.
-// * Ctrl+Alt+/ и Super+/ — шпаргалка со всеми сочетаниями HypeDE и GNOME
-//   с поиском. Сочетания в ней читаются из настроек, поэтому всегда
-//   совпадают с тем, что назначено в «Настройках».
-//
-// Все сочетания меняются в Настройки → Устройство → Сочетания клавиш.
+// Управление с клавиатуры
 
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
@@ -29,10 +16,10 @@ import {isDesktopWindow, maximizeWindow, unmaximizeWindow} from './util.js';
 
 const N_ = s => s;
 
-// Ширины окна у края по очереди нажатий Alt+[ / Alt+].
+// Ширины окна у края по очереди нажатий Alt+[ / Alt+]
 const SNAP_WIDTHS = [1 / 2, 2 / 3, 1 / 3];
 
-// Названия клавиш в шпаргалке.
+// Названия клавиш в шпаргалке
 const KEY_NAMES = {
     bracketleft: '[', bracketright: ']', equal: '=', minus: '−', slash: '/', backslash: '\\',
     period: '.', comma: ',', semicolon: ';', apostrophe: "'", grave: '`', space: N_('Space'),
@@ -44,7 +31,7 @@ const KEY_NAMES = {
 const MODIFIERS = {Super: 'Super', Primary: 'Ctrl', Control: 'Ctrl', Ctrl: 'Ctrl', Alt: 'Alt',
     Shift: 'Shift', Meta: 'Meta', Hyper: 'Hyper'};
 
-// «<Super><Shift>t» → ['Super', 'Shift', 'T'].
+// «<Super><Shift>t» → ['Super', 'Shift'
 export function acceleratorKeys(accel) {
     if (!accel)
         return [];
@@ -74,7 +61,7 @@ function settingsFor(id) {
     return settingsCache.get(id);
 }
 
-// Сочетания из настроек: массив строк-ускорителей или [] (нет схемы/ключа).
+// Сочетания из настроек
 function bound(schemaId, key) {
     const settings = settingsFor(schemaId);
     if (!settings || !settings.settings_schema.has_key(key))
@@ -92,7 +79,7 @@ const MUTTER_KEYS = 'org.gnome.mutter.keybindings';
 const MEDIA = 'org.gnome.settings-daemon.plugins.media-keys';
 const HYPE = 'dev.hypede.shell';
 
-// Разделы шпаргалки. keys — фиксированные сочетания, bind — [схема, ключ].
+// Разделы шпаргалки
 function sections() {
     return [
         {title: _('System'), rows: [
@@ -153,10 +140,7 @@ function rowKeys(row) {
     if (row.keys)
         return row.keys;
     const [schema, key] = row.bind;
-    // Только основное сочетание: запасные у GNOME (XF86…, клавиши
-    // цифрового блока) только загромождают.
     let accels = bound(schema, key).slice(0, 1);
-    // В GNOME «на другой монитор» — пара; показываем обе стороны.
     if (key === 'move-to-monitor-right')
         accels = [...bound(schema, 'move-to-monitor-left').slice(0, 1), ...accels];
     return accels.map(acceleratorKeys).filter(k => k.length);
@@ -191,7 +175,6 @@ class ShortcutsDialog extends ModalDialog.ModalDialog {
         header.add_child(this._entry);
         this.contentLayout.add_child(header);
 
-        // Разделы — в две колонки.
         this._columns = new St.BoxLayout({style_class: 'hypede-shortcuts-columns'});
         const columns = [0, 1].map(() => {
             const column = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL,
@@ -217,7 +200,6 @@ class ShortcutsDialog extends ModalDialog.ModalDialog {
                 rows.push({actor: line, text: `${row.title} ${combos.flat().join(' ')}`.toLowerCase()});
             }
             if (rows.length) {
-                // Системные и окна — слева, остальное — справа.
                 columns[i < 2 ? 0 : 1].add_child(box);
                 this._sections.push({actor: box, rows});
             }
@@ -284,7 +266,6 @@ export class KeyboardControl {
         bind('minimize-window', normal, () => this._focusedWindow()?.minimize());
         bind('shortcuts-overlay', anywhere, () => this.showShortcuts());
 
-        // Esc на полке возвращает фокус окну.
         shelf?.actor?.connectObject('key-press-event', (_actor, event) => {
             if (event.get_key_symbol() !== Clutter.KEY_Escape)
                 return Clutter.EVENT_PROPAGATE;
@@ -307,7 +288,6 @@ export class KeyboardControl {
             return;
         Main.overview.hide();
         shelf.reveal?.();
-        // Первый значок приложения, а если их нет — кнопка лаунчера.
         const first = shelf.apps?.get_children().find(c => c.can_focus && c.visible);
         const target = first ?? Main.panel.statusArea['hypede-launcher'];
         if (target) {
@@ -326,7 +306,6 @@ export class KeyboardControl {
             indicator.menu.close();
         } else {
             indicator.menu.open();
-            // Фокус — внутрь меню, чтобы по нему сразу ходить стрелками.
             indicator.menu.actor.navigate_focus(null, St.DirectionType.TAB_FORWARD, false);
         }
     }
@@ -335,10 +314,6 @@ export class KeyboardControl {
         const win = this._focusedWindow();
         if (!win || !win.allows_resize())
             return;
-        // Повторное нажатие с той же стороны — следующая ширина, но только
-        // если окно с прошлого раза не двигали.
-        // Ширина сверяется с допуском: терминалы и редакторы округляют
-        // размер окна до целых символов.
         const last = win._hypedeKeySnap;
         const frame = win.get_frame_rect();
         let index = 0;

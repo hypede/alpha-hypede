@@ -1,8 +1,4 @@
-// Учётная запись: фото и имя пользователя через AccountsService, как в
-// «Персонализации» Chrome OS. Фото видно на экранах блокировки и входа
-// (GNOME, GDM, SDDM берут его оттуда же). Свою картинку «Настройки»
-// обрезают до квадрата и уменьшают до 512 × 512: AccountsService не
-// принимает файлы больше 1 МБ.
+// Учётная запись
 
 #pragma once
 
@@ -20,10 +16,9 @@ class Account : public QObject
     Q_PROPERTY(bool available READ available NOTIFY changed)
     Q_PROPERTY(QString login READ login CONSTANT)
     Q_PROPERTY(QString realName READ realName NOTIFY changed)
-    // Адрес текущего фото для Image (с меткой, чтобы не брать из кэша) или
-    // пустая строка, если фото нет.
+    // Адрес текущего фото для Image или пустая строка
     Q_PROPERTY(QString picture READ picture NOTIFY changed)
-    // Из какой картинки сделано фото — чтобы отметить её в сетке.
+    // Из какой картинки сделано фото
     Q_PROPERTY(QString choice READ choice NOTIFY changed)
     Q_PROPERTY(QString error READ error NOTIFY changed)
 
@@ -38,7 +33,7 @@ public:
     QString choice() const { return m_choice; }
     QString error() const { return m_error; }
 
-    // Готовые картинки HypeDE (data/avatars, tools/gen-avatars.py).
+    // Готовые картинки HypeDE
     Q_INVOKABLE QStringList builtins() const;
     Q_INVOKABLE bool setPicture(const QUrl &file);
     Q_INVOKABLE void setRealName(const QString &name);

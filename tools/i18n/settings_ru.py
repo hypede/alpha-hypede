@@ -1,5 +1,4 @@
-# Русский перевод «Настроек» HypeDE. Используется tools/i18n/fill-ts.py,
-# который вписывает переводы в apps/settings/translations/hypede-settings_ru.ts.
+# Русский перевод «Настроек» HypeDE
 RU = {
     "Hold the pointer on the maximize button to put the window on half or two thirds of the screen, float it or make it full screen, like in Chrome OS": "Задержите указатель на кнопке «во весь экран», чтобы поставить окно на половину или две трети экрана, сделать плавающим или развернуть на весь экран, как в Chrome OS",
     "More layouts": "Больше раскладок",
@@ -225,7 +224,6 @@ RU = {
     "Light": "Светлая",
     "Choose…": "Выбрать…",
     "Dark": "Тёмная",
-    # Версия 2: полка, лаунчер, экран блокировки, мониторы, службы
     'Hidden: %1': 'Скрыто: %1',
     'Choose which apps may show notifications': 'Какие приложения могут показывать уведомления',
     'Find an app': 'Найти приложение',
@@ -430,7 +428,7 @@ RU = {
     'Home': 'Домашняя папка',
 }
 
-# Одинаковые английские строки, которым в разных местах нужен разный перевод.
+# Одинаковые английские строки, которым в разных местах нужен разный перевод
 CONTEXT_RU = {
     ("InputSources", "Default"): "Основная",
     ("Catalog", "Zoom"): "Экранная лупа",
@@ -440,8 +438,7 @@ CONTEXT_RU = {
     ("WidgetsBlock", "Calendar"): "Календарь",
 }
 
-# Версия 2.1: вычитанные формулировки и новые разделы. Более поздние
-# значения заменяют прежние.
+# Версия 2.1
 RU.update({
     "Makes it easier to look at your screen in dim light": "Тёплые цвета меньше утомляют глаза вечером",
     "The shelf slides away when a window touches it": "Полка прячется, когда к ней подходит окно",
@@ -481,7 +478,6 @@ RU.update({
     "Makes text and apps larger or smaller": "Размер текста и приложений",
     "Not installed — install the “%1” package": "Нужен пакет «%1»",
     "Apps and scripts started when you sign in": "Программы и скрипты, которые запускаются при входе",
-    # Новое в 2.1
     "AI assistant": "ИИ-помощник",
     "Adds “Ask” buttons to the launcher, Files and Settings": "Кнопки «Спросить» в лаунчере, «Файлах» и «Настройках»",
     "Not installed — install the “webkitgtk-6.0” package": "Нужен пакет «webkitgtk-6.0»",
@@ -648,7 +644,7 @@ RU.update({
     "When the keyboard is folded away": "Когда клавиатура сложена",
     "Blur behind quick settings and calendar": "Размытие под быстрыми настройками и календарём",
 })
-# Сочетания из keyboard.js (страница «Сочетания клавиш»).
+# Сочетания из keyboard.js
 RU.update({
     "Focus the shelf": "Фокус на полку",
     "Open quick settings": "Открыть быстрые настройки",

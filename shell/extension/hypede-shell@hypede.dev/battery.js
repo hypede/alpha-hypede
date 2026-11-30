@@ -1,26 +1,14 @@
-// Экономия эффектов на батарее, как Battery Saver в Chrome OS.
-//
-// Пока действует экономия, оболочка обходится без размытия, «жидкого
-// стекла», живых обоев и снега. Скругления, тени и анимации окон остаются:
-// они дешёвые, а без них ноутбук на батарее выглядит хуже. Их выключает
-// только явный лёгкий режим (explicitLite()). Сам ключ lite-mode не
-// меняется: общий объект настроек отвечает «включён», пока действует
-// экономия, и сообщает модулям об изменении обычным сигналом.
-//
-// dev.hypede.shell battery-lite: saver (по умолчанию) — в профиле
-// «Энергосбережение» (его включает и автоэкономия при низком заряде,
-// lowbattery.js), battery — ещё и при любой работе от батареи, never — никогда.
+// Экономия эффектов на батарее
 
 import Gio from 'gi://Gio';
 
 const UPOWER = ['org.freedesktop.UPower', '/org/freedesktop/UPower', 'org.freedesktop.UPower'];
-// power-profiles-daemon: новое имя и прежнее (его до сих пор отдают все версии).
 const PROFILES = [
     ['org.freedesktop.UPower.PowerProfiles', '/org/freedesktop/UPower/PowerProfiles', 'org.freedesktop.UPower.PowerProfiles'],
     ['net.hadess.PowerProfiles', '/net/hadess/PowerProfiles', 'net.hadess.PowerProfiles'],
 ];
 
-// Включён ли лёгкий режим самим пользователем, без учёта экономии.
+// Включён ли лёгкий режим самим пользователем, без учёта экономии
 export function explicitLite(settings) {
     return Gio.Settings.prototype.get_boolean.call(settings, 'lite-mode');
 }
@@ -33,7 +21,6 @@ export class BatterySaver {
         this._active = false;
         this._proxies = [];
 
-        // Ответ на «включён ли лёгкий режим» — с учётом батареи.
         const real = Gio.Settings.prototype.get_boolean;
         settings.get_boolean = key => key === 'lite-mode'
             ? real.call(settings, key) || this._active
@@ -96,7 +83,6 @@ export class BatterySaver {
         this._active = active;
         if (this._settings.get_boolean('lite-mode') === before)
             return;
-        // Без всплывающих сообщений: экономия меняет только размытие.
         this._settings.emit('changed::lite-mode', 'lite-mode');
     }
 

@@ -1,8 +1,6 @@
-/* «Файлы» HypeDE: основа — libadwaita, поверх — скругления и выделение
-   в духе COSMIC Files и Chrome OS. Цвета берутся из переменных libadwaita,
-   поэтому тёмная тема и системный акцент подхватываются сами. */
+/* «Файлы» HypeDE */
 
-/* ---------- сетка ---------- */
+/* сетка */
 .hypede-files gridview.hypede-grid {
   padding: 12px;
   background: none;
@@ -46,7 +44,7 @@
   background-color: color-mix(in srgb, var(--accent-bg-color) 18%, transparent);
 }
 
-/* ---------- список ---------- */
+/* список */
 .hypede-files columnview.hypede-list {
   background: none;
 }
@@ -63,7 +61,7 @@
   padding: 6px 10px;
 }
 
-/* ---------- боковая панель ---------- */
+/* боковая панель */
 .hypede-files .navigation-sidebar > row {
   border-radius: 10px;
   min-height: 36px;
@@ -76,7 +74,7 @@
   color: var(--accent-color);
 }
 
-/* ---------- строка пути ---------- */
+/* строка пути */
 .hypede-files .hypede-crumbs-frame {
   background-color: alpha(currentColor, 0.06);
   border-radius: 12px;
@@ -100,7 +98,7 @@
   min-height: 34px;
 }
 
-/* ---------- плашка выделения ---------- */
+/* плашка выделения */
 .hypede-files .hypede-floating-bar {
   padding: 6px 14px;
   border-radius: 999px;
@@ -110,7 +108,7 @@
   font-size: 0.92em;
 }
 
-/* ---------- панель сведений ---------- */
+/* панель сведений */
 .hypede-files .hypede-details {
   background-color: var(--sidebar-bg-color);
 }
@@ -118,9 +116,7 @@
   -gtk-icon-shadow: 0 2px 8px alpha(black, 0.25);
 }
 
-/* ---------- Chrome OS (Material 3) ----------
-   Боковая панель лежит прямо на фоне окна, содержимое — скруглённая
-   карточка с отступом, выбранное место — залитая «пилюля». */
+/* Chrome OS Боковая панель лежит прямо на фоне окна, содержимое */
 window.hypede-files {
   --hypede-window-bg: color-mix(in srgb, var(--accent-bg-color) 14%, white);
   --hypede-card-bg: color-mix(in srgb, var(--accent-bg-color) 3.5%, white);
@@ -157,7 +153,7 @@ window.hypede-files {
   color: var(--accent-fg-color);
   font-weight: 600;
 }
-/* Тёмная тема Chrome OS: почти чёрное окно, выбранное — светлый акцент */
+/* Тёмная тема Chrome OS */
 window.hypede-files.hypede-dark {
   --hypede-window-bg: color-mix(in srgb, var(--accent-bg-color) 5%, #131416);
   --hypede-card-bg: color-mix(in srgb, var(--accent-bg-color) 10%, #25262a);
@@ -178,10 +174,8 @@ window.hypede-files.hypede-dark {
   padding: 2px 6px;
 }
 
-/* ---------- перетаскивание ---------- */
-/* Папка, на которую сейчас бросят файлы: состояние :drop(active) получает
-   виджет с приёмником — элемент сетки, ячейка имени в списке, место в
-   боковой панели и папка в строке пути. */
+/* перетаскивание */
+/* Папка, на которую сейчас бросят файлы */
 .hypede-files .hypede-grid-item:drop(active),
 .hypede-files .hypede-list-name:drop(active),
 .hypede-files .navigation-sidebar > row:drop(active),

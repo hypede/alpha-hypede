@@ -1,6 +1,5 @@
 #!/bin/bash
-# Живой сеанс HypeOS: пользователь hypede без пароля для sudo и автовход.
-# Запускает hypede-live.service только при загрузке с ISO (/run/archiso).
+# Живой сеанс HypeOS
 set -euo pipefail
 
 if [[ ! -e /usr/lib/locale/locale-archive ]]; then

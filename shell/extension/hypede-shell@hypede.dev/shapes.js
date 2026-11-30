@@ -1,36 +1,28 @@
-// Индикатор загрузки HypeDE: фигуры Material 3 Expressive (cookie, clover,
-// sunny, flower), которые плавно перетекают одна в другую и меняют цвет,
-// как на hypede.xyz.
-//
-// Фигура — это радиус как функция угла: r(θ) = 1 + a·cos(nθ). У всех
-// четырёх одинаковое число точек, поэтому переход — просто смесь радиусов
-// двух соседних фигур. Кадры идут от Clutter.Timeline, привязанного к
-// виджету, и только пока он на экране; в лёгком режиме фигура стоит.
+// Индикатор загрузки HypeDE
 
 import Clutter from 'gi://Clutter';
 import GObject from 'gi://GObject';
 import St from 'gi://St';
 
 const SHAPES = [[12, 0.055], [4, 0.22], [8, 0.09], [6, 0.13]];
-// Цвета Google для светлого фона и их светлые тона для тёмного.
+// Цвета Google для светлого фона и их светлые тона для тёмного
 const PALETTES = {
     light: [[11, 87, 208], [30, 142, 62], [249, 171, 0], [238, 103, 92]],
     dark: [[124, 172, 248], [109, 213, 140], [253, 214, 99], [242, 139, 130]],
 };
-const STEP = 900;       // мс на одну фигуру
-const TURN = 5000;      // мс на полный оборот
+const STEP = 900;
+const TURN = 5000;
 const POINTS = 96;
 
 const mix = (a, b, f) => a + (b - a) * f;
 const ease = x => x * x * (3 - 2 * x);
 
-// Рисует фигуру в момент времени ms в квадрате size×size.
+// Рисует фигуру в момент времени ms в квадрате size×size
 export function drawShape(cr, size, ms, palette = 'light') {
     const colors = PALETTES[palette] ?? PALETTES.light;
     const phase = ms / STEP;
     const i = Math.floor(phase) % SHAPES.length;
     const j = (i + 1) % SHAPES.length;
-    // Треть времени фигура держится, остальное — перетекает в следующую.
     const f = ease(Math.min(1, Math.max(0, (phase % 1 - 0.33) / 0.67)));
     const [[n1, a1], [n2, a2]] = [SHAPES[i], SHAPES[j]];
     const turn = (ms / TURN) * 2 * Math.PI;

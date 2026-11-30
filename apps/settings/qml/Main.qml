@@ -2,23 +2,14 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import HypeSettings
 
-// Окно «Настроек» целиком:
-//
-//   ┌───────────────────────────────────────────────────────────┐
-//   │ ⚙ Настройки        [ 🔍 Поиск в настройках ]       – □ × │
-//   ├──────────────┬────────────────────────────────────────────┤
-//   │ ● Сеть       │  Сеть                                      │
-//   │   Bluetooth  │  ┌──────────────────────────────────────┐  │
-//   │   Устройство │  │ Wi‑Fi                          [on]  │  │
-//   │   …          │  │ Соединения                        ›  │  │
-//   └──────────────┴──┴──────────────────────────────────────┴──┘
+// Окно «Настроек» целиком
 Rectangle {
     id: root
     property string initialPage
     property string initialKcm
 
     property string currentPage: "network"
-    // Открытый из строки модуль KDE (для разделов-модулей — пусто).
+    // Открытый из строки модуль KDE
     property string openedKcm: ""
     property var pendingNavigation: null
 
@@ -27,8 +18,6 @@ Rectangle {
     readonly property bool searching: titleBar.searchText.trim().length > 0
 
     color: Theme.window
-    // В HypeDE углы и тень окну рисует оболочка; в других средах окно без
-    // рамки обводится тонкой линией.
     border.width: appWindow.frameless && !appWindow.maximized && !System.inHypeDE ? 1 : 0
     border.color: Theme.dark ? "#3c3d42" : "#d5dae3"
 
@@ -57,7 +46,7 @@ Rectangle {
         doNavigate(pageId, kcm)
     }
 
-    // История переходов для кнопок мыши «назад/вперёд» и Alt+←/→.
+    // История переходов для кнопок мыши «назад/вперёд» и Alt+←/→
     property var backStack: []
     property var forwardStack: []
     property bool historyMove: false
@@ -99,7 +88,7 @@ Rectangle {
         navigate(to.page, to.kcm)
     }
 
-    // Боковые кнопки мыши. Остальные кнопки сюда не попадают и проходят дальше.
+    // Боковые кнопки мыши
     MouseArea {
         anchors.fill: parent
         z: 1000
@@ -141,7 +130,7 @@ Rectangle {
         onSearchAccepted: results.activateFirst()
     }
 
-    // Навигация лежит на своей скруглённой панели, как в новых Chrome OS.
+    // Навигация лежит на своей скруглённой панели
     Rectangle {
         anchors.fill: nav
         anchors.leftMargin: 8
@@ -164,7 +153,7 @@ Rectangle {
         model: Catalog.pages
         boundsBehavior: Flickable.StopAtBounds
         QQC2.ScrollBar.vertical: ThinScrollBar {}
-        // Выделение — «пилюля», которая плавно переезжает к выбранному пункту.
+        // Выделение — «пилюля», которая плавно переезжает к выбранному пункту
         currentIndex: root.searching ? -1 : Catalog.pages.findIndex(p => p.id === root.currentPage)
         highlightFollowsCurrentItem: true
         highlightMoveDuration: Theme.normal
@@ -193,7 +182,7 @@ Rectangle {
         }
     }
 
-    // Карточка «Support Me!» под меню разделов.
+    // Карточка «Support Me!» под меню разделов
     SupportCard {
         id: supportCard
         anchors.left: parent.left
@@ -218,8 +207,7 @@ Rectangle {
         anchors.rightMargin: Theme.dark ? 12 : 0
         anchors.bottomMargin: Theme.dark ? 12 : 0
 
-        // Страницы сменяют друг друга плавно: уходящая гаснет, новая
-        // проявляется и чуть поднимается.
+        // Страницы сменяют друг друга плавно
         PageView {
             readonly property bool shown: !root.searching && !root.activeKcm
             anchors.fill: parent
@@ -343,7 +331,7 @@ Rectangle {
         }
     }
 
-    // Края окна без рамки: изменение размера
+    // Края окна без рамки
 
     Repeater {
         model: appWindow.frameless && !appWindow.maximized ? [

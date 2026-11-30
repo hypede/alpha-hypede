@@ -1,22 +1,4 @@
-"""ИИ-помощник HypeDE — боковая панель с чатом выбранного провайдера.
-
-Это встроенный браузер, в котором открыт сайт провайдера (Claude, Gemini,
-Mistral, ChatGPT, Grok или DeepSeek). Входите в свою учётную запись прямо на
-сайте; вход запоминается. Команд помощник не выполняет и к файлам доступа не
-имеет — только те файлы и тот текст, которые вы сами передали кнопкой
-«Спросить…».
-
-Настроить HypeDE помощник может, но только с вашего подтверждения (см.
-tweaks.py): он предлагает изменения блоком {"hypede": {"set": …}}, под
-блоком появляется кнопка «Применить в HypeDE», а перед изменением — окно со
-списком «было → станет».
-
-    hypede-assistant                      открыть чат
-    hypede-assistant --prompt "вопрос"    вписать вопрос в поле ввода
-    hypede-assistant --file ~/a.pdf …     приложить файлы
-    hypede-assistant --customize "просьба"  настроить HypeDE
-    hypede-assistant --login              открыть страницу входа
-"""
+"""ИИ-помощник HypeDE — боковая панель с чатом выбранного провайдера."""
 
 from __future__ import annotations
 
@@ -48,10 +30,7 @@ SCHEMA = "dev.hypede.assistant"
 MAX_ATTACHMENT = 15 * 1024 * 1024
 _ = gettext.gettext
 
-# Вписать вопрос и приложить файлы. Поле ввода у всех сайтов разное, поэтому
-# ищется самое широкое видимое поле (textarea или contenteditable); сайт
-# грузится не сразу, поэтому поиск повторяется несколько секунд. Вопрос не
-# отправляется — отправляете вы сами.
+# Вписать вопрос и приложить файлы
 _INJECT = r"""
 (async (text, files) => {
     const visible = e => e.offsetParent !== null && !e.disabled && !e.readOnly;
@@ -91,10 +70,7 @@ _INJECT = r"""
 """
 
 
-# Кнопка «Применить в HypeDE» под блоками {"hypede": …} в ответах помощника.
-# Разметка у сайтов разная, поэтому смотрятся все блоки кода: если текст —
-# JSON с ключом "hypede", под ним появляется кнопка. Пока ответ печатается,
-# JSON неполный — блок проверяется снова при следующем изменении страницы.
+# Кнопка «Применить в HypeDE» под блоками {"hypede"
 _APPLY_SCRIPT = r"""
 (() => {
     if (window.__hypedeTweaks || !window.webkit?.messageHandlers?.hypedeApply)
@@ -195,8 +171,6 @@ class AssistantWindow(Adw.ApplicationWindow):
         header.pack_end(Gtk.MenuButton(icon_name="view-more-symbolic", menu_model=menu))
         view.add_top_bar(header)
 
-        # Приложенные файлы — на случай, если сайт не принял их сам: их можно
-        # перетащить в окно чата.
         self.files_bar = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=3,
                                      margin_start=8, margin_end=8, margin_bottom=4, visible=False)
         view.add_top_bar(self.files_bar)
@@ -243,8 +217,6 @@ class AssistantWindow(Adw.ApplicationWindow):
         settings.set_javascript_can_open_windows_automatically(False)
         if self.provider.local:
             self.get_application().use_local_ai()
-            # Свой чат с file:// ходит к llama-server на 127.0.0.1 и читает
-            # базу знаний рядом с собой; к файлам — только через мост.
             settings.set_allow_file_access_from_file_urls(True)
             settings.set_allow_universal_access_from_file_urls(True)
             content = web.get_user_content_manager()
@@ -276,16 +248,13 @@ class AssistantWindow(Adw.ApplicationWindow):
             return True
         cmd = command.get("cmd") if isinstance(command, dict) else None
         if cmd == "interpret":
-            # Локальный чат: понял ли HypeDE просьбу сам.
             proposal = tweaks.interpret(str(command.get("text", ""))) if self._allow_settings() else {}
             changes, _errors = tweaks.validate(proposal)
             answer({"set": {c.tweak.name: proposal[c.tweak.name] for c in changes},
                     "describe": [c.describe(_russian()) for c in changes]})
         elif cmd == "propose":
-            # Ответ — после окна подтверждения.
             self.propose(command.get("set", {}), lambda applied: answer({"applied": applied}))
         elif cmd == "engine":
-            # Сервер модели не отвечает — запускается ли llama-server вообще.
             answer({"error": localai.engine_problem()})
         else:
             answer(bridge.handle(command))
@@ -320,8 +289,7 @@ class AssistantWindow(Adw.ApplicationWindow):
         entry.grab_focus()
 
     def customize(self, request: str) -> None:
-        """Просьба изменить HypeDE: частые HypeDE понимает сам, остальное
-        отправляется в чат вместе со списком настроек."""
+        """Просьба изменить HypeDE."""
         if not self._allow_settings():
             self.toasts.add_toast(Adw.Toast(title=_("Changing settings is turned off in Settings → AI assistant")))
             return
@@ -331,7 +299,6 @@ class AssistantWindow(Adw.ApplicationWindow):
             self.propose(proposal)
             return
         if self.provider.local:
-            # Маленькой локальной модели протокол не по силам.
             if request:
                 self.ask(request, [])
             self.toasts.add_toast(Adw.Toast(
@@ -348,7 +315,6 @@ class AssistantWindow(Adw.ApplicationWindow):
             self._inject(prompt, [])
 
     def _on_apply_message(self, _manager, value) -> None:
-        # Только со страницы самого провайдера.
         try:
             host = GLib.Uri.parse(self.web.get_uri() or "", GLib.UriFlags.NONE).get_host() or ""
         except GLib.Error:
@@ -440,7 +406,6 @@ class AssistantWindow(Adw.ApplicationWindow):
         clicked = action.get_navigation_type() == WebKit.NavigationType.LINK_CLICKED
         new_window = kind == WebKit.PolicyDecisionType.NEW_WINDOW_ACTION
         if host and not self.provider.owns(host) and (clicked or new_window):
-            # Чужие ссылки — в обычном браузере, а не в панели помощника.
             decision.ignore()
             Gio.AppInfo.launch_default_for_uri_async(uri, None, None, None, None)
             return True
@@ -451,7 +416,6 @@ class AssistantWindow(Adw.ApplicationWindow):
         return False
 
     def _on_permission_request(self, _web, request):
-        # Камера, микрофон, местоположение, уведомления — помощнику не нужны.
         request.deny()
         return True
 
@@ -467,7 +431,6 @@ class AssistantWindow(Adw.ApplicationWindow):
         self._show_attachments(files)
         if self.settings and not self.settings.get_boolean("enabled"):
             return
-        # Если сайт умеет принимать вопрос в адресе и файлов нет — так надёжнее.
         direct = self.provider.url_for_prompt(prompt) if not files else None
         if direct:
             self.load(direct)

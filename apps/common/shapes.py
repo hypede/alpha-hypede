@@ -1,21 +1,14 @@
-"""Индикатор загрузки HypeDE: фигуры Material 3 Expressive, перетекающие одна в другую.
-
-Та же математика, что в оболочке (shell/.../shapes.js): фигура — радиус как
-функция угла r(θ) = 1 + a·cos(nθ), переход — смесь радиусов соседних фигур.
-frame() нужна и программам GTK (ShapeLoader), и генератору заставки Plymouth,
-поэтому GTK здесь необязателен. В программы файл попадает ссылкой
-(apps/*/hypede_*/shapes.py → ../../common/shapes.py).
-"""
+"""Индикатор загрузки HypeDE."""
 
 import math
 
-SHAPES = [(12, 0.055), (4, 0.22), (8, 0.09), (6, 0.13)]  # cookie, clover, sunny, flower
+SHAPES = [(12, 0.055), (4, 0.22), (8, 0.09), (6, 0.13)]
 PALETTES = {
     "light": [(11, 87, 208), (30, 142, 62), (249, 171, 0), (238, 103, 92)],
     "dark": [(124, 172, 248), (109, 213, 140), (253, 214, 99), (242, 139, 130)],
 }
-STEP = 900   # мс на одну фигуру
-TURN = 5000  # мс на полный оборот
+STEP = 900
+TURN = 5000
 POINTS = 96
 
 
@@ -50,8 +43,7 @@ except (ImportError, ValueError):
 
 if Gtk:
     class ShapeLoader(Gtk.DrawingArea):
-        """Замена Adw.Spinner. Кадры идут, только пока виджет на экране;
-        при выключенных анимациях GTK фигура стоит."""
+        """Замена Adw.Spinner."""
 
         def __init__(self, size: int = 48, **kwargs):
             super().__init__(content_width=size, content_height=size, **kwargs)

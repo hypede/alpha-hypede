@@ -1,4 +1,4 @@
-// Реестр вкладок раскрытого острова.
+// Реестр вкладок раскрытого острова
 
 import {HomePage} from './home.js';
 import {ShelfPage} from './shelf.js';

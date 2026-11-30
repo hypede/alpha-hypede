@@ -9,8 +9,6 @@ import sys
 
 import gi
 
-# В сеансе HypeDE своя база настроек (см. session/hypede-session.in) — до
-# первого обращения к GSettings.
 if "HypeDE" in os.environ.get("XDG_CURRENT_DESKTOP", "").split(":"):
     os.environ["DCONF_PROFILE"] = "hypede"
 
@@ -26,9 +24,6 @@ from .prefs import Preferences  # noqa: E402
 
 APP_ID = "dev.hypede.Files"
 
-# org.freedesktop.FileManager1: «Показать в папке» из браузеров, Telegram,
-# Discord и других программ. Имя «Файлы» занимают, пока работают; запустить
-# их по этому имени может D-Bus (см. data/dbus).
 FILE_MANAGER1 = "org.freedesktop.FileManager1"
 _FILE_MANAGER1_XML = """<node><interface name="org.freedesktop.FileManager1">
   <method name="ShowFolders"><arg type="as" direction="in"/><arg type="s" direction="in"/></method>
@@ -41,8 +36,6 @@ _DATA_DIR = os.path.dirname(os.path.abspath(__file__))
 def _setup_i18n() -> None:
     localedir = os.environ.get("HYPEDE_LOCALEDIR")
     if not localedir:
-        # Установленная программа живёт в <prefix>/share/hypede/files — переводы
-        # рядом, в <prefix>/share/locale. Из исходников — системные.
         marker = os.sep + os.path.join("share", "hypede", "files")
         prefix = _DATA_DIR.split(marker)[0] if marker in _DATA_DIR else "/usr"
         localedir = os.path.join(prefix, "share", "locale")
@@ -69,7 +62,6 @@ class Application(Adw.Application):
                              "Always open a new window", None)
         self.add_main_option("version", 0, GLib.OptionFlags.NONE, GLib.OptionArg.NONE,
                              "Show the version", None)
-        # Запуск по D-Bus (FileManager1) без окна: пусть вызов успеет прийти.
         self.set_inactivity_timeout(10000)
         self._fm1_ids: tuple[int, int] | None = None
 
@@ -80,7 +72,6 @@ class Application(Adw.Application):
                                                       self._on_file_manager1_call, None, None)
         except GLib.Error:
             registration = 0
-        # Если имя уже занято (например, Nautilus), оно останется у него.
         owner = Gio.bus_own_name_on_connection(connection, FILE_MANAGER1, Gio.BusNameOwnerFlags.NONE, None, None)
         self._fm1_ids = (registration, owner)
         return Adw.Application.do_dbus_register(self, connection, object_path)
@@ -119,8 +110,7 @@ class Application(Adw.Application):
 
     def show(self, folders: list[Gio.File], selected: list[list[str]], startup_id: str = "",
              details: bool = False) -> None:
-        """Открыть папки (каждую — во вкладке, уже открытую — не дублируя)
-        и выделить в них файлы."""
+        """Открыть папки и выделить в них файлы."""
         from .window import Window
 
         window = self.get_active_window()
@@ -180,7 +170,6 @@ class Application(Adw.Application):
         from .window import Window
 
         home = Gio.File.new_for_path(GLib.get_home_dir())
-        # Файл (а не папка) в аргументах — открыть его папку.
         locations = []
         for file in files:
             kind = file.query_file_type(Gio.FileQueryInfoFlags.NONE, None)
@@ -206,7 +195,6 @@ class Application(Adw.Application):
 
 def main() -> int:
     if len(sys.argv) > 1 and sys.argv[1] == "--integrate-appimage":
-        # Оболочка просит записать программу для запущенного AppImage.
         from . import appimages
         return appimages.main(sys.argv[2:])
     _setup_i18n()

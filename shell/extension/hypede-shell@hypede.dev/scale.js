@@ -1,20 +1,10 @@
-// Масштаб экрана ноутбука при первом входе, как в Chrome OS.
-//
-// Mutter сам выбирает только целый масштаб, поэтому на 13–15″ FHD всё
-// получается мелким (100 %). Chrome OS ставит таким панелям около 125 %.
-// HypeDE один раз, при первом входе, подбирает дробный масштаб встроенной
-// панели по её плотности точек и запоминает это ключом scale-initialized:
-// дальше масштаб — дело пользователя.
-//
-// Работает только с одной встроенной панелью (без внешних мониторов):
-// иначе пришлось бы переставлять мониторы. С внешним монитором попытка
-// откладывается до следующего входа.
+// Масштаб экрана ноутбука при первом входе
 
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
 const BUS = ['org.gnome.Mutter.DisplayConfig', '/org/gnome/Mutter/DisplayConfig', 'org.gnome.Mutter.DisplayConfig'];
-// Сколько точек на дюйм приходится на 100 %: 14″ FHD (157 dpi) → 125 %.
+// Сколько точек на дюйм приходится на 100 %
 const BASE_DPI = 125;
 const METHOD_PERSISTENT = 2;
 
@@ -32,7 +22,7 @@ function call(method, params, type) {
     });
 }
 
-// Нужный масштаб для режима: ближайший из поддерживаемых к dpi / BASE_DPI.
+// Нужный масштаб для режима
 export function pickScale(dpi, supported) {
     const want = Math.max(1, dpi / BASE_DPI);
     return supported.reduce((best, s) => Math.abs(s - want) < Math.abs(best - want) ? s : best, 1);
@@ -56,7 +46,6 @@ export class FirstScale {
         const builtin = info['is-builtin'] ?? /^(eDP|LVDS|DSI)/.test(connector);
         const mode = modes.find(m => m[6]['is-current']);
         const widthMm = info['width-mm'] ?? 0;
-        // Не встроенная панель или размер неизвестен — решать нечего.
         if (!builtin || !mode || widthMm <= 0) {
             this._settings.set_boolean('scale-initialized', true);
             return;

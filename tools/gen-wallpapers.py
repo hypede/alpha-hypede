@@ -1,16 +1,5 @@
 #!/usr/bin/env python3
-"""Рисует набор обоев HypeDE (светлый и тёмный вариант каждого).
-
-Пейзажи с природой (лес, озеро, луг…) — в tools/wallpapers_nature.py.
-
-«Horizon» (по умолчанию) — мягкие цветные пятна и полупрозрачные ленты,
-как обои ChromeOS. Остальные построены одинаково: градиентное небо, мягкое
-свечение и три слоя «холмов» с градиентами. Отличаются палитрой, формой
-слоёв и деталями (солнце, звёзды). Результат — SVG в assets/wallpapers/,
-плюс список для GNOME в data/backgrounds/hypede.xml.
-
-Запуск: python3 tools/gen-wallpapers.py
-"""
+"""Рисует набор обоев HypeDE."""
 
 from pathlib import Path
 import random
@@ -28,7 +17,7 @@ XML = ROOT / "data/backgrounds/hypede.xml"
 
 W, H = 2560, 1600
 
-# Формы слоёв: три пути от дальнего к ближнему.
+# Формы слоёв
 SHAPES = {
     "waves": [
         "M0 930 C 420 780, 820 1010, 1280 900 S 2140 700, 2560 820 L 2560 1600 L 0 1600 Z",
@@ -55,8 +44,6 @@ SHAPES = {
     ],
 }
 
-# name: (форма, детали, светлая палитра, тёмная палитра)
-# Палитра: небо (2 цвета), свечение (цвет, x, y), слои (3 × 2 цвета).
 THEMES = {
     "lagoon": ("ripples", {"sun": (0.26, 0.30, 120)}, {
         "sky": ("#d8f1ef", "#f4f1e6"), "glow": ("#ffffff", 0.26, 0.30),
@@ -144,10 +131,7 @@ def svg(shape, details, palette, dark, seed):
     return "\n".join(out) + "\n"
 
 
-# «Horizon» — обои по умолчанию в духе ChromeOS «Element»: мягкие цветные
-# пятна (радиальные градиенты вместо размытия, чтобы librsvg рисовал быстро),
-# поверх — три плавные полупрозрачные «ленты» с бликом по кромке и лёгкое
-# зерно, чтобы градиенты не шли полосами.
+# «Horizon» — обои по умолчанию в духе ChromeOS «Element»
 HORIZON = {
     False: {
         "base": ("#e9f0fd", "#fbf3ea"),
@@ -215,7 +199,6 @@ def horizon(dark):
     out.append(f'  <rect width="{W}" height="{H}" fill="url(#base)"/>')
     for i in range(len(p["blobs"])):
         out.append(f'  <rect width="{W}" height="{H}" fill="url(#b{i})"/>')
-    # «Светило» за лентами — смысловой центр картинки, как у обоев ChromeOS.
     out.append(f'  <circle cx="{W * 0.70:.0f}" cy="{H * 0.40:.0f}" r="300" fill="url(#orb)"/>')
     for i, d in enumerate(BANDS):
         out.append(f'  <path d="{d}" fill="url(#f{i})"/>')
@@ -275,8 +258,6 @@ def main():
                 f"    <pcolor>{pcolor}</pcolor>",
                 f"    <scolor>{scolor}</scolor>",
                 "  </wallpaper>"]
-    # Фотографии природы (assets/wallpapers/photo-*.jpg, авторы — в PHOTOS.md):
-    # одна картинка на обе схемы, фон — средний цвет снимка.
     from PIL import Image
     for photo in sorted(OUT.glob("photo-*.jpg")):
         color = "#%02x%02x%02x" % Image.open(photo).resize((1, 1)).getpixel((0, 0))
@@ -288,8 +269,6 @@ def main():
                 f"    <pcolor>{color}</pcolor>",
                 f"    <scolor>{color}</scolor>",
                 "  </wallpaper>"]
-    # Фото и картины из tools/wallpapers_photos.py (скачивает
-    # tools/fetch-wallpapers.py, авторы — в CREDITS.md): тоже один файл.
     for name, title, _author, _page, _url, _license, _trim, color in wallpapers_photos.PHOTOS:
         xml += ['  <wallpaper deleted="false">',
                 f"    <name>{escape(title)}</name>",

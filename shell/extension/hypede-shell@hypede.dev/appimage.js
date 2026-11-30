@@ -1,15 +1,4 @@
-// Окна AppImage на полке.
-//
-// У AppImage обычно нет записи программы, и GNOME заводит для его окна
-// временное безымянное приложение: на полке — общий значок и имя класса
-// окна. «Файлы» перед запуском AppImage пишут для него запись программы
-// (hypede_files/appimages.py), но связать с ней окно GNOME может не всегда:
-// класс окна часто не совпадает ни с чем в записи.
-//
-// Здесь окно узнаётся по переменной APPIMAGE его процесса (её ставит сам
-// AppImage). Полка показывает такое окно под значком записи программы, а
-// если записи ещё нет (AppImage запущен из терминала), просит «Файлы»
-// создать её и запомнить класс окна — дальше GNOME узнаёт программу сам.
+// Окна AppImage на полке
 
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -18,7 +7,7 @@ import Shell from 'gi://Shell';
 const PREFIX = 'hypede-appimage-';
 const requested = new Set();
 
-// Путь к AppImage, из которого запущено окно, или null.
+// Путь к AppImage, из которого запущено окно, или null
 export function appImagePath(win) {
     if (win._hypedeAppImage !== undefined)
         return win._hypedeAppImage;
@@ -39,7 +28,7 @@ export function appImagePath(win) {
     return path;
 }
 
-// Тот же id записи, что и в appimages.py: sha1 настоящего пути.
+// Тот же id записи, что и в appimages.py
 function entryId(path) {
     let real = path;
     try {
@@ -53,9 +42,7 @@ function entryId(path) {
     return `${PREFIX}${GLib.compute_checksum_for_string(GLib.ChecksumType.SHA1, real, -1).slice(0, 12)}.desktop`;
 }
 
-// Запись программы для временного приложения окна AppImage, если она есть.
-// Если нет — один раз просим «Файлы» её создать (появится — полка
-// перестроится по сигналу installed-changed).
+// Запись программы для временного приложения окна AppImage
 export function appImageEntry(app) {
     if (!app.is_window_backed())
         return null;

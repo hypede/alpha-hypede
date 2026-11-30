@@ -1,7 +1,7 @@
 import QtQuick
 import HypeSettings
 
-// Одна строка карточки. Вид выбирается по row.type (см. Catalog.qml).
+// Одна строка карточки
 Loader {
     id: loader
     property var row
@@ -116,7 +116,7 @@ Loader {
                 from: loader.row.from
                 to: loader.row.to
                 stepSize: loader.row.step || 0
-                // Для цветовой температуры «теплее» — вправо.
+                // Для цветовой температуры «теплее»
                 value: loader.row.invertSlider ? loader.row.to + loader.row.from - Number(loader.current())
                                                : Number(loader.current())
                 onMoved: v => {
@@ -292,7 +292,7 @@ Loader {
     }
 
 
-    // Есть ли элемент в списке строк (as). invert — включено, когда элемента нет.
+    // Есть ли элемент в списке строк
     Component {
         id: strvToggleRow
         SettingRow {
@@ -322,7 +322,7 @@ Loader {
         }
     }
 
-    // Шрифт в GSettings хранится строкой «Семейство Размер».
+    // Шрифт в GSettings хранится строкой «Семейство Размер»
     Component {
         id: fontRow
         SettingRow {
@@ -354,7 +354,7 @@ Loader {
         }
     }
 
-    // Тема из установленных в системе (значки, курсоры, GTK 3).
+    // Тема из установленных в системе
     Component {
         id: themeListRow
         SettingRow {
@@ -375,7 +375,7 @@ Loader {
         }
     }
 
-    // Поясняющий текст внутри карточки.
+    // Поясняющий текст внутри карточки
     Component {
         id: noteRow
         Item {
@@ -394,7 +394,7 @@ Loader {
         }
     }
 
-    // Язык интерфейса (AccountsService).
+    // Язык интерфейса
     Component {
         id: languageRow
         SettingRow {

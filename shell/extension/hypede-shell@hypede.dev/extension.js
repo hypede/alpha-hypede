@@ -1,14 +1,4 @@
-// HypeDE Shell — превращает GNOME Shell в среду с обликом Chrome OS.
-//
-// HypeDE ничего не рисует поверх GNOME «сбоку»: он переставляет и
-// перекрашивает родные части оболочки. Ячейки верхней панели переезжают на
-// полку у края экрана, меню даты и быстрые настройки становятся треем в её
-// углу, кнопка «Обзор» — кнопкой лаунчера. Поэтому всё, что умеет GNOME
-// (сеть, звук, Bluetooth, уведомления), продолжает работать как есть.
-//
-// В сеансе HypeDE эти компоненты загружает сам режим оболочки
-// (modes/hypede.json); они остаются включены и на экране блокировки, где
-// HypeDE показывает собственный экран с часами.
+// HypeDE Shell — превращает GNOME Shell в среду с обликом Chrome OS
 
 import GLib from 'gi://GLib';
 
@@ -59,7 +49,7 @@ import {BatteryTime} from './batterytime.js';
 import {LowBattery} from './lowbattery.js';
 import {LoadingIndicators} from './loading.js';
 
-// Запущены ли мы в сеансе HypeDE (а не включены вручную в обычном GNOME).
+// Запущены ли мы в сеансе HypeDE
 function inHypeDESession() {
     return GLib.getenv('HYPEDE_SESSION') === '1' ||
         Main.sessionMode.currentMode.startsWith('hypede');
@@ -70,23 +60,15 @@ export default class HypeDEShellExtension extends Extension {
         this._settings = this.getSettings();
 
         if (inHypeDESession()) {
-            // Настройку malloc сеанс даёт только оболочке (glibc прочла её
-            // при запуске). Программы, запущенные с полки и из лаунчера,
-            // получают окружение оболочки — им она во вред: многопоточным
-            // программам двух областей памяти мало.
             GLib.unsetenv('MALLOC_ARENA_MAX');
             this._guard = new ExtensionGuard(this.uuid, this.getSettings('dev.hypede.session'));
-            // Без GDM у GNOME нет экрана блокировки — HypeDE создаёт его сам.
             setupLocker();
         }
 
-        // Первым: остальные модули спрашивают лёгкий режим уже с учётом
-        // батареи (battery.js).
         this._battery = new BatterySaver(this._settings);
         this._style = new StyleManager(this._settings);
         this._decoration = new DecorationSync();
         this._appTheme = new AppTheme();
-        // Помощник — раньше лаунчера: лаунчер спрашивает, включён ли он.
         this._assistant = new Assistant();
         this._launcher = new Launcher(this._settings);
         this._shelf = new Shelf(this._settings, this._launcher);
@@ -129,8 +111,6 @@ export default class HypeDEShellExtension extends Extension {
     }
 
     disable() {
-        // Порядок обратный: полка держит кнопку лаунчера, поэтому уходит
-        // раньше самого лаунчера.
         for (const part of ['_greeting', '_scale', '_loading', '_lowBattery', '_batteryTime', '_trayCount', '_osd', '_tasks', '_lock', '_calendarEvents', '_snow', '_tablet', '_menuBlur', '_settingsLinks', '_quickSettings', '_session', '_modes', '_index', '_adaptive', '_snap', '_tiling', '_keyboard', '_hype', '_edge', '_extras', '_widgets', '_desktop', '_live', '_corners', '_windows', '_notifications', '_gestures', '_overview',
             '_island', '_shelf', '_launcher', '_assistant', '_style', '_appTheme', '_decoration', '_battery', '_guard']) {
             this[part]?.destroy();

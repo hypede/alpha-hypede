@@ -1,7 +1,4 @@
-// Закрыт ли рабочий стол окнами: развёрнутым или полноэкранным окном,
-// несколькими окнами, которые вместе закрывают почти весь монитор, обзором
-// или экраном блокировки. Живым обоям и видео незачем работать, когда их
-// никто не видит, — и когда пользователь отошёл от компьютера.
+// Закрыт ли рабочий стол окнами
 
 import Meta from 'gi://Meta';
 
@@ -9,17 +6,14 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {isDesktopWindow} from './util.js';
 
-// Монитор закрыт, если окна вместе закрывают такую его долю: в щёлочках
-// между окнами движение обоев всё равно не разглядеть, а каждый их кадр —
-// это перерисовка всего экрана.
+// Монитор закрыт
 const COVERED_SHARE = 0.85;
-// Сетка точек, по которой считается закрытая доля монитора.
+// Сетка точек, по которой считается закрытая доля монитора
 const GRID_X = 32, GRID_Y = 18;
-// Через сколько миллисекунд без мыши и клавиатуры обои замирают.
+// Через сколько миллисекунд без мыши и клавиатуры обои замирают
 const IDLE_PAUSE = 60 * 1000;
 
 export class CoverWatcher {
-    // callback(covered: boolean[]) — по индексу монитора.
     constructor(callback) {
         this._callback = callback;
         this._last = '';
@@ -61,8 +55,6 @@ export class CoverWatcher {
             win.connect('notify::fullscreen', () => this._queue()),
             win.connect('notify::minimized', () => this._queue()),
             win.connect('workspace-changed', () => this._queue()),
-            // Перетаскивание и изменение размера: _queue() собирает частые
-            // сигналы в один пересчёт.
             win.connect('position-changed', () => this._queue()),
             win.connect('size-changed', () => this._queue()),
             win.connect('unmanaged', () => {
@@ -144,7 +136,7 @@ export class CoverWatcher {
     }
 }
 
-// Какая доля монитора закрыта прямоугольниками окон (по сетке точек).
+// Какая доля монитора закрыта прямоугольниками окон
 export function coveredShare(monitor, rects) {
     let hits = 0;
     for (let gy = 0; gy < GRID_Y; gy++) {

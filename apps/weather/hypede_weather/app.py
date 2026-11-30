@@ -1,11 +1,4 @@
-"""«Погода» HypeDE: сейчас, по часам на сутки и на неделю.
-
-Прогноз и поиск городов — Open-Meteo (без ключей и регистрации). Города и
-единицы хранятся в dev.hypede.weather — оттуда же их берёт виджет погоды
-на рабочем столе.
-
-    hypede-weather
-"""
+"""«Погода» HypeDE."""
 
 from __future__ import annotations
 
@@ -46,7 +39,7 @@ FORECAST = "https://api.open-meteo.com/v1/forecast"
 GEOCODING = "https://geocoding-api.open-meteo.com/v1/search"
 REFRESH_SECONDS = 30 * 60
 
-# Коды погоды WMO → (описание, значок днём, значок ночью).
+# Коды погоды WMO →
 CODES = {
     0: (N_("Clear sky"), "weather-clear", "weather-clear-night"),
     1: (N_("Mostly clear"), "weather-few-clouds", "weather-few-clouds-night"),
@@ -318,7 +311,6 @@ class Window(Adw.ApplicationWindow):
         now = data["current"]
         text, icon = condition(now["weather_code"], bool(now.get("is_day", 1)))
 
-        # Сейчас: большая температура и значок.
         hero = Gtk.Box(spacing=24, css_classes=["hypede-weather-hero"])
         hero.append(Gtk.Image(icon_name=icon, pixel_size=96, css_classes=["hypede-weather-icon"]))
         texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER)
@@ -347,7 +339,6 @@ class Window(Adw.ApplicationWindow):
             grid.append(card)
         self.page.append(grid)
 
-        # По часам: ближайшие сутки с текущего часа.
         self.page.append(Gtk.Label(label=_("Next 24 hours"), xalign=0, css_classes=["heading", "hypede-weather-section"]))
         hourly = data["hourly"]
         start = next((i for i, t in enumerate(hourly["time"]) if t >= now["time"][:13]), 0)
@@ -365,7 +356,6 @@ class Window(Adw.ApplicationWindow):
         self.page.append(Gtk.ScrolledWindow(child=hours, vscrollbar_policy=Gtk.PolicyType.NEVER,
                                             css_classes=["undershoot-left"]))
 
-        # Неделя.
         self.page.append(Gtk.Label(label=_("7 days"), xalign=0, css_classes=["heading", "hypede-weather-section"]))
         days = Gtk.ListBox(css_classes=["boxed-list"], selection_mode=Gtk.SelectionMode.NONE)
         low_all, high_all = min(daily["temperature_2m_min"]), max(daily["temperature_2m_max"])

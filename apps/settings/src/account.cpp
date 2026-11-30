@@ -24,7 +24,7 @@ namespace
 const QString kAccounts = QStringLiteral("org.freedesktop.Accounts");
 const QString kUser = QStringLiteral("org.freedesktop.Accounts.User");
 constexpr int kSide = 512;
-// Предел AccountsService — 1 МБ; с запасом.
+// Предел AccountsService — 1 МБ
 constexpr qint64 kMaxBytes = 900 * 1024;
 
 QVariant userProperty(const QString &path, const QString &name)
@@ -44,7 +44,7 @@ QSettings store()
     return QSettings(QStringLiteral("hypede"), QStringLiteral("settings"));
 }
 
-} // namespace
+}
 
 Account::Account(QObject *parent)
     : QObject(parent)
@@ -57,8 +57,6 @@ Account::Account(QObject *parent)
         return;
     m_path = reply.arguments().constFirst().value<QDBusObjectPath>().path();
     m_choice = store().value(QStringLiteral("account/picture")).toString();
-    // Фото и имя могут поменять и в другом месте (KDE, GNOME) — AccountsService
-    // сообщает об этом сигналом Changed.
     QDBusConnection::systemBus().connect(kAccounts, m_path, kUser, QStringLiteral("Changed"), this, SLOT(read()));
     read();
 }
@@ -107,7 +105,6 @@ QStringList Account::builtins() const
     QSet<QString> names;
     for (const QString &dir : std::as_const(dirs)) {
         for (const QFileInfo &info : QDir(dir).entryInfoList(filters, QDir::Files, QDir::Name)) {
-            // Одна и та же картинка из разных папок (dev и установленная) — один раз.
             const QString path = info.canonicalFilePath();
             if (path.isEmpty() || names.contains(info.fileName()))
                 continue;
@@ -125,7 +122,6 @@ bool Account::setPicture(const QUrl &file)
     const QString source = file.isLocalFile() ? file.toLocalFile() : file.toString();
     QImageReader reader(source);
     reader.setAutoTransform(true);
-    // Векторную картинку рисуем сразу нужного размера.
     if (reader.format() == "svg" || reader.format() == "svgz")
         reader.setScaledSize(QSize(kSide, kSide));
     QImage image = reader.read();
@@ -135,7 +131,6 @@ bool Account::setPicture(const QUrl &file)
         return false;
     }
 
-    // Квадрат из середины, не больше 512 × 512.
     const int side = qMin(image.width(), image.height());
     image = image.copy((image.width() - side) / 2, (image.height() - side) / 2, side, side);
     if (side > kSide)
@@ -145,7 +140,6 @@ bool Account::setPicture(const QUrl &file)
     QDir().mkpath(dir);
     QString target = dir + QStringLiteral("/avatar.png");
     image.save(target, "PNG");
-    // Фотографию PNG может раздуть больше предела — тогда JPEG.
     if (QFileInfo(target).size() > kMaxBytes) {
         QFile::remove(target);
         target = dir + QStringLiteral("/avatar.jpg");
@@ -167,8 +161,6 @@ void Account::call(const QString &method, const QString &argument, const QString
 {
     QDBusMessage message = QDBusMessage::createMethodCall(kAccounts, m_path, kUser, method);
     message << argument;
-    // Своё фото и имя polkit разрешает без пароля; если система требует
-    // пароль, его спросит агент polkit.
     message.setInteractiveAuthorizationAllowed(true);
     auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(message, 60000), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, choice]() {

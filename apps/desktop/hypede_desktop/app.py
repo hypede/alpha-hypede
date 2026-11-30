@@ -1,9 +1,4 @@
-"""Приложение рабочего стола: по окну на монитор.
-
-Окна прозрачные и без рамки; оболочка (desktop.js) ставит каждое на свой
-монитор под всеми окнами и прячет из списков окон. Значки — только на
-основном мониторе (окно «hypede-desktop-0»), живые обои из файла — на всех.
-"""
+"""Приложение рабочего стола."""
 
 from __future__ import annotations
 
@@ -129,7 +124,6 @@ class Application(Adw.Application):
         Gtk.StyleContext.add_provider_for_display(display, self._css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1)
         self._update_accent()
 
-        # Оболочка ставит видео на паузу, когда рабочий стол закрыт окнами.
         pause = Gio.SimpleAction.new("pause", GLib.VariantType.new("b"))
         pause.connect("activate", lambda _a, value: self._set_paused(value.get_boolean()))
         self.add_action(pause)

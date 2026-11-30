@@ -1,19 +1,4 @@
-// Анимации окон в духе Chrome OS.
-//
-// GNOME «выстреливает» новое окно из точки и схлопывает закрытое. В Chrome OS
-// окно появляется мягче: чуть уменьшенным и прозрачным, а затем плавно
-// вырастает до своего размера; закрытое так же плавно тает. Сворачивание
-// уводит окно в значок приложения на полке (это делает сам GNOME по
-// геометрии значка, которую сообщает полка).
-//
-// Логика GNOME — учёт окон, ожидание закрытия обзора, сигналы завершения —
-// остаётся родной. Меняются только параметры анимации: для этого на время
-// одного вызова подменяется метод ease() у конкретного окна.
-//
-// GNOME подключает свои обработчики к сигналам менеджера окон через bind(),
-// поэтому подмена методов Main.wm сама по себе не сработала бы. Родные
-// обработчики временно заглушаются, а вместо них подключаются свои, которые
-// вызывают методы Main.wm уже с подменой.
+// Анимации окон в духе Chrome OS
 
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
@@ -30,8 +15,6 @@ import {explicitLite} from './battery.js';
 import {stopSpring} from './spring.js';
 import {isDesktopWindow} from './util.js';
 
-// Как в ChromeOS (ui/wm/core/window_animations.cc, ash/wm/window_animations.cc):
-// окно появляется и исчезает за 200 мс с масштаба 0,95 и сворачивается за 200 мс.
 const OPEN_TIME = 200;
 const CLOSE_TIME = 200;
 const MINIMIZE_TIME = 200;
@@ -42,9 +25,7 @@ const GENIE_TIME = 460;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const smooth = t => t * t * (3 - 2 * t);
 
-// Окно один раз рисуется в текстуру, а полосы показывают её куски: так
-// получаются «джинн» и желе. Каждая полоса двигается и сжимается сама по
-// себе. Клоны окна вместо текстуры перерисовывали бы окно десятки раз за кадр.
+// Окно один раз рисуется в текстуру, а полосы показывают её куски
 class Strips {
     constructor(actor, n, vertical = true) {
         this.actor = actor;
@@ -71,7 +52,7 @@ class Strips {
         actor.opacity = 0;
     }
 
-    // Снять окно заново (для желе: содержимое окна может меняться).
+    // Снять окно заново
     refresh() {
         let texture;
         try {
@@ -92,12 +73,7 @@ class Strips {
         return true;
     }
 
-    // Положение полосы: вдоль оси — начало a и длина al; поперёк оси края
-    // полосы в её начале l0…r0, в конце — l1…r1. Полоса — трапеция, и края
-    // соседних полос смыкаются в одну линию. Прямоугольные полосы давали
-    // «лесенку»: каждая сдвигалась целиком, и текст окна съезжал кусками.
-    // Прямоугольник в трапецию переводит перспективная матрица (как у
-    // квадрата в четырёхугольник у Хекберта).
+    // Положение полосы
     placeQuad(strip, a, al, l0, r0, l1, r1) {
         const span = this.vertical ? this.w : this.h;
         const t = a - strip.at, s = strip.s;
@@ -105,7 +81,6 @@ class Strips {
         const h = w0 / w1 - 1;
         const b = l1 - l0 + h * l1;
         const e = al + h * (t + al);
-        // Graphene: векторы-строки, x' = x·m00 + y·m10 + m30, w' = … + m33.
         const m = this.vertical
             ? [w0 / span, 0, 0, 0, b / s, e / s, 0, h / s, 0, 0, 1, 0, l0, t, 0, 1]
             : [e / s, b / s, 0, h / s, 0, w0 / span, 0, 0, 0, 0, 1, 0, t, l0, 0, 1];
@@ -120,9 +95,7 @@ class Strips {
     }
 }
 
-// Подменить параметры ближайшего вызова actor.ease(). adjust(params)
-// возвращает новые параметры; если ease() так и не вызвали, подмена
-// снимается после завершения исходного метода.
+// Подменить параметры ближайшего вызова actor.ease
 function tweakNextEase(actor, adjust, call) {
     const ownEase = Object.prototype.hasOwnProperty.call(actor, 'ease');
     if (ownEase)
@@ -158,25 +131,17 @@ export class WindowAnimations {
         this._injections = new InjectionManager();
         const self = this;
 
-        // Окна, которые сейчас открываются нашей анимацией.
         this._opening = new Set();
         this._injections.overrideMethod(Main.wm, '_mapWindow',
             original => function (shellwm, actor) {
                 if (!self._enabled || !isNormal(actor))
                     return original.call(this, shellwm, actor);
                 const wm = this;
-                // GNOME запускает анимацию не сразу (ждёт, пока закроется
-                // обзор), а окно за это время могло уже развернуться: тогда
-                // Mutter обрывает эффекты, GNOME ставит окно на место и
-                // считает открытие законченным. Анимировать такое окно
-                // нельзя — некому будет вернуть его в исходный вид, и оно
-                // застрянет уменьшенным или сжатым.
                 const mapping = () => wm._mapping?.has(actor) ?? true;
                 return tweakNextEase(actor, params => {
                     if (!mapping())
                         return params;
                     self._opening.add(actor);
-                    // Старт: 95 % размера и прозрачное, без перелёта — как в ChromeOS.
                     actor.set_pivot_point(0.5, 0.5);
                     actor.scale_x = DROP_SCALE;
                     actor.scale_y = DROP_SCALE;
@@ -229,8 +194,6 @@ export class WindowAnimations {
                 });
         }
 
-        // Меню и всплывающие окна раскрываются от своей стрелки за 150 мс,
-        // без отскока — как пузыри ChromeOS (ash/bubble, app_list_bubble_view.cc).
         this._injections.overrideMethod(BoxPointer.BoxPointer.prototype, 'open',
             original => function (animate, onComplete) {
                 original.call(this, animate, onComplete);
@@ -256,10 +219,6 @@ export class WindowAnimations {
             shellwm.connectObject(signal, (wm, actor) => Main.wm[method](wm, actor), this);
         }
 
-        // Mutter обрывает эффекты окна перед новым (развернуть, закрыть…).
-        // GNOME возвращает окно в исходный вид, только если сам считает его
-        // открывающимся; наши пружины — не переходы Clutter, их останавливаем
-        // сами и ставим окно на место в любом случае.
         shellwm.connectObject('kill-window-effects', (_wm, actor) => {
             if (!this._opening.delete(actor))
                 return;
@@ -286,7 +245,6 @@ export class WindowAnimations {
         const [ok, geom] = win.get_icon_geometry();
         if (!ok || geom.width <= 0 || geom.height <= 0)
             return false;
-        // Окно, которое GNOME велел не анимировать, остаётся без анимации.
         if (wm._skippedActors.delete(actor))
             return false;
         const set = minimize ? wm._minimizing : wm._unminimizing;
@@ -295,7 +253,6 @@ export class WindowAnimations {
         actor.set_scale(1, 1);
         actor.set_pivot_point(0, 0);
         if (!minimize) {
-            // Свёрнутое окно GNOME мог оставить там, куда оно улетало.
             const r = win.get_buffer_rect();
             actor.set_position(r.x, r.y);
         }
@@ -313,24 +270,15 @@ export class WindowAnimations {
         }
         const [len, span, t0, tl, c0, cl] = vertical ? [h, w, ty, th, tx, tw] : [w, h, tx, tw, ty, th];
         const forward = t0 + tl / 2 > len / 2;
-        // Скорость анимаций из «Настроек» (и замедление для отладки) — как у ease().
         const duration = Math.round(GENIE_TIME * St.Settings.get().slow_down_factor);
         const timeline = new Clutter.Timeline({actor: strips.group, duration});
-        // Ссылка обязательна: иначе сборщик мусора заберёт таймлайн вместе
-        // с обработчиками, и окно так и останется полосами.
         const run = {timeline, strips};
         this._genies.add(run);
-        // Сначала к значку тянется ближний край, потом всё окно; поперёк оси
-        // окно сужается до ширины значка, в самом конце гаснет.
         const step = () => {
-            // Плавный разгон и торможение: линейное время выглядело рывком
-            // в начале и в конце.
             const t = smooth(timeline.get_progress());
             const p = minimize ? t : 1 - t;
             const rp = a => clamp(p * 2 - (forward ? 1 - a / len : a / len), 0, 1);
             const pos = a => a + (t0 + (a / len) * tl - a) * rp(a) ** 2;
-            // Поперёк оси: середина окна едет к середине значка, ширина
-            // сужается до ширины значка.
             const width = a => span + (cl - span) * smooth(clamp(rp(a) * 1.6, 0, 1));
             const middle = a => span / 2 + (c0 + cl / 2 - span / 2) * smooth(clamp(rp(a) * 1.6, 0, 1));
             for (const strip of strips.strips) {
@@ -394,9 +342,6 @@ export class WindowAnimations {
                     this._dropWobbly(w);
                     return;
                 }
-                // Окно держат, но не двигают: показываем само окно, а полосы
-                // не пересобираем — иначе окно снималось бы в текстуру
-                // каждый второй кадр, пока его держат на месте.
                 if (!w.resting) {
                     w.resting = true;
                     strips.group.hide();
@@ -411,7 +356,6 @@ export class WindowAnimations {
                 actor.opacity = 0;
                 w.frame = 0;
             }
-            // Содержимое окна обновляем через кадр: его почти не видно в движении.
             if (++w.frame % 2 === 0)
                 strips.refresh();
             strips.group.set_position(actor.x, actor.y);

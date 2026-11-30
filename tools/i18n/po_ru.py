@@ -1,6 +1,4 @@
-# Русский перевод «Файлов» и оболочки HypeDE (домен gettext «hypede»).
-# Используется tools/i18n/make-po.py: po/hypede.pot → po/ru.po.
-# Для строк с числами — три формы: 1 файл, 2 файла, 5 файлов.
+# Русский перевод «Файлов» и оболочки HypeDE
 RU = {
     "Arch repositories": "Репозитории Arch",
     "Do Not Disturb": "Не беспокоить",
@@ -150,7 +148,6 @@ RU = {
     "Next Tab": "Следующая вкладка",
     "Delete Permanently": "Удалить навсегда",
     "View": "Вид",
-    # оболочка
     "Network": "Сеть",
     "Bluetooth": "Bluetooth",
     "Device": "Устройство",
@@ -173,9 +170,7 @@ RU = {
     "You opened today": "Открыто сегодня",
     "You opened yesterday": "Открыто вчера",
     "You opened %s": "Открыто %s",
-    # дата на полке: «29 сент»
     "%b %-d": "%-d %b",
-    # Версия 2
     'Shelf and launcher': 'Полка и лаунчер',
     'Lock screen': 'Экран блокировки',
     '%A, %B %-d': '%A, %-d %B',
@@ -197,8 +192,7 @@ RU = {
     'Shelf': 'Полка',
 }
 
-# Версия 2.1: вычитанные формулировки и новые строки. Более поздние значения
-# заменяют прежние.
+# Версия 2.1
 RU.update({
     "Continue where you left off": "Недавние файлы",
     "Press any key or click to unlock": "Нажмите любую клавишу, чтобы разблокировать",
@@ -208,7 +202,6 @@ RU.update({
     "“%s” added to bookmarks": "Закладка «%s» добавлена",
     "“%s” selected": "Выбрано: «%s»",
     "Search your device, apps, settings, web…": "Поиск по устройству, настройкам и в интернете…",
-    # ИИ-помощник
     "Ask %s about the selected files": "Спросить %s о выбранных файлах",
     "Folder “%s” contains:\n%s\n\nQuestion: ": "В папке «%s» лежит:\n%s\n\nВопрос: ",
     "New chat": "Новый чат",
@@ -225,14 +218,12 @@ RU.update({
     "Drag into the chat": "Перетащите в чат",
     "Ask %s": "Спросить %s",
     "Search with %s": "Искать в %s",
-    # приветствие
     "Welcome to HypeDE": "Добро пожаловать в HypeDE",
     "Good night, %s": "Доброй ночи, %s",
     "Good morning, %s": "Доброе утро, %s",
     "Good afternoon, %s": "Добрый день, %s",
     "Good evening, %s": "Добрый вечер, %s",
     "Press any key to continue": "Нажмите любую клавишу, чтобы продолжить",
-    # экран блокировки без GDM
     "Password": "Пароль",
     "Sorry, that didn’t work. Please try again.": "Неверный пароль. Попробуйте ещё раз.",
 })
@@ -267,7 +258,7 @@ PLURALS = {
     "Question about this file: ": ("Вопрос об этом файле: ", "Вопрос об этих файлах: ", "Вопрос об этих файлах: "),
 }
 
-# Рабочий стол (apps/desktop)
+# Рабочий стол
 RU.update({
     "Home": "Домашняя папка",
     "Trash": "Корзина",
@@ -571,7 +562,7 @@ RU.update({
     "Float": "Плавающее",
     "Stop floating": "Не плавающее",
 })
-# Управление с клавиатуры и шпаргалка (keyboard.js).
+# Управление с клавиатуры и шпаргалка
 RU.update({
     "App menu": "Меню приложения",
     "Ask AI about selected text": "Спросить ИИ о выделенном тексте",
@@ -619,7 +610,7 @@ RU.update({
     "Windows": "Окна",
     "or": "или",
 })
-# Настройка HypeDE помощником (apps/assistant/hypede_assistant/app.py).
+# Настройка HypeDE помощником
 RU.update({
     "Customize HypeDE": "Настроить HypeDE",
     "Customize HypeDE…": "Настроить HypeDE…",
@@ -645,7 +636,6 @@ RU.update({
     "Undo": "Отменить",
     "Add VPN…": "Добавить VPN…",
 
-    # Установщик (apps/installer)
     'Welcome to HypeOS': 'Добро пожаловать в HypeOS',
     'Press Super to open the launcher. Type to find apps, files and settings, or to calculate.': 'Нажмите Super, чтобы открыть лаунчер. Начните печатать — он найдёт программы, файлы и настройки или посчитает пример.',
     "Hold the pointer on a window's maximize button to put it on half or two thirds of the screen.": 'Задержите указатель на кнопке «развернуть», чтобы поставить окно на половину или две трети экрана.',
@@ -706,12 +696,10 @@ RU.update({
     'Restart the computer and remove the installation USB drive or disc. Then sign in as %s.': 'Перезагрузите компьютер и выньте установочную флешку или диск. Потом войдите как %s.',
     "The full log is in %s. Share it in Telegram or Discord, and we'll help.": 'Полный журнал — в %s. Пришлите его в Telegram или Discord, и мы поможем.',
     'This is HypeOS %s, a test version. Expect bugs; install it on a computer whose disk you can erase.': 'Это HypeOS %s, тестовая версия. Будут ошибки: ставьте её на компьютер, диск которого можно стереть.',
-    # Исправление опечаток в терминале (apps/typofix)
     "%s: command not found": "%s: команда не найдена",
     "“%s” is not a command; running “%s”.": "«%s» — не команда, запускаю «%s».",
     "“%s” is not a command. Did you mean “%s”? [Enter — run, n — no] ": "«%s» — не команда. Может быть, «%s»? [Enter — запустить, n — нет] ",
     "“%s” isn't installed. Install it now (%s)? [y/N] ": "Программа «%s» не установлена. Установить сейчас (%s)? [y/N] ",
-    # Школа Linux (apps/school)
     'Lesson %d · step %d of %d': 'Урок %d · шаг %d из %d',
     'Finish lesson': 'Завершить урок',
     'Command': 'Команда',
@@ -739,7 +727,6 @@ RU.update({
     'Next lesson: %s': 'Следующий урок: %s',
     'That was the last lesson. You know the basics of the Linux terminal!': 'Это был последний урок. Теперь вы знаете основы терминала Linux!',
     'All lessons': 'Все уроки',
-    # Установщик: рабочие столы
     'Chrome OS–style desktop made for HypeOS': 'Рабочий стол в стиле Chrome OS, сделанный для HypeOS',
     'The original GNOME desktop': 'Оригинальный рабочий стол GNOME',
     'Familiar and very customizable, a bit like Windows': 'Привычный и очень настраиваемый, немного похож на Windows',

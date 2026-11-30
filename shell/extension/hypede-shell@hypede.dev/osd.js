@@ -1,16 +1,4 @@
-// Громкость и яркость пузырём над треем, как в Chrome OS.
-//
-// GNOME показывает уровень «таблеткой» по центру внизу экрана. В Chrome OS
-// это пузырь со скруглением 28 и ползунком 32 над системной областью в
-// углу полки. HypeDE перехватывает в OsdWindowManager показ окон с уровнем
-// (громкость, яркость экрана и подсветки клавиатуры) и рисует свой пузырь
-// у трея. Сообщения без уровня (Caps Lock, смена раскладки и т. п.)
-// остаются родными.
-//
-// _showOsdWindow(monitorIndex, icon, label, level, maxLevel) есть в
-// GNOME 48–51; публичные show()/showAll() в версиях разные, поэтому
-// перехват — на нём. Вызовы для разных мониторов в одном кадре сводятся в
-// один пузырь: берётся уровень основного монитора.
+// Громкость и яркость пузырём над треем
 
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
@@ -79,12 +67,9 @@ export class OsdBubble {
         this._icon.gicon = icon;
         const max = maxLevel > 0 ? maxLevel : 1;
         this._slider.maximum_value = max;
-        // Громкость выше 100 % — как у GNOME: отметка «перегрузки» на 1.
         if ('overdrive_start' in this._slider)
             this._slider.overdrive_start = 1;
         const value = Math.min(level, max);
-        // Место пересчитывается при каждом показе: за это время могло
-        // появиться уведомление.
         this._place();
 
         const actor = this.actor;
@@ -111,8 +96,6 @@ export class OsdBubble {
         });
     }
 
-    // У трея: над полкой снизу, под полкой сверху, сбоку у боковой полки.
-    // Без полки (экран блокировки без неё) — в правом нижнем углу экрана.
     _place() {
         const monitor = Main.layoutManager.primaryMonitor;
         if (!monitor)
@@ -146,8 +129,6 @@ export class OsdBubble {
                 y = sy - h - GAP;
             }
         }
-        // Всплывающее уведомление стоит в том же углу: пузырь встаёт над
-        // ним, а если сверху места нет — под ним.
         const banner = Main.messageTray._banner;
         if (banner?.mapped) {
             const [bx, by] = banner.get_transformed_position();

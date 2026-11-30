@@ -1,4 +1,4 @@
-// Описание вкладок (используется и в prefs.js, поэтому без импортов gi).
+// Описание вкладок
 
 export const TAB_INFO = {
     home: {title: 'Главная', icon: 'user-home-symbolic'},

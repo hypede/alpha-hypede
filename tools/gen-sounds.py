@@ -1,28 +1,5 @@
 #!/usr/bin/env python3
-"""Синтезирует звуковую тему HypeDE (data/sounds/hypede).
-
-Звуки собраны здесь из синусоид и шума — без чужих записей, поэтому их
-можно свободно распространять вместе с HypeDE. Ориентир — Chrome OS:
-звуков мало, они короткие, тихие и «акустические».
-
-- Тембр — модальный синтез: короткий шумовой удар молоточка и несколько
-  мод инструмента, у каждой своё затухание. «Молоточек» (mallet) похож на
-  маримбу и калимбу, «войлок» (felt) — на мягкое фортепиано.
-- Атака — по косинусу за 6–10 мс, без щелчка. Регистр C3–C6.
-- Аккорды вместо арпеджио «level up»; ошибка — малая терция вниз.
-- Реверберация — свёртка с синтетическим откликом комнаты (затухающий
-  шум, RT60 около 0,5 с), а не дискретное эхо. Стерео даёт только
-  отражённый звук: прямой звук в центре и не «гребёнится» в моно.
-- Громкость выровнена по LUFS (BS.1770, K-фильтр), пик не выше −6 дБFS.
-
-    python3 tools/gen-sounds.py            # Ogg Vorbis (нужен ffmpeg)
-    python3 tools/gen-sounds.py --wav      # несжатые WAV
-    python3 tools/gen-sounds.py --flac     # FLAC
-
-Имена файлов — по спецификации freedesktop (desktop-login,
-message-new-instant…), поэтому звуки подхватывают GNOME Shell,
-gsd-media-keys и приложения. Проверка — tools/tests/test_sounds.py.
-"""
+"""Синтезирует звуковую тему HypeDE."""
 
 from pathlib import Path
 import subprocess
@@ -34,11 +11,10 @@ import numpy as np
 RATE = 48000
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/sounds/hypede"
-PEAK = 0.5  # −6 дБFS
+PEAK = 0.5
 
 
 def rng():
-    # Свой генератор на каждый звук: результат не зависит от порядка.
     return np.random.default_rng(7)
 
 
@@ -85,11 +61,7 @@ def strike(duration: float, gen, low=800, high=3500, length=0.003) -> np.ndarray
 
 
 def mallet(freq: float, duration: float = 0.9, decay: float = 0.3, soft: float = 0.008) -> np.ndarray:
-    """Молоточек по деревянному бруску: моды маримбы 1 : 3,9 : 9,2.
-
-    Верхние моды гаснут в 5 и 25 раз быстрее основной, поэтому «звон»
-    остаётся только в первые миллисекунды удара.
-    """
+    """Молоточек по деревянному бруску."""
     x = t(duration)
     out = np.zeros_like(x)
     for ratio, amp, dk in ((1.0, 1.0, decay), (3.93, 0.20, decay / 5), (9.2, 0.035, decay / 25)):
@@ -100,11 +72,7 @@ def mallet(freq: float, duration: float = 0.9, decay: float = 0.3, soft: float =
 
 
 def felt(freq: float, duration: float = 1.6, decay: float = 0.55, soft: float = 0.007) -> np.ndarray:
-    """Мягкое фортепиано: гармоники с лёгкой негармоничностью, по две «струны».
-
-    Войлочный молоточек гасит верхние гармоники (амплитуда 1/n^1,8), а они
-    ещё и затухают быстрее основной.
-    """
+    """Мягкое фортепиано."""
     x = t(duration)
     out = np.zeros_like(x)
     for n in range(1, 7):
@@ -113,7 +81,6 @@ def felt(freq: float, duration: float = 1.6, decay: float = 0.55, soft: float = 
             break
         amp = 1 / n ** 1.8
         dk = decay / (1 + 0.7 * (n - 1))
-        # Две струны с расстройкой в пару центов — тёплое биение.
         out += amp * np.exp(-x / dk) * (np.sin(2 * np.pi * f * x) + np.sin(2 * np.pi * f * 1.0012 * x + 0.7)) / 2
     out += 0.04 * strike(duration, rng(), 200, 1200, 0.004)
     return attack(out, soft)
@@ -139,7 +106,7 @@ def impulse(seconds: float, seed: int) -> np.ndarray:
     x = t(seconds * 1.2)
     ir = np.random.default_rng(seed).standard_normal(len(x)) * 10 ** (-3 * x / seconds)
     ir = filtered(ir, 120, 5000)
-    ir[: int(RATE * 0.008)] = 0  # предзадержка: прямой звук отделён от отражений
+    ir[: int(RATE * 0.008)] = 0
     return ir / np.sqrt(np.sum(ir ** 2))
 
 
@@ -206,7 +173,6 @@ def sound(*names):
 
 @sound("desktop-login", "service-login")
 def _login():
-    # До-мажор с нарастанием 40 мс и тихий верхний «молоточек».
     parts = chord(["C4", "E4", "G4", "C5"], felt, 0.015, duration=2.2, decay=0.8, soft=0.04)
     parts.append((0.12, mallet(note("G5"), 1.2, 0.35), 0.18))
     return finish(room(sequence(parts, 2.3), 0.2, 0.6), -20)
@@ -244,7 +210,6 @@ def _warning():
 
 @sound("dialog-error", "suspend-error")
 def _error():
-    # Малая терция вниз, два мягких удара.
     parts = [(0, mallet(note("E4"), 0.5, 0.2), 1), (0.14, mallet(note("C#4"), 0.8, 0.28), 1)]
     return finish(room(sequence(parts, 1.0)), -23)
 
@@ -268,14 +233,12 @@ def _removed():
     return finish(room(sequence(parts, 0.8)), -25)
 
 
-# Питание: аккорды соль-мажор, как у зарядки Chrome OS
+# Питание
 
 def _charge(names, lufs):
     gen = rng()
     x = t(0.25)
-    # «Взмах» перед аккордом: мягкий шум, открывающийся фильтр.
     swish = filtered(noise(0.25, gen) * np.sin(np.pi * x / 0.25) ** 2, 300, 1800)
-    # «Искры»: тонкий слой высокого шума поверх аккорда.
     y = t(0.8)
     sparks = filtered(noise(0.8, gen) * np.exp(-y / 0.25) * (1 - np.exp(-y / 0.05)), 4000, 9000)
     parts = [(0, swish, 0.05), (0.14, sparks, 0.012)]
@@ -306,7 +269,6 @@ def _unplug():
 
 @sound("battery-low")
 def _battery():
-    # Тройной перелив вниз, а не «бип-бип-бип».
     parts = [(i * 0.12, mallet(note(n), 0.7, 0.24), 1 - 0.1 * i) for i, n in enumerate(["E5", "C5", "A4"])]
     return finish(room(sequence(parts, 1.1)), -22)
 
@@ -315,7 +277,6 @@ def _battery():
 
 @sound("audio-volume-change")
 def _volume():
-    # Щелчок 25 мс без тона: отфильтрованный шум и «тело» около 300 Гц.
     x = t(0.025)
     click = filtered(noise(0.025, rng()) * np.exp(-x / 0.003), 200, 2500)
     body = np.sin(2 * np.pi * 300 * x) * np.exp(-x / 0.006)
@@ -338,7 +299,7 @@ def _trash():
     return finish(room(filtered(sig, 150, 1600), 0.1), -28)
 
 
-# Свои звуки HypeDE: блокировка и приветствие
+# Свои звуки HypeDE
 
 @sound("hypede-lock")
 def _lock():
@@ -355,7 +316,6 @@ def _unlock():
 
 @sound("hypede-type")
 def _type():
-    # Почти неслышное касание клавиши: глухой шум без тона.
     x = t(0.03)
     tick = filtered(noise(0.03, rng()) * np.exp(-x / 0.004), 150, 1200)
     return finish(attack(tick, 0.002), -46)
