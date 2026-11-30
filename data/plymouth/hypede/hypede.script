@@ -1,7 +1,7 @@
 # Заставка загрузки HypeDE.
 #
-# Логотип проявляется в центре, под ним бежит волна из точек цвета акцента
-# HypeDE. Для зашифрованного диска — поле пароля в стиле экрана блокировки.
+# Логотип проявляется в центре, под ним перетекают одна в другую фигуры
+# Material — тот же индикатор загрузки, что в оболочке HypeDE. Для зашифрованного диска — поле пароля в стиле экрана блокировки.
 
 Window.SetBackgroundTopColor(0.043, 0.063, 0.125);
 Window.SetBackgroundBottomColor(0.078, 0.110, 0.200);
@@ -17,27 +17,26 @@ logo.sprite.SetX(X + W / 2 - logo.image.GetWidth() / 2);
 logo.sprite.SetY(Y + H / 2 - logo.image.GetHeight() / 2 - 40);
 logo.sprite.SetOpacity(0);
 
-DOTS = 9;
-dot_image = Image("dot.png");
-for (i = 0; i < DOTS; i++) {
-    dots[i] = Sprite(dot_image);
-    dots[i].SetOpacity(0);
+# Кадры фигур по 50 мс (tools/gen-plymouth.py); refresh идёт 50 раз в
+# секунду, поэтому кадр меняется каждые 2,5 обновления.
+FRAMES = 72;
+for (i = 0; i < FRAMES; i++) {
+    if (i < 10)
+        shape_frames[i] = Image("shape-0" + i + ".png");
+    else
+        shape_frames[i] = Image("shape-" + i + ".png");
 }
+shape = Sprite(shape_frames[0]);
+shape.SetOpacity(0);
 
 time = 0;
 mode = "boot";
 
-fun place_dots(alpha) {
-    spacing = 18;
-    left = X + W / 2 - (DOTS - 1) * spacing / 2 - dot_image.GetWidth() / 2;
-    base = Y + H / 2 + logo.image.GetHeight() / 2 + 10;
-    for (i = 0; i < DOTS; i++) {
-        phase = time * 0.16 - i * 0.55;
-        lift = Math.Sin(phase);
-        dots[i].SetX(left + i * spacing);
-        dots[i].SetY(base - lift * 9);
-        dots[i].SetOpacity(alpha * (0.35 + 0.65 * (lift + 1) / 2));
-    }
+fun place_shape(alpha) {
+    shape.SetImage(shape_frames[Math.Int(time / 2.5) % FRAMES]);
+    shape.SetX(X + W / 2 - shape_frames[0].GetWidth() / 2);
+    shape.SetY(Y + H / 2 + logo.image.GetHeight() / 2 - 6);
+    shape.SetOpacity(alpha);
 }
 
 fun refresh() {
@@ -46,9 +45,9 @@ fun refresh() {
     fade = Math.Min(time / 50, 1);
     logo.sprite.SetOpacity(fade);
     if (mode == "boot")
-        place_dots(fade);
+        place_shape(fade);
     else
-        place_dots(0);
+        place_shape(0);
 }
 Plymouth.SetRefreshFunction(refresh);
 
@@ -126,6 +125,6 @@ Plymouth.SetMessageFunction(show_message);
 
 fun quit() {
     hide_prompt();
-    place_dots(0);
+    place_shape(0);
 }
 Plymouth.SetQuitFunction(quit);

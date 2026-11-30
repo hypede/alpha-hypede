@@ -5,14 +5,19 @@
 """
 
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "apps/common"))
+from shapes import STEP, SHAPES, frame  # noqa: E402
 OUT = ROOT / "data/plymouth/hypede"
 SCALE = 4  # рисуем крупнее и уменьшаем — так края гладкие
+FRAMES = 72  # кадров фигур: по 50 мс, круг 3,6 с
+SHAPE = 44  # их размер
 
 
 def svg_png(svg: Path, size: int, color: str | None = None) -> Image.Image:
@@ -52,8 +57,16 @@ def main() -> None:
     out.alpha_composite(halo)
     out.alpha_composite(glow)
     out.save(OUT / "logo.png")
-    # Точки «волны» под логотипом.
-    circle(12, (138, 180, 248, 255)).save(OUT / "dot.png")
+    # Перетекающие фигуры под логотипом, как индикатор загрузки в оболочке:
+    # кадры на полный круг фигур, за круг — ровно один оборот, поэтому
+    # анимация замыкается без скачка.
+    cycle = STEP * len(SHAPES)
+    for k in range(FRAMES):
+        ms = k * cycle / FRAMES
+        points, color = frame(SHAPE * SCALE, ms, "dark", turn=cycle)
+        big = Image.new("RGBA", (SHAPE * SCALE, SHAPE * SCALE))
+        ImageDraw.Draw(big).polygon(points, fill=color + (255,))
+        big.resize((SHAPE, SHAPE), Image.LANCZOS).save(OUT / f"shape-{k:02d}.png")
     # Поле пароля, точки ввода и замок.
     rounded(380, 52, 26, (255, 255, 255, 26), (255, 255, 255, 60)).save(OUT / "entry.png")
     circle(10, (255, 255, 255, 235)).save(OUT / "bullet.png")
