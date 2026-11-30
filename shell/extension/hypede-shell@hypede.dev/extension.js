@@ -57,6 +57,7 @@ import {OsdBubble} from './osd.js';
 import {TrayNotifications} from './traycount.js';
 import {BatteryTime} from './batterytime.js';
 import {LowBattery} from './lowbattery.js';
+import {LoadingIndicators} from './loading.js';
 
 // Запущены ли мы в сеансе HypeDE (а не включены вручную в обычном GNOME).
 function inHypeDESession() {
@@ -120,6 +121,7 @@ export default class HypeDEShellExtension extends Extension {
         this._trayCount = new TrayNotifications();
         this._batteryTime = new BatteryTime();
         this._lowBattery = new LowBattery(this._settings);
+        this._loading = new LoadingIndicators(this._settings);
         if (inHypeDESession()) {
             this._scale = new FirstScale(this._settings);
             this._greeting = new Greeting(this._settings);
@@ -129,7 +131,7 @@ export default class HypeDEShellExtension extends Extension {
     disable() {
         // Порядок обратный: полка держит кнопку лаунчера, поэтому уходит
         // раньше самого лаунчера.
-        for (const part of ['_greeting', '_scale', '_lowBattery', '_batteryTime', '_trayCount', '_osd', '_tasks', '_lock', '_calendarEvents', '_snow', '_tablet', '_menuBlur', '_settingsLinks', '_quickSettings', '_session', '_modes', '_index', '_adaptive', '_snap', '_tiling', '_keyboard', '_hype', '_edge', '_extras', '_widgets', '_desktop', '_live', '_corners', '_windows', '_notifications', '_gestures', '_overview',
+        for (const part of ['_greeting', '_scale', '_loading', '_lowBattery', '_batteryTime', '_trayCount', '_osd', '_tasks', '_lock', '_calendarEvents', '_snow', '_tablet', '_menuBlur', '_settingsLinks', '_quickSettings', '_session', '_modes', '_index', '_adaptive', '_snap', '_tiling', '_keyboard', '_hype', '_edge', '_extras', '_widgets', '_desktop', '_live', '_corners', '_windows', '_notifications', '_gestures', '_overview',
             '_island', '_shelf', '_launcher', '_assistant', '_style', '_appTheme', '_decoration', '_battery', '_guard']) {
             this[part]?.destroy();
             this[part] = null;

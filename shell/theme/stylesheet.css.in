@@ -837,6 +837,14 @@ stage {
   border-radius: 8px;
 }
 
+/* Загрузка рабочего стола (loading.js): подложка в цвет заставки Plymouth,
+   чтобы от загрузки системы до рабочего стола был один экран */
+.hypede-startup {
+  background-gradient-direction: vertical;
+  background-gradient-start: #0b1020;
+  background-gradient-end: #141c33;
+}
+
 /* Тост громкости и яркости над треем, как в ChromeOS: пузырь с радиусом 28
    и ползунок-«пилюля» 32 (класс ставит модуль оболочки). */
 .hypede-osd-bubble {
