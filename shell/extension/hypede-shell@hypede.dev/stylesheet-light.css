@@ -418,6 +418,12 @@ stage {
   background-color: rgba(0, 0, 0, 0.04);
   transition-duration: 150ms;
 }
+/* Меню выключения над кнопкой питания */
+.quick-toggle-menu.hypede-power-menu {
+  background-color: rgba(233, 238, 246, 0.94);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
 .quick-slider .slider {
   color: st-mix(-st-accent-color, #000000, 85%);
   -slider-height: 6px;

@@ -417,6 +417,12 @@ stage {
   background-color: @submenu_bg@;
   transition-duration: 150ms;
 }
+/* Меню выключения над кнопкой питания */
+.quick-toggle-menu.hypede-power-menu {
+  background-color: @bubble_bg@;
+  border: 1px solid @bubble_border@;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
 .quick-slider .slider {
   color: @slider@;
   -slider-height: 6px;

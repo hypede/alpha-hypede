@@ -1,6 +1,8 @@
 // Быстрые настройки в духе Chrome OS 15x
 
+import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
+import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {QuickToggle} from 'resource:///org/gnome/shell/ui/quickSettings.js';
@@ -93,6 +95,46 @@ export class ChromeQuickSettings {
             });
             shutdown.menu.moveMenuItem?.(this._lockAction, 0);
         }
+        this._placePowerMenu(shutdown, item);
+    }
+
+    // Меню выключения — компактное, растёт вверх над кнопкой питания
+    _placePowerMenu(shutdown, item) {
+        const actor = shutdown.menu?.actor;
+        if (!actor)
+            return;
+        const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+        const above = new Clutter.BindConstraint({coordinate: Clutter.BindCoordinate.Y, source: item});
+        // GNOME оставляет под сеткой место для меню, которые раскрываются вниз;
+        // меню питания растёт вверх, поэтому место ему не нужно
+        const reserve = this._menu._grid.layout_manager._overlay;
+        const sync = () => {
+            above.offset = -actor.height - 8 * scale;
+            if (reserve)
+                reserve.height = shutdown.menu.isOpen ? 0 : -1;
+        };
+        this._power = {actor, box: shutdown.menu.box, reserve, old: actor.get_constraints(), above,
+            x_expand: actor.x_expand, x_align: actor.x_align, width: actor.width};
+        actor.clear_constraints();
+        actor.add_constraint(above);
+        actor.set({x_expand: false, x_align: Clutter.ActorAlign.START, width: 280 * scale});
+        shutdown.menu.box.add_style_class_name('hypede-power-menu');
+        actor.connectObject('notify::height', sync, this);
+        sync();
+    }
+
+    _restorePowerMenu() {
+        if (!this._power)
+            return;
+        const {actor, box, reserve, old, above, x_expand, x_align, width} = this._power;
+        actor.disconnectObject(this);
+        box.remove_style_class_name('hypede-power-menu');
+        if (reserve)
+            reserve.height = -1;
+        actor.remove_constraint(above);
+        old.forEach(c => actor.add_constraint(c));
+        actor.set({x_expand, x_align, width});
+        this._power = null;
     }
 
     _unarrange() {
@@ -119,6 +161,7 @@ export class ChromeQuickSettings {
         }
         this._lockAction?.destroy();
         this._lockAction = null;
+        this._restorePowerMenu();
     }
 
     destroy() {

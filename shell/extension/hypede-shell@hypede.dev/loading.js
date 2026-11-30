@@ -2,6 +2,7 @@
 
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
+import Mtk from 'gi://Mtk';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 
@@ -10,6 +11,7 @@ import {explicitLite} from './battery.js';
 import {ShapeLoader} from './shapes.js';
 
 const LAUNCH_DELAY = 350;
+const CURSOR_GAP = 18;
 const FADE = 250;
 
 export class LoadingIndicators {
@@ -70,11 +72,14 @@ export class LoadingIndicators {
             this._hideSplash();
     }
 
+    // Значок программы на фигурах — у курсора, а не посреди экрана
     _showSplash(app) {
-        const monitor = Main.layoutManager.primaryMonitor;
+        const [px, py] = global.get_pointer();
+        const monitor = Main.layoutManager.monitors[global.display.get_monitor_index_for_rect(new Mtk.Rectangle({x: px, y: py, width: 1, height: 1}))]
+            ?? Main.layoutManager.primaryMonitor;
         if (!monitor || Main.sessionMode.isLocked)
             return;
-        const size = 128;
+        const size = 56;
         const dark = St.Settings.get().color_scheme === St.SystemColorScheme.PREFER_DARK;
         this._splash = new St.Widget({
             style_class: 'hypede-launch-splash',
@@ -84,11 +89,15 @@ export class LoadingIndicators {
         this._splash.set_pivot_point(0.5, 0.5);
         this._splash.add_child(new ShapeLoader({size, palette: dark ? 'dark' : 'light', still: this._still()}));
         this._splash.add_child(new St.Icon({
-            gicon: app.get_icon(), icon_size: 56,
+            gicon: app.get_icon(), icon_size: 28,
             x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER,
         }));
         Main.uiGroup.add_child(this._splash);
-        this._splash.set_position(monitor.x + (monitor.width - size) / 2, monitor.y + (monitor.height - size) / 2);
+        // У края экрана — с другой стороны от курсора
+        const side = (p, start, length) => p + CURSOR_GAP + size <= start + length ? p + CURSOR_GAP : p - CURSOR_GAP - size;
+        const x = side(px, monitor.x, monitor.width);
+        const y = side(py, monitor.y, monitor.height);
+        this._splash.set_position(x, y);
         this._splash.ease({opacity: 255, scale_x: 1, scale_y: 1, duration: FADE, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
     }
 
