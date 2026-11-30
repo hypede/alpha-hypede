@@ -83,13 +83,15 @@ export class OsdBubble {
         if ('overdrive_start' in this._slider)
             this._slider.overdrive_start = 1;
         const value = Math.min(level, max);
+        // Место пересчитывается при каждом показе: за это время могло
+        // появиться уведомление.
+        this._place();
 
         const actor = this.actor;
         if (!actor.visible) {
             this._slider.value = value;
             actor.show();
             actor.get_parent().set_child_above_sibling(actor, null);
-            this._place();
             actor.ease({opacity: 255, duration: FADE_TIME, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
         } else {
             this._slider.ease_property('value', value, {duration: 100, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
@@ -143,6 +145,15 @@ export class OsdBubble {
                 x = tx + tw - w;
                 y = sy - h - GAP;
             }
+        }
+        // Всплывающее уведомление стоит в том же углу: пузырь встаёт над
+        // ним, а если сверху места нет — под ним.
+        const banner = Main.messageTray._banner;
+        if (banner?.mapped) {
+            const [bx, by] = banner.get_transformed_position();
+            const [bw, bh] = banner.get_transformed_size();
+            if (x < bx + bw && x + w > bx && y < by + bh && y + h > by)
+                y = by - h - GAP >= monitor.y + GAP ? by - h - GAP : by + bh + GAP;
         }
         x = Math.max(monitor.x + GAP, Math.min(x, monitor.x + monitor.width - w - GAP));
         y = Math.max(monitor.y + GAP, Math.min(y, monitor.y + monitor.height - h - GAP));

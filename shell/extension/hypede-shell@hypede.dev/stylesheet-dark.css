@@ -323,6 +323,18 @@ stage {
 .hypede-tray-clock {
   padding-left: 6px;
 }
+/* На нажатой «таблетке» (открыты быстрые настройки или календарь,
+   у кнопки при этом :active) текст и
+   значки берут цвет включённой плитки, иначе белое время пропадает на
+   светлом акценте тёмной темы */
+#panel.hypede-shelf .panel-button:active .hypede-tray-date,
+#panel.hypede-shelf .panel-button:checked .hypede-tray-date,
+#panel.hypede-shelf .panel-button:active .hypede-tray-clock,
+#panel.hypede-shelf .panel-button:checked .hypede-tray-clock,
+#panel.hypede-shelf .panel-button.hypede-tray-status:active .system-status-icon,
+#panel.hypede-shelf .panel-button.hypede-tray-status:checked .system-status-icon {
+  color: st-mix(-st-accent-color, #000000, 25%);
+}
 #panel.hypede-shelf .panel-button .system-status-icon {
   icon-size: 16px;
   padding: 0;
