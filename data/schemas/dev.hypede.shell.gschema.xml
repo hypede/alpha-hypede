@@ -69,6 +69,16 @@
       <default>''</default>
       <summary>Название последней применённой темы</summary>
     </key>
+    <key name="theme-stylesheet" type="s">
+      <default>''</default>
+      <summary>CSS оболочки из пакета темы</summary>
+      <description>Путь к файлу стилей, который пришёл с темой. Он подключается после стилей HypeDE.</description>
+    </key>
+    <key name="theme-busy" type="b">
+      <default>false</default>
+      <summary>Тема применяется</summary>
+      <description>Пока ключ включён, оболочка показывает экран загрузки.</description>
+    </key>
 
     <!-- Рабочий стол (apps/desktop, shell desktop.js) и живые обои. -->
     <key name="desktop-icons" type="b">

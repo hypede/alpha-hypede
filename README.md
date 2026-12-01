@@ -3,15 +3,19 @@
 </p>
 
 <p align="center">
-  <b>HypeOS 8.0.0ALPHA</b>: Arch Linux with HypeDE, a Chrome OS–style desktop built on GNOME Shell.<br>
+  <b>HypeOS 0.9.0ALPHA</b>: Arch Linux with HypeDE, a Chrome OS–style desktop built on GNOME Shell.<br>
   <a href="README.ru.md">Русский</a> · <a href="https://hypede.github.io">Website</a> · <a href="https://hypede.github.io/wiki/">Wiki</a>
 </p>
 
 > [!WARNING]
-> **This is HypeOS 8.0.0ALPHA, the first alpha.** It is unstable: expect bugs,
+> **This is HypeOS 0.9.0ALPHA, the second alpha.** It is unstable: expect bugs,
 > unfinished parts and changes that may break your session or settings. Try it
 > in a virtual machine or on a spare computer, not on the one you work on. The
 > stable version is [hypede/hypede](https://github.com/hypede/hypede).
+>
+> Something broke in 0.9? Every alpha keeps its ISO and package on the
+> [releases page](https://github.com/hypede/alpha-hypede/releases): 0.8 is
+> [v0.8.0-alpha](https://github.com/hypede/alpha-hypede/releases/tag/v0.8.0-alpha).
 >
 > Found a bug? Open an [issue](https://github.com/hypede/alpha-hypede/issues), or tell us in
 > [Telegram](https://t.me/hypede_dev) or [Discord](https://discord.gg/6NPVcJZvu).

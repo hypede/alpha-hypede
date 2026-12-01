@@ -150,7 +150,8 @@ function needsCorners(window) {
     if (type !== Meta.WindowType.NORMAL && type !== Meta.WindowType.DIALOG &&
         type !== Meta.WindowType.MODAL_DIALOG)
         return false;
-    if (window.get_client_type() === Meta.WindowClientType.X11 && window.decorated)
+    // Steam и игры идут через XWayland: лишний проход по каждому кадру даёт рывки
+    if (window.get_client_type() === Meta.WindowClientType.X11)
         return false;
     const buffer = window.get_buffer_rect();
     const frame = window.get_frame_rect();

@@ -753,4 +753,5 @@ RU.update({
     'about %d MB to download': 'скачать около %d МБ',
     'Downloading the other desktops…': 'Скачивание других рабочих столов…',
     'Not everything worked out:': 'Не всё получилось:',
+    'Applying theme…': 'Применяю тему…',
 })

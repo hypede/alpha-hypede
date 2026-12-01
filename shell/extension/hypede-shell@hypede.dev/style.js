@@ -12,7 +12,7 @@ const KEYS = [
     'shelf-opacity', 'shelf-icon-size', 'shelf-size', 'corner-radius',
     'launcher-opacity', 'launcher-icon-size', 'animation-speed',
     'accent-custom', 'shelf-color', 'launcher-color', 'lock-clock-color', 'lock-clock-size',
-    'menu-blur', 'lite-mode', 'liquid-glass',
+    'menu-blur', 'lite-mode', 'liquid-glass', 'theme-stylesheet',
 ];
 
 const BASE = {
@@ -222,7 +222,15 @@ ${accent ? this._accentCss(variant, accent) : ''}
 ${parseHex(s.get_string('shelf-color')) ? this._contrastCss(variant, shelfColor, true) : ''}
 ${parseHex(s.get_string('launcher-color')) ? this._contrastCss(variant, bubbleColor, false) : ''}
 ${boostCss(this._baseCss(s, shelfColor, bubbleColor))}
-${boostCss(tonalCss(tone, variant))}`;
+${boostCss(tonalCss(tone, variant))}
+${this._themeCss(s.get_string('theme-stylesheet'))}`;
+    }
+
+    // Стили из пакета темы
+    _themeCss(path) {
+        if (!path)
+            return '';
+        return boostCss(readText(Gio.File.new_for_path(path)));
     }
 
     // Настройки пользователя

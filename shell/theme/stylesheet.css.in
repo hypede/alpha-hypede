@@ -859,6 +859,15 @@ stage {
   background-gradient-start: #0b1020;
   background-gradient-end: #141c33;
 }
+.hypede-theme-loading {
+  background-color: rgba(11, 16, 32, 0.92);
+  spacing: 20px;
+}
+.hypede-theme-loading-label {
+  color: #f5f2ff;
+  font-size: 15px;
+  font-weight: 500;
+}
 
 /* Тост громкости и яркости над треем */
 .hypede-osd-bubble {
@@ -1218,8 +1227,8 @@ stage {
 }
 .quick-settings.hypede-m3 .quick-toggle,
 .quick-settings.hypede-m3 .quick-toggle-has-menu {
-  min-height: 64px;
-  border-radius: 16px;
+  min-height: 72px;
+  border-radius: 20px;
 }
 .quick-settings.hypede-m3 .quick-toggle {
   background-color: @tile_off@;
@@ -1254,12 +1263,12 @@ stage {
 .quick-settings.hypede-m3 .quick-toggle .quick-toggle-subtitle {
   font-size: 12px;
 }
-.quick-settings.hypede-m3 .quick-toggle-has-menu .quick-toggle:ltr { border-radius: 16px 0 0 16px; }
-.quick-settings.hypede-m3 .quick-toggle-has-menu .quick-toggle:rtl { border-radius: 0 16px 16px 0; }
+.quick-settings.hypede-m3 .quick-toggle-has-menu .quick-toggle:ltr { border-radius: 20px 0 0 20px; }
+.quick-settings.hypede-m3 .quick-toggle-has-menu .quick-toggle:rtl { border-radius: 0 20px 20px 0; }
 .quick-settings.hypede-m3 .quick-toggle-has-menu .quick-toggle:ltr:last-child,
-.quick-settings.hypede-m3 .quick-toggle-has-menu .quick-toggle:rtl:last-child { border-radius: 16px; }
-.quick-settings.hypede-m3 .quick-toggle-has-menu .quick-toggle-menu-button:ltr { border-radius: 0 16px 16px 0; }
-.quick-settings.hypede-m3 .quick-toggle-has-menu .quick-toggle-menu-button:rtl { border-radius: 16px 0 0 16px; }
+.quick-settings.hypede-m3 .quick-toggle-has-menu .quick-toggle:rtl:last-child { border-radius: 20px; }
+.quick-settings.hypede-m3 .quick-toggle-has-menu .quick-toggle-menu-button:ltr { border-radius: 0 20px 20px 0; }
+.quick-settings.hypede-m3 .quick-toggle-has-menu .quick-toggle-menu-button:rtl { border-radius: 20px 0 0 20px; }
 .quick-settings.hypede-m3 .quick-toggle-has-menu .quick-toggle-menu-button {
   color: @fg@;
 }

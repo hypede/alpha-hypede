@@ -7,12 +7,16 @@ import Shell from 'gi://Shell';
 import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 import {explicitLite} from './battery.js';
 import {ShapeLoader} from './shapes.js';
 
 const LAUNCH_DELAY = 350;
 const CURSOR_GAP = 18;
 const FADE = 250;
+// Сколько ждать после темы, пока оболочка перерисуется
+const THEME_SETTLE = 350;
+const THEME_TIMEOUT = 10000;
 
 export class LoadingIndicators {
     constructor(settings) {
@@ -25,6 +29,8 @@ export class LoadingIndicators {
             this._showStartup();
 
         Shell.AppSystem.get_default().connectObject('app-state-changed', (_sys, app) => this._onState(app), this);
+        settings.connectObject('changed::theme-busy', () => this._syncTheme(), this);
+        this._syncTheme();
     }
 
     // Лёгкий режим или выключенные анимации
@@ -51,6 +57,51 @@ export class LoadingIndicators {
     _dropStartup() {
         this._startup?.destroy();
         this._startup = null;
+    }
+
+    // Экран загрузки, пока применяется тема
+    _syncTheme() {
+        if (this._settings.get_boolean('theme-busy'))
+            this._showTheme();
+        else if (this._theme)
+            this._later(THEME_SETTLE, () => this._hideTheme());
+    }
+
+    _later(ms, callback) {
+        if (this._themeId)
+            GLib.source_remove(this._themeId);
+        this._themeId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => {
+            this._themeId = 0;
+            callback();
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _showTheme() {
+        this._later(THEME_TIMEOUT, () => this._hideTheme());
+        if (this._theme)
+            return;
+        this._theme = new St.BoxLayout({
+            style_class: 'hypede-theme-loading', orientation: Clutter.Orientation.VERTICAL, opacity: 0, reactive: true,
+            x_align: Clutter.ActorAlign.FILL, y_align: Clutter.ActorAlign.FILL,
+        });
+        this._theme.add_constraint(new Clutter.BindConstraint({source: global.stage, coordinate: Clutter.BindCoordinate.ALL}));
+        const center = {x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER};
+        this._theme.add_child(new St.Widget({y_expand: true}));
+        this._theme.add_child(new ShapeLoader({size: 72, palette: 'dark', still: this._still(), ...center}));
+        this._theme.add_child(new St.Label({style_class: 'hypede-theme-loading-label', text: _('Applying theme…'), ...center}));
+        this._theme.add_child(new St.Widget({y_expand: true}));
+        Main.uiGroup.add_child(this._theme);
+        this._theme.ease({opacity: 255, duration: 180, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
+    }
+
+    _hideTheme() {
+        const overlay = this._theme;
+        this._theme = null;
+        overlay?.ease({
+            opacity: 0, duration: 300, mode: Clutter.AnimationMode.EASE_OUT_QUAD,
+            onComplete: () => overlay.destroy(),
+        });
     }
 
     _onState(app) {
@@ -116,6 +167,10 @@ export class LoadingIndicators {
     destroy() {
         Shell.AppSystem.get_default().disconnectObject(this);
         Main.layoutManager.disconnectObject(this);
+        this._settings.disconnectObject(this);
+        if (this._themeId)
+            GLib.source_remove(this._themeId);
+        this._theme?.destroy();
         this._starting.clear();
         this._hideSplash();
         this._dropStartup();
