@@ -103,6 +103,11 @@ tools/dev/shell-headless.sh shot /tmp/shot.png
   `repo-add`.
 - **`iso.yml`** (ISO для x86_64) и **`touch.yml`** (образы UTM для aarch64)
   запускаются, только когда меняются их скрипты.
+- **`alpha-release.yml`** — версия альфы в своём релизе `vX.Y.Z-alpha`: ISO,
+  пакет и `SHA256SUMS`, чтобы можно было откатиться. Запуск — тег
+  `v*-alpha` или вручную с полным хешем коммита и номером версии.
+  Версия — `HYPEDE_RELEASE` в `apps/settings/CMakeLists.txt`, `pkgver` в
+  PKGBUILD и `__version__` программ; 8.0.0ALPHA теперь называется 0.8.
 - **Установка новой версии у пользователя.** Репозиторий закрытый, поэтому
   нужен `gh auth login`, затем:
   ```bash

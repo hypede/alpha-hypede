@@ -104,6 +104,32 @@ DCONF_PROFILE=hypede dconf load / < hypede-backup.ini      # восстанов�
 горячий угол, обои Horizon (светлые и тёмные). Действуют только в сеансе
 HypeDE.
 
+## Темы
+
+Тема — JSON-файл (`hypede-theme apply`, `export`, `import`). Группы
+`colors`, `wallpaper`, `shelf`, `launcher`, `windows`, `lockscreen`,
+`fonts`, `icons`, `sounds` задают ключи GSettings (таблица `TABLE` в
+`apps/theme/hypede_theme.py`), `files` — встроенные картинки и видео.
+
+С версии 0.9 (`"hypede-theme": 2`) тема может нести пакет:
+
+- `sound-files` — `{"bell.oga": base64}`, имена событий freedesktop,
+  Ogg или WAV до 4 МБ;
+- `icon-files` — `{"apps/firefox.svg": base64}`, SVG или PNG в папках
+  `apps`, `places`, `mimetypes`, `status`, `devices`, `actions`,
+  `categories`, `emblems`; недостающие значки берутся из `icons.theme`;
+- `shell-css` — стили оболочки, подключаются после стилей HypeDE; без
+  `@import`, картинки — только `url("embedded:имя")` из `files`.
+
+При импорте файлы проверяются и раскладываются в
+`~/.local/share/hypede/themes/<тема>/` как тема звуков и тема значков, а
+при применении подключаются ссылками `~/.local/share/sounds/hypede-<тема>`
+и `~/.local/share/icons/hypede-<тема>`. Следующая тема сбрасывает ключи,
+которые задала прошлая (`~/.local/share/hypede/theme-applied.json`). Пока
+тема применяется, ключ `theme-busy` включён и оболочка показывает экран
+загрузки. Пример — встроенная «Big Screen», её собирает
+`tools/gen-bigscreen-theme.py`.
+
 ## «Файлы»
 
 `~/.config/hypede/files.json`: вид (`grid`/`list`), масштаб, скрытые
