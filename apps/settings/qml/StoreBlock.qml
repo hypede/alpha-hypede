@@ -211,7 +211,7 @@ Item {
                 spacing: 8
                 QQC2.TextField {
                     id: repoField
-                    width: 240
+                    width: Math.max(120, Math.min(240, block.width - 250))
                     height: 36
                     placeholderText: "github.com/you/my-theme"
                     placeholderTextColor: Theme.subtext

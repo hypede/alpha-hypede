@@ -540,6 +540,46 @@ stage {
   color: #ffffff;
   background-color: st-mix(-st-accent-color, #000000, 85%);
 }
+/* Без событий GNOME выключает дни, но они должны читаться */
+.calendar .calendar-day,
+.calendar .calendar-day:insensitive {
+  color: #1f1f1f;
+  background-color: transparent;
+}
+.calendar .calendar-day:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+.calendar .calendar-day.calendar-weekend:insensitive {
+  color: #444746;
+}
+.calendar .calendar-day.calendar-other-month:insensitive {
+  color: #444746;
+  font-weight: normal;
+}
+.calendar .calendar-day.calendar-today,
+.calendar .calendar-day.calendar-today:insensitive {
+  color: #ffffff;
+  background-color: st-mix(-st-accent-color, #000000, 85%);
+}
+.calendar .calendar-day-heading {
+  color: #444746;
+  background-color: transparent;
+}
+.calendar .calendar-month-header .calendar-month-label,
+.calendar .calendar-month-header .pager-button {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+.calendar .calendar-month-header .calendar-month-label:hover,
+.calendar .calendar-month-header .pager-button:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+.datemenu-today-button:insensitive,
+.datemenu-today-button:insensitive .date-label {
+  color: #1f1f1f;
+}
+.datemenu-today-button:insensitive .day-label {
+  color: #444746;
+}
 
 /* Баннеры уведомлений — в правом нижнем углу */
 #notification-container {
@@ -1222,7 +1262,6 @@ stage {
 .quick-settings.hypede-m3 .quick-toggle-has-menu .quick-toggle-menu-button:ltr { border-radius: 0 16px 16px 0; }
 .quick-settings.hypede-m3 .quick-toggle-has-menu .quick-toggle-menu-button:rtl { border-radius: 16px 0 0 16px; }
 .quick-settings.hypede-m3 .quick-toggle-has-menu .quick-toggle-menu-button {
-  background-color: rgba(255, 255, 255, 0.85);
   color: #1f1f1f;
 }
 .quick-settings.hypede-m3 .quick-toggle-has-menu.quick-toggle-has-menu:checked .quick-toggle-menu-button {

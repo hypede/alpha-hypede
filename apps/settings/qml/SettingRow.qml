@@ -13,7 +13,13 @@ Item {
     default property alias trailing: trailingRow.data
     signal clicked()
 
-    implicitHeight: Math.max(Theme.rowHeight, texts.implicitHeight + 28)
+    // Широкий элемент справа уходит под текст, чтобы не сжимать его
+    readonly property real textLeft: icon.visible ? 60 : 20
+    readonly property real trailingRight: arrow.visible ? width - 46 : width - 20
+    readonly property bool stacked: trailingRow.width > 0 && trailingRight - trailingRow.width - 16 - textLeft < Math.min(titleText.implicitWidth, 160)
+
+    implicitHeight: stacked ? texts.implicitHeight + trailingRow.height + 38
+                            : Math.max(Theme.rowHeight, texts.implicitHeight + 28, trailingRow.height + 20)
     width: parent ? parent.width : implicitWidth
     activeFocusOnTab: clickable
 
@@ -48,20 +54,18 @@ Item {
         visible: row.iconName !== "" && row.chevron
         source: row.iconName
         width: 20; height: 20
-        anchors.left: parent.left
-        anchors.leftMargin: 20
-        anchors.verticalCenter: parent.verticalCenter
+        x: 20
+        y: row.stacked ? texts.y : Math.round((row.height - height) / 2)
     }
 
     Column {
         id: texts
-        anchors.left: icon.visible ? icon.right : parent.left
-        anchors.leftMargin: icon.visible ? 20 : 20
-        anchors.right: trailingRow.left
-        anchors.rightMargin: 16
-        anchors.verticalCenter: parent.verticalCenter
+        x: row.textLeft
+        y: row.stacked ? 14 : Math.round((row.height - height) / 2)
+        width: (row.stacked ? row.trailingRight : trailingRow.x - 16) - x
         spacing: 2
         Text {
+            id: titleText
             width: parent.width
             text: row.title
             color: Theme.text
@@ -85,9 +89,8 @@ Item {
 
     Row {
         id: trailingRow
-        anchors.right: arrow.visible ? arrow.left : parent.right
-        anchors.rightMargin: arrow.visible ? 8 : 20
-        anchors.verticalCenter: parent.verticalCenter
+        x: Math.max(row.textLeft, row.trailingRight - width)
+        y: row.stacked ? texts.y + texts.height + 10 : Math.round((row.height - height) / 2)
         spacing: 12
     }
     SymbolIcon {

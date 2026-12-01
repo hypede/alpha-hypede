@@ -185,6 +185,7 @@ Rectangle {
     // Карточка «Support Me!» под меню разделов
     SupportCard {
         id: supportCard
+        room: root.height - titleBar.height >= nav.contentHeight + nav.topMargin + 160
         anchors.left: parent.left
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 8
