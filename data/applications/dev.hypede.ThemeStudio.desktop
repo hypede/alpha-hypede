@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Theme Studio
+Name[ru]=Студия тем
+Name[uk]=Студія тем
+Comment=Make a HypeDE theme: colors, wallpaper, shelf, sounds, icons and styles
+Comment[ru]=Создание тем HypeDE: цвета, обои, полка, звуки, значки и стили
+Icon=dev.hypede.ThemeStudio
+Exec=hypede-theme-studio %f
+Terminal=false
+Categories=Settings;DesktopSettings;Graphics;
+MimeType=application/json;
+Keywords=theme;design;colors;wallpaper;sounds;icons;css;
+Keywords[ru]=тема;дизайн;цвета;обои;звуки;значки;стили;
+StartupNotify=true

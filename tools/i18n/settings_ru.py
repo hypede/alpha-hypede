@@ -688,4 +688,8 @@ RU.update({
     "Typed “tastgrtch”? The terminal offers “fastfetch”, and suggests installing a missing program. Works in fish and bash": "Набрали «tastgrtch»? Терминал предложит «fastfetch», а для неустановленной программы — установить её. Работает в fish и bash",
     "Ask first": "Сначала спросить",
     "Fix at once": "Исправлять сразу",
+    "Theme Studio": "Студия тем",
+    "Make a theme setting by setting, with your own sounds, icons and shell styles": "Тема по каждой настройке отдельно, со своими звуками, значками и стилями оболочки",
+    "Open": "Открыть",
+    "Edit in Theme Studio": "Изменить в «Студии тем»",
 })

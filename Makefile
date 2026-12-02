@@ -34,6 +34,7 @@ DESKTOPDIR := $(DATADIR)/hypede/desktop
 INSTALLERDIR := $(DATADIR)/hypede/installer
 TYPOFIXDIR := $(DATADIR)/hypede/typofix
 SCHOOLDIR := $(DATADIR)/hypede/school
+STUDIODIR := $(DATADIR)/hypede/themestudio
 SYSTEMDUSERDIR := $(LIBDIR)/systemd/user
 
 # Версия HypeDE — та же, что у «Настроек»
@@ -65,10 +66,11 @@ DESKTOP_PY := $(wildcard apps/desktop/hypede_desktop/*.py)
 INSTALLER_PY := $(wildcard apps/installer/hypede_installer/*.py)
 TYPOFIX_PY := $(wildcard apps/typofix/hypede_typofix/*.py)
 SCHOOL_PY := $(wildcard apps/school/hypede_school/*.py)
+STUDIO_PY := $(wildcard apps/themestudio/hypede_themestudio/*.py)
 WALLPAPERS := $(wildcard assets/wallpapers/*.svg) $(wildcard assets/wallpapers/*.png) $(wildcard assets/wallpapers/*.jpg)
 
 .PHONY: all settings auth mo css pot check install install-shell install-island install-session install-data \
-        install-files install-assistant install-passwords install-weather install-tasks install-terminal install-welcome install-theme install-desktop install-installer install-typofix install-school install-settings install-user uninstall-user clean
+        install-files install-assistant install-passwords install-weather install-tasks install-terminal install-welcome install-theme install-desktop install-installer install-typofix install-school install-studio install-settings install-user uninstall-user clean
 
 all: settings auth mo
 
@@ -95,14 +97,14 @@ css:
 	python3 tools/gen-shell-css.py
 
 pot:
-	xgettext --from-code=UTF-8 -L Python -k_ -kN_ -kngettext:1,2 -o '$(BUILD)/files.pot' apps/files/hypede_files/*.py apps/assistant/hypede_assistant/*.py apps/desktop/hypede_desktop/*.py apps/passwords/hypede_passwords/*.py apps/weather/hypede_weather/*.py apps/tasks/hypede_tasks/*.py apps/terminal/hypede_terminal/*.py apps/welcome/hypede_welcome/*.py apps/installer/hypede_installer/*.py apps/typofix/hypede_typofix/*.py apps/school/hypede_school/*.py
+	xgettext --from-code=UTF-8 -L Python -k_ -kN_ -kngettext:1,2 -o '$(BUILD)/files.pot' apps/files/hypede_files/*.py apps/assistant/hypede_assistant/*.py apps/desktop/hypede_desktop/*.py apps/passwords/hypede_passwords/*.py apps/weather/hypede_weather/*.py apps/tasks/hypede_tasks/*.py apps/terminal/hypede_terminal/*.py apps/welcome/hypede_welcome/*.py apps/installer/hypede_installer/*.py apps/typofix/hypede_typofix/*.py apps/school/hypede_school/*.py apps/themestudio/hypede_themestudio/*.py
 	xgettext --from-code=UTF-8 -L JavaScript -k_ -kN_ -kngettext:1,2 -o '$(BUILD)/shell.pot' shell/extension/$(UUID)/*.js
 	msgcat '$(BUILD)/files.pot' '$(BUILD)/shell.pot' -o po/hypede.pot
 	python3 tools/i18n/make-po.py
 
 check:
 	for f in shell/extension/$(UUID)/*.js; do node --check --input-type=module < $$f || exit 1; done
-	python3 -m py_compile apps/files/hypede_files/*.py apps/assistant/hypede_assistant/*.py apps/passwords/hypede_passwords/*.py apps/weather/hypede_weather/*.py apps/tasks/hypede_tasks/*.py apps/terminal/hypede_terminal/*.py apps/welcome/hypede_welcome/*.py apps/theme/hypede_theme.py apps/desktop/hypede_desktop/*.py apps/installer/hypede_installer/*.py apps/typofix/hypede_typofix/*.py apps/school/hypede_school/*.py
+	python3 -m py_compile apps/files/hypede_files/*.py apps/assistant/hypede_assistant/*.py apps/passwords/hypede_passwords/*.py apps/weather/hypede_weather/*.py apps/tasks/hypede_tasks/*.py apps/terminal/hypede_terminal/*.py apps/welcome/hypede_welcome/*.py apps/theme/hypede_theme.py apps/desktop/hypede_desktop/*.py apps/installer/hypede_installer/*.py apps/typofix/hypede_typofix/*.py apps/school/hypede_school/*.py apps/themestudio/hypede_themestudio/*.py
 	python3 -m unittest discover -s apps/theme/tests -t apps/theme
 	python3 -m unittest discover -s apps/files/tests -t apps/files
 	python3 -m unittest discover -s apps/assistant/tests -t apps/assistant
@@ -110,6 +112,7 @@ check:
 	python3 -m unittest discover -s apps/installer/tests -t apps/installer
 	python3 -m unittest discover -s apps/typofix/tests -t apps/typofix
 	python3 -m unittest discover -s apps/school/tests -t apps/school
+	python3 -m unittest discover -s apps/themestudio/tests -t apps/themestudio
 	python3 -m unittest discover -s tools/tests
 	node shell/tests/calculator.test.mjs
 	node shell/tests/shake.test.mjs
@@ -120,7 +123,7 @@ check:
 
 # Установка
 
-install: install-shell install-island install-session install-data install-files install-assistant install-passwords install-weather install-tasks install-terminal install-welcome install-theme install-desktop install-installer install-typofix install-school install-settings
+install: install-shell install-island install-session install-data install-files install-assistant install-passwords install-weather install-tasks install-terminal install-welcome install-theme install-desktop install-installer install-typofix install-school install-studio install-settings
 
 # Динамический остров
 ISLAND    := dynamic-island@dynamiclinux
@@ -319,6 +322,16 @@ install-welcome:
 	$(INSTALL) -Dm644 data/autostart/dev.hypede.Welcome.desktop '$(DESTDIR)$(SYSCONFDIR)'/xdg/autostart/dev.hypede.Welcome.desktop
 
 # Темы
+install-studio:
+	$(INSTALL) -d '$(DESTDIR)$(STUDIODIR)'/hypede_themestudio
+	$(INSTALL_DATA) $(STUDIO_PY) '$(DESTDIR)$(STUDIODIR)'/hypede_themestudio/
+	mkdir -p '$(BUILD)'
+	printf '%s\n' '#!/usr/bin/env python3' '# Студия тем HypeDE' 'import sys' \
+		'sys.path.insert(0, "$(STUDIODIR)")' 'from hypede_themestudio.app import main' \
+		'sys.exit(main())' > '$(BUILD)/hypede-theme-studio'
+	$(INSTALL) -Dm755 '$(BUILD)/hypede-theme-studio' '$(DESTDIR)$(BINDIR)'/hypede-theme-studio
+	$(INSTALL) -Dm644 data/applications/dev.hypede.ThemeStudio.desktop '$(DESTDIR)$(DATADIR)'/applications/dev.hypede.ThemeStudio.desktop
+
 install-theme:
 	$(INSTALL) -Dm644 apps/theme/hypede_theme.py '$(DESTDIR)$(THEMEDIR)'/hypede_theme.py
 	$(INSTALL) -d '$(DESTDIR)$(DATADIR)'/hypede/themes

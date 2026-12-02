@@ -92,6 +92,14 @@ APPS["dev.hypede.School"] = icon(
     '<path d="M77 39h10v22l-5-4-5 4Z" fill="' + RED + '"/>',
     defs=grad("l", BLUE_L, BLUE) + grad("r", "#8ab4f8", "#669df6"))
 
+APPS["dev.hypede.ThemeStudio"] = icon(
+    '<g transform="rotate(-18 64 70)"><rect x="40" y="34" width="26" height="56" rx="9" fill="url(#c1)"/></g>'
+    '<g transform="rotate(4 64 70)"><rect x="51" y="32" width="26" height="56" rx="9" fill="url(#c2)"/></g>'
+    '<g transform="rotate(24 64 70)"><rect x="62" y="34" width="26" height="56" rx="9" fill="url(#c3)"/>'
+    '<circle cx="75" cy="78" r="5" fill="#ffffff" opacity="0.9"/></g>',
+    base="url(#b)", defs=grad("b", "#b9a3ff", "#7c4dff") + grad("c1", "#fdd663", "#f9ab00")
+    + grad("c2", "#f28b82", "#ea4335") + grad("c3", "#8ab4f8", BLUE))
+
 APPS["dev.hypede.TaskManager"] = icon(
     f'<rect x="35" y="64" width="15" height="25" rx="7.5" fill="{GREEN}"/>'
     f'<rect x="56.5" y="50" width="15" height="39" rx="7.5" fill="{YELLOW}"/>'

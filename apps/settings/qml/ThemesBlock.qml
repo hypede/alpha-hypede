@@ -9,6 +9,7 @@ Item {
     id: block
     readonly property var shell: GSettingsHub.schema("dev.hypede.shell")
     readonly property bool available: System.hasProgram("hypede-theme")
+    readonly property bool studio: System.hasProgram("hypede-theme-studio")
     readonly property string currentName: shell.revision >= 0 && shell.hasKey("theme-name") ? shell.value("theme-name") : ""
     property var themes: []
     property string status: ""
@@ -213,10 +214,26 @@ Item {
                         // Своя тема
                         Row {
                             visible: cardMouse.containsMouse || delMouse.containsMouse || expMouse.containsMouse
+                                     || editMouse.containsMouse
                             anchors.left: parent.left
                             anchors.top: parent.top
                             anchors.margins: 8
                             spacing: 6
+                            Rectangle {
+                                visible: block.studio
+                                width: 26; height: 26; radius: 13
+                                color: Qt.rgba(0, 0, 0, 0.55)
+                                SymbolIcon { anchors.centerIn: parent; source: "document-edit-symbolic"; tint: "white"; width: 14; height: 14 }
+                                MouseArea {
+                                    id: editMouse
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: System.run(["hypede-theme-studio", card.modelData.id])
+                                }
+                                QQC2.ToolTip.visible: editMouse.containsMouse
+                                QQC2.ToolTip.text: qsTr("Edit in Theme Studio")
+                            }
                             Rectangle {
                                 width: 26; height: 26; radius: 13
                                 color: Qt.rgba(0, 0, 0, 0.55)
@@ -292,6 +309,18 @@ Item {
         }
 
         Item { width: 1; height: 12 }
+
+        // Студия тем
+        SettingRow {
+            visible: block.studio
+            title: qsTr("Theme Studio")
+            subtitle: qsTr("Make a theme setting by setting, with your own sounds, icons and shell styles")
+            iconName: "applications-graphics-symbolic"
+            ChromeButton {
+                text: qsTr("Open")
+                onClicked: System.run(["hypede-theme-studio"])
+            }
+        }
 
         // Сохранить текущий вид
         SettingRow {

@@ -6,6 +6,19 @@
 #, fuzzy
 msgid ""
 msgstr ""
+"#-#-#-#-#  files.pot (PACKAGE VERSION)  #-#-#-#-#\n"
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 10:12+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"#-#-#-#-#  shell.pot (PACKAGE VERSION)  #-#-#-#-#\n"
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-01 13:43+0000\n"
@@ -208,6 +221,7 @@ msgstr ""
 #: apps/files/hypede_files/pathbar.py:99 apps/files/hypede_files/sidebar.py:137
 #: apps/files/hypede_files/window.py:174 apps/files/hypede_files/window.py:291
 #: apps/desktop/hypede_desktop/items.py:53
+#: apps/themestudio/hypede_themestudio/app.py:64
 msgid "Trash"
 msgstr ""
 
@@ -978,6 +992,7 @@ msgid "New password"
 msgstr ""
 
 #: apps/passwords/hypede_passwords/app.py:90
+#: apps/themestudio/hypede_themestudio/app.py:397
 msgid "Save"
 msgstr ""
 
@@ -1251,6 +1266,7 @@ msgid "Search for a city"
 msgstr ""
 
 #: apps/weather/hypede_weather/app.py:168
+#: apps/themestudio/hypede_themestudio/app.py:475
 msgid "Remove"
 msgstr ""
 
@@ -1523,6 +1539,7 @@ msgid "Below 100% the desktop shows through"
 msgstr ""
 
 #: apps/terminal/hypede_terminal/app.py:666
+#: apps/themestudio/hypede_themestudio/app.py:77
 msgid "Cursor"
 msgstr ""
 
@@ -1656,14 +1673,17 @@ msgid ""
 msgstr ""
 
 #: apps/welcome/hypede_welcome/app.py:170
+#: apps/themestudio/hypede_themestudio/app.py:82
 msgid "Light"
 msgstr ""
 
 #: apps/welcome/hypede_welcome/app.py:170
+#: apps/themestudio/hypede_themestudio/app.py:82
 msgid "Dark"
 msgstr ""
 
 #: apps/welcome/hypede_welcome/app.py:172
+#: apps/themestudio/hypede_themestudio/app.py:281
 msgid "Auto"
 msgstr ""
 
@@ -1744,6 +1764,7 @@ msgstr ""
 #: apps/installer/hypede_installer/app.py:475
 #: apps/installer/hypede_installer/app.py:595
 #: apps/school/hypede_school/app.py:293
+#: apps/themestudio/hypede_themestudio/app.py:98
 msgid "Done"
 msgstr ""
 
@@ -2175,6 +2196,7 @@ msgid "Back to the start"
 msgstr ""
 
 #: apps/installer/hypede_installer/app.py:620
+#: apps/themestudio/hypede_themestudio/app.py:98
 msgid "Error"
 msgstr ""
 
@@ -2315,6 +2337,720 @@ msgstr ""
 msgid "All lessons"
 msgstr ""
 
+#: apps/themestudio/hypede_themestudio/app.py:37
+msgid "Colors"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:38
+#: apps/themestudio/hypede_themestudio/app.py:72
+msgid "Wallpaper"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:39
+#: apps/themestudio/hypede_themestudio/app.py:106
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:113
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:867
+msgid "Shelf"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:40
+#: apps/themestudio/hypede_themestudio/app.py:108
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1126
+msgid "Launcher"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:41
+msgid "Desktop"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:42
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:98
+msgid "Windows"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:43
+msgid "The lock screen"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:44
+msgid "Fonts"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:45
+msgid "Icon and cursor themes"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:46
+#: apps/themestudio/hypede_themestudio/app.py:78
+msgid "Sound theme"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:50
+#: apps/themestudio/hypede_themestudio/app.py:56
+#: apps/themestudio/hypede_themestudio/app.py:60
+#: apps/themestudio/hypede_themestudio/app.py:70
+msgid "Style"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:50
+msgid "Accent color"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:51
+msgid "Accent for apps"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:51
+msgid "Shelf color"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:52
+msgid "Launcher and menu color"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:53
+msgid "Light wallpaper"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:53
+msgid "Dark wallpaper"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:54
+msgid "Fit"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:54
+msgid "Background color"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:55
+msgid "Live wallpaper"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:55
+msgid "Live wallpaper speed"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:56
+msgid "Position"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:56
+msgid "App position"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:57
+msgid "Shelf size"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:57
+#: apps/themestudio/hypede_themestudio/app.py:61
+#: apps/themestudio/hypede_themestudio/app.py:63
+msgid "Icon size"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:57
+#: apps/themestudio/hypede_themestudio/app.py:62
+msgid "Opacity"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:58
+#: apps/themestudio/hypede_themestudio/app.py:62
+msgid "Blur"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:58
+msgid "Running app indicator"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:59
+msgid "Magnify icon under pointer"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:59
+msgid "Show date"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:60
+msgid "Apps per row"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:61
+msgid "App names under icons"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:63
+msgid "Icons on the desktop"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:64
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:132
+msgid "Home folder"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:65
+msgid "Corner radius of menus"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:65
+msgid "Round window corners"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:66
+msgid "Window corner radius"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:66
+msgid "Window animations"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:67
+msgid "Animation speed"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:67
+msgid "Genie minimize"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:68
+msgid "Jelly windows"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:68
+msgid "Title bar buttons"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:69
+#: apps/themestudio/hypede_themestudio/app.py:114
+#: shell/extension/hypede-shell@hypede.dev/actions.js:170
+#: shell/extension/hypede-shell@hypede.dev/traycount.js:69
+msgid "Notifications"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:69
+msgid "Greeting"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:70
+#: shell/extension/hypede-shell@hypede.dev/widgets.js:51
+msgid "Clock"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:71
+msgid "Clock color"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:71
+msgid "Clock size"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:72
+msgid "Message"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:73
+msgid "Wallpaper blur"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:73
+msgid "Wallpaper dimming"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:74
+msgid "Waves when locking"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:74
+msgid "Cards"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:75
+msgid "Interface"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:75
+#: shell/extension/hypede-shell@hypede.dev/index.js:21
+msgid "Documents"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:76
+msgid "Monospace"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:77
+msgid "Icons"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:77
+msgid "Cursor size"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:82
+msgid "System default"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:83
+msgid "Bottom"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:83
+msgid "Top"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:83
+msgid "Left"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:83
+msgid "Right"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:84
+msgid "Centered"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:84
+msgid "At the start"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:84
+msgid "Full width"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:84
+msgid "Floating"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:85
+msgid "Bubble"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:85
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:109
+#: shell/extension/hypede-shell@hypede.dev/snaplayouts.js:141
+msgid "Full screen"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:85
+msgid "Dot"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:85
+msgid "Line"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:85
+#: apps/themestudio/hypede_themestudio/app.py:324
+msgid "None"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:87
+msgid "Digital"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:87
+msgid "Stacked"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:87
+msgid "Analog"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:88
+msgid "Bottom right"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:88
+msgid "Top right"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:88
+msgid "Top center"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:89
+msgid "Off"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:89
+msgid "Waves"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:89
+msgid "Aurora"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:89
+msgid "Bokeh"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:90
+msgid "Mesh"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:91
+msgid "Minimize, maximize, close"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:91
+msgid "Close only"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:92
+msgid "Close only, no app menu"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:92
+msgid "On the left, like macOS"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:96
+msgid "Sign in"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:96
+msgid "Signing out"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:96
+msgid "New message"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:97
+msgid "Bell"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:97
+msgid "Information"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:97
+msgid "Warning"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:98
+msgid "Device connected"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:99
+msgid "Device removed"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:99
+msgid "Volume change"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:100
+#: shell/extension/hypede-shell@hypede.dev/edgepanel.js:98
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:92
+msgid "Screenshot"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:100
+#: shell/extension/hypede-shell@hypede.dev/actions.js:202
+msgid "Empty trash"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:100
+msgid "Charger connected"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:101
+msgid "Charger removed"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:101
+msgid "Low battery"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:102
+msgid "Online"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:102
+msgid "Offline"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:110
+msgid "Full-screen launcher"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:112
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:88
+msgid "Quick settings"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:113
+msgid "Menus and calendar"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:244
+msgid "The theme changes this setting"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:281
+msgid "Pick the color automatically"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:292
+#: apps/themestudio/hypede_themestudio/app.py:472
+msgid "Choose…"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:321
+msgid "Not changed by the theme"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:326
+#: shell/extension/hypede-shell@hypede.dev/tablet.js:36
+msgid "Automatic"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:332
+msgid "Pictures and videos"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:350
+#: apps/themestudio/hypede_themestudio/app.py:392
+msgid "Theme Studio"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:367
+#: apps/themestudio/hypede_themestudio/app.py:406
+msgid "Theme"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:369
+#: apps/themestudio/hypede_themestudio/app.py:464
+msgid "Own sounds"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:370
+#: apps/themestudio/hypede_themestudio/app.py:516
+msgid "Own icons"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:371
+msgid "Shell styles"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:372
+msgid "Check and publish"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:384
+msgid "Start from the current look"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:385
+msgid "Open a theme file…"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:386
+#: apps/themestudio/hypede_themestudio/app.py:642
+msgid "Export to a file…"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:387
+msgid "Restore my look"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:389
+msgid "Main menu"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:398
+msgid "Add to your themes in Settings"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:400
+msgid "Try on the desktop"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:442
+msgid "About the theme"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:443
+msgid ""
+"Tick a setting to put it into the theme. Unticked settings stay as each "
+"person has them."
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:445
+msgid "Theme name"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:445
+msgid "Author"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:445
+msgid "Description"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:459
+msgid "Own sounds from the “Own sounds” page replace this."
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:465
+msgid "Ogg or WAV up to 4 MB. Events without a sound use the HypeDE sounds."
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:468
+#: apps/themestudio/hypede_themestudio/app.py:477
+msgid "HypeDE sound"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:470
+msgid "Play"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:486
+msgid "Sounds"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:497
+msgid "The sound is larger than 4 MB"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:517
+msgid "SVG or PNG. Other icons come from the base icon theme."
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:518
+msgid "Kind"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:519
+msgid "Icon name, e.g. firefox or folder"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:521
+msgid "Pick an installed app"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:524
+msgid "Choose a picture and add"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:529
+msgid "In the theme"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:549
+msgid "No icons yet"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:556
+msgid "Pick an app"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:581
+msgid "Type the icon name first"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:608
+msgid "CSS for the shell, applied after the HypeDE styles."
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:618
+msgid "Insert an example"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:632
+msgid "Check the theme"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:633
+msgid "File size"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:634
+msgid "Problems"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:634
+msgid "Not checked yet"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:635
+msgid "Check again"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:641
+msgid "Share"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:644
+msgid "Publish on extensions.hypede.xyz"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:652
+msgid "Checking…"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:661
+msgid "The theme has no name"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:662
+msgid "All good"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:668
+msgid "New theme"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:673
+msgid " — larger than the 4 MB catalog limit"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:683
+msgid "Give the theme a name first"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:697
+msgid "Saved to your themes"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:707
+msgid "The theme is on the desktop. “Restore my look” brings yours back."
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:712
+msgid "Nothing to restore: the theme was not tried yet"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:714
+msgid "Your look is back"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:718
+msgid "hypede-theme is not installed"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:727
+msgid "Could not apply the theme"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:735
+msgid "Export theme"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:744
+msgid "Exported"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:748
+msgid "Open a theme"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:749
+msgid "HypeDE themes"
+msgstr ""
+
 #: shell/extension/hypede-shell@hypede.dev/actions.js:77
 msgid "Keep awake"
 msgstr ""
@@ -2403,11 +3139,6 @@ msgstr ""
 msgid "Turn on Do Not Disturb"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/actions.js:170
-#: shell/extension/hypede-shell@hypede.dev/traycount.js:69
-msgid "Notifications"
-msgstr ""
-
 #: shell/extension/hypede-shell@hypede.dev/actions.js:175
 msgid "Turn off Night Light"
 msgstr ""
@@ -2482,10 +3213,6 @@ msgstr ""
 msgid "Shut down"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/actions.js:202
-msgid "Empty trash"
-msgstr ""
-
 #: shell/extension/hypede-shell@hypede.dev/actions.js:205
 msgid "Restore last session"
 msgstr ""
@@ -2549,11 +3276,6 @@ msgstr ""
 #: shell/extension/hypede-shell@hypede.dev/launcher.js:70
 #: shell/extension/hypede-shell@hypede.dev/launcher.js:950
 msgid "Apps"
-msgstr ""
-
-#: shell/extension/hypede-shell@hypede.dev/edgepanel.js:98
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:92
-msgid "Screenshot"
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/edgepanel.js:99
@@ -2650,10 +3372,6 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/index.js:21
-msgid "Documents"
-msgstr ""
-
 #: shell/extension/hypede-shell@hypede.dev/index.js:23
 msgid "Images"
 msgstr ""
@@ -2712,10 +3430,6 @@ msgstr ""
 msgid "Window overview"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:88
-msgid "Quick settings"
-msgstr ""
-
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:89
 msgid "Notifications and calendar"
 msgstr ""
@@ -2734,10 +3448,6 @@ msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:95
 msgid "Switch keyboard layout"
-msgstr ""
-
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:98
-msgid "Windows"
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:99
@@ -2780,22 +3490,12 @@ msgstr ""
 msgid "Close window"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:109
-#: shell/extension/hypede-shell@hypede.dev/snaplayouts.js:141
-msgid "Full screen"
-msgstr ""
-
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:110
 msgid "Auto-tiling on this desk"
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:111
 msgid "Move to another monitor"
-msgstr ""
-
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:113
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:867
-msgid "Shelf"
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:114
@@ -2852,10 +3552,6 @@ msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:130
 msgid "Drop-down terminal"
-msgstr ""
-
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:132
-msgid "Home folder"
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:133
@@ -2994,10 +3690,6 @@ msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/launcher.js:1059
 msgid "Search the web"
-msgstr ""
-
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1126
-msgid "Launcher"
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/loading.js:92
@@ -3189,10 +3881,6 @@ msgstr ""
 msgid "Tablet"
 msgstr ""
 
-#: shell/extension/hypede-shell@hypede.dev/tablet.js:36
-msgid "Automatic"
-msgstr ""
-
 #: shell/extension/hypede-shell@hypede.dev/tablet.js:87
 msgid "Tablet mode"
 msgstr ""
@@ -3240,10 +3928,6 @@ msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/traycount.js:64
 msgid "Do Not Disturb"
-msgstr ""
-
-#: shell/extension/hypede-shell@hypede.dev/widgets.js:51
-msgid "Clock"
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:51

@@ -39,7 +39,8 @@ Linux, CachyOS и Arch Linux ARM. Это отдельный сеанс рядо�
 - **`apps/`** — программы на Python, GTK4 и libadwaita: `files`, `terminal`,
   `assistant`, `tasks`, `welcome`, `weather`, `passwords`, `desktop`, `theme`,
   `installer` (установщик с ISO), `school` (Школа Linux), `typofix`
-  (исправление опечаток в командах терминала).
+  (исправление опечаток в командах терминала), `themestudio` («Студия тем»,
+  `hypede-theme-studio`).
 - **`apps/settings/`** — «Настройки» на C++, Qt6 и QML с модулями KDE.
   Страницы и поиск по ним — в `qml/Catalog.qml`.
 - **`data/schemas/dev.hypede.shell.gschema.xml`** — все ключи GSettings
