@@ -2,7 +2,8 @@
 
 /* Шрифт */
 stage {
-  font-family: "Google Sans Flex", "Google Sans", "Roboto", "Noto Sans", sans-serif;
+  /* Без кавычек: список из трёх и больше имён в кавычках St отбрасывает целиком */
+  font-family: Google Sans Flex, Google Sans, Roboto, Noto Sans, sans-serif;
 }
 
 /* Полка */
