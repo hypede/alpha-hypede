@@ -695,33 +695,26 @@ class ChromeLockDecoration {
         dialog.add_style_class_name('hypede-lock-chromeos');
         ({dim: this._dim, wallpaper: this._wallpaper} = _addBackdrop(dialog, settings));
         this._dim.opacity = Math.round(255 * settings.get_int('lock-dim') / 100);
-        dialog._clock.opacity = 0;
-
-        dialog._showClock = function () {
-            this._activePage = null;
-            this._showPrompt();
-        };
+        // _showClock не подменяется: GNOME зовёт его после каждой неудачной
+        // проверки, и мгновенный новый запрос обрывал разговор с PAM —
+        // pam_faillock считал это ошибками и блокировал вход на 10 минут
         if (dialog._swipeTracker)
             dialog._swipeTracker.enabled = false;
 
         _blurBackdrop(dialog, this._wallpaper, settings.get_int('lock-blur'), 0.85);
     }
 
-    // Поле пароля — сразу, без перехода от часов
+    // Поле пароля — сразу при блокировке, штатным путём GNOME
     showPrompt() {
         const dialog = this._dialog;
-        if (!dialog._adjustment) {
-            dialog._showPrompt();
-            return;
+        dialog._showPrompt();
+        if (dialog._adjustment) {
+            dialog._adjustment.remove_transition('value');
+            dialog._adjustment.value = 1;
         }
-        dialog._ensureAuthPrompt();
-        dialog._activePage = dialog._promptBox;
-        dialog._adjustment.remove_transition('value');
-        dialog._adjustment.value = 1;
     }
 
     _update() {
-        this._dialog._clock.opacity = 0;
     }
 
     playIntro(onDone) {
