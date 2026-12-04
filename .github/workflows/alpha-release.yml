@@ -19,6 +19,10 @@ on:
         description: Short release notes
         required: false
         default: ''
+      stable:
+        description: Stable version (tag without -alpha, saved as a draft)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -40,7 +44,13 @@ jobs:
           v=${VERSION:-${GITHUB_REF_NAME#v}}
           v=${v%-alpha}
           echo "VERSION=$v" >> "$GITHUB_ENV"
-          echo "TAG=v$v-alpha" >> "$GITHUB_ENV"
+          if [ "${{ inputs.stable }}" = true ]; then
+            echo "TAG=v$v" >> "$GITHUB_ENV"; echo "NAME=$v" >> "$GITHUB_ENV"; echo "TITLE=HypeDE $v" >> "$GITHUB_ENV"
+            echo "KIND=--draft" >> "$GITHUB_ENV"
+          else
+            echo "TAG=v$v-alpha" >> "$GITHUB_ENV"; echo "NAME=$v-alpha" >> "$GITHUB_ENV"
+            echo "TITLE=HypeDE $v alpha" >> "$GITHUB_ENV"; echo "KIND=--prerelease" >> "$GITHUB_ENV"
+          fi
           echo "SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Free disk space
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache || true
@@ -51,7 +61,7 @@ jobs:
           docker run --rm --privileged -e GITHUB_REPOSITORY -v "$PWD:/src" -w /src archlinux:latest tools/iso/build.sh /src/repo /src/out
           sudo chown -R "$(id -u):$(id -g)" out repo
           mkdir -p release
-          mv out/hypeos-*.iso "release/HypeOS-$VERSION-alpha-x86_64.iso"
+          mv out/hypeos-*.iso "release/HypeOS-$NAME-x86_64.iso"
           cp repo/hypede-git-*.pkg.tar.* release/
           cd release && sha256sum * > SHA256SUMS && ls -lh
       - name: Publish
@@ -62,9 +72,9 @@ jobs:
           pkg=$(cd release && ls hypede-git-*.pkg.tar.* | grep -v '\.sig$' | head -1)
           base="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG"
           cat > notes.md <<EOF
-          ${NOTES:-HypeDE $VERSION alpha.}
+          ${NOTES:-$TITLE.}
 
-          **ISO:** [HypeOS-$VERSION-alpha-x86_64.iso]($base/HypeOS-$VERSION-alpha-x86_64.iso), checksums in SHA256SUMS.
+          **ISO:** [HypeOS-$NAME-x86_64.iso]($base/HypeOS-$NAME-x86_64.iso), checksums in SHA256SUMS.
 
           **Go back to this version on an installed system:**
 
@@ -75,6 +85,6 @@ jobs:
           To keep it, add \`IgnorePkg = hypede-git\` to /etc/pacman.conf until the next version is fixed.
           EOF
           gh release view "$TAG" >/dev/null 2>&1 ||
-            gh release create "$TAG" --target "$SHA" --prerelease --latest=false --title "HypeDE $VERSION alpha" --notes-file notes.md
+            gh release create "$TAG" --target "$SHA" $KIND --latest=false --title "$TITLE" --notes-file notes.md
           gh release edit "$TAG" --notes-file notes.md
           gh release upload "$TAG" --clobber release/*

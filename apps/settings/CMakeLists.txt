@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
-project(hypede-settings VERSION 0.9.0 LANGUAGES CXX)
+project(hypede-settings VERSION 1.0.0 LANGUAGES CXX)
 # Версия выпуска с меткой (альфа, бета); её же читают Makefile и PKGBUILD.
-set(HYPEDE_RELEASE "0.9.0ALPHA")
+set(HYPEDE_RELEASE "1.0.0")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
