@@ -3,19 +3,14 @@
 </p>
 
 <p align="center">
-  <b>HypeOS 0.9.0ALPHA</b>: Arch Linux с HypeDE — рабочим столом в стиле Chrome OS на основе GNOME Shell.<br>
+  <b>HypeOS 1.0</b>: Arch Linux с HypeDE — рабочим столом в стиле Chrome OS на основе GNOME Shell.<br>
   <a href="README.md">English</a> · <a href="https://hypede.github.io">Сайт</a> · <a href="https://hypede.github.io/wiki/ru/">Вики</a>
 </p>
 
-> [!WARNING]
-> **Это HypeOS 0.9.0ALPHA, вторая альфа.** Она нестабильна: будут ошибки,
-> недоделанные места и изменения, которые могут сломать сеанс или настройки.
-> Пробуйте её в виртуальной машине или на запасном компьютере, а не на том, на
-> котором работаете. Стабильная версия — [hypede/hypede](https://github.com/hypede/hypede).
->
-> Что-то сломалось в 0.9? У каждой альфы свой ISO и пакет на
-> [странице релизов](https://github.com/hypede/alpha-hypede/releases): 0.8 —
-> [v0.8.0-alpha](https://github.com/hypede/alpha-hypede/releases/tag/v0.8.0-alpha).
+> [!NOTE]
+> **Это HypeOS 1.0, первый стабильный выпуск.** У прежних версий остаются свои
+> ISO и пакет на [странице релизов](https://github.com/hypede/alpha-hypede/releases),
+> так что вернуться можно в любой момент.
 >
 > Нашли ошибку? Откройте [issue](https://github.com/hypede/alpha-hypede/issues) или напишите в
 > [Telegram](https://t.me/hypede_dev) или [Discord](https://discord.gg/6NPVcJZvu).
