@@ -7,10 +7,11 @@ audio-volume-…, battery-level-…), поэтому их подхватываю
 (полка, быстрые настройки, лаунчер), и «Настройки», и приложения GTK.
 Всё, чего нет в теме, берётся из Adwaita (Inherits в index.theme).
 
-Значки: пакет @material-symbols/svg-400 (Apache 2.0). Скачать и
+Значки: пакет @material-symbols/svg-600 (Apache 2.0). Толщина 600, а не
+400: на полке при 16 px тонкие линии выглядят бледно. Скачать и
 распаковать, затем:
 
-    curl -sSLo ms.tgz https://registry.npmjs.org/@material-symbols/svg-400/-/svg-400-0.47.5.tgz
+    curl -sSLo ms.tgz https://registry.npmjs.org/@material-symbols/svg-600/-/svg-600-0.50.0.tgz
     tar xzf ms.tgz
     python3 tools/gen-icons.py package/rounded
 
@@ -283,6 +284,11 @@ for level, name in CHARGING.items():
 
 # Места, устройства и типы файлов сюда не входят
 
+# Значки трея и быстрых настроек — залитые, как в Chrome OS
+FILLED = ("network-", "audio-", "microphone-", "bluetooth", "notifications", "airplane-mode",
+          "night-light", "dark-mode", "display-brightness", "keyboard-brightness",
+          "location-services", "screen-shared", "power-profile", "system-lock-screen", "media-")
+
 INDEX = """[Icon Theme]
 Name=HypeDE
 Comment=Material Symbols for HypeDE, on top of Adwaita
@@ -319,6 +325,9 @@ def main() -> int:
     shutil.rmtree(OUT / "symbolic", ignore_errors=True)
     (OUT / "symbolic").mkdir(parents=True)
     for name, material in sorted(ICONS.items()):
+        filled = source / f"{material}-fill.svg"
+        if name.startswith(FILLED) and not material.endswith("-fill") and filled.exists():
+            material += "-fill"
         svg = (source / f"{material}.svg").read_text()
         svg = re.sub(r'width="\d+" height="\d+"', 'width="16" height="16"', svg, count=1)
         (OUT / "symbolic" / f"{name}-symbolic.svg").write_text(svg)

@@ -314,7 +314,7 @@ stage {
   color: @tile_on_fg@;
 }
 #panel.hypede-shelf .panel-button .system-status-icon {
-  icon-size: 16px;
+  icon-size: 20px;
   padding: 0;
   margin: 0 2px;
 }
