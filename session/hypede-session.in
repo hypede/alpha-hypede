@@ -4,6 +4,10 @@
 export DCONF_PROFILE=hypede
 export HYPEDE_SESSION=1
 export XDG_DATA_DIRS="@SHELLDATADIR@:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+# С 1 декабря по 10 января логотип HypeDE — новогодний (значки поверх обычных)
+case $(date +%m%d) in
+    12*|010[1-9]|0110) XDG_DATA_DIRS="@DATADIR@/hypede/seasonal/newyear:$XDG_DATA_DIRS" ;;
+esac
 # Цвета программ KDE в тон теме HypeDE и настройки чужих программ для HypeDE
 export XDG_CONFIG_DIRS="${XDG_CONFIG_HOME:-$HOME/.config}/hypede/xdg:@XDGDIR@:${XDG_CONFIG_DIRS:-/etc/xdg}"
 

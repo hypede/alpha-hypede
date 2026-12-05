@@ -196,6 +196,7 @@ install-data: mo
 	$(INSTALL_DATA) data/sounds/hypede/index.theme '$(DESTDIR)$(DATADIR)'/sounds/hypede/
 	$(INSTALL_DATA) data/sounds/hypede/stereo/*.oga '$(DESTDIR)$(DATADIR)'/sounds/hypede/stereo/
 	$(INSTALL) -Dm644 branding/hypede-symbolic.svg '$(DESTDIR)$(DATADIR)'/icons/hicolor/symbolic/apps/hypede-symbolic.svg
+	cd data/seasonal && find . -type f -exec $(INSTALL) -Dm644 '{}' '$(DESTDIR)$(DATADIR)/hypede/seasonal/{}' ';'
 	for l in $(LANGS); do $(INSTALL) -Dm644 '$(BUILD)'/locale/$$l/LC_MESSAGES/hypede.mo '$(DESTDIR)$(DATADIR)'/locale/$$l/LC_MESSAGES/hypede.mo; done
 
 install-files:
