@@ -11,18 +11,21 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STEP_TYPES = {"text", "command", "task", "quiz"}
 
 
+# Код языка → файл уроков; белорусскому ближе русские уроки
+LANGUAGES = {"ru": "ru", "be": "ru", "uk": "uk", "de": "de"}
+
+
 def language() -> str:
-    """ru для русского и украинского окружения, иначе en."""
+    """Язык уроков по окружению: ru, uk, de или en."""
     for var in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
         value = os.environ.get(var, "")
         if value:
-            code = value.split(":")[0][:2].lower()
-            return "ru" if code in ("ru", "uk", "be") else "en"
+            return LANGUAGES.get(value.split(":")[0][:2].lower(), "en")
     try:
         code = (locale.getlocale()[0] or "")[:2].lower()
     except ValueError:
         code = ""
-    return "ru" if code in ("ru", "uk", "be") else "en"
+    return LANGUAGES.get(code, "en")
 
 
 def load(lang: str | None = None) -> list[dict]:

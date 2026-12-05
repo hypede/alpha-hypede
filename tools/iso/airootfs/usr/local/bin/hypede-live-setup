@@ -3,7 +3,7 @@
 set -euo pipefail
 
 if [[ ! -e /usr/lib/locale/locale-archive ]]; then
-    sed -i 's/^#\(en_US.UTF-8\|ru_RU.UTF-8\)/\1/' /etc/locale.gen
+    sed -i 's/^#\(en_US.UTF-8\|ru_RU.UTF-8\|uk_UA.UTF-8\|de_DE.UTF-8\)/\1/' /etc/locale.gen
     locale-gen >/dev/null
 fi
 

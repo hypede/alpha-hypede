@@ -2,6 +2,8 @@
 Type=Application
 Name=HypeDE Tour
 Name[ru]=Тур по HypeDE
+Name[uk]=Тур HypeDE
+Name[de]=HypeDE-Tour
 Comment=Shown once, at the first sign-in
 Exec=hypede-welcome --first-run
 Icon=dev.hypede.Welcome

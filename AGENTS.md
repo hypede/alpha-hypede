@@ -54,12 +54,12 @@ Linux, CachyOS и Arch Linux ARM. Это отдельный сеанс рядо�
 ## Правила
 
 - **Видимые строки — только через перевод.** В Python и JS это `_()`, в QML
-  `qsTr()`. Русский перевод добавляйте в `tools/i18n/po_ru.py` (оболочка и
-  программы на Python) или в `tools/i18n/settings_ru.py` («Настройки»), затем
-  обновите каталоги:
-  `make pot` и
-  `python3 tools/i18n/fill-ts.py apps/settings/translations/hypede-settings_ru.ts`.
-  Непереведённых строк в `po/ru.po` быть не должно.
+  `qsTr()`. Языки — русский, украинский и немецкий: перевод добавляйте в
+  `tools/i18n/po_{ru,uk,de}.py` (оболочка и программы на Python) или в
+  `tools/i18n/settings_{ru,uk,de}.py` («Настройки»), затем обновите каталоги:
+  `make pot` и `python3 tools/i18n/fill-ts.py
+  apps/settings/translations/hypede-settings_<язык>.ts` для каждого языка.
+  Непереведённых строк в `po/*.po` быть не должно (см. `docs/ru/building.md`).
 - **Версия GNOME.** Код должен работать на GNOME Shell 48–51. Для частей
   оболочки, которых может не быть, проверяйте наличие, а не номер версии.
 - **В фоне — без опроса.** Нужны события, а не таймеры раз в секунду. Лёгкий

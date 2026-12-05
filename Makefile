@@ -18,6 +18,7 @@ BINDIR    := $(PREFIX)/bin
 LIBDIR    := $(PREFIX)/lib
 LIBEXECDIR := $(LIBDIR)/hypede
 UUID      := hypede-shell@hypede.dev
+LANGS     := ru uk de
 # Оболочка HypeDE лежит в собственном каталоге данных
 SHELLDATADIR := $(DATADIR)/hypede/shell
 EXTDIR    := $(SHELLDATADIR)/gnome-shell/extensions/$(UUID)
@@ -89,8 +90,8 @@ $(BUILD)/hypede-auth: session/hypede-auth.c
 	$(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) -Wall -o '$@' session/hypede-auth.c -lpam
 
 mo:
-	mkdir -p '$(BUILD)/locale/ru/LC_MESSAGES'
-	msgfmt --check -o '$(BUILD)/locale/ru/LC_MESSAGES/hypede.mo' po/ru.po
+	for l in $(LANGS); do mkdir -p '$(BUILD)'/locale/$$l/LC_MESSAGES && \
+		msgfmt --check -o '$(BUILD)'/locale/$$l/LC_MESSAGES/hypede.mo po/$$l.po || exit 1; done
 
 # Стили оболочки генерируются из шаблона
 css:
@@ -119,7 +120,7 @@ check:
 	d=$$(mktemp -d) && cp data/schemas/* shell/island/$(ISLAND)/schemas/*.xml $$d/ && \
 		glib-compile-schemas --strict --dry-run $$d; r=$$?; rm -rf $$d; exit $$r
 	sh -n session/hypede-session.in && sh -n session/hypede-session-cleanup.in && sh -n session/hypede-autostart-filter && sh -n session/hypede-admin && sh -n session/hypede-android
-	msgfmt --check -o /dev/null po/ru.po
+	for l in $(LANGS); do msgfmt --check -o /dev/null po/$$l.po || exit 1; done
 
 # Установка
 
@@ -195,7 +196,7 @@ install-data: mo
 	$(INSTALL_DATA) data/sounds/hypede/index.theme '$(DESTDIR)$(DATADIR)'/sounds/hypede/
 	$(INSTALL_DATA) data/sounds/hypede/stereo/*.oga '$(DESTDIR)$(DATADIR)'/sounds/hypede/stereo/
 	$(INSTALL) -Dm644 branding/hypede-symbolic.svg '$(DESTDIR)$(DATADIR)'/icons/hicolor/symbolic/apps/hypede-symbolic.svg
-	$(INSTALL) -Dm644 '$(BUILD)/locale/ru/LC_MESSAGES/hypede.mo' '$(DESTDIR)$(DATADIR)'/locale/ru/LC_MESSAGES/hypede.mo
+	for l in $(LANGS); do $(INSTALL) -Dm644 '$(BUILD)'/locale/$$l/LC_MESSAGES/hypede.mo '$(DESTDIR)$(DATADIR)'/locale/$$l/LC_MESSAGES/hypede.mo; done
 
 install-files:
 	$(INSTALL) -d '$(DESTDIR)$(FILESDIR)'/hypede_files

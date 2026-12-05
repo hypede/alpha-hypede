@@ -110,15 +110,22 @@ set_target_properties(hypede-settings PROPERTIES QT_QMLCACHEGEN_ARGUMENTS "--onl
 # Перевод собирается напрямую через lrelease, а не qt_add_translations():
 # та ломается, если в пути к исходникам есть скобки — например, в папке
 # «devHypeDE(1)», которую браузер создаёт при повторной загрузке архива.
-set(HYPEDE_TS ${CMAKE_CURRENT_SOURCE_DIR}/translations/hypede-settings_ru.ts)
-set(HYPEDE_QM ${CMAKE_CURRENT_BINARY_DIR}/hypede-settings_ru.qm)
-add_custom_command(
-    OUTPUT ${HYPEDE_QM}
-    COMMAND Qt6::lrelease -silent ${HYPEDE_TS} -qm ${HYPEDE_QM}
-    DEPENDS ${HYPEDE_TS}
-    VERBATIM
-)
-set_source_files_properties(${HYPEDE_QM} PROPERTIES QT_RESOURCE_ALIAS hypede-settings_ru.qm)
+set(HYPEDE_LANGS ru uk de)
+set(HYPEDE_TS)
+set(HYPEDE_QM)
+foreach(lang ${HYPEDE_LANGS})
+    set(ts ${CMAKE_CURRENT_SOURCE_DIR}/translations/hypede-settings_${lang}.ts)
+    set(qm ${CMAKE_CURRENT_BINARY_DIR}/hypede-settings_${lang}.qm)
+    add_custom_command(
+        OUTPUT ${qm}
+        COMMAND Qt6::lrelease -silent ${ts} -qm ${qm}
+        DEPENDS ${ts}
+        VERBATIM
+    )
+    set_source_files_properties(${qm} PROPERTIES QT_RESOURCE_ALIAS hypede-settings_${lang}.qm)
+    list(APPEND HYPEDE_TS ${ts})
+    list(APPEND HYPEDE_QM ${qm})
+endforeach()
 qt_add_resources(hypede-settings hypede_translations PREFIX /i18n FILES ${HYPEDE_QM})
 
 # Обновить .ts по исходникам: cmake --build <каталог> --target update_translations

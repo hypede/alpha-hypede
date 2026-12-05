@@ -166,7 +166,7 @@ const builders = {
         const clock = new GnomeDesktop.WallClock({time_only: true});
         const sync = () => {
             time.text = clock.clock.trim();
-            date.text = GLib.DateTime.new_now_local().format('%A, %e %B').replace(/\s+/g, ' ');
+            date.text = GLib.DateTime.new_now_local().format(_('%A, %B %-d'));
         };
         clock.connectObject('notify::clock', sync, w);
         sync();

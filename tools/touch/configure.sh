@@ -4,7 +4,7 @@ set -euo pipefail
 
 echo hypede-touch > /etc/hostname
 ln -sf /usr/share/zoneinfo/UTC /etc/localtime
-sed -i 's/^#\(en_US.UTF-8\|ru_RU.UTF-8\)/\1/' /etc/locale.gen
+sed -i 's/^#\(en_US.UTF-8\|ru_RU.UTF-8\|uk_UA.UTF-8\|de_DE.UTF-8\)/\1/' /etc/locale.gen
 locale-gen >/dev/null
 echo LANG=en_US.UTF-8 > /etc/locale.conf
 

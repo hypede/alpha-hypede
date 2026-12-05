@@ -6,19 +6,20 @@ from hypede_school import lessons
 
 
 class Content(unittest.TestCase):
-    """Русские и английские уроки совпадают по устройству и без ошибок."""
+    """Уроки на всех языках совпадают с английскими по устройству и без ошибок."""
 
     def setUp(self):
-        self.ru = lessons.load("ru")
         self.en = lessons.load("en")
+        self.others = [lessons.load(lang) for lang in ("ru", "uk", "de")]
 
     def test_same_structure(self):
-        self.assertEqual([l["id"] for l in self.ru], [l["id"] for l in self.en])
-        for ru, en in zip(self.ru, self.en):
-            self.assertEqual([s["type"] for s in ru["steps"]], [s["type"] for s in en["steps"]], ru["id"])
+        for other in self.others:
+            self.assertEqual([l["id"] for l in other], [l["id"] for l in self.en])
+            for a, b in zip(other, self.en):
+                self.assertEqual([s["type"] for s in a["steps"]], [s["type"] for s in b["steps"]], a["id"])
 
     def test_steps_are_valid(self):
-        for lang in (self.ru, self.en):
+        for lang in (self.en, *self.others):
             ids = set()
             for lesson in lang:
                 self.assertNotIn(lesson["id"], ids)
@@ -34,11 +35,12 @@ class Content(unittest.TestCase):
                     if step["type"] == "command":
                         self.assertTrue(step["command"] and step["explain"])
 
-    def test_quiz_answers_match(self):
-        for ru, en in zip(self.ru, self.en):
-            for a, b in zip(ru["steps"], en["steps"]):
-                if a["type"] == "quiz":
-                    self.assertEqual(a["answer"], b["answer"], ru["id"])
+    def test_answers_match(self):
+        for other in self.others:
+            for lesson, en in zip(other, self.en):
+                for a, b in zip(lesson["steps"], en["steps"]):
+                    for key in ("answer", "answers"):
+                        self.assertEqual(a.get(key), b.get(key), lesson["id"])
 
 
 class Checking(unittest.TestCase):
@@ -55,7 +57,11 @@ class Checking(unittest.TestCase):
             for k in old:
                 os.environ.pop(k, None)
             os.environ["LANG"] = "uk_UA.UTF-8"
+            self.assertEqual(lessons.language(), "uk")
+            os.environ["LANG"] = "be_BY.UTF-8"
             self.assertEqual(lessons.language(), "ru")
+            os.environ["LANG"] = "fr_FR.UTF-8"
+            self.assertEqual(lessons.language(), "en")
             os.environ["LANGUAGE"] = "en_US"
             self.assertEqual(lessons.language(), "en")
         finally:

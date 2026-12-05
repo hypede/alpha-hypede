@@ -83,7 +83,7 @@ build() {
 check() {
   cd "$startdir/.."
   python -m unittest discover -s apps/files/tests -t apps/files
-  msgfmt --check -o /dev/null po/ru.po
+  for l in ru uk de; do msgfmt --check -o /dev/null po/$l.po; done
 }
 
 package() {
