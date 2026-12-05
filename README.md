@@ -149,7 +149,14 @@ GNOME session keeps working as before.
 The easiest way is the ISO: [iso-latest](https://github.com/hypede/alpha-hypede/releases/tag/iso-latest) boots
 into HypeOS and the installer puts it on a disk.
 
-On an existing Arch or CachyOS, from the source:
+On an existing Arch or CachyOS, one command adds the HypeDE repository and
+installs it:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hypede/alpha-hypede/main/install.sh | bash
+```
+
+From the source:
 
 ```bash
 git clone https://github.com/hypede/alpha-hypede

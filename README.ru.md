@@ -147,7 +147,14 @@ GNOME не меняются: после установки на экране в�
 Проще всего — ISO: [iso-latest](https://github.com/hypede/alpha-hypede/releases/tag/iso-latest) загружается в
 HypeOS, а установщик ставит её на диск.
 
-На уже установленный Arch или CachyOS — из исходников:
+На уже установленный Arch или CachyOS одна команда добавит репозиторий HypeDE
+и поставит его:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hypede/alpha-hypede/main/install.sh | bash
+```
+
+Из исходников:
 
 ```bash
 git clone https://github.com/hypede/alpha-hypede
