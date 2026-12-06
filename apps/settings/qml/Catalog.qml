@@ -1,6 +1,7 @@
 pragma Singleton
 
 import QtQuick
+import "SearchEngine.js" as Engine
 
 // Каталог «Настроек»
 QtObject {
@@ -683,6 +684,14 @@ QtObject {
                     { type: "locale", title: qsTr("Formats"),
                       subtitle: qsTr("Dates, numbers and currency"), keywords: "region formats регион форматы" },
                 ] },
+                { title: qsTr("Hints"), rows: [
+                    { type: "toggle", schema: "dev.hypede.settings", key: "search-hints", title: qsTr("Hints in Settings"),
+                      subtitle: qsTr("Suggestions when a setting takes long to find"), icon: "dialog-information-symbolic",
+                      keywords: "hints tips help подсказки советы помощь" },
+                    { type: "toggle", schema: shell, key: "show-hints", title: qsTr("Hints on the desktop"),
+                      subtitle: qsTr("Clipboard history, window layouts. Each hint appears at most once a day"),
+                      keywords: "hints tips nudge подсказки советы" },
+                ] },
                 { title: qsTr("Boot and sign-in"), rows: [ { type: "boot", title: qsTr("Boot splash"),
                       keywords: "plymouth boot splash autologin загрузка заставка автовход" },
                     { type: "kcm", kcm: "kcm_sddm", package: "sddm-kcm", title: qsTr("Login screen (SDDM)"),
@@ -782,30 +791,50 @@ QtObject {
         return pages[0]
     }
 
-    // Плоский индекс всех строк
+    // Советы для поиска: как сделать то, чего нет в строках настроек
+    readonly property var tips: [
+        { title: qsTr("Screenshot and screen recording"), icon: "camera-photo-symbolic", target: "shortcuts",
+          text: qsTr("Press PrtSc, then choose an area, a window or the whole screen. The camera switch records video"),
+          keywords: "screenshot print screen capture record video снимок скриншот скрин запись видео знімок запис bildschirmfoto aufnahme" },
+        { title: qsTr("Clipboard history"), icon: "edit-paste-symbolic", target: "shortcuts",
+          text: qsTr("Press Super+V to paste one of the last things you copied"),
+          keywords: "clipboard copy paste буфер обмена копировать вставить буфер обміну копіювати zwischenablage kopieren" },
+        { title: qsTr("All keyboard shortcuts"), icon: "input-keyboard-symbolic", target: "shortcuts",
+          text: qsTr("Press Ctrl+Alt+/ to see every shortcut at once"),
+          keywords: "hotkeys keys cheat sheet горячие клавиши шпаргалка гарячі клавіші tastenkürzel" },
+        { title: qsTr("Find a file"), icon: "system-search-symbolic", target: "file-indexer",
+          text: qsTr("Press Super+F and type a part of the name"),
+          keywords: "file search find document файл найти поиск документ знайти пошук datei suchen" },
+        { title: qsTr("Reopen a closed window"), icon: "view-restore-symbolic", target: "shortcuts",
+          text: qsTr("Press Super+Shift+T to bring back the window you have just closed"),
+          keywords: "undo close restore window вернуть закрытое окно повернути вікно wiederherstellen fenster" },
+        { title: qsTr("Install an app"), icon: "system-software-install-symbolic", target: "install",
+          text: qsTr("Open the launcher and type the name of the app. Apps from Arch and Flathub appear in the Install section"),
+          keywords: "install app program software store установить программу приложение магазин встановити програму installieren programm" },
+        { title: qsTr("Screen brightness"), icon: "display-brightness-symbolic", target: "displays",
+          text: qsTr("Open quick settings on the shelf, next to the clock, and move the brightness slider"),
+          keywords: "brightness dim bright яркость темнее ярче яскравість helligkeit" },
+        { title: qsTr("Ask AI about selected text"), icon: "hypede-assistant-symbolic", target: "assistant",
+          text: qsTr("Select text in any app and press Super+A"),
+          keywords: "ai translate explain chatgpt ии перевести объяснить ші перекласти ki übersetzen" },
+    ]
+
+    readonly property var index: Engine.buildIndex(pages, tips)
+
+    // Поиск с опечатками и неверной раскладкой: { results, shown, note }
     function search(text) {
-        const words = text.toLocaleLowerCase().split(/\s+/).filter(w => w.length > 0)
-        if (words.length === 0)
-            return []
-        const results = []
-        const match = haystack => words.every(w => haystack.includes(w))
-        for (const p of pages) {
-            const pageText = (p.title + " " + (p.keywords || "")).toLocaleLowerCase()
-            if (p.kcm && match(pageText))
-                results.push({ page: p.id, kcm: p.kcm, title: p.title, subtitle: "", icon: p.icon })
-            for (const s of (p.sections || [])) {
-                for (const r of s.rows) {
-                    if (r.type === "note")
-                        continue
-                    const text = (r.title + " " + (r.subtitle || "") + " " + (r.keywords || "") + " "
-                                  + (s.title || "")).toLocaleLowerCase()
-                    if (match(text) || match(pageText + " " + text))
-                        results.push({ page: p.id, kcm: r.type === "kcm" ? r.kcm : "", title: r.title,
-                                       subtitle: p.title + (s.title ? " › " + s.title : ""),
-                                       icon: r.icon || p.icon })
-                }
+        return Engine.search(index, text)
+    }
+
+    // Где лежит строка по пункту, ключу или типу: { page, section, row }
+    function locate(target) {
+        for (const p of pages)
+            for (let s = 0; s < (p.sections || []).length; s++) {
+                const rows = p.sections[s].rows
+                for (let r = 0; r < rows.length; r++)
+                    if ([rows[r].item, rows[r].key, rows[r].type].includes(target))
+                        return { page: p.id, section: s, row: r }
             }
-        }
-        return results
+        return null
     }
 }

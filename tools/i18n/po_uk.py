@@ -880,3 +880,11 @@ PLURALS = {
     "You opened %d day ago": ("Ви відкривали %d день тому", "Ви відкривали %d дні тому", "Ви відкривали %d днів тому"),
     "For %d minute it has used %d%% of the processor. Close it if you do not need it.": ("Уже %d хвилину програма займає %d%% процесора. Закрийте її, якщо вона не потрібна.", "Уже %d хвилини програма займає %d%% процесора. Закрийте її, якщо вона не потрібна.", "Уже %d хвилин програма займає %d%% процесора. Закрийте її, якщо вона не потрібна."),
 }
+UK.update({
+    "Uninstall": "Видалити",
+    "Arrange apps into folders": "Розкласти по теках",
+    "Sort by name": "За назвою",
+    "Most used first": "Спочатку часті",
+    "Hold the pointer on the maximize button to put windows side by side": "Затримайте вказівник на кнопці «Розгорнути», щоб поставити вікна поруч",
+    "Press %s to paste one of the last things you copied": "Натисніть %s, щоб вставити щось із нещодавно скопійованого",
+})

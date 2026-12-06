@@ -68,7 +68,7 @@ QtObject {
 
     readonly property int radius: 16
     readonly property int rowHeight: 56
-    readonly property int contentWidth: 720
+    readonly property int contentWidth: 958
     readonly property int navWidth: 280
 
     // Длительности анимаций

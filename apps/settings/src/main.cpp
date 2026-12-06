@@ -45,6 +45,11 @@ public Q_SLOTS:
         m_window->activatePage(page, kcm);
     }
 
+    Q_SCRIPTABLE void Search(const QString &text)
+    {
+        m_window->activateSearch(text);
+    }
+
 private:
     MainWindow *m_window;
 };
@@ -99,16 +104,23 @@ int main(int argc, char **argv)
     QCommandLineOption pageOption(QStringLiteral("page"), QStringLiteral("Page to open"), QStringLiteral("page"));
     QCommandLineOption kcmOption(QStringLiteral("kcm"), QStringLiteral("KDE settings module to open"),
                                  QStringLiteral("module"));
+    QCommandLineOption searchOption(QStringLiteral("search"), QStringLiteral("Text to search for"), QStringLiteral("text"));
     parser.addOption(pageOption);
     parser.addOption(kcmOption);
+    parser.addOption(searchOption);
     parser.process(app);
     const QString page = parser.value(pageOption);
     const QString kcm = parser.value(kcmOption);
+    const QString search = parser.value(searchOption);
 
     QDBusConnection bus = QDBusConnection::sessionBus();
     if (bus.isConnected() && !bus.registerService(kService)) {
-        QDBusMessage message = QDBusMessage::createMethodCall(kService, kPath, kService, QStringLiteral("Activate"));
-        message << page << kcm;
+        QDBusMessage message = QDBusMessage::createMethodCall(kService, kPath, kService,
+                                                              search.isEmpty() ? QStringLiteral("Activate") : QStringLiteral("Search"));
+        if (search.isEmpty())
+            message << page << kcm;
+        else
+            message << search;
         bus.call(message, QDBus::Block, 3000);
         return 0;
     }
@@ -134,7 +146,7 @@ int main(int argc, char **argv)
             syncScheme();
     });
 
-    MainWindow window(page, kcm);
+    MainWindow window(page, kcm, search);
     Activator activator(&window);
     if (bus.isConnected())
         bus.registerObject(kPath, &activator, QDBusConnection::ExportScriptableSlots);

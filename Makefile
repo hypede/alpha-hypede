@@ -117,6 +117,7 @@ check:
 	python3 -m unittest discover -s tools/tests
 	node shell/tests/calculator.test.mjs
 	node shell/tests/shake.test.mjs
+	node apps/settings/tests/search.test.mjs
 	d=$$(mktemp -d) && cp data/schemas/* shell/island/$(ISLAND)/schemas/*.xml $$d/ && \
 		glib-compile-schemas --strict --dry-run $$d; r=$$?; rm -rf $$d; exit $$r
 	sh -n session/hypede-session.in && sh -n session/hypede-session-cleanup.in && sh -n session/hypede-autostart-filter && sh -n session/hypede-admin && sh -n session/hypede-android

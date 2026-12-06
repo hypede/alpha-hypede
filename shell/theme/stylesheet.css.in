@@ -766,23 +766,6 @@ stage {
   padding-bottom: 8px;
 }
 /* «По папкам» */
-.hypede-launcher-arrange {
-  margin: 0 12px 10px 12px;
-  padding: 3px;
-  border-radius: 99px;
-  background-color: @chip_bg@;
-}
-.hypede-launcher-arrange-button {
-  padding: 5px 16px;
-  border-radius: 99px;
-  font-size: 9.5pt;
-  font-weight: 500;
-  transition-duration: 200ms;
-}
-.hypede-launcher-arrange-button:checked {
-  background-color: -st-accent-color;
-  color: -st-accent-fg-color;
-}
 .hypede-launcher-folder-icon {
   padding: 6px;
   spacing: 4px;
@@ -871,6 +854,25 @@ stage {
 }
 
 /* Тост громкости и яркости над треем */
+/* Подсказка на рабочем столе */
+.hypede-hint {
+  border-radius: 20px;
+  padding: 12px 18px 12px 14px;
+  background-color: @bubble_bg@;
+  color: @fg@;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.20);
+}
+.hypede-hint StBoxLayout {
+  spacing: 12px;
+}
+.hypede-hint StIcon {
+  icon-size: 20px;
+  color: -st-accent-color;
+}
+.hypede-hint StLabel {
+  max-width: 480px;
+  font-size: 10.5pt;
+}
 .hypede-osd-bubble {
   border-radius: 28px;
   padding: 8px 16px 8px 12px;

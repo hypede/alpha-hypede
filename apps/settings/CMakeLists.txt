@@ -59,6 +59,8 @@ qt_add_qml_module(hypede-settings
         qml/RowDelegate.qml
         qml/KcmView.qml
         qml/SearchResults.qml
+        qml/SearchCoach.qml
+        qml/SearchEngine.js
         qml/WallpaperGrid.qml
         qml/ThemePicker.qml
         qml/AccentPicker.qml

@@ -26,7 +26,7 @@ import {addSecondaryClick, blurOn, openApp, PRIMARY_AND_MIDDLE} from './util.js'
 import {getAssistant} from './assistant.js';
 import {findActions, prefetchActions} from './actions.js';
 import {Backdrop} from './backdrop.js';
-import {appIcon, installApp, searchApps, sourceName} from './appstore.js';
+import {appIcon, installApp, installedFrom, searchApps, sourceName, uninstallApp} from './appstore.js';
 
 const RESULT_ICON_SIZE = 32;
 const MAX_APP_RESULTS = 6;
@@ -80,6 +80,18 @@ const SETTINGS_PAGES = [
 
 function _normalize(text) {
     return text.toLocaleLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
+}
+
+const EN = "qwertyuiop[]asdfghjkl;'zxcvbnm,.`";
+const RU = 'йцукенгшщзхъфывапролджэячсмитьбюё';
+const UK = "йцукенгшщзхїфівапролджєячсмитьбю'";
+
+// Ничего не нашлось — возможно, набрано не в той раскладке: «ашкуащч» → «firefox»
+function _withLayout(text, find) {
+    const found = find(text);
+    if (found.length || text.length < 3)
+        return found;
+    return find([...text.toLocaleLowerCase()].map(c => RU[EN.indexOf(c)] ?? EN[RU.indexOf(c)] ?? EN[UK.indexOf(c)] ?? c).join(''));
 }
 
 function _launchUri(uri) {
@@ -346,14 +358,6 @@ class LauncherView extends St.BoxLayout {
         this._separator = new St.Widget({style_class: 'hypede-launcher-separator', x_expand: true});
         this._home.add_child(this._separator);
 
-        this._arrange = new St.BoxLayout({style_class: 'hypede-launcher-arrange', x_align: Clutter.ActorAlign.CENTER});
-        for (const [label, value] of [[_('All'), false], [_('Folders'), true]]) {
-            const button = new St.Button({style_class: 'hypede-launcher-arrange-button', label, toggle_mode: true});
-            button.connect('clicked', () => this._settings.set_boolean('launcher-arrange', value));
-            button._value = value;
-            this._arrange.add_child(button);
-        }
-        this._home.add_child(this._arrange);
         this._folderHeader = new St.Button({style_class: 'hypede-launcher-folder-header', x_align: Clutter.ActorAlign.START, visible: false});
         this._folderHeader.connect('clicked', () => this._openFolder(null));
         this._home.add_child(this._folderHeader);
@@ -375,6 +379,15 @@ class LauncherView extends St.BoxLayout {
             child: this._home,
         });
         this.add_child(this._homeScroll);
+        addSecondaryClick(this._homeScroll, () => {
+            const [x, y] = global.get_pointer();
+            const target = global.stage.get_actor_at_pos(Clutter.PickMode.REACTIVE, x, y);
+            for (let a = target; a && a !== this._homeScroll; a = a.get_parent()) {
+                if (a instanceof AppTile || a instanceof FolderTile)
+                    return;
+            }
+            this._launcher.showLauncherMenu(x, y);
+        });
 
         this._resultsBox = new St.BoxLayout({
             orientation: Clutter.Orientation.VERTICAL,
@@ -644,9 +657,6 @@ class LauncherView extends St.BoxLayout {
         const all = this._allApps();
         this._gridOrder = all.map(a => a.get_id()).join();
         const arrange = this._settings.get_boolean('launcher-arrange');
-        for (const button of this._arrange.get_children())
-            button.checked = button._value === arrange;
-        this._arrange.visible = !this._folder;
         this._folderHeader.visible = !!this._folder;
         this._folderHeader.label = this._folder ? `‹  ${_(this._folder)}` : '';
         let apps = this._folder ? all.filter(a => folderOf(a) === this._folder) : all;
@@ -936,7 +946,7 @@ class LauncherView extends St.BoxLayout {
     _search_apps(text) {
         const apps = [];
         const seen = new Set();
-        for (const group of Shell.AppSystem.search(text)) {
+        for (const group of _withLayout(text, t => Shell.AppSystem.search(t))) {
             for (const id of group) {
                 const app = this._appSystem.lookup_app(id);
                 if (!app || seen.has(id) || !app.get_app_info()?.should_show() || this._isHidden(id))
@@ -965,8 +975,8 @@ class LauncherView extends St.BoxLayout {
     _search_settings(_text, query) {
         if (!this._appSystem.lookup_app(SETTINGS_APP_ID))
             return null;
-        const pages = SETTINGS_PAGES.filter(page =>
-            _normalize(`${page.name()} ${page.keywords}`).includes(query));
+        const pages = _withLayout(query, q => SETTINGS_PAGES.filter(page =>
+            _normalize(`${page.name()} ${page.keywords}`).includes(q)));
         if (pages.length === 0)
             return null;
         const section = _section(_('Settings'));
@@ -1293,17 +1303,57 @@ export class Launcher {
     }
 
     showAppMenu(sourceActor, app) {
-        this._appMenu?.destroy();
-        this._appMenu = new AppMenu(sourceActor, St.Side.TOP, {
+        const menu = new AppMenu(sourceActor, St.Side.TOP, {
             favoritesSection: true,
             showSingleWindows: true,
         });
-        this._appMenu.setApp(app);
-        Main.uiGroup.add_child(this._appMenu.actor);
+        menu.setApp(app);
+        menu.connect('menu-closed', () => sourceActor.grab_key_focus());
+        this._addUninstall(menu, app);
+        this._showMenu(menu);
+    }
+
+    // Свободное место лаунчера: папки и порядок, как сортировка в Chrome OS
+    showLauncherMenu(x, y) {
+        Main.layoutManager.setDummyCursorGeometry(x, y, 0, 0);
+        const menu = new PopupMenu.PopupMenu(Main.layoutManager.dummyCursor, 0, St.Side.TOP);
+        const folders = new PopupMenu.PopupSwitchMenuItem(_('Arrange apps into folders'),
+            this._settings.get_boolean('launcher-arrange'));
+        folders.connect('toggled', (_item, on) => this._settings.set_boolean('launcher-arrange', on));
+        menu.addMenuItem(folders);
+        menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+        const sort = this._settings.get_string('launcher-sort');
+        for (const [value, label] of [['alphabetical', _('Sort by name')], ['usage', _('Most used first')]]) {
+            const item = menu.addAction(label, () => this._settings.set_string('launcher-sort', value));
+            item.setOrnament(value === sort ? PopupMenu.Ornament.CHECK : PopupMenu.Ornament.NONE);
+        }
+        this._showMenu(menu);
+    }
+
+    _showMenu(menu) {
+        this._appMenu?.destroy();
+        this._appMenu = menu;
+        Main.uiGroup.add_child(menu.actor);
         this._appMenuManager ??= new PopupMenu.PopupMenuManager(this.button.view);
-        this._appMenuManager.addMenu(this._appMenu);
-        this._appMenu.connect('menu-closed', () => sourceActor.grab_key_focus());
-        this._appMenu.open(BoxPointer.PopupAnimation.FULL);
+        this._appMenuManager.addMenu(menu);
+        menu.open(BoxPointer.PopupAnimation.FULL);
+    }
+
+    // «Удалить», как в лаунчере Chrome OS: пункт появляется, когда понятно, откуда программа
+    _addUninstall(menu, app) {
+        const separator = new PopupMenu.PopupSeparatorMenuItem();
+        const item = menu.addAction(_('Uninstall'), () => {
+            uninstallApp(item._target);
+            this.close();
+        });
+        menu.addMenuItem(separator, menu.numMenuItems - 1);
+        separator.visible = item.visible = false;
+        installedFrom(app).then(target => {
+            if (!target || this._appMenu !== menu)
+                return;
+            item._target = target;
+            separator.visible = item.visible = true;
+        });
     }
 
     destroy() {

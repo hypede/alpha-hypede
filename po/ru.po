@@ -402,7 +402,7 @@ msgstr "О программе"
 #: apps/files/hypede_files/window.py:1039
 #: shell/extension/hypede-shell@hypede.dev/actions.js:202
 #: shell/extension/hypede-shell@hypede.dev/edgepanel.js:100
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1013
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1023
 msgid "Files"
 msgstr "Файлы"
 
@@ -1252,7 +1252,7 @@ msgstr "Убрать"
 
 #: apps/weather/hypede_weather/app.py:200
 #: shell/extension/hypede-shell@hypede.dev/index.js:157
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:210
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:211
 msgid "Nothing found"
 msgstr "Ничего не найдено"
 
@@ -1348,7 +1348,7 @@ msgid "HypeDE desktop"
 msgstr "Рабочий стол HypeDE"
 
 #: apps/tasks/hypede_tasks/app.py:84
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:94
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:95
 #: shell/extension/hypede-shell@hypede.dev/tasks.js:171
 msgid "Task Manager"
 msgstr "Диспетчер задач"
@@ -1384,7 +1384,7 @@ msgstr "Процессор: %(cpu)s · Память: %(used)s из %(total)s"
 #: apps/terminal/hypede_terminal/app.py:265
 #: apps/terminal/hypede_terminal/app.py:388
 #: apps/terminal/hypede_terminal/app.py:690
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:131
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:132
 msgid "Terminal"
 msgstr "Терминал"
 
@@ -1421,8 +1421,8 @@ msgstr "Параметры"
 
 #: apps/terminal/hypede_terminal/app.py:192
 #: apps/terminal/hypede_terminal/app.py:484
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:96
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:166
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:97
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:167
 msgid "Keyboard shortcuts"
 msgstr "Сочетания клавиш"
 
@@ -1769,7 +1769,7 @@ msgid "Start"
 msgstr "Начать"
 
 #: apps/welcome/hypede_welcome/app.py:365
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:833
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:843
 msgid "Install"
 msgstr "Установить"
 
@@ -2284,14 +2284,14 @@ msgstr "Обои"
 
 #: apps/themestudio/hypede_themestudio/app.py:39
 #: apps/themestudio/hypede_themestudio/app.py:106
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:113
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:114
 #: shell/extension/hypede-shell@hypede.dev/shelf.js:867
 msgid "Shelf"
 msgstr "Полка"
 
 #: apps/themestudio/hypede_themestudio/app.py:40
 #: apps/themestudio/hypede_themestudio/app.py:108
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1126
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1136
 msgid "Launcher"
 msgstr "Лаунчер"
 
@@ -2300,7 +2300,7 @@ msgid "Desktop"
 msgstr "Рабочий стол"
 
 #: apps/themestudio/hypede_themestudio/app.py:42
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:98
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:99
 msgid "Windows"
 msgstr "Окна"
 
@@ -2421,7 +2421,7 @@ msgid "Icons on the desktop"
 msgstr "Значки на рабочем столе"
 
 #: apps/themestudio/hypede_themestudio/app.py:64
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:132
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:133
 msgid "Home folder"
 msgstr "Домашняя папка"
 
@@ -2460,7 +2460,8 @@ msgstr "Кнопки заголовка"
 #: apps/themestudio/hypede_themestudio/app.py:69
 #: apps/themestudio/hypede_themestudio/app.py:114
 #: shell/extension/hypede-shell@hypede.dev/actions.js:170
-#: shell/extension/hypede-shell@hypede.dev/traycount.js:69
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:90
+#: shell/extension/hypede-shell@hypede.dev/traycount.js:114
 msgid "Notifications"
 msgstr "Уведомления"
 
@@ -2563,7 +2564,7 @@ msgid "Bubble"
 msgstr "Пузырь"
 
 #: apps/themestudio/hypede_themestudio/app.py:85
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:109
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:110
 #: shell/extension/hypede-shell@hypede.dev/snaplayouts.js:141
 msgid "Full screen"
 msgstr "Во весь экран"
@@ -2679,7 +2680,7 @@ msgstr "Смена громкости"
 
 #: apps/themestudio/hypede_themestudio/app.py:100
 #: shell/extension/hypede-shell@hypede.dev/edgepanel.js:98
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:92
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:93
 msgid "Screenshot"
 msgstr "Снимок экрана"
 
@@ -2713,7 +2714,7 @@ msgid "Full-screen launcher"
 msgstr "Лаунчер во весь экран"
 
 #: apps/themestudio/hypede_themestudio/app.py:112
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:88
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:89
 msgid "Quick settings"
 msgstr "Быстрые настройки"
 
@@ -3186,7 +3187,7 @@ msgstr "Режим фокуса"
 msgid "Arch repositories"
 msgstr "Репозитории Arch"
 
-#: shell/extension/hypede-shell@hypede.dev/appstore.js:131
+#: shell/extension/hypede-shell@hypede.dev/appstore.js:128
 #: shell/extension/hypede-shell@hypede.dev/hype.js:333
 msgid "Press Enter to close"
 msgstr "Нажмите Enter, чтобы закрыть"
@@ -3206,9 +3207,9 @@ msgid "Edge panel"
 msgstr "Боковая панель"
 
 #: shell/extension/hypede-shell@hypede.dev/edgepanel.js:94
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:129
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:130
 #: shell/extension/hypede-shell@hypede.dev/launcher.js:70
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:950
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:960
 msgid "Apps"
 msgstr "Приложения"
 
@@ -3230,7 +3231,7 @@ msgid "Clear"
 msgstr "Очистить"
 
 #: shell/extension/hypede-shell@hypede.dev/extras.js:92
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:224
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:225
 #: shell/extension/hypede-shell@hypede.dev/windowpreviews.js:80
 msgid "Close"
 msgstr "Закрыть"
@@ -3267,12 +3268,22 @@ msgstr "Добрый вечер, %s"
 
 #: shell/extension/hypede-shell@hypede.dev/greeting.js:158
 #: shell/extension/hypede-shell@hypede.dev/lockscreen.js:213
+#: shell/extension/hypede-shell@hypede.dev/widgets.js:169
 msgid "%A, %B %-d"
 msgstr "%A, %-d %B"
 
 #: shell/extension/hypede-shell@hypede.dev/greeting.js:167
 msgid "Press any key to continue"
 msgstr "Нажмите любую клавишу, чтобы продолжить"
+
+#: shell/extension/hypede-shell@hypede.dev/hints.js:41
+msgid "Hold the pointer on the maximize button to put windows side by side"
+msgstr "Задержите указатель на кнопке «Развернуть», чтобы поставить окна рядом"
+
+#: shell/extension/hypede-shell@hypede.dev/hints.js:51
+#, javascript-format
+msgid "Press %s to paste one of the last things you copied"
+msgstr "Нажмите %s, чтобы вставить что-то из недавно скопированного"
 
 #: shell/extension/hypede-shell@hypede.dev/hype.js:67
 #: shell/extension/hypede-shell@hypede.dev/hype.js:336
@@ -3300,7 +3311,6 @@ msgid "Later"
 msgstr "Позже"
 
 #: shell/extension/hypede-shell@hypede.dev/index.js:20
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:350
 msgid "All"
 msgstr "Всё"
 
@@ -3322,7 +3332,6 @@ msgid "Archives"
 msgstr "Архивы"
 
 #: shell/extension/hypede-shell@hypede.dev/index.js:31
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:350
 msgid "Folders"
 msgstr "Папки"
 
@@ -3342,171 +3351,167 @@ msgstr "Enter — открыть, Ctrl+Enter — показать в папке"
 msgid "Could not open the file"
 msgstr "Не удалось открыть файл"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:25
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:26
 msgid "Space"
 msgstr "Пробел"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:85
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:181
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:86
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:193
 #: shell/extension/hypede-shell@hypede.dev/lockscreen.js:318
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:52
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:256
 msgid "System"
 msgstr "Система"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:86
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:87
 msgid "Open the launcher"
 msgstr "Открыть лаунчер"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:87
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:88
 msgid "Window overview"
 msgstr "Обзор окон"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:89
-msgid "Notifications and calendar"
-msgstr "Уведомления и календарь"
-
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:90
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:91
 msgid "Clipboard history"
 msgstr "История буфера обмена"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:91
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:92
 msgid "Find files (Index)"
 msgstr "Поиск файлов (Index)"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:93
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:94
 msgid "Lock the screen"
 msgstr "Заблокировать экран"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:95
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:96
 msgid "Switch keyboard layout"
 msgstr "Сменить раскладку"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:99
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:100
 msgid "Switch windows"
 msgstr "Переключить окно"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:100
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:101
 msgid "Switch apps"
 msgstr "Переключить приложение"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:101
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:102
 msgid "Switch windows of the app"
 msgstr "Окна одного приложения"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:102
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:103
 msgid "Window to the left edge"
 msgstr "Окно к левому краю"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:103
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:104
 msgid "Window to the right edge"
 msgstr "Окно к правому краю"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:104
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:105
 msgid "Maximize or restore"
 msgstr "Развернуть или вернуть"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:105
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:106
 msgid "Minimize"
 msgstr "Свернуть"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:106
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:107
 msgid "Floating window"
 msgstr "Плавающее окно"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:107
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:108
 msgid "Reopen closed window"
 msgstr "Вернуть закрытое окно"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:108
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:109
 msgid "Close window"
 msgstr "Закрыть окно"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:110
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:111
 msgid "Auto-tiling on this desk"
 msgstr "Авто-тайлинг на этом столе"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:111
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:112
 msgid "Move to another monitor"
 msgstr "На другой монитор"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:114
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:115
 msgid "Focus the shelf"
 msgstr "Фокус на полку"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:115
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:116
 msgid "Next or previous icon"
 msgstr "Следующий или предыдущий значок"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:116
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:117
 msgid "Open the app"
 msgstr "Открыть приложение"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:117
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:118
 msgid "App menu"
 msgstr "Меню приложения"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:118
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:119
 msgid "Back to the window"
 msgstr "Вернуться к окну"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:119
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:120
 msgid "Open an app from the shelf"
 msgstr "Открыть приложение с полки"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:121
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:122
 msgid "Desks"
 msgstr "Рабочие столы"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:122
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:123
 msgid "Previous desk"
 msgstr "Предыдущий стол"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:123
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:124
 msgid "Next desk"
 msgstr "Следующий стол"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:124
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:125
 msgid "Move window to previous desk"
 msgstr "Окно на предыдущий стол"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:125
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:126
 msgid "Move window to next desk"
 msgstr "Окно на следующий стол"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:126
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:127
 msgid "Go to desk 1–8"
 msgstr "Перейти на стол 1–8"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:127
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:128
 msgid "Show desktop"
 msgstr "Показать рабочий стол"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:130
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:131
 msgid "Drop-down terminal"
 msgstr "Выпадающий терминал"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:133
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:134
 msgid "Web browser"
 msgstr "Браузер"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:134
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:135
 msgid "Ask AI about selected text"
 msgstr "Спросить ИИ о выделенном тексте"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:153
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:154
 msgid "or"
 msgstr "или"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:170
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:171
 msgid "Search shortcuts…"
 msgstr "Поиск сочетаний…"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:214
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:215
 msgid "Change shortcuts"
 msgstr "Изменить сочетания"
 
-#: shell/extension/hypede-shell@hypede.dev/keyboard.js:220
+#: shell/extension/hypede-shell@hypede.dev/keyboard.js:221
 #: shell/extension/hypede-shell@hypede.dev/settingslinks.js:28
 msgid "Could not open Settings"
 msgstr "Не удалось открыть «Настройки»"
@@ -3543,86 +3548,102 @@ msgstr "Системные настройки"
 msgid "About HypeDE"
 msgstr "О HypeDE"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:90
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:102
 msgid "Could not open"
 msgstr "Не удалось открыть"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:175
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:187
 msgid "Internet"
 msgstr "Интернет"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:176
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:188
 msgid "Media"
 msgstr "Медиа"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:177
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:189
 msgid "Graphics"
 msgstr "Графика"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:178
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:190
 msgid "Office"
 msgstr "Офис"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:179
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:191
 msgid "Development"
 msgstr "Разработка"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:180
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:192
 msgid "Games"
 msgstr "Игры"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:182
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:194
 msgid "Utilities"
 msgstr "Утилиты"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:294
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:306
 msgid "Search your device, apps, settings, web…"
 msgstr "Поиск по устройству, настройкам и в интернете…"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:326
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:338
 msgid "Continue where you left off"
 msgstr "Недавние файлы"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:514
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:930
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:527
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:940
 #, javascript-format
 msgid "Ask %s"
 msgstr "Спросить %s"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:891
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:901
 msgid "Actions"
 msgstr "Действия"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:912
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:922
 msgid "Press Enter to copy the result"
 msgstr "Нажмите Enter, чтобы скопировать результат"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:972
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:977
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:982
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:987
 msgid "Settings"
 msgstr "Настройки"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1031
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1041
 #, javascript-format
 msgid "Search for “%s” in Files"
 msgstr "Найти «%s» в «Файлах»"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1032
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1042
 msgid "Search in the home folder"
 msgstr "Поиск в домашней папке"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1053
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1063
 msgid "Web"
 msgstr "Интернет"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1059
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1069
 #, javascript-format
 msgid "Search with %s"
 msgstr "Искать в %s"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1059
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1069
 msgid "Search the web"
 msgstr "Поиск в интернете"
+
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1320
+msgid "Arrange apps into folders"
+msgstr "Разложить по папкам"
+
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1326
+msgid "Sort by name"
+msgstr "По названию"
+
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1326
+msgid "Most used first"
+msgstr "Сначала частые"
+
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1345
+msgid "Uninstall"
+msgstr "Удалить"
 
 #: shell/extension/hypede-shell@hypede.dev/loading.js:92
 msgid "Applying theme…"
@@ -3856,7 +3877,7 @@ msgstr "Авто-тайлинг выключен"
 msgid "Auto-tiling on"
 msgstr "Авто-тайлинг включён"
 
-#: shell/extension/hypede-shell@hypede.dev/traycount.js:64
+#: shell/extension/hypede-shell@hypede.dev/traycount.js:109
 msgid "Do Not Disturb"
 msgstr "Не беспокоить"
 

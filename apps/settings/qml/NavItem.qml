@@ -9,14 +9,14 @@ Item {
     property bool selected: false
     signal clicked()
 
-    implicitHeight: Math.max(subtitle ? 52 : 44, labels.implicitHeight + 16)
+    implicitHeight: Math.max(subtitle ? 56 : 48, labels.implicitHeight + 16)
     activeFocusOnTab: true
 
     Rectangle {
         anchors.fill: parent
-        anchors.leftMargin: 16
+        anchors.leftMargin: 12
         anchors.rightMargin: 12
-        radius: 12
+        radius: 16
         color: !item.selected && mouse.containsMouse ? Theme.hover : "transparent"
         Behavior on color { ColorAnimation { duration: Theme.fast } }
         border.width: item.activeFocus ? 2 : 0
@@ -25,10 +25,10 @@ Item {
     SymbolIcon {
         id: icon
         source: item.iconName
-        tint: item.selected ? Theme.accentText : Theme.subtext
+        tint: item.selected ? Theme.accentText : Theme.accent
         width: 20; height: 20
         anchors.left: parent.left
-        anchors.leftMargin: 32
+        anchors.leftMargin: 28
         anchors.verticalCenter: parent.verticalCenter
     }
     Column {
@@ -44,7 +44,7 @@ Item {
             text: item.title
             color: item.selected ? Theme.accentText : Theme.text
             font.pixelSize: 14
-            font.weight: item.selected ? Font.Medium : Font.Normal
+            font.weight: Font.Medium
             wrapMode: Text.Wrap
             maximumLineCount: 2
             elide: Text.ElideRight
@@ -54,8 +54,7 @@ Item {
             visible: text !== ""
             text: item.subtitle
             color: item.selected ? Theme.accentText : Theme.subtext
-            opacity: 0.85
-            font.pixelSize: 12
+            font.pixelSize: 13
             elide: Text.ElideRight
         }
     }

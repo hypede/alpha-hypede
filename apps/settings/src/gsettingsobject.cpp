@@ -141,6 +141,8 @@ bool GSettingsObject::setValue(const QString &key, const QVariant &value)
         g_variant_unref(variant);
     }
     g_settings_schema_key_unref(schemaKey);
+    if (ok)
+        Q_EMIT GSettingsHub::instance()->written();
     return ok;
 }
 

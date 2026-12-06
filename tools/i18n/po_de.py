@@ -880,3 +880,11 @@ PLURALS = {
     "You opened %d day ago": ("Vor %d Tag geöffnet", "Vor %d Tagen geöffnet"),
     "For %d minute it has used %d%% of the processor. Close it if you do not need it.": ("Seit %d Minute nutzt es %d%% des Prozessors. Schließen Sie es, wenn Sie es nicht brauchen.", "Seit %d Minuten nutzt es %d%% des Prozessors. Schließen Sie es, wenn Sie es nicht brauchen."),
 }
+DE.update({
+    "Uninstall": "Deinstallieren",
+    "Arrange apps into folders": "Apps in Ordnern anordnen",
+    "Sort by name": "Nach Name sortieren",
+    "Most used first": "Häufig genutzte zuerst",
+    "Hold the pointer on the maximize button to put windows side by side": "Halten Sie den Zeiger über die Maximieren-Taste, um Fenster nebeneinander anzuordnen",
+    "Press %s to paste one of the last things you copied": "Drücken Sie %s, um etwas zuletzt Kopiertes einzufügen",
+})

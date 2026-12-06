@@ -64,6 +64,10 @@ public:
     Q_INVOKABLE GSettingsObject *schemaAt(const QString &schemaId, const QString &path);
     Q_INVOKABLE bool hasSchema(const QString &schemaId) const;
 
+Q_SIGNALS:
+    // «Настройки» сами записали значение
+    void written();
+
 private:
     explicit GSettingsHub(QObject *parent = nullptr);
     QHash<QString, GSettingsObject *> m_cache;

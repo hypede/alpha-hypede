@@ -826,3 +826,11 @@ RU.update({
     'Empty trash': 'Очистка корзины', 'Signing out': 'Выход', 'Save': 'Сохранить', 'Auto': 'Авто', 'Automatic': 'Автоматически',
     'Check the theme': 'Проверка темы', 'App position': 'Расположение программ',
 })
+RU.update({
+    "Uninstall": "Удалить",
+    "Arrange apps into folders": "Разложить по папкам",
+    "Sort by name": "По названию",
+    "Most used first": "Сначала частые",
+    "Hold the pointer on the maximize button to put windows side by side": "Задержите указатель на кнопке «Развернуть», чтобы поставить окна рядом",
+    "Press %s to paste one of the last things you copied": "Нажмите %s, чтобы вставить что-то из недавно скопированного",
+})
