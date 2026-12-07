@@ -194,6 +194,16 @@ PR #6 — локальный ИИ: понятные ошибки установ�
   (`traycount.js`);
 - лаунчер: меню на пустом месте (папки и сортировка), «Удалить» у программ из
   pacman и Flatpak, поиск в неверной раскладке.
+- **аккаунт HypeDE** (`apps/account`, `hypede-account`) — тот же аккаунт, что
+  на extensions.hypede.xyz. Необязательный, вход предлагает тур
+  (страница `account`). Токен входа живёт год (`"device": true`) и лежит в
+  связке ключей (или в файле 0600), профиль — `~/.local/share/hypede/account.json`;
+- **HypeDE Cloud** — облачный помощник (провайдер `cloud`): `local/chat.html?cloud=1`,
+  запросы идут через мост и `hypede_assistant/cloud.py` на
+  `/api/ai/chat` сервера каталога (`hypede/extensions`, `server/hypede_store/cloudai.py`).
+  Ключ NVIDIA NIM (`NVIDIA_API_KEY`) и лимиты (`HYPEDE_AI_*`) — только на сервере;
+- «Студия тем» публикует тему в каталог сама (`hypede_themestudio/publish.py`),
+  повторная отправка — новая версия.
 
 ## Открытые задачи
 

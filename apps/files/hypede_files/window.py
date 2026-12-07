@@ -16,7 +16,7 @@ from .util import _, ngettext, split_extension, terminal_command, unique_name, v
 
 
 _PROVIDER_NAMES = {"claude": "Claude", "gemini": "Gemini", "mistral": "Mistral",
-                   "chatgpt": "ChatGPT", "grok": "Grok", "deepseek": "DeepSeek"}
+                   "chatgpt": "ChatGPT", "grok": "Grok", "deepseek": "DeepSeek", "cloud": "HypeDE Cloud"}
 
 
 def _assistant_settings() -> Gio.Settings | None:

@@ -747,6 +747,7 @@
         <choice value="chatgpt"/>
         <choice value="grok"/>
         <choice value="deepseek"/>
+        <choice value="cloud"/>
         <choice value="local"/>
       </choices>
       <default>'claude'</default>

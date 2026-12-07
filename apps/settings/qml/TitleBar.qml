@@ -18,7 +18,7 @@ Item {
                                         && System.hasProgram("hypede-assistant")
     readonly property string assistantName: {
         const names = { claude: "Claude", gemini: "Gemini", mistral: "Mistral",
-                        chatgpt: "ChatGPT", grok: "Grok", deepseek: "DeepSeek" }
+                        chatgpt: "ChatGPT", grok: "Grok", deepseek: "DeepSeek", cloud: "HypeDE Cloud" }
         return assistant.revision >= 0 ? (names[assistant.value("provider")] || "Claude") : "Claude"
     }
     function focusSearch() { search.focusField() }

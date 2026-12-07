@@ -88,6 +88,7 @@ msgstr "%-d %b %Y, %H:%M"
 #: apps/files/hypede_files/folder_view.py:468
 #: apps/passwords/hypede_passwords/app.py:97
 #: apps/passwords/hypede_passwords/app.py:418
+#: apps/account/hypede_account/app.py:102
 msgid "Name"
 msgstr "Имя"
 
@@ -209,7 +210,7 @@ msgstr "Введите адрес"
 #: apps/files/hypede_files/pathbar.py:99 apps/files/hypede_files/sidebar.py:137
 #: apps/files/hypede_files/window.py:174 apps/files/hypede_files/window.py:291
 #: apps/desktop/hypede_desktop/items.py:53
-#: apps/themestudio/hypede_themestudio/app.py:64
+#: apps/themestudio/hypede_themestudio/app.py:63
 msgid "Trash"
 msgstr "Корзина"
 
@@ -244,8 +245,8 @@ msgstr "Это программа. Запускайте её, только ес�
 #: apps/files/hypede_files/programs.py:145
 #: apps/files/hypede_files/window.py:222 apps/files/hypede_files/window.py:867
 #: apps/files/hypede_files/window.py:882
-#: apps/assistant/hypede_assistant/app.py:282
-#: apps/assistant/hypede_assistant/app.py:351
+#: apps/assistant/hypede_assistant/app.py:304
+#: apps/assistant/hypede_assistant/app.py:373
 #: apps/desktop/hypede_desktop/view.py:604
 #: apps/passwords/hypede_passwords/app.py:87
 #: apps/passwords/hypede_passwords/app.py:164
@@ -253,6 +254,8 @@ msgstr "Это программа. Запускайте её, только ес�
 #: apps/passwords/hypede_passwords/app.py:459
 #: apps/installer/hypede_installer/app.py:446
 #: apps/school/hypede_school/app.py:309
+#: apps/themestudio/hypede_themestudio/app.py:696
+#: apps/themestudio/hypede_themestudio/app.py:708
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -415,7 +418,7 @@ msgid "Show Sidebar"
 msgstr "Показать боковую панель"
 
 #: apps/files/hypede_files/window.py:90 apps/files/hypede_files/window.py:1034
-#: apps/welcome/hypede_welcome/app.py:103 apps/school/hypede_school/app.py:93
+#: apps/welcome/hypede_welcome/app.py:105 apps/school/hypede_school/app.py:93
 msgid "Back"
 msgstr "Назад"
 
@@ -669,7 +672,7 @@ msgid "Empty Trash"
 msgstr "Очистить корзину"
 
 #: apps/files/hypede_files/window.py:840 apps/files/hypede_files/window.py:947
-#: apps/assistant/hypede_assistant/app.py:361
+#: apps/assistant/hypede_assistant/app.py:383
 msgid "Undo"
 msgstr "Отменить"
 
@@ -783,7 +786,7 @@ msgid "New chat"
 msgstr "Новый чат"
 
 #: apps/assistant/hypede_assistant/app.py:161
-#: apps/assistant/hypede_assistant/app.py:277
+#: apps/assistant/hypede_assistant/app.py:299
 msgid "Customize HypeDE"
 msgstr "Настроить HypeDE"
 
@@ -819,19 +822,19 @@ msgstr "Включите его и выберите провайдера в «Н
 msgid "Open Settings"
 msgstr "Открыть «Настройки»"
 
-#: apps/assistant/hypede_assistant/app.py:230
+#: apps/assistant/hypede_assistant/app.py:232
 msgid "Apply in HypeDE"
 msgstr "Применить в HypeDE"
 
-#: apps/assistant/hypede_assistant/app.py:278
+#: apps/assistant/hypede_assistant/app.py:300
 msgid "Say what to change, for example: “dark style and the shelf on the left”, “make it look like macOS”, “bigger text”. You confirm every change."
 msgstr "Скажите, что изменить, например: «тёмная тема и полка слева», «сделай как в macOS», «текст крупнее». Каждое изменение вы подтверждаете."
 
-#: apps/assistant/hypede_assistant/app.py:280
+#: apps/assistant/hypede_assistant/app.py:302
 msgid "What should change?"
 msgstr "Что изменить?"
 
-#: apps/assistant/hypede_assistant/app.py:283
+#: apps/assistant/hypede_assistant/app.py:305
 #: apps/installer/hypede_installer/app.py:162
 #: apps/installer/hypede_installer/app.py:246
 #: apps/installer/hypede_installer/app.py:378
@@ -839,53 +842,53 @@ msgstr "Что изменить?"
 msgid "Continue"
 msgstr "Продолжить"
 
-#: apps/assistant/hypede_assistant/app.py:294
-#: apps/assistant/hypede_assistant/app.py:325
+#: apps/assistant/hypede_assistant/app.py:316
+#: apps/assistant/hypede_assistant/app.py:347
 msgid "Changing settings is turned off in Settings → AI assistant"
 msgstr "Изменение настроек выключено в Настройки → ИИ-помощник"
 
-#: apps/assistant/hypede_assistant/app.py:305
+#: apps/assistant/hypede_assistant/app.py:327
 msgid "The local model understands simple requests like “dark style” or “shelf on the left”"
 msgstr "Локальная модель понимает простые просьбы вроде «тёмная тема» или «полка слева»"
 
-#: apps/assistant/hypede_assistant/app.py:330
+#: apps/assistant/hypede_assistant/app.py:352
 msgid "The assistant suggested something HypeDE does not understand"
 msgstr "Помощник предложил то, чего HypeDE не понимает"
 
-#: apps/assistant/hypede_assistant/app.py:342
+#: apps/assistant/hypede_assistant/app.py:364
 msgid "Nothing to change — it is already set this way"
 msgstr "Менять нечего — уже так и настроено"
 
-#: apps/assistant/hypede_assistant/app.py:349
+#: apps/assistant/hypede_assistant/app.py:371
 msgid "Skipped:"
 msgstr "Пропущено:"
 
-#: apps/assistant/hypede_assistant/app.py:350
+#: apps/assistant/hypede_assistant/app.py:372
 msgid "Change HypeDE settings?"
 msgstr "Изменить настройки HypeDE?"
 
-#: apps/assistant/hypede_assistant/app.py:352
+#: apps/assistant/hypede_assistant/app.py:374
 msgid "Apply"
 msgstr "Применить"
 
-#: apps/assistant/hypede_assistant/app.py:361
+#: apps/assistant/hypede_assistant/app.py:383
 msgid "HypeDE settings changed"
 msgstr "Настройки HypeDE изменены"
 
-#: apps/assistant/hypede_assistant/app.py:392
+#: apps/assistant/hypede_assistant/app.py:414
 #: shell/extension/hypede-shell@hypede.dev/launcher.js:72
 msgid "AI assistant"
 msgstr "ИИ-помощник"
 
-#: apps/assistant/hypede_assistant/app.py:470
+#: apps/assistant/hypede_assistant/app.py:492
 msgid "Could not reach the chat box — sign in first"
 msgstr "Не нашлось поле ввода — сначала войдите в учётную запись"
 
-#: apps/assistant/hypede_assistant/app.py:473
+#: apps/assistant/hypede_assistant/app.py:495
 msgid "If the files did not attach, drag them from the bar above into the chat"
 msgstr "Если файлы не прикрепились, перетащите их в чат с панели сверху"
 
-#: apps/assistant/hypede_assistant/app.py:482
+#: apps/assistant/hypede_assistant/app.py:504
 msgid "Drag into the chat"
 msgstr "Перетащите в чат"
 
@@ -957,6 +960,7 @@ msgstr "Заметка"
 #: apps/passwords/hypede_passwords/app.py:104
 #: apps/passwords/hypede_passwords/app.py:138
 #: apps/installer/hypede_installer/app.py:214
+#: apps/account/hypede_account/app.py:82
 #: shell/extension/hypede-shell@hypede.dev/locker.js:66
 msgid "Password"
 msgstr "Пароль"
@@ -975,7 +979,7 @@ msgid "New password"
 msgstr "Новый пароль"
 
 #: apps/passwords/hypede_passwords/app.py:90
-#: apps/themestudio/hypede_themestudio/app.py:397
+#: apps/themestudio/hypede_themestudio/app.py:396
 msgid "Save"
 msgstr "Сохранить"
 
@@ -1246,7 +1250,7 @@ msgid "Search for a city"
 msgstr "Найти город"
 
 #: apps/weather/hypede_weather/app.py:168
-#: apps/themestudio/hypede_themestudio/app.py:475
+#: apps/themestudio/hypede_themestudio/app.py:474
 msgid "Remove"
 msgstr "Убрать"
 
@@ -1444,8 +1448,8 @@ msgid "Previous"
 msgstr "Назад"
 
 #: apps/terminal/hypede_terminal/app.py:206
-#: apps/welcome/hypede_welcome/app.py:105
-#: apps/welcome/hypede_welcome/app.py:367
+#: apps/welcome/hypede_welcome/app.py:107
+#: apps/welcome/hypede_welcome/app.py:403
 msgid "Next"
 msgstr "Далее"
 
@@ -1519,7 +1523,7 @@ msgid "Below 100% the desktop shows through"
 msgstr "Меньше 100% — сквозь окно видно рабочий стол"
 
 #: apps/terminal/hypede_terminal/app.py:666
-#: apps/themestudio/hypede_themestudio/app.py:77
+#: apps/themestudio/hypede_themestudio/app.py:76
 msgid "Cursor"
 msgstr "Курсор"
 
@@ -1583,195 +1587,225 @@ msgstr "Dracula"
 msgid "Solarized"
 msgstr "Solarized"
 
-#: apps/welcome/hypede_welcome/app.py:90 apps/welcome/hypede_welcome/app.py:113
+#: apps/welcome/hypede_welcome/app.py:92 apps/welcome/hypede_welcome/app.py:115
 #: shell/extension/hypede-shell@hypede.dev/greeting.js:101
 msgid "Welcome to HypeDE"
 msgstr "Добро пожаловать в HypeDE"
 
-#: apps/welcome/hypede_welcome/app.py:114
+#: apps/welcome/hypede_welcome/app.py:116
 msgid "A Chrome OS-style desktop for Linux: simple, quick and pretty. This short tour shows the main things in a minute."
 msgstr "Рабочий стол в стиле Chrome OS для Linux: простой, быстрый и красивый. Этот короткий тур покажет главное за минуту."
 
-#: apps/welcome/hypede_welcome/app.py:116
+#: apps/welcome/hypede_welcome/app.py:119
 #: shell/extension/hypede-shell@hypede.dev/launcher.js:64
 msgid "Shelf and launcher"
 msgstr "Полка и лаунчер"
 
-#: apps/welcome/hypede_welcome/app.py:117
+#: apps/welcome/hypede_welcome/app.py:120
 msgid "Press Super (the Windows key) or the circle on the shelf: apps, files, settings and a calculator in one search box. Right-click an icon to pin it to the shelf."
 msgstr "Нажмите Super (клавишу Windows) или кружок на полке: программы, файлы, настройки и калькулятор в одном поиске. Правый щелчок по значку — закрепить его на полке."
 
-#: apps/welcome/hypede_welcome/app.py:119
+#: apps/welcome/hypede_welcome/app.py:122
 msgid "Windows and desks"
 msgstr "Окна и рабочие столы"
 
-#: apps/welcome/hypede_welcome/app.py:120
+#: apps/welcome/hypede_welcome/app.py:123
 msgid "Drag a window to an edge to fill half the screen. Super+W shows every window and desk; three fingers on the touchpad do the same."
 msgstr "Перетащите окно к краю — оно займёт половину экрана. Super+W показывает все окна и столы; то же делают три пальца на тачпаде."
 
-#: apps/welcome/hypede_welcome/app.py:122
+#: apps/welcome/hypede_welcome/app.py:125
 msgid "Dynamic Island"
 msgstr "Dynamic Island"
 
-#: apps/welcome/hypede_welcome/app.py:123
+#: apps/welcome/hypede_welcome/app.py:126
 msgid "The capsule on the shelf shows music, downloads and timers. Click it for a file shelf, notes, timers and quick tools."
 msgstr "Капсула на полке показывает музыку, загрузки и таймеры. Щелчок по ней — полка файлов, заметки, таймеры и быстрые инструменты."
 
-#: apps/welcome/hypede_welcome/app.py:125
+#: apps/welcome/hypede_welcome/app.py:128
 msgid "Make it yours"
 msgstr "Под себя"
 
-#: apps/welcome/hypede_welcome/app.py:126
+#: apps/welcome/hypede_welcome/app.py:129
 msgid "Themes, accent colors, wallpapers that change with the dark style, live wallpapers and desktop widgets."
 msgstr "Темы, акцентные цвета, обои, меняющиеся вместе с тёмной темой, живые обои и виджеты на рабочем столе."
 
-#: apps/welcome/hypede_welcome/app.py:130
+#: apps/welcome/hypede_welcome/app.py:133
 msgid "Themes and wallpaper"
 msgstr "Темы и обои"
 
-#: apps/welcome/hypede_welcome/app.py:135
+#: apps/welcome/hypede_welcome/app.py:138
 msgid "You are all set"
 msgstr "Всё готово"
 
-#: apps/welcome/hypede_welcome/app.py:136
+#: apps/welcome/hypede_welcome/app.py:139
 msgid "Super opens the launcher, Super+W the overview, Super+V notifications. Settings has everything else — and the assistant knows where."
 msgstr "Super открывает лаунчер, Super+W — обзор, Super+V — уведомления. Всё остальное — в Настройках, а помощник подскажет, где."
 
-#: apps/welcome/hypede_welcome/app.py:170
-#: apps/themestudio/hypede_themestudio/app.py:82
+#: apps/welcome/hypede_welcome/app.py:173
+#: apps/themestudio/hypede_themestudio/app.py:81
 msgid "Light"
 msgstr "Светлая"
 
-#: apps/welcome/hypede_welcome/app.py:170
-#: apps/themestudio/hypede_themestudio/app.py:82
+#: apps/welcome/hypede_welcome/app.py:173
+#: apps/themestudio/hypede_themestudio/app.py:81
 msgid "Dark"
 msgstr "Тёмная"
 
-#: apps/welcome/hypede_welcome/app.py:172
-#: apps/themestudio/hypede_themestudio/app.py:281
+#: apps/welcome/hypede_welcome/app.py:175
+#: apps/themestudio/hypede_themestudio/app.py:280
 msgid "Auto"
 msgstr "Авто"
 
-#: apps/welcome/hypede_welcome/app.py:202
+#: apps/welcome/hypede_welcome/app.py:200 apps/account/hypede_account/app.py:49
+#: apps/account/hypede_account/client.py:99
+msgid "HypeDE account"
+msgstr "Аккаунт HypeDE"
+
+#: apps/welcome/hypede_welcome/app.py:201
+msgid "Optional. With an account you can publish themes from Theme Studio straight to the catalog and use HypeDE Cloud, the smarter assistant. You can sign in later in Settings."
+msgstr "По желанию. С аккаунтом можно публиковать темы из «Студии тем» прямо в каталог и пользоваться HypeDE Cloud — более умным помощником. Войти можно и позже, в «Настройках»."
+
+#: apps/welcome/hypede_welcome/app.py:204
+#: apps/themestudio/hypede_themestudio/app.py:95
+#: apps/themestudio/hypede_themestudio/app.py:697
+#: apps/account/hypede_account/app.py:86
+msgid "Sign in"
+msgstr "Вход"
+
+#: apps/welcome/hypede_welcome/app.py:205 apps/account/hypede_account/app.py:88
+#: apps/account/hypede_account/app.py:106
+msgid "Create an account"
+msgstr "Создать аккаунт"
+
+#: apps/welcome/hypede_welcome/app.py:225
+#, python-brace-format
+msgid "Signed in as {name}"
+msgstr "Вы вошли как {name}"
+
+#: apps/welcome/hypede_welcome/app.py:236
 msgid "Your AI assistant"
 msgstr "Ваш ИИ-помощник"
 
-#: apps/welcome/hypede_welcome/app.py:203
+#: apps/welcome/hypede_welcome/app.py:237
 msgid "A small Gemma model that runs on this computer, offline. It knows HypeDE, tells you where every setting is and can read your files when you ask."
 msgstr "Небольшая модель Gemma работает прямо на этом компьютере, без интернета. Знает HypeDE, подскажет, где любая настройка, и прочитает ваши файлы, если попросите."
 
-#: apps/welcome/hypede_welcome/app.py:211
+#: apps/welcome/hypede_welcome/app.py:245
 msgid "Install the small model"
 msgstr "Установить маленькую модель"
 
-#: apps/welcome/hypede_welcome/app.py:211
+#: apps/welcome/hypede_welcome/app.py:245
 msgid "Gemma 3 270M · 290 MB · runs on any computer"
 msgstr "Gemma 3 270M · 290 МБ · пойдёт на любом компьютере"
 
-#: apps/welcome/hypede_welcome/app.py:212
+#: apps/welcome/hypede_welcome/app.py:246
 msgid "Install the smarter model"
 msgstr "Установить модель поумнее"
 
-#: apps/welcome/hypede_welcome/app.py:212
+#: apps/welcome/hypede_welcome/app.py:246
 msgid "Gemma 3 1B · 800 MB · needs 4 GB of memory"
 msgstr "Gemma 3 1B · 800 МБ · нужно 4 ГБ памяти"
 
-#: apps/welcome/hypede_welcome/app.py:213
+#: apps/welcome/hypede_welcome/app.py:247
 msgid "Use an online assistant"
 msgstr "Онлайн-помощник"
 
-#: apps/welcome/hypede_welcome/app.py:213
+#: apps/welcome/hypede_welcome/app.py:247
 msgid "Claude, Gemini, ChatGPT and others in Settings"
 msgstr "Claude, Gemini, ChatGPT и другие — в Настройках"
 
-#: apps/welcome/hypede_welcome/app.py:214
+#: apps/welcome/hypede_welcome/app.py:248
 msgid "Not now"
 msgstr "Не сейчас"
 
-#: apps/welcome/hypede_welcome/app.py:214
+#: apps/welcome/hypede_welcome/app.py:248
 msgid "You can install it later in Settings → AI assistant"
 msgstr "Установить можно позже: Настройки → ИИ-помощник"
 
-#: apps/welcome/hypede_welcome/app.py:228
+#: apps/welcome/hypede_welcome/app.py:262
 msgid "Update the system"
 msgstr "Обновить систему"
 
-#: apps/welcome/hypede_welcome/app.py:232
+#: apps/welcome/hypede_welcome/app.py:266
 msgid "Press Enter to close, then press Install again"
 msgstr "Нажмите Enter, чтобы закрыть, а затем снова «Установить»"
 
-#: apps/welcome/hypede_welcome/app.py:246
+#: apps/welcome/hypede_welcome/app.py:280
 #, python-format
 msgid "%s is installed and works on this computer."
 msgstr "%s установлена и работает на этом компьютере."
 
-#: apps/welcome/hypede_welcome/app.py:270
+#: apps/welcome/hypede_welcome/app.py:304
 msgid "Installing llama.cpp… (asks for your password)"
 msgstr "Устанавливается llama.cpp… (спросит пароль)"
 
-#: apps/welcome/hypede_welcome/app.py:297
+#: apps/welcome/hypede_welcome/app.py:331
 #, python-format
 msgid "Downloading the model: %d%%"
 msgstr "Загрузка модели: %d%%"
 
-#: apps/welcome/hypede_welcome/app.py:298
+#: apps/welcome/hypede_welcome/app.py:332
 #, python-format
 msgid "%(done)d of %(total)d MB"
 msgstr "%(done)d из %(total)d МБ"
 
-#: apps/welcome/hypede_welcome/app.py:303
+#: apps/welcome/hypede_welcome/app.py:337
 msgid "Starting the assistant…"
 msgstr "Запуск помощника…"
 
-#: apps/welcome/hypede_welcome/app.py:320
+#: apps/welcome/hypede_welcome/app.py:354
 #: apps/installer/hypede_installer/app.py:475
 #: apps/installer/hypede_installer/app.py:595
 #: apps/school/hypede_school/app.py:293
-#: apps/themestudio/hypede_themestudio/app.py:98
+#: apps/themestudio/hypede_themestudio/app.py:97
 msgid "Done"
 msgstr "Готово"
 
-#: apps/welcome/hypede_welcome/app.py:321
+#: apps/welcome/hypede_welcome/app.py:355
 msgid "The assistant is ready: Super+A, or the Ask button in the launcher."
 msgstr "Помощник готов: Super+A или кнопка «Спросить» в лаунчере."
 
-#: apps/welcome/hypede_welcome/app.py:328
+#: apps/welcome/hypede_welcome/app.py:362
 msgid "The system needs an update first: packages and their keys are out of date. Update it, then press Install again."
 msgstr "Сначала нужно обновить систему: пакеты и их ключи устарели. Обновите её и снова нажмите «Установить»."
 
-#: apps/welcome/hypede_welcome/app.py:330
+#: apps/welcome/hypede_welcome/app.py:364
 msgid "Could not download it. Check the internet connection and press Install again."
 msgstr "Не удалось скачать. Проверьте подключение к интернету и снова нажмите «Установить»."
 
-#: apps/welcome/hypede_welcome/app.py:331
+#: apps/welcome/hypede_welcome/app.py:365
 msgid "Another program is installing packages right now. Wait for it to finish and press Install again."
 msgstr "Сейчас пакеты устанавливает другая программа. Дождитесь, пока она закончит, и снова нажмите «Установить»."
 
-#: apps/welcome/hypede_welcome/app.py:333
+#: apps/welcome/hypede_welcome/app.py:367
 msgid "The password was not entered, nothing was installed."
 msgstr "Пароль не введён — ничего не установлено."
 
-#: apps/welcome/hypede_welcome/app.py:334
+#: apps/welcome/hypede_welcome/app.py:368
 msgid "llama.cpp is not in this system's package repositories."
 msgstr "llama.cpp нет в репозиториях пакетов этой системы."
 
-#: apps/welcome/hypede_welcome/app.py:336
+#: apps/welcome/hypede_welcome/app.py:370
 #, python-format
 msgid "Could not install: %s"
 msgstr "Не удалось установить: %s"
 
-#: apps/welcome/hypede_welcome/app.py:336
+#: apps/welcome/hypede_welcome/app.py:370
 msgid "unknown error"
 msgstr "неизвестная ошибка"
 
-#: apps/welcome/hypede_welcome/app.py:363
+#: apps/welcome/hypede_welcome/app.py:397
 msgid "Start"
 msgstr "Начать"
 
-#: apps/welcome/hypede_welcome/app.py:365
+#: apps/welcome/hypede_welcome/app.py:399
 #: shell/extension/hypede-shell@hypede.dev/launcher.js:843
 msgid "Install"
 msgstr "Установить"
+
+#: apps/welcome/hypede_welcome/app.py:401
+msgid "Skip"
+msgstr "Пропустить"
 
 #: apps/installer/hypede_installer/app.py:47
 #, python-format
@@ -2135,7 +2169,7 @@ msgid "Back to the start"
 msgstr "К началу"
 
 #: apps/installer/hypede_installer/app.py:620
-#: apps/themestudio/hypede_themestudio/app.py:98
+#: apps/themestudio/hypede_themestudio/app.py:97
 msgid "Error"
 msgstr "Ошибка"
 
@@ -2273,652 +2307,648 @@ msgstr "Это был последний урок. Теперь вы знает�
 msgid "All lessons"
 msgstr "Все уроки"
 
-#: apps/themestudio/hypede_themestudio/app.py:37
+#: apps/themestudio/hypede_themestudio/app.py:36
 msgid "Colors"
 msgstr "Цвета"
 
-#: apps/themestudio/hypede_themestudio/app.py:38
-#: apps/themestudio/hypede_themestudio/app.py:72
+#: apps/themestudio/hypede_themestudio/app.py:37
+#: apps/themestudio/hypede_themestudio/app.py:71
 msgid "Wallpaper"
 msgstr "Обои"
 
-#: apps/themestudio/hypede_themestudio/app.py:39
-#: apps/themestudio/hypede_themestudio/app.py:106
+#: apps/themestudio/hypede_themestudio/app.py:38
+#: apps/themestudio/hypede_themestudio/app.py:105
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:114
 #: shell/extension/hypede-shell@hypede.dev/shelf.js:867
 msgid "Shelf"
 msgstr "Полка"
 
-#: apps/themestudio/hypede_themestudio/app.py:40
-#: apps/themestudio/hypede_themestudio/app.py:108
+#: apps/themestudio/hypede_themestudio/app.py:39
+#: apps/themestudio/hypede_themestudio/app.py:107
 #: shell/extension/hypede-shell@hypede.dev/launcher.js:1136
 msgid "Launcher"
 msgstr "Лаунчер"
 
-#: apps/themestudio/hypede_themestudio/app.py:41
+#: apps/themestudio/hypede_themestudio/app.py:40
 msgid "Desktop"
 msgstr "Рабочий стол"
 
-#: apps/themestudio/hypede_themestudio/app.py:42
+#: apps/themestudio/hypede_themestudio/app.py:41
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:99
 msgid "Windows"
 msgstr "Окна"
 
-#: apps/themestudio/hypede_themestudio/app.py:43
+#: apps/themestudio/hypede_themestudio/app.py:42
 msgid "The lock screen"
 msgstr "Экран блокировки"
 
-#: apps/themestudio/hypede_themestudio/app.py:44
+#: apps/themestudio/hypede_themestudio/app.py:43
 msgid "Fonts"
 msgstr "Шрифты"
 
-#: apps/themestudio/hypede_themestudio/app.py:45
+#: apps/themestudio/hypede_themestudio/app.py:44
 msgid "Icon and cursor themes"
 msgstr "Значки и курсор"
 
-#: apps/themestudio/hypede_themestudio/app.py:46
-#: apps/themestudio/hypede_themestudio/app.py:78
+#: apps/themestudio/hypede_themestudio/app.py:45
+#: apps/themestudio/hypede_themestudio/app.py:77
 msgid "Sound theme"
 msgstr "Звуковая тема"
 
-#: apps/themestudio/hypede_themestudio/app.py:50
-#: apps/themestudio/hypede_themestudio/app.py:56
-#: apps/themestudio/hypede_themestudio/app.py:60
-#: apps/themestudio/hypede_themestudio/app.py:70
+#: apps/themestudio/hypede_themestudio/app.py:49
+#: apps/themestudio/hypede_themestudio/app.py:55
+#: apps/themestudio/hypede_themestudio/app.py:59
+#: apps/themestudio/hypede_themestudio/app.py:69
 msgid "Style"
 msgstr "Стиль"
 
-#: apps/themestudio/hypede_themestudio/app.py:50
+#: apps/themestudio/hypede_themestudio/app.py:49
 msgid "Accent color"
 msgstr "Акцентный цвет"
 
-#: apps/themestudio/hypede_themestudio/app.py:51
+#: apps/themestudio/hypede_themestudio/app.py:50
 msgid "Accent for apps"
 msgstr "Акцент для программ"
 
-#: apps/themestudio/hypede_themestudio/app.py:51
+#: apps/themestudio/hypede_themestudio/app.py:50
 msgid "Shelf color"
 msgstr "Цвет полки"
 
-#: apps/themestudio/hypede_themestudio/app.py:52
+#: apps/themestudio/hypede_themestudio/app.py:51
 msgid "Launcher and menu color"
 msgstr "Цвет лаунчера и меню"
 
-#: apps/themestudio/hypede_themestudio/app.py:53
+#: apps/themestudio/hypede_themestudio/app.py:52
 msgid "Light wallpaper"
 msgstr "Светлые обои"
 
-#: apps/themestudio/hypede_themestudio/app.py:53
+#: apps/themestudio/hypede_themestudio/app.py:52
 msgid "Dark wallpaper"
 msgstr "Тёмные обои"
 
-#: apps/themestudio/hypede_themestudio/app.py:54
+#: apps/themestudio/hypede_themestudio/app.py:53
 msgid "Fit"
 msgstr "Размещение"
 
-#: apps/themestudio/hypede_themestudio/app.py:54
+#: apps/themestudio/hypede_themestudio/app.py:53
 msgid "Background color"
 msgstr "Цвет фона"
 
-#: apps/themestudio/hypede_themestudio/app.py:55
+#: apps/themestudio/hypede_themestudio/app.py:54
 msgid "Live wallpaper"
 msgstr "Живые обои"
 
-#: apps/themestudio/hypede_themestudio/app.py:55
+#: apps/themestudio/hypede_themestudio/app.py:54
 msgid "Live wallpaper speed"
 msgstr "Скорость живых обоев"
 
-#: apps/themestudio/hypede_themestudio/app.py:56
+#: apps/themestudio/hypede_themestudio/app.py:55
 msgid "Position"
 msgstr "Положение"
 
-#: apps/themestudio/hypede_themestudio/app.py:56
+#: apps/themestudio/hypede_themestudio/app.py:55
 msgid "App position"
 msgstr "Расположение программ"
 
-#: apps/themestudio/hypede_themestudio/app.py:57
+#: apps/themestudio/hypede_themestudio/app.py:56
 msgid "Shelf size"
 msgstr "Размер полки"
 
-#: apps/themestudio/hypede_themestudio/app.py:57
-#: apps/themestudio/hypede_themestudio/app.py:61
-#: apps/themestudio/hypede_themestudio/app.py:63
+#: apps/themestudio/hypede_themestudio/app.py:56
+#: apps/themestudio/hypede_themestudio/app.py:60
+#: apps/themestudio/hypede_themestudio/app.py:62
 msgid "Icon size"
 msgstr "Размер значков"
 
-#: apps/themestudio/hypede_themestudio/app.py:57
-#: apps/themestudio/hypede_themestudio/app.py:62
+#: apps/themestudio/hypede_themestudio/app.py:56
+#: apps/themestudio/hypede_themestudio/app.py:61
 msgid "Opacity"
 msgstr "Непрозрачность"
 
-#: apps/themestudio/hypede_themestudio/app.py:58
-#: apps/themestudio/hypede_themestudio/app.py:62
+#: apps/themestudio/hypede_themestudio/app.py:57
+#: apps/themestudio/hypede_themestudio/app.py:61
 msgid "Blur"
 msgstr "Размытие"
 
-#: apps/themestudio/hypede_themestudio/app.py:58
+#: apps/themestudio/hypede_themestudio/app.py:57
 msgid "Running app indicator"
 msgstr "Значок запущенной программы"
 
-#: apps/themestudio/hypede_themestudio/app.py:59
+#: apps/themestudio/hypede_themestudio/app.py:58
 msgid "Magnify icon under pointer"
 msgstr "Увеличивать значок под курсором"
 
-#: apps/themestudio/hypede_themestudio/app.py:59
+#: apps/themestudio/hypede_themestudio/app.py:58
 msgid "Show date"
 msgstr "Показывать дату"
 
-#: apps/themestudio/hypede_themestudio/app.py:60
+#: apps/themestudio/hypede_themestudio/app.py:59
 msgid "Apps per row"
 msgstr "Программ в ряду"
 
-#: apps/themestudio/hypede_themestudio/app.py:61
+#: apps/themestudio/hypede_themestudio/app.py:60
 msgid "App names under icons"
 msgstr "Названия под значками"
 
-#: apps/themestudio/hypede_themestudio/app.py:63
+#: apps/themestudio/hypede_themestudio/app.py:62
 msgid "Icons on the desktop"
 msgstr "Значки на рабочем столе"
 
-#: apps/themestudio/hypede_themestudio/app.py:64
+#: apps/themestudio/hypede_themestudio/app.py:63
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:133
 msgid "Home folder"
 msgstr "Домашняя папка"
 
-#: apps/themestudio/hypede_themestudio/app.py:65
+#: apps/themestudio/hypede_themestudio/app.py:64
 msgid "Corner radius of menus"
 msgstr "Скругление меню"
 
-#: apps/themestudio/hypede_themestudio/app.py:65
+#: apps/themestudio/hypede_themestudio/app.py:64
 msgid "Round window corners"
 msgstr "Скруглять углы окон"
 
-#: apps/themestudio/hypede_themestudio/app.py:66
+#: apps/themestudio/hypede_themestudio/app.py:65
 msgid "Window corner radius"
 msgstr "Скругление окон"
 
-#: apps/themestudio/hypede_themestudio/app.py:66
+#: apps/themestudio/hypede_themestudio/app.py:65
 msgid "Window animations"
 msgstr "Анимации окон"
 
-#: apps/themestudio/hypede_themestudio/app.py:67
+#: apps/themestudio/hypede_themestudio/app.py:66
 msgid "Animation speed"
 msgstr "Скорость анимаций"
 
-#: apps/themestudio/hypede_themestudio/app.py:67
+#: apps/themestudio/hypede_themestudio/app.py:66
 msgid "Genie minimize"
 msgstr "Сворачивание «джинном»"
 
-#: apps/themestudio/hypede_themestudio/app.py:68
+#: apps/themestudio/hypede_themestudio/app.py:67
 msgid "Jelly windows"
 msgstr "Желейные окна"
 
-#: apps/themestudio/hypede_themestudio/app.py:68
+#: apps/themestudio/hypede_themestudio/app.py:67
 msgid "Title bar buttons"
 msgstr "Кнопки заголовка"
 
-#: apps/themestudio/hypede_themestudio/app.py:69
-#: apps/themestudio/hypede_themestudio/app.py:114
+#: apps/themestudio/hypede_themestudio/app.py:68
+#: apps/themestudio/hypede_themestudio/app.py:113
 #: shell/extension/hypede-shell@hypede.dev/actions.js:170
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:90
 #: shell/extension/hypede-shell@hypede.dev/traycount.js:114
 msgid "Notifications"
 msgstr "Уведомления"
 
-#: apps/themestudio/hypede_themestudio/app.py:69
+#: apps/themestudio/hypede_themestudio/app.py:68
 msgid "Greeting"
 msgstr "Приветствие"
 
-#: apps/themestudio/hypede_themestudio/app.py:70
+#: apps/themestudio/hypede_themestudio/app.py:69
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:51
 msgid "Clock"
 msgstr "Часы"
 
-#: apps/themestudio/hypede_themestudio/app.py:71
+#: apps/themestudio/hypede_themestudio/app.py:70
 msgid "Clock color"
 msgstr "Цвет часов"
 
-#: apps/themestudio/hypede_themestudio/app.py:71
+#: apps/themestudio/hypede_themestudio/app.py:70
 msgid "Clock size"
 msgstr "Размер часов"
 
-#: apps/themestudio/hypede_themestudio/app.py:72
+#: apps/themestudio/hypede_themestudio/app.py:71
 msgid "Message"
 msgstr "Сообщение"
 
-#: apps/themestudio/hypede_themestudio/app.py:73
+#: apps/themestudio/hypede_themestudio/app.py:72
 msgid "Wallpaper blur"
 msgstr "Размытие обоев"
 
-#: apps/themestudio/hypede_themestudio/app.py:73
+#: apps/themestudio/hypede_themestudio/app.py:72
 msgid "Wallpaper dimming"
 msgstr "Затемнение обоев"
 
-#: apps/themestudio/hypede_themestudio/app.py:74
+#: apps/themestudio/hypede_themestudio/app.py:73
 msgid "Waves when locking"
 msgstr "Волны при блокировке"
 
-#: apps/themestudio/hypede_themestudio/app.py:74
+#: apps/themestudio/hypede_themestudio/app.py:73
 msgid "Cards"
 msgstr "Карточки"
 
-#: apps/themestudio/hypede_themestudio/app.py:75
+#: apps/themestudio/hypede_themestudio/app.py:74
 msgid "Interface"
 msgstr "Интерфейс"
 
-#: apps/themestudio/hypede_themestudio/app.py:75
+#: apps/themestudio/hypede_themestudio/app.py:74
 #: shell/extension/hypede-shell@hypede.dev/index.js:21
 msgid "Documents"
 msgstr "Документы"
 
-#: apps/themestudio/hypede_themestudio/app.py:76
+#: apps/themestudio/hypede_themestudio/app.py:75
 msgid "Monospace"
 msgstr "Моноширинный"
 
-#: apps/themestudio/hypede_themestudio/app.py:77
+#: apps/themestudio/hypede_themestudio/app.py:76
 msgid "Icons"
 msgstr "Значки"
 
-#: apps/themestudio/hypede_themestudio/app.py:77
+#: apps/themestudio/hypede_themestudio/app.py:76
 msgid "Cursor size"
 msgstr "Размер курсора"
 
-#: apps/themestudio/hypede_themestudio/app.py:82
+#: apps/themestudio/hypede_themestudio/app.py:81
 msgid "System default"
 msgstr "Как в системе"
 
-#: apps/themestudio/hypede_themestudio/app.py:83
+#: apps/themestudio/hypede_themestudio/app.py:82
 msgid "Bottom"
 msgstr "Снизу"
 
-#: apps/themestudio/hypede_themestudio/app.py:83
+#: apps/themestudio/hypede_themestudio/app.py:82
 msgid "Top"
 msgstr "Сверху"
 
-#: apps/themestudio/hypede_themestudio/app.py:83
+#: apps/themestudio/hypede_themestudio/app.py:82
 msgid "Left"
 msgstr "Слева"
 
-#: apps/themestudio/hypede_themestudio/app.py:83
+#: apps/themestudio/hypede_themestudio/app.py:82
 msgid "Right"
 msgstr "Справа"
 
-#: apps/themestudio/hypede_themestudio/app.py:84
+#: apps/themestudio/hypede_themestudio/app.py:83
 msgid "Centered"
 msgstr "По центру"
 
-#: apps/themestudio/hypede_themestudio/app.py:84
+#: apps/themestudio/hypede_themestudio/app.py:83
 msgid "At the start"
 msgstr "В начале"
 
-#: apps/themestudio/hypede_themestudio/app.py:84
+#: apps/themestudio/hypede_themestudio/app.py:83
 msgid "Full width"
 msgstr "Во всю ширину"
 
-#: apps/themestudio/hypede_themestudio/app.py:84
+#: apps/themestudio/hypede_themestudio/app.py:83
 msgid "Floating"
 msgstr "Плавающая"
 
-#: apps/themestudio/hypede_themestudio/app.py:85
+#: apps/themestudio/hypede_themestudio/app.py:84
 msgid "Bubble"
 msgstr "Пузырь"
 
-#: apps/themestudio/hypede_themestudio/app.py:85
+#: apps/themestudio/hypede_themestudio/app.py:84
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:110
 #: shell/extension/hypede-shell@hypede.dev/snaplayouts.js:141
 msgid "Full screen"
 msgstr "Во весь экран"
 
-#: apps/themestudio/hypede_themestudio/app.py:85
+#: apps/themestudio/hypede_themestudio/app.py:84
 msgid "Dot"
 msgstr "Точка"
 
-#: apps/themestudio/hypede_themestudio/app.py:85
+#: apps/themestudio/hypede_themestudio/app.py:84
 msgid "Line"
 msgstr "Черта"
 
-#: apps/themestudio/hypede_themestudio/app.py:85
-#: apps/themestudio/hypede_themestudio/app.py:324
+#: apps/themestudio/hypede_themestudio/app.py:84
+#: apps/themestudio/hypede_themestudio/app.py:323
 msgid "None"
 msgstr "Нет"
 
-#: apps/themestudio/hypede_themestudio/app.py:87
+#: apps/themestudio/hypede_themestudio/app.py:86
 msgid "Digital"
 msgstr "Цифровые"
 
-#: apps/themestudio/hypede_themestudio/app.py:87
+#: apps/themestudio/hypede_themestudio/app.py:86
 msgid "Stacked"
 msgstr "Столбиком"
 
-#: apps/themestudio/hypede_themestudio/app.py:87
+#: apps/themestudio/hypede_themestudio/app.py:86
 msgid "Analog"
 msgstr "Стрелочные"
 
-#: apps/themestudio/hypede_themestudio/app.py:88
+#: apps/themestudio/hypede_themestudio/app.py:87
 msgid "Bottom right"
 msgstr "Справа снизу"
 
-#: apps/themestudio/hypede_themestudio/app.py:88
+#: apps/themestudio/hypede_themestudio/app.py:87
 msgid "Top right"
 msgstr "Справа сверху"
 
-#: apps/themestudio/hypede_themestudio/app.py:88
+#: apps/themestudio/hypede_themestudio/app.py:87
 msgid "Top center"
 msgstr "Сверху по центру"
 
-#: apps/themestudio/hypede_themestudio/app.py:89
+#: apps/themestudio/hypede_themestudio/app.py:88
 msgid "Off"
 msgstr "Выкл."
 
-#: apps/themestudio/hypede_themestudio/app.py:89
+#: apps/themestudio/hypede_themestudio/app.py:88
 msgid "Waves"
 msgstr "Волны"
 
-#: apps/themestudio/hypede_themestudio/app.py:89
+#: apps/themestudio/hypede_themestudio/app.py:88
 msgid "Aurora"
 msgstr "Сияние"
 
-#: apps/themestudio/hypede_themestudio/app.py:89
+#: apps/themestudio/hypede_themestudio/app.py:88
 msgid "Bokeh"
 msgstr "Боке"
 
-#: apps/themestudio/hypede_themestudio/app.py:90
+#: apps/themestudio/hypede_themestudio/app.py:89
 msgid "Mesh"
 msgstr "Сетка"
 
-#: apps/themestudio/hypede_themestudio/app.py:91
+#: apps/themestudio/hypede_themestudio/app.py:90
 msgid "Minimize, maximize, close"
 msgstr "Свернуть, развернуть, закрыть"
 
-#: apps/themestudio/hypede_themestudio/app.py:91
+#: apps/themestudio/hypede_themestudio/app.py:90
 msgid "Close only"
 msgstr "Только «закрыть»"
 
-#: apps/themestudio/hypede_themestudio/app.py:92
+#: apps/themestudio/hypede_themestudio/app.py:91
 msgid "Close only, no app menu"
 msgstr "Только «закрыть», без меню программы"
 
-#: apps/themestudio/hypede_themestudio/app.py:92
+#: apps/themestudio/hypede_themestudio/app.py:91
 msgid "On the left, like macOS"
 msgstr "Слева, как в macOS"
 
-#: apps/themestudio/hypede_themestudio/app.py:96
-msgid "Sign in"
-msgstr "Вход"
-
-#: apps/themestudio/hypede_themestudio/app.py:96
+#: apps/themestudio/hypede_themestudio/app.py:95
 msgid "Signing out"
 msgstr "Выход"
 
-#: apps/themestudio/hypede_themestudio/app.py:96
+#: apps/themestudio/hypede_themestudio/app.py:95
 msgid "New message"
 msgstr "Новое сообщение"
 
-#: apps/themestudio/hypede_themestudio/app.py:97
+#: apps/themestudio/hypede_themestudio/app.py:96
 msgid "Bell"
 msgstr "Звонок"
 
-#: apps/themestudio/hypede_themestudio/app.py:97
+#: apps/themestudio/hypede_themestudio/app.py:96
 msgid "Information"
 msgstr "Сведения"
 
-#: apps/themestudio/hypede_themestudio/app.py:97
+#: apps/themestudio/hypede_themestudio/app.py:96
 msgid "Warning"
 msgstr "Предупреждение"
 
-#: apps/themestudio/hypede_themestudio/app.py:98
+#: apps/themestudio/hypede_themestudio/app.py:97
 msgid "Device connected"
 msgstr "Устройство подключено"
 
-#: apps/themestudio/hypede_themestudio/app.py:99
+#: apps/themestudio/hypede_themestudio/app.py:98
 msgid "Device removed"
 msgstr "Устройство отключено"
 
-#: apps/themestudio/hypede_themestudio/app.py:99
+#: apps/themestudio/hypede_themestudio/app.py:98
 msgid "Volume change"
 msgstr "Смена громкости"
 
-#: apps/themestudio/hypede_themestudio/app.py:100
+#: apps/themestudio/hypede_themestudio/app.py:99
 #: shell/extension/hypede-shell@hypede.dev/edgepanel.js:98
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:93
 msgid "Screenshot"
 msgstr "Снимок экрана"
 
-#: apps/themestudio/hypede_themestudio/app.py:100
+#: apps/themestudio/hypede_themestudio/app.py:99
 #: shell/extension/hypede-shell@hypede.dev/actions.js:202
 msgid "Empty trash"
 msgstr "Очистка корзины"
 
-#: apps/themestudio/hypede_themestudio/app.py:100
+#: apps/themestudio/hypede_themestudio/app.py:99
 msgid "Charger connected"
 msgstr "Зарядка подключена"
 
-#: apps/themestudio/hypede_themestudio/app.py:101
+#: apps/themestudio/hypede_themestudio/app.py:100
 msgid "Charger removed"
 msgstr "Зарядка отключена"
 
-#: apps/themestudio/hypede_themestudio/app.py:101
+#: apps/themestudio/hypede_themestudio/app.py:100
 msgid "Low battery"
 msgstr "Батарея садится"
 
-#: apps/themestudio/hypede_themestudio/app.py:102
+#: apps/themestudio/hypede_themestudio/app.py:101
 msgid "Online"
 msgstr "Сеть появилась"
 
-#: apps/themestudio/hypede_themestudio/app.py:102
+#: apps/themestudio/hypede_themestudio/app.py:101
 msgid "Offline"
 msgstr "Сеть пропала"
 
-#: apps/themestudio/hypede_themestudio/app.py:110
+#: apps/themestudio/hypede_themestudio/app.py:109
 msgid "Full-screen launcher"
 msgstr "Лаунчер во весь экран"
 
-#: apps/themestudio/hypede_themestudio/app.py:112
+#: apps/themestudio/hypede_themestudio/app.py:111
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:89
 msgid "Quick settings"
 msgstr "Быстрые настройки"
 
-#: apps/themestudio/hypede_themestudio/app.py:113
+#: apps/themestudio/hypede_themestudio/app.py:112
 msgid "Menus and calendar"
 msgstr "Меню и календарь"
 
-#: apps/themestudio/hypede_themestudio/app.py:244
+#: apps/themestudio/hypede_themestudio/app.py:243
 msgid "The theme changes this setting"
 msgstr "Тема меняет эту настройку"
 
-#: apps/themestudio/hypede_themestudio/app.py:281
+#: apps/themestudio/hypede_themestudio/app.py:280
 msgid "Pick the color automatically"
 msgstr "Подобрать цвет самому"
 
-#: apps/themestudio/hypede_themestudio/app.py:292
-#: apps/themestudio/hypede_themestudio/app.py:472
+#: apps/themestudio/hypede_themestudio/app.py:291
+#: apps/themestudio/hypede_themestudio/app.py:471
 msgid "Choose…"
 msgstr "Выбрать…"
 
-#: apps/themestudio/hypede_themestudio/app.py:321
+#: apps/themestudio/hypede_themestudio/app.py:320
 msgid "Not changed by the theme"
 msgstr "Тема это не меняет"
 
-#: apps/themestudio/hypede_themestudio/app.py:326
+#: apps/themestudio/hypede_themestudio/app.py:325
 #: shell/extension/hypede-shell@hypede.dev/tablet.js:36
 msgid "Automatic"
 msgstr "Автоматически"
 
-#: apps/themestudio/hypede_themestudio/app.py:332
+#: apps/themestudio/hypede_themestudio/app.py:331
 msgid "Pictures and videos"
 msgstr "Картинки и видео"
 
-#: apps/themestudio/hypede_themestudio/app.py:350
-#: apps/themestudio/hypede_themestudio/app.py:392
+#: apps/themestudio/hypede_themestudio/app.py:349
+#: apps/themestudio/hypede_themestudio/app.py:391
 msgid "Theme Studio"
 msgstr "Студия тем"
 
-#: apps/themestudio/hypede_themestudio/app.py:367
-#: apps/themestudio/hypede_themestudio/app.py:406
+#: apps/themestudio/hypede_themestudio/app.py:366
+#: apps/themestudio/hypede_themestudio/app.py:405
 msgid "Theme"
 msgstr "Тема"
 
-#: apps/themestudio/hypede_themestudio/app.py:369
-#: apps/themestudio/hypede_themestudio/app.py:464
+#: apps/themestudio/hypede_themestudio/app.py:368
+#: apps/themestudio/hypede_themestudio/app.py:463
 msgid "Own sounds"
 msgstr "Свои звуки"
 
-#: apps/themestudio/hypede_themestudio/app.py:370
-#: apps/themestudio/hypede_themestudio/app.py:516
+#: apps/themestudio/hypede_themestudio/app.py:369
+#: apps/themestudio/hypede_themestudio/app.py:515
 msgid "Own icons"
 msgstr "Свои значки"
 
-#: apps/themestudio/hypede_themestudio/app.py:371
+#: apps/themestudio/hypede_themestudio/app.py:370
 msgid "Shell styles"
 msgstr "Стили оболочки"
 
-#: apps/themestudio/hypede_themestudio/app.py:372
+#: apps/themestudio/hypede_themestudio/app.py:371
 msgid "Check and publish"
 msgstr "Проверка и публикация"
 
-#: apps/themestudio/hypede_themestudio/app.py:384
+#: apps/themestudio/hypede_themestudio/app.py:383
 msgid "Start from the current look"
 msgstr "Начать с текущего вида"
 
-#: apps/themestudio/hypede_themestudio/app.py:385
+#: apps/themestudio/hypede_themestudio/app.py:384
 msgid "Open a theme file…"
 msgstr "Открыть файл темы…"
 
-#: apps/themestudio/hypede_themestudio/app.py:386
-#: apps/themestudio/hypede_themestudio/app.py:642
+#: apps/themestudio/hypede_themestudio/app.py:385
+#: apps/themestudio/hypede_themestudio/app.py:641
 msgid "Export to a file…"
 msgstr "Экспортировать в файл…"
 
-#: apps/themestudio/hypede_themestudio/app.py:387
+#: apps/themestudio/hypede_themestudio/app.py:386
 msgid "Restore my look"
 msgstr "Вернуть мой вид"
 
-#: apps/themestudio/hypede_themestudio/app.py:389
+#: apps/themestudio/hypede_themestudio/app.py:388
 msgid "Main menu"
 msgstr "Главное меню"
 
-#: apps/themestudio/hypede_themestudio/app.py:398
+#: apps/themestudio/hypede_themestudio/app.py:397
 msgid "Add to your themes in Settings"
 msgstr "Добавить в свои темы в «Настройках»"
 
-#: apps/themestudio/hypede_themestudio/app.py:400
+#: apps/themestudio/hypede_themestudio/app.py:399
 msgid "Try on the desktop"
 msgstr "Попробовать"
 
-#: apps/themestudio/hypede_themestudio/app.py:442
+#: apps/themestudio/hypede_themestudio/app.py:441
 msgid "About the theme"
 msgstr "О теме"
 
-#: apps/themestudio/hypede_themestudio/app.py:443
+#: apps/themestudio/hypede_themestudio/app.py:442
 msgid "Tick a setting to put it into the theme. Unticked settings stay as each person has them."
 msgstr "Отметьте настройку, чтобы она вошла в тему. Неотмеченные останутся такими, как у каждого человека."
 
-#: apps/themestudio/hypede_themestudio/app.py:445
+#: apps/themestudio/hypede_themestudio/app.py:444
 msgid "Theme name"
 msgstr "Название"
 
-#: apps/themestudio/hypede_themestudio/app.py:445
+#: apps/themestudio/hypede_themestudio/app.py:444
 msgid "Author"
 msgstr "Автор"
 
-#: apps/themestudio/hypede_themestudio/app.py:445
+#: apps/themestudio/hypede_themestudio/app.py:444
 msgid "Description"
 msgstr "Описание"
 
-#: apps/themestudio/hypede_themestudio/app.py:459
+#: apps/themestudio/hypede_themestudio/app.py:458
 msgid "Own sounds from the “Own sounds” page replace this."
 msgstr "Звуки со страницы «Свои звуки» заменяют эту тему."
 
-#: apps/themestudio/hypede_themestudio/app.py:465
+#: apps/themestudio/hypede_themestudio/app.py:464
 msgid "Ogg or WAV up to 4 MB. Events without a sound use the HypeDE sounds."
 msgstr "Ogg или WAV до 4 МБ. Для событий без своего звука играет звук HypeDE."
 
-#: apps/themestudio/hypede_themestudio/app.py:468
-#: apps/themestudio/hypede_themestudio/app.py:477
+#: apps/themestudio/hypede_themestudio/app.py:467
+#: apps/themestudio/hypede_themestudio/app.py:476
 msgid "HypeDE sound"
 msgstr "Звук HypeDE"
 
-#: apps/themestudio/hypede_themestudio/app.py:470
+#: apps/themestudio/hypede_themestudio/app.py:469
 msgid "Play"
 msgstr "Прослушать"
 
-#: apps/themestudio/hypede_themestudio/app.py:486
+#: apps/themestudio/hypede_themestudio/app.py:485
 msgid "Sounds"
 msgstr "Звуки"
 
-#: apps/themestudio/hypede_themestudio/app.py:497
+#: apps/themestudio/hypede_themestudio/app.py:496
 msgid "The sound is larger than 4 MB"
 msgstr "Звук больше 4 МБ"
 
-#: apps/themestudio/hypede_themestudio/app.py:517
+#: apps/themestudio/hypede_themestudio/app.py:516
 msgid "SVG or PNG. Other icons come from the base icon theme."
 msgstr "SVG или PNG. Остальные значки — из основной темы значков."
 
-#: apps/themestudio/hypede_themestudio/app.py:518
+#: apps/themestudio/hypede_themestudio/app.py:517
 msgid "Kind"
 msgstr "Вид"
 
-#: apps/themestudio/hypede_themestudio/app.py:519
+#: apps/themestudio/hypede_themestudio/app.py:518
 msgid "Icon name, e.g. firefox or folder"
 msgstr "Имя значка, например firefox или folder"
 
-#: apps/themestudio/hypede_themestudio/app.py:521
+#: apps/themestudio/hypede_themestudio/app.py:520
 msgid "Pick an installed app"
 msgstr "Выбрать установленную программу"
 
-#: apps/themestudio/hypede_themestudio/app.py:524
+#: apps/themestudio/hypede_themestudio/app.py:523
 msgid "Choose a picture and add"
 msgstr "Выбрать картинку и добавить"
 
-#: apps/themestudio/hypede_themestudio/app.py:529
+#: apps/themestudio/hypede_themestudio/app.py:528
 msgid "In the theme"
 msgstr "В теме"
 
-#: apps/themestudio/hypede_themestudio/app.py:549
+#: apps/themestudio/hypede_themestudio/app.py:548
 msgid "No icons yet"
 msgstr "Значков пока нет"
 
-#: apps/themestudio/hypede_themestudio/app.py:556
+#: apps/themestudio/hypede_themestudio/app.py:555
 msgid "Pick an app"
 msgstr "Выберите программу"
 
-#: apps/themestudio/hypede_themestudio/app.py:581
+#: apps/themestudio/hypede_themestudio/app.py:580
 msgid "Type the icon name first"
 msgstr "Сначала введите имя значка"
 
-#: apps/themestudio/hypede_themestudio/app.py:608
+#: apps/themestudio/hypede_themestudio/app.py:607
 msgid "CSS for the shell, applied after the HypeDE styles."
 msgstr "CSS для оболочки, подключается после стилей HypeDE."
 
-#: apps/themestudio/hypede_themestudio/app.py:618
+#: apps/themestudio/hypede_themestudio/app.py:617
 msgid "Insert an example"
 msgstr "Вставить пример"
 
-#: apps/themestudio/hypede_themestudio/app.py:632
+#: apps/themestudio/hypede_themestudio/app.py:631
 msgid "Check the theme"
 msgstr "Проверка темы"
 
-#: apps/themestudio/hypede_themestudio/app.py:633
+#: apps/themestudio/hypede_themestudio/app.py:632
 msgid "File size"
 msgstr "Размер файла"
 
-#: apps/themestudio/hypede_themestudio/app.py:634
+#: apps/themestudio/hypede_themestudio/app.py:633
 msgid "Problems"
 msgstr "Проблемы"
 
-#: apps/themestudio/hypede_themestudio/app.py:634
+#: apps/themestudio/hypede_themestudio/app.py:633
 msgid "Not checked yet"
 msgstr "Ещё не проверено"
 
-#: apps/themestudio/hypede_themestudio/app.py:635
+#: apps/themestudio/hypede_themestudio/app.py:634
 msgid "Check again"
 msgstr "Проверить снова"
 
-#: apps/themestudio/hypede_themestudio/app.py:641
+#: apps/themestudio/hypede_themestudio/app.py:640
 msgid "Share"
 msgstr "Поделиться"
 
-#: apps/themestudio/hypede_themestudio/app.py:644
+#: apps/themestudio/hypede_themestudio/app.py:643
 msgid "Publish on extensions.hypede.xyz"
 msgstr "Опубликовать на extensions.hypede.xyz"
 
@@ -2946,45 +2976,265 @@ msgstr " — больше лимита каталога в 4 МБ"
 msgid "Give the theme a name first"
 msgstr "Сначала дайте теме название"
 
-#: apps/themestudio/hypede_themestudio/app.py:697
+#: apps/themestudio/hypede_themestudio/app.py:692
+msgid "The theme is larger than the 4 MB catalog limit"
+msgstr "Тема больше 4 МБ — предела каталога"
+
+#: apps/themestudio/hypede_themestudio/app.py:694
+#: apps/account/hypede_account/app.py:94
+msgid "Sign in to HypeDE"
+msgstr "Вход в HypeDE"
+
+#: apps/themestudio/hypede_themestudio/app.py:695
+msgid "Themes are published from your HypeDE account. Sign in or create one, then press Publish again."
+msgstr "Темы публикуются от имени аккаунта HypeDE. Войдите или создайте аккаунт и нажмите «Опубликовать» ещё раз."
+
+#: apps/themestudio/hypede_themestudio/app.py:705
+#, python-brace-format
+msgid "Send a new version of “{name}”?"
+msgstr "Отправить новую версию «{name}»?"
+
+#: apps/themestudio/hypede_themestudio/app.py:705
+#, python-brace-format
+msgid "Publish “{name}”?"
+msgstr "Опубликовать «{name}»?"
+
+#: apps/themestudio/hypede_themestudio/app.py:706
+msgid "A moderator checks the theme before it appears in the catalog. By publishing you confirm that you have the right to share everything in it: wallpapers, sounds, icons and fonts."
+msgstr "Модератор проверит тему, прежде чем она появится в каталоге. Публикуя её, вы подтверждаете, что имеете право распространять всё, что в ней есть: обои, звуки, значки и шрифты."
+
+#: apps/themestudio/hypede_themestudio/app.py:709
+msgid "Publish"
+msgstr "Опубликовать"
+
+#: apps/themestudio/hypede_themestudio/app.py:721
+msgid "Sent for review. The theme appears in the catalog once a moderator approves it."
+msgstr "Отправлено на проверку. Тема появится в каталоге, когда её одобрит модератор."
+
+#: apps/themestudio/hypede_themestudio/app.py:736
 msgid "Saved to your themes"
 msgstr "Сохранено в ваши темы"
 
-#: apps/themestudio/hypede_themestudio/app.py:707
+#: apps/themestudio/hypede_themestudio/app.py:746
 msgid "The theme is on the desktop. “Restore my look” brings yours back."
 msgstr "Тема на рабочем столе. «Вернуть мой вид» вернёт ваш."
 
-#: apps/themestudio/hypede_themestudio/app.py:712
+#: apps/themestudio/hypede_themestudio/app.py:751
 msgid "Nothing to restore: the theme was not tried yet"
 msgstr "Нечего возвращать: тему ещё не пробовали"
 
-#: apps/themestudio/hypede_themestudio/app.py:714
+#: apps/themestudio/hypede_themestudio/app.py:753
 msgid "Your look is back"
 msgstr "Ваш вид вернулся"
 
-#: apps/themestudio/hypede_themestudio/app.py:718
+#: apps/themestudio/hypede_themestudio/app.py:757
 msgid "hypede-theme is not installed"
 msgstr "hypede-theme не установлен"
 
-#: apps/themestudio/hypede_themestudio/app.py:727
+#: apps/themestudio/hypede_themestudio/app.py:766
 msgid "Could not apply the theme"
 msgstr "Не удалось применить тему"
 
-#: apps/themestudio/hypede_themestudio/app.py:735
+#: apps/themestudio/hypede_themestudio/app.py:774
 msgid "Export theme"
 msgstr "Экспорт темы"
 
-#: apps/themestudio/hypede_themestudio/app.py:744
+#: apps/themestudio/hypede_themestudio/app.py:783
 msgid "Exported"
 msgstr "Экспортировано"
 
-#: apps/themestudio/hypede_themestudio/app.py:748
+#: apps/themestudio/hypede_themestudio/app.py:787
 msgid "Open a theme"
 msgstr "Открыть тему"
 
-#: apps/themestudio/hypede_themestudio/app.py:749
+#: apps/themestudio/hypede_themestudio/app.py:788
 msgid "HypeDE themes"
 msgstr "Темы HypeDE"
+
+#: apps/account/hypede_account/app.py:81
+msgid "Email or nickname"
+msgstr "Почта или ник"
+
+#: apps/account/hypede_account/app.py:95
+msgid "The account is optional. It lets you publish themes from Theme Studio straight to the catalog and use the smarter cloud assistant."
+msgstr "Аккаунт необязателен. С ним можно публиковать темы из «Студии тем» прямо в каталог и пользоваться более умным облачным помощником."
+
+#: apps/account/hypede_account/app.py:99
+msgid "We send a confirmation link to this email."
+msgstr "На эту почту придёт ссылка для подтверждения."
+
+#: apps/account/hypede_account/app.py:100
+msgid "Email"
+msgstr "Почта"
+
+#: apps/account/hypede_account/app.py:101
+msgid "Nickname (Latin letters and digits)"
+msgstr "Ник (латинские буквы и цифры)"
+
+#: apps/account/hypede_account/app.py:103
+msgid "Password, at least 10 characters"
+msgstr "Пароль, не короче 10 символов"
+
+#: apps/account/hypede_account/app.py:108
+msgid "I already have an account"
+msgstr "У меня уже есть аккаунт"
+
+#: apps/account/hypede_account/app.py:114
+msgid "New HypeDE account"
+msgstr "Новый аккаунт HypeDE"
+
+#: apps/account/hypede_account/app.py:114
+msgid "The same account works on extensions.hypede.xyz."
+msgstr "Этот же аккаунт работает на extensions.hypede.xyz."
+
+#: apps/account/hypede_account/app.py:127
+msgid "Enter your email or nickname and password."
+msgstr "Введите почту или ник и пароль."
+
+#: apps/account/hypede_account/app.py:145
+msgid "Email confirmed"
+msgstr "Почта подтверждена"
+
+#: apps/account/hypede_account/app.py:146
+msgid "Email not confirmed: open the link from the email"
+msgstr "Почта не подтверждена: откройте ссылку из письма"
+
+#: apps/account/hypede_account/app.py:148
+msgid "Send again"
+msgstr "Отправить ещё раз"
+
+#: apps/account/hypede_account/app.py:150
+msgid "The email is sent."
+msgstr "Письмо отправлено."
+
+#: apps/account/hypede_account/app.py:154
+msgid "Cloud assistant"
+msgstr "Облачный помощник"
+
+#: apps/account/hypede_account/app.py:154
+msgid "Limits for today. They reset at midnight UTC."
+msgstr "Лимиты на сегодня. Они обновляются в полночь по UTC."
+
+#: apps/account/hypede_account/app.py:155
+#: shell/extension/hypede-shell@hypede.dev/widgets.js:218
+msgid "Loading…"
+msgstr "Загрузка…"
+
+#: apps/account/hypede_account/app.py:159
+msgid "Open the catalog"
+msgstr "Открыть каталог"
+
+#: apps/account/hypede_account/app.py:161
+msgid "Sign out on this computer"
+msgstr "Выйти на этом компьютере"
+
+#: apps/account/hypede_account/app.py:179
+#: apps/account/hypede_account/client.py:62
+msgid "The cloud assistant is not available right now."
+msgstr "Облачный помощник сейчас недоступен."
+
+#: apps/account/hypede_account/app.py:182
+msgid "Messages"
+msgstr "Сообщения"
+
+#: apps/account/hypede_account/app.py:183
+msgid "Answer length, tokens"
+msgstr "Длина ответов, токены"
+
+#: apps/account/hypede_account/app.py:184
+msgid "Your text, characters"
+msgstr "Ваш текст, символы"
+
+#: apps/account/hypede_account/app.py:185
+#, python-brace-format
+msgid "{used} of {limit}"
+msgstr "{used} из {limit}"
+
+#: apps/account/hypede_account/app.py:190
+msgid "One message"
+msgstr "Одно сообщение"
+
+#: apps/account/hypede_account/app.py:191
+#, python-brace-format
+msgid "up to {chars} characters, an answer up to {tokens} tokens"
+msgstr "до {chars} символов, ответ — до {tokens} токенов"
+
+#: apps/account/hypede_account/app.py:198
+msgid "You are signed out on this computer."
+msgstr "Вы вышли из аккаунта на этом компьютере."
+
+#: apps/account/hypede_account/client.py:32
+msgid "Wrong email, nickname or password."
+msgstr "Неверная почта, ник или пароль."
+
+#: apps/account/hypede_account/client.py:33
+msgid "Enter a valid email."
+msgstr "Введите правильный адрес почты."
+
+#: apps/account/hypede_account/client.py:34
+msgid "The password must be at least 10 characters."
+msgstr "Пароль должен быть не короче 10 символов."
+
+#: apps/account/hypede_account/client.py:36
+msgid "The nickname must be 3–24 Latin letters, digits, _ or -."
+msgstr "Ник — от 3 до 24 латинских букв, цифр, _ или -."
+
+#: apps/account/hypede_account/client.py:37
+msgid "This email is already registered."
+msgstr "Эта почта уже зарегистрирована."
+
+#: apps/account/hypede_account/client.py:38
+msgid "This nickname is taken."
+msgstr "Этот ник занят."
+
+#: apps/account/hypede_account/client.py:39
+msgid "This account is blocked."
+msgstr "Этот аккаунт заблокирован."
+
+#: apps/account/hypede_account/client.py:40
+msgid "Confirm your email first: open the link from the email."
+msgstr "Сначала подтвердите почту: откройте ссылку из письма."
+
+#: apps/account/hypede_account/client.py:41
+msgid "Too many attempts. Try again later."
+msgstr "Слишком много попыток. Попробуйте позже."
+
+#: apps/account/hypede_account/client.py:42
+msgid "Sign in to your HypeDE account again."
+msgstr "Войдите в аккаунт HypeDE ещё раз."
+
+#: apps/account/hypede_account/client.py:43
+msgid "You have used today's messages. The limit resets at midnight UTC."
+msgstr "Сообщения на сегодня закончились. Лимит обновится в полночь по UTC."
+
+#: apps/account/hypede_account/client.py:44
+msgid "Too many messages in a minute. Wait a little."
+msgstr "Слишком много сообщений за минуту. Подождите немного."
+
+#: apps/account/hypede_account/client.py:45
+msgid "The message is too long."
+msgstr "Сообщение слишком длинное."
+
+#: apps/account/hypede_account/client.py:46
+msgid "You have used today's input limit. It resets at midnight UTC."
+msgstr "Лимит ввода на сегодня исчерпан. Он обновится в полночь по UTC."
+
+#: apps/account/hypede_account/client.py:47
+msgid "You have used today's answer limit. It resets at midnight UTC."
+msgstr "Лимит ответов на сегодня исчерпан. Он обновится в полночь по UTC."
+
+#: apps/account/hypede_account/client.py:48
+msgid "Wait for the previous answer."
+msgstr "Дождитесь предыдущего ответа."
+
+#: apps/account/hypede_account/client.py:64
+msgid "No connection to the HypeDE server."
+msgstr "Нет связи с сервером HypeDE."
+
+#: apps/account/hypede_account/client.py:65
+#, python-brace-format
+msgid "The HypeDE server returned an error ({code})."
+msgstr "Сервер HypeDE вернул ошибку ({code})."
 
 #: shell/extension/hypede-shell@hypede.dev/actions.js:77
 msgid "Keep awake"
@@ -3896,10 +4146,6 @@ msgstr "Выберите город в «Погоде»"
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:213
 msgid "Click to open"
 msgstr "Нажмите, чтобы открыть"
-
-#: shell/extension/hypede-shell@hypede.dev/widgets.js:218
-msgid "Loading…"
-msgstr "Загрузка…"
 
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:234
 msgid "Weather unavailable"

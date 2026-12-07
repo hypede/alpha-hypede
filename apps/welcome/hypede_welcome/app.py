@@ -26,6 +26,8 @@ APP_ID = "dev.hypede.Welcome"
 _ = gettext.gettext
 _DATA_DIR = os.path.dirname(os.path.abspath(__file__))
 DONE_FILE = os.path.join(GLib.get_user_config_dir(), "hypede", "welcome-done")
+# Профиль аккаунта HypeDE (пишет hypede-account)
+ACCOUNT_FILE = os.path.join(GLib.get_user_data_dir(), "hypede", "account.json")
 
 APP_COLORS = [(0.26, 0.52, 0.96), (0.92, 0.26, 0.21), (0.98, 0.74, 0.02), (0.20, 0.66, 0.33),
               (0.63, 0.26, 0.96), (0.07, 0.65, 0.69)]
@@ -113,6 +115,7 @@ class Window(Adw.ApplicationWindow):
         self._add("hello", _("Welcome to HypeDE"),
                   _("A Chrome OS-style desktop for Linux: simple, quick and pretty. "
                     "This short tour shows the main things in a minute."))
+        self._add_account_page()
         self._add("launcher", _("Shelf and launcher"),
                   _("Press Super (the Windows key) or the circle on the shelf: apps, files, settings and a "
                     "calculator in one search box. Right-click an icon to pin it to the shelf."))
@@ -190,6 +193,37 @@ class Window(Adw.ApplicationWindow):
             button.connect("toggled", choose, value)
             box.append(button)
         return box
+
+    # Аккаунт HypeDE — по желанию
+
+    def _add_account_page(self):
+        box = self._add("account", _("HypeDE account"),
+                        _("Optional. With an account you can publish themes from Theme Studio straight to the "
+                          "catalog and use HypeDE Cloud, the smarter assistant. You can sign in later in Settings."))
+        self.account_buttons = Gtk.Box(spacing=8, halign=Gtk.Align.CENTER)
+        for label, argv, css in ((_("Sign in"), ["hypede-account"], ["pill", "suggested-action"]),
+                                 (_("Create an account"), ["hypede-account", "--register"], ["pill"])):
+            button = Gtk.Button(label=label, css_classes=css)
+            button.connect("clicked", lambda _b, a=argv: self._run(a))
+            self.account_buttons.append(button)
+        self.account_label = Gtk.Label(css_classes=["heading"], visible=False)
+        box.append(self.account_buttons)
+        box.append(self.account_label)
+        self.account_monitor = Gio.File.new_for_path(ACCOUNT_FILE).monitor_file(Gio.FileMonitorFlags.NONE, None)
+        self.account_monitor.connect("changed", lambda *_a: self._sync_account())
+        self._sync_account()
+
+    def _sync_account(self):
+        try:
+            with open(ACCOUNT_FILE) as fh:
+                me = json.load(fh)
+        except (OSError, ValueError):
+            me = {}
+        name = me.get("displayName") or me.get("handle")
+        self.account_buttons.set_visible(not name)
+        self.account_label.set_visible(bool(name))
+        self.account_label.set_label(_("Signed in as {name}").format(name=name or ""))
+        self._page_changed(self.carousel, round(self.carousel.get_position()))
 
     # ИИ-помощник
 
@@ -363,6 +397,8 @@ class Window(Adw.ApplicationWindow):
             self.next.set_label(_("Start"))
         elif name == "ai" and self.choice in ("small", "large"):
             self.next.set_label(_("Install"))
+        elif name == "account" and self.account_buttons.get_visible():
+            self.next.set_label(_("Skip"))
         else:
             self.next.set_label(_("Next"))
         for child in self._scenes(self.pages[index][1]):

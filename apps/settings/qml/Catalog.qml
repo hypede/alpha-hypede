@@ -167,7 +167,11 @@ QtObject {
             keywords: "avatar photo wallpaper theme dark light accent fonts icons cursor аватар фото обои тема шрифты значки курсор",
             sections: [
                 { title: qsTr("Picture and name"), rows: [ { type: "avatar", title: qsTr("Picture and name"),
-                      keywords: "avatar photo picture user name account аватар фото картинка пользователь имя учётная запись" } ] },
+                      keywords: "avatar photo picture user name account аватар фото картинка пользователь имя учётная запись" },
+                    { type: "run", program: "hypede-account", argv: ["hypede-account"], title: qsTr("HypeDE account"),
+                      subtitle: qsTr("Optional. For HypeDE Cloud, the smarter assistant, and publishing themes from Theme Studio"),
+                      icon: "avatar-default-symbolic",
+                      keywords: "hypede account sign in login cloud limits publish аккаунт вход войти облако лимиты публикация" } ] },
                 { title: qsTr("Themes"), rows: [ { type: "themes", title: qsTr("Themes"),
                       keywords: "theme themes export import json тема темы экспорт импорт" } ] },
                 { title: qsTr("Theme store"), rows: [ { type: "store", title: qsTr("Theme store"),

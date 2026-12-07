@@ -768,3 +768,10 @@ DE.update({
     "Set up the assistant": "Assistent einrichten",
     "Don’t show again": "Nicht mehr anzeigen",
 })
+# Аккаунт HypeDE и облачный помощник
+DE.update({
+    "HypeDE account": "HypeDE-Konto",
+    "Optional. For HypeDE Cloud, the smarter assistant, and publishing themes from Theme Studio": "Freiwillig. Für HypeDE Cloud, den klügeren Assistenten, und zum Veröffentlichen von Themen aus dem Themen-Studio",
+    "The cloud assistant needs a sign-in. Messages, question and answer length are limited per day.": "Der Cloud-Assistent braucht eine Anmeldung. Nachrichten sowie Fragen- und Antwortlänge sind pro Tag begrenzt.",
+    "Smarter than the model on this computer and knows HypeDE. It reads the files you name and sends them with your question to the HypeDE server and NVIDIA.": "Klüger als das Modell auf diesem Computer und kennt HypeDE. Liest die Dateien, die Sie nennen, und sendet sie mit Ihrer Frage an den HypeDE-Server und an NVIDIA.",
+})
