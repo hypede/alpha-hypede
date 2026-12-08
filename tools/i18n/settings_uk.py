@@ -775,3 +775,9 @@ UK.update({
     "The cloud assistant needs a sign-in. Messages, question and answer length are limited per day.": "Хмарному помічнику потрібен вхід. Повідомлення, довжина запитання й відповіді обмежені на день.",
     "Smarter than the model on this computer and knows HypeDE. It reads the files you name and sends them with your question to the HypeDE server and NVIDIA.": "Розумніший за модель на комп’ютері й знає HypeDE. Читає файли, які ви назвете, і надсилає їх із запитанням на сервер HypeDE та в NVIDIA.",
 })
+# Выбор версии HypeDE
+UK.update({
+    "Choose a HypeDE version": "Вибрати версію HypeDE",
+    "The newest alpha, beta or release, or an older one from archive.hypede.xyz": "Найновіша альфа, бета чи реліз або старіша версія з archive.hypede.xyz",
+    "Press Enter to close": "Натисніть Enter, щоб закрити",
+})

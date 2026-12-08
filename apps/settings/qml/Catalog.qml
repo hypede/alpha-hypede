@@ -766,7 +766,13 @@ QtObject {
             id: "about", title: qsTr("About HypeDE"), subtitle: qsTr("Updates, help"), icon: "help-about-symbolic",
             keywords: "about version system info о системе версия",
             sections: [
-                { rows: [ { type: "about", title: qsTr("About HypeDE") } ] },
+                { rows: [ { type: "about", title: qsTr("About HypeDE") },
+                    { type: "run", program: "hypede-update", argv: ["hypede-terminal", "-e", "sh", "-c", 'hypede-update; read -r -p "$1" _',
+                                                               "hypede", qsTr("Press Enter to close")],
+                      title: qsTr("Choose a HypeDE version"),
+                      subtitle: qsTr("The newest alpha, beta or release, or an older one from archive.hypede.xyz"),
+                      icon: "software-update-available-symbolic",
+                      keywords: "version alpha beta release archive downgrade update версия альфа бета релиз архив откат обновить" } ] },
                 { title: qsTr("System information"), rows: [
                     { type: "kcm", kcm: "kcm_about-distro", package: "kinfocenter", title: qsTr("Detailed system information"),
                       icon: "hypede-device-symbolic", keywords: "cpu memory hardware железо" },

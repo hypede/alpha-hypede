@@ -2335,92 +2335,107 @@
         <translation>Конфігурація HypeDE</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="782" />
+        <location filename="../qml/Catalog.qml" line="771" />
+        <source>Press Enter to close</source>
+        <translation>Натисніть Enter, щоб закрити</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="772" />
+        <source>Choose a HypeDE version</source>
+        <translation>Вибрати версію HypeDE</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="773" />
+        <source>The newest alpha, beta or release, or an older one from archive.hypede.xyz</source>
+        <translation>Найновіша альфа, бета чи реліз або старіша версія з archive.hypede.xyz</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="788" />
         <source>Support the project</source>
         <translation>Підтримати проєкт</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="784" />
+        <location filename="../qml/Catalog.qml" line="790" />
         <source>Show the “Support me” card</source>
         <translation>Показувати картку «Підтримати»</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="800" />
+        <location filename="../qml/Catalog.qml" line="806" />
         <source>Screenshot and screen recording</source>
         <translation>Знімок і запис екрана</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="801" />
+        <location filename="../qml/Catalog.qml" line="807" />
         <source>Press PrtSc, then choose an area, a window or the whole screen. The camera switch records video</source>
         <translation>Натисніть PrtSc і виберіть область, вікно або весь екран. Перемикач із камерою записує відео</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="803" />
+        <location filename="../qml/Catalog.qml" line="809" />
         <source>Clipboard history</source>
         <translation>Історія буфера обміну</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="804" />
+        <location filename="../qml/Catalog.qml" line="810" />
         <source>Press Super+V to paste one of the last things you copied</source>
         <translation>Натисніть Super+V, щоб вставити щось із нещодавно скопійованого</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="806" />
+        <location filename="../qml/Catalog.qml" line="812" />
         <source>All keyboard shortcuts</source>
         <translation>Усі комбінації клавіш</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="807" />
+        <location filename="../qml/Catalog.qml" line="813" />
         <source>Press Ctrl+Alt+/ to see every shortcut at once</source>
         <translation>Натисніть Ctrl+Alt+/, щоб побачити всі комбінації одразу</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="809" />
+        <location filename="../qml/Catalog.qml" line="815" />
         <source>Find a file</source>
         <translation>Знайти файл</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="810" />
+        <location filename="../qml/Catalog.qml" line="816" />
         <source>Press Super+F and type a part of the name</source>
         <translation>Натисніть Super+F і введіть частину назви</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="812" />
+        <location filename="../qml/Catalog.qml" line="818" />
         <source>Reopen a closed window</source>
         <translation>Повернути закрите вікно</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="813" />
+        <location filename="../qml/Catalog.qml" line="819" />
         <source>Press Super+Shift+T to bring back the window you have just closed</source>
         <translation>Натисніть Super+Shift+T, щоб повернути щойно закрите вікно</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="815" />
+        <location filename="../qml/Catalog.qml" line="821" />
         <source>Install an app</source>
         <translation>Встановити програму</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="816" />
+        <location filename="../qml/Catalog.qml" line="822" />
         <source>Open the launcher and type the name of the app. Apps from Arch and Flathub appear in the Install section</source>
         <translation>Відкрийте лаунчер і введіть назву програми. Програми з Arch і Flathub з’являться в розділі «Встановити»</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="818" />
+        <location filename="../qml/Catalog.qml" line="824" />
         <source>Screen brightness</source>
         <translation>Яскравість екрана</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="819" />
+        <location filename="../qml/Catalog.qml" line="825" />
         <source>Open quick settings on the shelf, next to the clock, and move the brightness slider</source>
         <translation>Відкрийте швидкі налаштування на полиці, поруч із годинником, і пересуньте повзунок яскравості</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="821" />
+        <location filename="../qml/Catalog.qml" line="827" />
         <source>Ask AI about selected text</source>
         <translation>Запитати ШІ про вибраний текст</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="822" />
+        <location filename="../qml/Catalog.qml" line="828" />
         <source>Select text in any app and press Super+A</source>
         <translation>Виділіть текст у будь-якій програмі й натисніть Super+A</translation>
     </message>
@@ -2436,32 +2451,32 @@
         <translation>Про HypeDE</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="770" />
+        <location filename="../qml/Catalog.qml" line="776" />
         <source>System information</source>
         <translation>Відомості про систему</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="771" />
+        <location filename="../qml/Catalog.qml" line="777" />
         <source>Detailed system information</source>
         <translation>Докладні відомості про систему</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="773" />
+        <location filename="../qml/Catalog.qml" line="779" />
         <source>Battery</source>
         <translation>Батарея</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="775" />
+        <location filename="../qml/Catalog.qml" line="781" />
         <source>Storage devices</source>
         <translation>Накопичувачі</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="777" />
+        <location filename="../qml/Catalog.qml" line="783" />
         <source>USB devices</source>
         <translation>USB-пристрої</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="779" />
+        <location filename="../qml/Catalog.qml" line="785" />
         <source>Graphics (Vulkan)</source>
         <translation>Графіка (Vulkan)</translation>
     </message>

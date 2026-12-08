@@ -2335,92 +2335,107 @@
         <translation>HypeDE-Konfiguration</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="782" />
+        <location filename="../qml/Catalog.qml" line="771" />
+        <source>Press Enter to close</source>
+        <translation>Drücken Sie die Eingabetaste zum Schließen</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="772" />
+        <source>Choose a HypeDE version</source>
+        <translation>HypeDE-Version wählen</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="773" />
+        <source>The newest alpha, beta or release, or an older one from archive.hypede.xyz</source>
+        <translation>Die neueste Alpha, Beta oder Release-Version oder eine ältere aus archive.hypede.xyz</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="788" />
         <source>Support the project</source>
         <translation>Das Projekt unterstützen</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="784" />
+        <location filename="../qml/Catalog.qml" line="790" />
         <source>Show the “Support me” card</source>
         <translation>Karte „Unterstützen“ anzeigen</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="800" />
+        <location filename="../qml/Catalog.qml" line="806" />
         <source>Screenshot and screen recording</source>
         <translation>Bildschirmfoto und Bildschirmaufnahme</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="801" />
+        <location filename="../qml/Catalog.qml" line="807" />
         <source>Press PrtSc, then choose an area, a window or the whole screen. The camera switch records video</source>
         <translation>Drücken Sie die Druck-Taste und wählen Sie einen Bereich, ein Fenster oder den ganzen Bildschirm. Der Kamera-Schalter nimmt ein Video auf</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="803" />
+        <location filename="../qml/Catalog.qml" line="809" />
         <source>Clipboard history</source>
         <translation>Zwischenablage-Verlauf</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="804" />
+        <location filename="../qml/Catalog.qml" line="810" />
         <source>Press Super+V to paste one of the last things you copied</source>
         <translation>Drücken Sie Super+V, um etwas zuletzt Kopiertes einzufügen</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="806" />
+        <location filename="../qml/Catalog.qml" line="812" />
         <source>All keyboard shortcuts</source>
         <translation>Alle Tastenkürzel</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="807" />
+        <location filename="../qml/Catalog.qml" line="813" />
         <source>Press Ctrl+Alt+/ to see every shortcut at once</source>
         <translation>Drücken Sie Strg+Alt+/, um alle Tastenkürzel auf einmal zu sehen</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="809" />
+        <location filename="../qml/Catalog.qml" line="815" />
         <source>Find a file</source>
         <translation>Datei finden</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="810" />
+        <location filename="../qml/Catalog.qml" line="816" />
         <source>Press Super+F and type a part of the name</source>
         <translation>Drücken Sie Super+F und geben Sie einen Teil des Namens ein</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="812" />
+        <location filename="../qml/Catalog.qml" line="818" />
         <source>Reopen a closed window</source>
         <translation>Geschlossenes Fenster wieder öffnen</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="813" />
+        <location filename="../qml/Catalog.qml" line="819" />
         <source>Press Super+Shift+T to bring back the window you have just closed</source>
         <translation>Drücken Sie Super+Umschalt+T, um das gerade geschlossene Fenster zurückzuholen</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="815" />
+        <location filename="../qml/Catalog.qml" line="821" />
         <source>Install an app</source>
         <translation>App installieren</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="816" />
+        <location filename="../qml/Catalog.qml" line="822" />
         <source>Open the launcher and type the name of the app. Apps from Arch and Flathub appear in the Install section</source>
         <translation>Öffnen Sie den Launcher und geben Sie den Namen der App ein. Apps aus Arch und Flathub erscheinen im Abschnitt „Installieren“</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="818" />
+        <location filename="../qml/Catalog.qml" line="824" />
         <source>Screen brightness</source>
         <translation>Bildschirmhelligkeit</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="819" />
+        <location filename="../qml/Catalog.qml" line="825" />
         <source>Open quick settings on the shelf, next to the clock, and move the brightness slider</source>
         <translation>Öffnen Sie die Schnelleinstellungen in der Ablage neben der Uhr und verschieben Sie den Helligkeitsregler</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="821" />
+        <location filename="../qml/Catalog.qml" line="827" />
         <source>Ask AI about selected text</source>
         <translation>KI zum markierten Text fragen</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="822" />
+        <location filename="../qml/Catalog.qml" line="828" />
         <source>Select text in any app and press Super+A</source>
         <translation>Markieren Sie Text in einer beliebigen App und drücken Sie Super+A</translation>
     </message>
@@ -2436,32 +2451,32 @@
         <translation>Info zu HypeDE</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="770" />
+        <location filename="../qml/Catalog.qml" line="776" />
         <source>System information</source>
         <translation>Systeminformationen</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="771" />
+        <location filename="../qml/Catalog.qml" line="777" />
         <source>Detailed system information</source>
         <translation>Ausführliche Systeminformationen</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="773" />
+        <location filename="../qml/Catalog.qml" line="779" />
         <source>Battery</source>
         <translation>Akku</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="775" />
+        <location filename="../qml/Catalog.qml" line="781" />
         <source>Storage devices</source>
         <translation>Speichergeräte</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="777" />
+        <location filename="../qml/Catalog.qml" line="783" />
         <source>USB devices</source>
         <translation>USB-Geräte</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="779" />
+        <location filename="../qml/Catalog.qml" line="785" />
         <source>Graphics (Vulkan)</source>
         <translation>Grafik (Vulkan)</translation>
     </message>

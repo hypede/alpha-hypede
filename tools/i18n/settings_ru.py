@@ -846,3 +846,9 @@ RU.update({
     "The cloud assistant needs a sign-in. Messages, question and answer length are limited per day.": "Облачному помощнику нужен вход. Сообщения, длина вопроса и ответа ограничены на день.",
     "Smarter than the model on this computer and knows HypeDE. It reads the files you name and sends them with your question to the HypeDE server and NVIDIA.": "Умнее модели на компьютере и знает HypeDE. Читает файлы, которые вы назовёте, и отправляет их с вопросом на сервер HypeDE и в NVIDIA.",
 })
+# Выбор версии HypeDE
+RU.update({
+    "Choose a HypeDE version": "Выбрать версию HypeDE",
+    "The newest alpha, beta or release, or an older one from archive.hypede.xyz": "Новейшая альфа, бета или релиз либо более старая версия из archive.hypede.xyz",
+    "Press Enter to close": "Нажмите Enter, чтобы закрыть",
+})

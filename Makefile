@@ -123,7 +123,7 @@ check:
 	node apps/settings/tests/search.test.mjs
 	d=$$(mktemp -d) && cp data/schemas/* shell/island/$(ISLAND)/schemas/*.xml $$d/ && \
 		glib-compile-schemas --strict --dry-run $$d; r=$$?; rm -rf $$d; exit $$r
-	sh -n session/hypede-session.in && sh -n session/hypede-session-cleanup.in && sh -n session/hypede-autostart-filter && sh -n session/hypede-admin && sh -n session/hypede-android
+	sh -n session/hypede-session.in && sh -n session/hypede-session-cleanup.in && sh -n session/hypede-autostart-filter && sh -n session/hypede-admin && sh -n session/hypede-android && bash -n update.sh
 	for l in $(LANGS); do msgfmt --check -o /dev/null po/$$l.po || exit 1; done
 
 # Установка
@@ -158,6 +158,7 @@ install-session: auth
 	$(INSTALL) -Dm755 '$(BUILD)/session/hypede-session-cleanup' '$(DESTDIR)$(LIBEXECDIR)'/hypede-session-cleanup
 	$(INSTALL) -Dm755 session/hypede-autostart-filter '$(DESTDIR)$(LIBEXECDIR)'/hypede-autostart-filter
 	$(INSTALL) -Dm755 session/hypede-android '$(DESTDIR)$(BINDIR)'/hypede-android
+	$(INSTALL) -Dm755 update.sh '$(DESTDIR)$(BINDIR)'/hypede-update
 	$(INSTALL) -Dm755 '$(BUILD)/hypede-auth' '$(DESTDIR)$(LIBEXECDIR)'/hypede-auth
 	$(INSTALL) -Dm755 session/hypede-admin '$(DESTDIR)$(LIBEXECDIR)'/hypede-admin
 	$(INSTALL) -Dm644 session/dev.hypede.admin.policy '$(DESTDIR)$(DATADIR)'/polkit-1/actions/dev.hypede.admin.policy

@@ -775,3 +775,9 @@ DE.update({
     "The cloud assistant needs a sign-in. Messages, question and answer length are limited per day.": "Der Cloud-Assistent braucht eine Anmeldung. Nachrichten sowie Fragen- und Antwortlänge sind pro Tag begrenzt.",
     "Smarter than the model on this computer and knows HypeDE. It reads the files you name and sends them with your question to the HypeDE server and NVIDIA.": "Klüger als das Modell auf diesem Computer und kennt HypeDE. Liest die Dateien, die Sie nennen, und sendet sie mit Ihrer Frage an den HypeDE-Server und an NVIDIA.",
 })
+# Выбор версии HypeDE
+DE.update({
+    "Choose a HypeDE version": "HypeDE-Version wählen",
+    "The newest alpha, beta or release, or an older one from archive.hypede.xyz": "Die neueste Alpha, Beta oder Release-Version oder eine ältere aus archive.hypede.xyz",
+    "Press Enter to close": "Drücken Sie die Eingabetaste zum Schließen",
+})
