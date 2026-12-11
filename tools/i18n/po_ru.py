@@ -292,6 +292,8 @@ RU.update({
 RU.update({
     "Work": "Работа", "Game": "Игра", "Study": "Учёба", "Focus": "Фокус", "Focus mode": "Режим фокуса",
     "Focus mode off": "Режим фокуса выключен", "Focus mode: %s": "Режим фокуса: %s",
+    "Some HypeDE features are off": "Часть функций HypeDE выключена",
+    "These parts did not start with this version of GNOME: %s. Update HypeDE with “sudo pacman -Syu”.": "Эти части не запустились с этой версией GNOME: %s. Обновите HypeDE командой «sudo pacman -Syu».",
     "Restore your windows?": "Восстановить окна?",
     "Restore": "Восстановить", "No thanks": "Не надо", "Actions": "Действия",
     "Volume %d%%": "Громкость %d%%", "Set sound volume": "Изменить громкость", "Brightness %d%%": "Яркость %d%%",

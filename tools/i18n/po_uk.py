@@ -819,6 +819,8 @@ UK = {
     "You opened today": "Ви відкривали сьогодні",
     "You opened yesterday": "Ви відкривали вчора",
     "You opened %s": "Ви відкривали %s",
+    "Some HypeDE features are off": "Частину функцій HypeDE вимкнено",
+    "These parts did not start with this version of GNOME: %s. Update HypeDE with “sudo pacman -Syu”.": "Ці частини не запустилися з цією версією GNOME: %s. Оновіть HypeDE командою «sudo pacman -Syu».",
     "Restore your windows?": "Відновити вікна?",
     "Restore": "Відновити",
     "No thanks": "Ні, дякую",

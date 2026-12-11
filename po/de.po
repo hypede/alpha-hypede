@@ -3996,6 +3996,15 @@ msgstr[1] "Vor %d Tagen geöffnet"
 msgid "You opened %s"
 msgstr "Geöffnet: %s"
 
+#: shell/extension/hypede-shell@hypede.dev/safe.js:39
+msgid "Some HypeDE features are off"
+msgstr "Einige HypeDE-Funktionen sind aus"
+
+#: shell/extension/hypede-shell@hypede.dev/safe.js:40
+#, javascript-format
+msgid "These parts did not start with this version of GNOME: %s. Update HypeDE with “sudo pacman -Syu”."
+msgstr "Diese Teile sind mit dieser GNOME-Version nicht gestartet: %s. Aktualisieren Sie HypeDE mit „sudo pacman -Syu“."
+
 #: shell/extension/hypede-shell@hypede.dev/session.js:76
 msgid "Restore your windows?"
 msgstr "Ihre Fenster wiederherstellen?"

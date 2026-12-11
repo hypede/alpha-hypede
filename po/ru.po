@@ -4015,6 +4015,15 @@ msgstr[2] "Открыто %d дней назад"
 msgid "You opened %s"
 msgstr "Открыто %s"
 
+#: shell/extension/hypede-shell@hypede.dev/safe.js:39
+msgid "Some HypeDE features are off"
+msgstr "Часть функций HypeDE выключена"
+
+#: shell/extension/hypede-shell@hypede.dev/safe.js:40
+#, javascript-format
+msgid "These parts did not start with this version of GNOME: %s. Update HypeDE with “sudo pacman -Syu”."
+msgstr "Эти части не запустились с этой версией GNOME: %s. Обновите HypeDE командой «sudo pacman -Syu»."
+
 #: shell/extension/hypede-shell@hypede.dev/session.js:76
 msgid "Restore your windows?"
 msgstr "Восстановить окна?"

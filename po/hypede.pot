@@ -21,7 +21,7 @@ msgstr ""
 "#-#-#-#-#  shell.pot (PACKAGE VERSION)  #-#-#-#-#\n"
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 18:07+0000\n"
+"POT-Creation-Date: 2026-12-11 22:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4092,6 +4092,17 @@ msgstr[1] ""
 #: shell/extension/hypede-shell@hypede.dev/recent.js:101
 #, javascript-format
 msgid "You opened %s"
+msgstr ""
+
+#: shell/extension/hypede-shell@hypede.dev/safe.js:39
+msgid "Some HypeDE features are off"
+msgstr ""
+
+#: shell/extension/hypede-shell@hypede.dev/safe.js:40
+#, javascript-format
+msgid ""
+"These parts did not start with this version of GNOME: %s. Update HypeDE with "
+"“sudo pacman -Syu”."
 msgstr ""
 
 #: shell/extension/hypede-shell@hypede.dev/session.js:76

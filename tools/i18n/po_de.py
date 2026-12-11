@@ -819,6 +819,8 @@ DE = {
     "You opened today": "Heute geöffnet",
     "You opened yesterday": "Gestern geöffnet",
     "You opened %s": "Geöffnet: %s",
+    "Some HypeDE features are off": "Einige HypeDE-Funktionen sind aus",
+    "These parts did not start with this version of GNOME: %s. Update HypeDE with “sudo pacman -Syu”.": "Diese Teile sind mit dieser GNOME-Version nicht gestartet: %s. Aktualisieren Sie HypeDE mit „sudo pacman -Syu“.",
     "Restore your windows?": "Ihre Fenster wiederherstellen?",
     "Restore": "Wiederherstellen",
     "No thanks": "Nein, danke",
