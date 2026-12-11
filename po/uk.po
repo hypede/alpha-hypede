@@ -4021,8 +4021,11 @@ msgstr "Відновити вікна?"
 
 #: shell/extension/hypede-shell@hypede.dev/session.js:77
 #, javascript-format
-msgid "%d windows were open when you left"
-msgstr "Коли ви виходили, було відкрито вікон: %d"
+msgid "%d window was open when you left"
+msgid_plural "%d windows were open when you left"
+msgstr[0] "Коли ви виходили, було відкрито %d вікно"
+msgstr[1] "Коли ви виходили, було відкрито %d вікна"
+msgstr[2] "Коли ви виходили, було відкрито %d вікон"
 
 #: shell/extension/hypede-shell@hypede.dev/session.js:80
 msgid "Restore"

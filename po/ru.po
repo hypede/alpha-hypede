@@ -4021,8 +4021,11 @@ msgstr "Восстановить окна?"
 
 #: shell/extension/hypede-shell@hypede.dev/session.js:77
 #, javascript-format
-msgid "%d windows were open when you left"
-msgstr "Открытых окон при выходе: %d"
+msgid "%d window was open when you left"
+msgid_plural "%d windows were open when you left"
+msgstr[0] "При выходе было открыто %d окно"
+msgstr[1] "При выходе было открыто %d окна"
+msgstr[2] "При выходе было открыто %d окон"
 
 #: shell/extension/hypede-shell@hypede.dev/session.js:80
 msgid "Restore"

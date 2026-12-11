@@ -256,6 +256,7 @@ PLURALS = {
                                     "Удалить %d объектов навсегда?"),
     "You opened %d day ago": ("Открыто %d день назад", "Открыто %d дня назад", "Открыто %d дней назад"),
     "Question about this file: ": ("Вопрос об этом файле: ", "Вопрос об этих файлах: ", "Вопрос об этих файлах: "),
+    "%d window was open when you left": ("При выходе было открыто %d окно", "При выходе было открыто %d окна", "При выходе было открыто %d окон"),
 }
 
 # Рабочий стол
@@ -291,7 +292,7 @@ RU.update({
 RU.update({
     "Work": "Работа", "Game": "Игра", "Study": "Учёба", "Focus": "Фокус", "Focus mode": "Режим фокуса",
     "Focus mode off": "Режим фокуса выключен", "Focus mode: %s": "Режим фокуса: %s",
-    "Restore your windows?": "Восстановить окна?", "%d windows were open when you left": "Открытых окон при выходе: %d",
+    "Restore your windows?": "Восстановить окна?",
     "Restore": "Восстановить", "No thanks": "Не надо", "Actions": "Действия",
     "Volume %d%%": "Громкость %d%%", "Set sound volume": "Изменить громкость", "Brightness %d%%": "Яркость %d%%",
     "Set screen brightness": "Изменить яркость экрана", "%d s": "%d с", "%d h": "%d ч", "%d min": "%d мин",

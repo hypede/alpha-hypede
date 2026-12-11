@@ -4002,8 +4002,10 @@ msgstr "Ihre Fenster wiederherstellen?"
 
 #: shell/extension/hypede-shell@hypede.dev/session.js:77
 #, javascript-format
-msgid "%d windows were open when you left"
-msgstr "Beim Verlassen waren %d Fenster geöffnet"
+msgid "%d window was open when you left"
+msgid_plural "%d windows were open when you left"
+msgstr[0] "Beim Verlassen war %d Fenster geöffnet"
+msgstr[1] "Beim Verlassen waren %d Fenster geöffnet"
 
 #: shell/extension/hypede-shell@hypede.dev/session.js:80
 msgid "Restore"

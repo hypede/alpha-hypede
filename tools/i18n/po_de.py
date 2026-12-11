@@ -820,7 +820,6 @@ DE = {
     "You opened yesterday": "Gestern geöffnet",
     "You opened %s": "Geöffnet: %s",
     "Restore your windows?": "Ihre Fenster wiederherstellen?",
-    "%d windows were open when you left": "Beim Verlassen waren %d Fenster geöffnet",
     "Restore": "Wiederherstellen",
     "No thanks": "Nein, danke",
     "Add VPN…": "VPN hinzufügen …",
@@ -879,6 +878,7 @@ PLURALS = {
     "%d package can be updated": ("%d Paket kann aktualisiert werden", "%d Pakete können aktualisiert werden"),
     "You opened %d day ago": ("Vor %d Tag geöffnet", "Vor %d Tagen geöffnet"),
     "For %d minute it has used %d%% of the processor. Close it if you do not need it.": ("Seit %d Minute nutzt es %d%% des Prozessors. Schließen Sie es, wenn Sie es nicht brauchen.", "Seit %d Minuten nutzt es %d%% des Prozessors. Schließen Sie es, wenn Sie es nicht brauchen."),
+    "%d window was open when you left": ("Beim Verlassen war %d Fenster geöffnet", "Beim Verlassen waren %d Fenster geöffnet"),
 }
 DE.update({
     "Uninstall": "Deinstallieren",
