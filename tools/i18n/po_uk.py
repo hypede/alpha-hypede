@@ -330,7 +330,7 @@ UK = {
     "Themes, accent colors, wallpapers that change with the dark style, live wallpapers and desktop widgets.": "Теми, кольори акценту, шпалери, що змінюються з темним стилем, живі шпалери й віджети на стільниці.",
     "Themes and wallpaper": "Теми й шпалери",
     "You are all set": "Усе готово",
-    "Super opens the launcher, Super+W the overview, Super+V notifications. Settings has everything else — and the assistant knows where.": "Super відкриває лаунчер, Super+W — огляд, Super+V — сповіщення. Усе інше — в Налаштуваннях, а помічник знає, де саме.",
+    "Super opens the launcher, Super+W the overview, Super+M notifications. Settings has everything else — and the assistant knows where.": "Super відкриває лаунчер, Super+W — огляд, Super+M — сповіщення. Усе інше — в Налаштуваннях, а помічник знає, де саме.",
     "Light": "Світлий",
     "Dark": "Темний",
     "Auto": "Авто",

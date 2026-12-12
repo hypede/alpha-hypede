@@ -1638,8 +1638,8 @@ msgid "You are all set"
 msgstr "Усе готово"
 
 #: apps/welcome/hypede_welcome/app.py:139
-msgid "Super opens the launcher, Super+W the overview, Super+V notifications. Settings has everything else — and the assistant knows where."
-msgstr "Super відкриває лаунчер, Super+W — огляд, Super+V — сповіщення. Усе інше — в Налаштуваннях, а помічник знає, де саме."
+msgid "Super opens the launcher, Super+W the overview, Super+M notifications. Settings has everything else — and the assistant knows where."
+msgstr "Super відкриває лаунчер, Super+W — огляд, Super+M — сповіщення. Усе інше — в Налаштуваннях, а помічник знає, де саме."
 
 #: apps/welcome/hypede_welcome/app.py:173
 #: apps/themestudio/hypede_themestudio/app.py:81

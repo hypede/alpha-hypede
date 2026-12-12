@@ -330,7 +330,7 @@ DE = {
     "Themes, accent colors, wallpapers that change with the dark style, live wallpapers and desktop widgets.": "Themen, Akzentfarben, Hintergründe, die mit dem dunklen Stil wechseln, Live-Hintergründe und Schreibtisch-Widgets.",
     "Themes and wallpaper": "Themen und Hintergrund",
     "You are all set": "Alles bereit",
-    "Super opens the launcher, Super+W the overview, Super+V notifications. Settings has everything else — and the assistant knows where.": "Super öffnet den Launcher, Super+W die Übersicht, Super+V die Benachrichtigungen. Alles andere steht in den Einstellungen – und der Assistent weiß, wo.",
+    "Super opens the launcher, Super+W the overview, Super+M notifications. Settings has everything else — and the assistant knows where.": "Super öffnet den Launcher, Super+W die Übersicht, Super+M die Benachrichtigungen. Alles andere steht in den Einstellungen – und der Assistent weiß, wo.",
     "Light": "Hell",
     "Dark": "Dunkel",
     "Auto": "Auto",

@@ -543,7 +543,7 @@ RU.update({
 })
 RU.update({
     "The capsule on the shelf shows music, downloads and timers. Click it for a file shelf, notes, timers and quick tools.": "Капсула на полке показывает музыку, загрузки и таймеры. Щелчок по ней — полка файлов, заметки, таймеры и быстрые инструменты.",
-    "Super opens the launcher, Super+W the overview, Super+V notifications. Settings has everything else — and the assistant knows where.": "Super открывает лаунчер, Super+W — обзор, Super+V — уведомления. Всё остальное — в Настройках, а помощник подскажет, где.",
+    "Super opens the launcher, Super+W the overview, Super+M notifications. Settings has everything else — and the assistant knows where.": "Super открывает лаунчер, Super+W — обзор, Super+M — уведомления. Всё остальное — в Настройках, а помощник подскажет, где.",
     "Internet": "Интернет",
     "Media": "Медиа",
     "Graphics": "Графика",

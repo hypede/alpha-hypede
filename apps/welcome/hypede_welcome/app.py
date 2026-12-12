@@ -136,7 +136,7 @@ class Window(Adw.ApplicationWindow):
         personalize.append(buttons)
         self._add_ai_page()
         self._add("hello", _("You are all set"),
-                  _("Super opens the launcher, Super+W the overview, Super+V notifications. Settings has "
+                  _("Super opens the launcher, Super+W the overview, Super+M notifications. Settings has "
                     "everything else — and the assistant knows where."))
 
         view = Adw.ToolbarView()
