@@ -144,19 +144,10 @@ GNOME session keeps working as before.
   <img src="docs/images/shelf-left-dark.png" alt="Shelf on the left" width="760">
 </p>
 
-## Install the alpha on Arch Linux and CachyOS
+## Install HypeDE on Arch Linux and CachyOS
 
-The easiest way is the ISO: [iso-latest](https://github.com/hypede/alpha-hypede/releases/tag/iso-latest) boots
-into HypeOS and the installer puts it on a disk.
-
-On an existing Arch or CachyOS, one command adds the HypeDE repository and
-installs it:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/hypede/alpha-hypede/main/install.sh | bash
-```
-
-From the source:
+HypeDE 1.0 runs on Arch Linux, CachyOS and Arch Linux ARM with GNOME Shell
+48–51. Build it from the source:
 
 ```bash
 git clone https://github.com/hypede/alpha-hypede
@@ -164,8 +155,14 @@ cd alpha-hypede/packaging
 makepkg -si
 ```
 
-Or from the alpha's pacman repository, which CI updates on every change: add
-this above `[core]` in `/etc/pacman.conf`, then run `sudo pacman -Syu hypede-git`.
+Or let one command add the HypeDE repository and install it:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hypede/alpha-hypede/main/install.sh | bash
+```
+
+The same by hand: add this above `[core]` in `/etc/pacman.conf`, then run
+`sudo pacman -Syu hypede-git`.
 
 ```ini
 [hypede]
@@ -173,9 +170,8 @@ SigLevel = Optional TrustAll
 Server = https://github.com/hypede/alpha-hypede/releases/download/repo-$arch
 ```
 
-To go back to the stable version, remove the alpha
-(`sudo pacman -R hypede-git`), drop the `[hypede]` lines above and install
-[hypede/hypede](https://github.com/hypede/hypede).
+Older versions keep their package on the [releases page](https://github.com/hypede/alpha-hypede/releases).
+HypeOS, the ISO with HypeDE, is a preview for now: [iso-latest](https://github.com/hypede/alpha-hypede/releases/tag/iso-latest).
 
 Log out and pick the HypeDE session on the login screen.
 
