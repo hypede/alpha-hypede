@@ -23,6 +23,10 @@ on:
         description: Stable version (tag without -alpha, saved as a draft)
         type: boolean
         default: false
+      iso:
+        description: Build the HypeOS ISO (off for a HypeDE-only release)
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -57,11 +61,16 @@ jobs:
       - name: Package
         run: docker run --rm -v "$PWD:/src" -w /src archlinux:latest tools/repo/build.sh /src/repo
       - name: ISO
+        if: inputs.iso != false
         run: |
           docker run --rm --privileged -e GITHUB_REPOSITORY -v "$PWD:/src" -w /src archlinux:latest tools/iso/build.sh /src/repo /src/out
-          sudo chown -R "$(id -u):$(id -g)" out repo
+          sudo chown -R "$(id -u):$(id -g)" out
           mkdir -p release
           mv out/hypeos-*.iso "release/HypeOS-$NAME-x86_64.iso"
+      - name: Files
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" repo
+          mkdir -p release
           cp repo/hypede-git-*.pkg.tar.* release/
           cd release && sha256sum * > SHA256SUMS && ls -lh
       - name: Publish
@@ -71,10 +80,16 @@ jobs:
         run: |
           pkg=$(cd release && ls hypede-git-*.pkg.tar.* | grep -v '\.sig$' | head -1)
           base="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG"
+          iso="HypeOS-$NAME-x86_64.iso"
+          if [ -f "release/$iso" ]; then
+            get="**ISO:** [$iso]($base/$iso), checksums in SHA256SUMS."
+          else
+            get="**Install** on Arch Linux, CachyOS or Arch Linux ARM: \`curl -fsSL https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/install.sh | bash\`, then log out and pick HypeDE. Checksums in SHA256SUMS."
+          fi
           cat > notes.md <<EOF
           ${NOTES:-$TITLE.}
 
-          **ISO:** [HypeOS-$NAME-x86_64.iso]($base/HypeOS-$NAME-x86_64.iso), checksums in SHA256SUMS.
+          $get
 
           **Go back to this version on an installed system:**
 
@@ -88,3 +103,4 @@ jobs:
             gh release create "$TAG" --target "$SHA" $KIND --latest=false --title "$TITLE" --notes-file notes.md
           gh release edit "$TAG" --notes-file notes.md
           gh release upload "$TAG" --clobber release/*
+          [ -f "release/$iso" ] || gh release delete-asset "$TAG" "$iso" -y 2>/dev/null || true
