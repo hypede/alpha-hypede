@@ -1,3 +1,3 @@
 """«Погода» HypeDE."""
 
-__version__ = "1.0.1BETA"
+__version__ = "1.0.1"
