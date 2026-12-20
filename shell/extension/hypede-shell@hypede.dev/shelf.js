@@ -45,6 +45,9 @@ function _setMenuSide(indicator, side) {
     if (!menu?._boxPointer)
         return;
     menu._arrowSide = side;
+    // При проверке границ экрана BoxPointer возвращается к исходной стороне.
+    if ('_userArrowSide' in menu._boxPointer)
+        menu._boxPointer._userArrowSide = side;
     menu._boxPointer.updateArrowSide(side);
 }
 

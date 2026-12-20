@@ -329,9 +329,12 @@ stage {
   -arrow-base: 0;
   -arrow-border-radius: 0;
 }
-.popup-menu.panel-menu {
-  margin-bottom: 0;
-  margin-top: 24px;
+/* У быстрых настроек panel-menu на родителе. Зазор отсчитывается
+   от кнопки в сторону открытия меню при любом положении полки. */
+.popup-menu.panel-menu,
+.panel-menu > .popup-menu-boxpointer {
+  margin: 0;
+  -boxpointer-gap: 8px;
 }
 .popup-menu {
   color: @fg@;
