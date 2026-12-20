@@ -40,7 +40,7 @@ Linux, CachyOS и Arch Linux ARM. Это отдельный сеанс рядо�
   `assistant`, `tasks`, `welcome`, `weather`, `passwords`, `desktop`, `theme`,
   `installer` (установщик с ISO), `school` (Школа Linux), `typofix`
   (исправление опечаток в командах терминала), `themestudio` («Студия тем»,
-  `hypede-theme-studio`).
+  `hypede-theme-studio`), `connect` (Hype Connect для iPhone и iPad, `hypede-connect`).
 - **`apps/settings/`** — «Настройки» на C++, Qt6 и QML с модулями KDE.
   Страницы и поиск по ним — в `qml/Catalog.qml`.
 - **`data/schemas/dev.hypede.shell.gschema.xml`** — все ключи GSettings

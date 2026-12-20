@@ -72,7 +72,7 @@ STUDIO_PY := $(wildcard apps/themestudio/hypede_themestudio/*.py)
 ACCOUNT_PY := $(wildcard apps/account/hypede_account/*.py)
 WALLPAPERS := $(wildcard assets/wallpapers/*.svg) $(wildcard assets/wallpapers/*.png) $(wildcard assets/wallpapers/*.jpg)
 
-.PHONY: all settings auth mo css pot check install install-shell install-island install-session install-data \
+.PHONY: all settings auth mo css pot check install install-shell install-island install-session install-data install-connect \
         install-files install-assistant install-passwords install-weather install-tasks install-terminal install-welcome install-theme install-desktop install-installer install-typofix install-school install-studio install-account install-settings install-user uninstall-user clean
 
 all: settings auth mo
@@ -100,14 +100,15 @@ css:
 	python3 tools/gen-shell-css.py
 
 pot:
-	xgettext --from-code=UTF-8 -L Python -k_ -kN_ -kngettext:1,2 -o '$(BUILD)/files.pot' apps/files/hypede_files/*.py apps/assistant/hypede_assistant/*.py apps/desktop/hypede_desktop/*.py apps/passwords/hypede_passwords/*.py apps/weather/hypede_weather/*.py apps/tasks/hypede_tasks/*.py apps/terminal/hypede_terminal/*.py apps/welcome/hypede_welcome/*.py apps/installer/hypede_installer/*.py apps/typofix/hypede_typofix/*.py apps/school/hypede_school/*.py apps/themestudio/hypede_themestudio/*.py apps/account/hypede_account/*.py
+	xgettext --from-code=UTF-8 -L Python -k_ -kN_ -kngettext:1,2 -o '$(BUILD)/files.pot' apps/connect/connect.py apps/files/hypede_files/*.py apps/assistant/hypede_assistant/*.py apps/desktop/hypede_desktop/*.py apps/passwords/hypede_passwords/*.py apps/weather/hypede_weather/*.py apps/tasks/hypede_tasks/*.py apps/terminal/hypede_terminal/*.py apps/welcome/hypede_welcome/*.py apps/installer/hypede_installer/*.py apps/typofix/hypede_typofix/*.py apps/school/hypede_school/*.py apps/themestudio/hypede_themestudio/*.py apps/account/hypede_account/*.py
 	xgettext --from-code=UTF-8 -L JavaScript -k_ -kN_ -kngettext:1,2 -o '$(BUILD)/shell.pot' shell/extension/$(UUID)/*.js
 	msgcat '$(BUILD)/files.pot' '$(BUILD)/shell.pot' -o po/hypede.pot
 	python3 tools/i18n/make-po.py
 
 check:
 	for f in shell/extension/$(UUID)/*.js; do node --check --input-type=module < $$f || exit 1; done
-	python3 -m py_compile apps/files/hypede_files/*.py apps/assistant/hypede_assistant/*.py apps/passwords/hypede_passwords/*.py apps/weather/hypede_weather/*.py apps/tasks/hypede_tasks/*.py apps/terminal/hypede_terminal/*.py apps/welcome/hypede_welcome/*.py apps/theme/hypede_theme.py apps/desktop/hypede_desktop/*.py apps/installer/hypede_installer/*.py apps/typofix/hypede_typofix/*.py apps/school/hypede_school/*.py apps/themestudio/hypede_themestudio/*.py apps/account/hypede_account/*.py
+	python3 -m py_compile apps/connect/connect.py apps/files/hypede_files/*.py apps/assistant/hypede_assistant/*.py apps/passwords/hypede_passwords/*.py apps/weather/hypede_weather/*.py apps/tasks/hypede_tasks/*.py apps/terminal/hypede_terminal/*.py apps/welcome/hypede_welcome/*.py apps/theme/hypede_theme.py apps/desktop/hypede_desktop/*.py apps/installer/hypede_installer/*.py apps/typofix/hypede_typofix/*.py apps/school/hypede_school/*.py apps/themestudio/hypede_themestudio/*.py apps/account/hypede_account/*.py
+	python3 -m unittest discover -s apps/connect -p 'test_*.py'
 	python3 -m unittest discover -s apps/theme/tests -t apps/theme
 	python3 -m unittest discover -s apps/files/tests -t apps/files
 	python3 -m unittest discover -s apps/assistant/tests -t apps/assistant
@@ -170,7 +171,11 @@ install-session: auth
 	$(INSTALL) -Dm644 '$(BUILD)/session/autostart-filter.conf' \
 		'$(DESTDIR)$(SYSTEMDUSERDIR)'/app-.service.d/hypede-autostart-filter.conf
 
-install-data: mo
+install-connect:
+	$(INSTALL) -Dm755 apps/connect/connect.py '$(DESTDIR)$(BINDIR)'/hypede-connect
+	$(INSTALL) -Dm644 data/applications/dev.hypede.Connect.desktop '$(DESTDIR)$(DATADIR)'/applications/dev.hypede.Connect.desktop
+
+install-data: mo install-connect
 	$(INSTALL) -Dm644 data/schemas/dev.hypede.shell.gschema.xml \
 		'$(DESTDIR)$(DATADIR)'/glib-2.0/schemas/dev.hypede.shell.gschema.xml
 	$(INSTALL) -Dm644 data/schemas/90_hypede.gschema.override \

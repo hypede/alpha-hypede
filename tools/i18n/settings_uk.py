@@ -770,6 +770,8 @@ UK.update({
 })
 # Аккаунт HypeDE и облачный помощник
 UK.update({
+    "Hype Connect": "Hype Connect",
+    "iPhone and iPad": "iPhone та iPad",
     "HypeDE account": "Обліковий запис HypeDE",
     "Optional. For HypeDE Cloud, the smarter assistant, and publishing themes from Theme Studio": "За бажанням. Для HypeDE Cloud — розумнішого помічника — і публікації тем зі «Студії тем»",
     "The cloud assistant needs a sign-in. Messages, question and answer length are limited per day.": "Хмарному помічнику потрібен вхід. Повідомлення, довжина запитання й відповіді обмежені на день.",

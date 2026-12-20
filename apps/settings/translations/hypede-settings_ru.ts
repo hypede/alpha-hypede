@@ -456,17 +456,17 @@
 <context>
     <name>Catalog</name>
     <message>
-        <location filename="../qml/Catalog.qml" line="631" />
+        <location filename="../qml/Catalog.qml" line="636" />
         <source>Customizing HypeDE</source>
         <translation>Настройка HypeDE помощником</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="633" />
+        <location filename="../qml/Catalog.qml" line="638" />
         <source>Let the assistant change HypeDE settings</source>
         <translation>Разрешить помощнику менять настройки HypeDE</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="634" />
+        <location filename="../qml/Catalog.qml" line="639" />
         <source>Appearance, shelf, launcher, windows, clock, mouse. You confirm every change and can undo it; the assistant cannot run commands</source>
         <translation>Внешний вид, полка, лаунчер, окна, часы, мышь. Каждое изменение вы подтверждаете и можете отменить; команд помощник не выполняет</translation>
     </message>
@@ -488,10 +488,10 @@
     </message>
     <message>
         <location filename="../qml/Catalog.qml" line="37" />
-        <location filename="../qml/Catalog.qml" line="88" />
-        <location filename="../qml/Catalog.qml" line="294" />
-        <location filename="../qml/Catalog.qml" line="350" />
-        <location filename="../qml/Catalog.qml" line="614" />
+        <location filename="../qml/Catalog.qml" line="93" />
+        <location filename="../qml/Catalog.qml" line="299" />
+        <location filename="../qml/Catalog.qml" line="355" />
+        <location filename="../qml/Catalog.qml" line="619" />
         <source>Off</source>
         <translation>Выкл.</translation>
     </message>
@@ -517,814 +517,814 @@
         <translation>Устройство</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="61" />
+        <location filename="../qml/Catalog.qml" line="66" />
         <source>Fractional scaling</source>
         <translation>Дробное масштабирование</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="61" />
+        <location filename="../qml/Catalog.qml" line="66" />
         <source>Scales like 125% and 150%</source>
         <translation>Масштаб 125%, 150% и другие</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="73" />
+        <location filename="../qml/Catalog.qml" line="78" />
         <source>Mouse</source>
         <translation>Мышь</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="75" />
+        <location filename="../qml/Catalog.qml" line="80" />
         <source>Mouse speed</source>
         <translation>Скорость мыши</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="82" />
-        <location filename="../qml/Catalog.qml" line="94" />
+        <location filename="../qml/Catalog.qml" line="87" />
+        <location filename="../qml/Catalog.qml" line="99" />
         <source>Reverse scrolling</source>
         <translation>Обратная прокрутка</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="83" />
+        <location filename="../qml/Catalog.qml" line="88" />
         <source>Content moves with your fingers</source>
         <translation>Содержимое движется вслед за пальцами</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="84" />
+        <location filename="../qml/Catalog.qml" line="89" />
         <source>Swap primary mouse button</source>
         <translation>Поменять кнопки мыши местами</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="86" />
+        <location filename="../qml/Catalog.qml" line="91" />
         <source>Mouse acceleration</source>
         <translation>Ускорение указателя</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="87" />
-        <location filename="../qml/Catalog.qml" line="107" />
-        <location filename="../qml/Catalog.qml" line="258" />
-        <location filename="../qml/Catalog.qml" line="653" />
+        <location filename="../qml/Catalog.qml" line="92" />
+        <location filename="../qml/Catalog.qml" line="112" />
+        <location filename="../qml/Catalog.qml" line="263" />
+        <location filename="../qml/Catalog.qml" line="658" />
         <source>Default</source>
         <translation>По умолчанию</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="89" />
+        <location filename="../qml/Catalog.qml" line="94" />
         <source>On</source>
         <translation>Вкл.</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="91" />
+        <location filename="../qml/Catalog.qml" line="96" />
         <source>Touchpad</source>
         <translation>Сенсорная панель</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="92" />
+        <location filename="../qml/Catalog.qml" line="97" />
         <source>Tap to click</source>
         <translation>Нажатие касанием</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="97" />
+        <location filename="../qml/Catalog.qml" line="102" />
         <source>Touchpad speed</source>
         <translation>Скорость сенсорной панели</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="99" />
+        <location filename="../qml/Catalog.qml" line="104" />
         <source>Disable touchpad while typing</source>
         <translation>Отключать панель во время набора</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="103" />
+        <location filename="../qml/Catalog.qml" line="108" />
         <source>Secondary click</source>
         <translation>Правый щелчок</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="105" />
+        <location filename="../qml/Catalog.qml" line="110" />
         <source>Two-finger click</source>
         <translation>Щелчок двумя пальцами</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="106" />
+        <location filename="../qml/Catalog.qml" line="111" />
         <source>Corner click</source>
         <translation>Щелчок в углу</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="109" />
+        <location filename="../qml/Catalog.qml" line="114" />
         <source>Two-finger scrolling</source>
         <translation>Прокрутка двумя пальцами</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="111" />
+        <location filename="../qml/Catalog.qml" line="116" />
         <source>Keyboard and inputs</source>
         <translation>Клавиатура и ввод</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="112" />
+        <location filename="../qml/Catalog.qml" line="117" />
         <source>Input methods</source>
         <translation>Способы ввода</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="113" />
+        <location filename="../qml/Catalog.qml" line="118" />
         <source>Auto-repeat</source>
         <translation>Автоповтор клавиш</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="116" />
+        <location filename="../qml/Catalog.qml" line="121" />
         <source>Delay before repeat</source>
         <translation>Задержка перед повтором</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="119" />
+        <location filename="../qml/Catalog.qml" line="124" />
         <source>Repeat interval</source>
         <translation>Интервал повтора</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="63" />
+        <location filename="../qml/Catalog.qml" line="68" />
         <source>Night Light</source>
         <translation>Ночной свет</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="64" />
+        <location filename="../qml/Catalog.qml" line="69" />
         <source>Makes it easier to look at your screen in dim light</source>
         <translation>Тёплые цвета меньше утомляют глаза вечером</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="67" />
+        <location filename="../qml/Catalog.qml" line="72" />
         <source>Color temperature</source>
         <translation>Цветовая температура</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="70" />
+        <location filename="../qml/Catalog.qml" line="75" />
         <source>Sunset to sunrise</source>
         <translation>От заката до рассвета</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="57" />
-        <location filename="../qml/Catalog.qml" line="58" />
+        <location filename="../qml/Catalog.qml" line="62" />
+        <location filename="../qml/Catalog.qml" line="63" />
         <source>Displays</source>
         <translation>Мониторы</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="126" />
+        <location filename="../qml/Catalog.qml" line="131" />
         <source>Sound and printing</source>
         <translation>Звук и печать</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="127" />
+        <location filename="../qml/Catalog.qml" line="132" />
         <source>Sound</source>
         <translation>Звук</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="130" />
+        <location filename="../qml/Catalog.qml" line="135" />
         <source>Over-amplification</source>
         <translation>Усиление громкости</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="130" />
+        <location filename="../qml/Catalog.qml" line="135" />
         <source>Volume above 100%</source>
         <translation>Громкость выше 100%</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="134" />
+        <location filename="../qml/Catalog.qml" line="139" />
         <source>System sounds</source>
         <translation>Системные звуки</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="136" />
+        <location filename="../qml/Catalog.qml" line="141" />
         <source>Printers</source>
         <translation>Принтеры</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="139" />
+        <location filename="../qml/Catalog.qml" line="144" />
         <source>Power</source>
         <translation>Питание</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="140" />
+        <location filename="../qml/Catalog.qml" line="145" />
         <source>Power mode</source>
         <translation>Режим питания</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="143" />
-        <location filename="../qml/Catalog.qml" line="436" />
+        <location filename="../qml/Catalog.qml" line="148" />
+        <location filename="../qml/Catalog.qml" line="441" />
         <source>Show battery percentage</source>
         <translation>Показывать заряд в процентах</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="144" />
+        <location filename="../qml/Catalog.qml" line="149" />
         <source>Dim screen when inactive</source>
         <translation>Затемнять экран при бездействии</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="146" />
+        <location filename="../qml/Catalog.qml" line="151" />
         <source>Sleep when idle on power</source>
         <translation>Спящий режим при бездействии</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="147" />
-        <location filename="../qml/Catalog.qml" line="154" />
-        <location filename="../qml/Catalog.qml" line="547" />
+        <location filename="../qml/Catalog.qml" line="152" />
+        <location filename="../qml/Catalog.qml" line="159" />
+        <location filename="../qml/Catalog.qml" line="552" />
         <source>15 minutes</source>
         <translation>15 минут</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="147" />
-        <location filename="../qml/Catalog.qml" line="154" />
+        <location filename="../qml/Catalog.qml" line="152" />
+        <location filename="../qml/Catalog.qml" line="159" />
         <source>30 minutes</source>
         <translation>30 минут</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="148" />
+        <location filename="../qml/Catalog.qml" line="153" />
         <source>1 hour</source>
         <translation>1 час</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="148" />
+        <location filename="../qml/Catalog.qml" line="153" />
         <source>2 hours</source>
         <translation>2 часа</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="149" />
+        <location filename="../qml/Catalog.qml" line="154" />
         <source>When idle on power</source>
         <translation>При бездействии от сети</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="150" />
-        <location filename="../qml/Catalog.qml" line="156" />
+        <location filename="../qml/Catalog.qml" line="155" />
+        <location filename="../qml/Catalog.qml" line="161" />
         <source>Sleep</source>
         <translation>Спящий режим</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="150" />
+        <location filename="../qml/Catalog.qml" line="155" />
         <source>Stay awake</source>
         <translation>Не засыпать</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="152" />
+        <location filename="../qml/Catalog.qml" line="157" />
         <source>Sleep when idle on battery</source>
         <translation>Спящий режим при бездействии от батареи</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="155" />
+        <location filename="../qml/Catalog.qml" line="160" />
         <source>Power button</source>
         <translation>Кнопка питания</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="156" />
-        <location filename="../qml/Catalog.qml" line="754" />
+        <location filename="../qml/Catalog.qml" line="161" />
+        <location filename="../qml/Catalog.qml" line="759" />
         <source>Ask</source>
         <translation>Спрашивать</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="157" />
+        <location filename="../qml/Catalog.qml" line="162" />
         <source>Hibernate</source>
         <translation>Гибернация</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="157" />
+        <location filename="../qml/Catalog.qml" line="162" />
         <source>Do nothing</source>
         <translation>Ничего не делать</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="159" />
-        <location filename="../qml/Catalog.qml" line="160" />
+        <location filename="../qml/Catalog.qml" line="164" />
+        <location filename="../qml/Catalog.qml" line="165" />
         <source>Storage</source>
         <translation>Хранилище</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="166" />
+        <location filename="../qml/Catalog.qml" line="171" />
         <source>Personalization</source>
         <translation>Персонализация</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="179" />
-        <location filename="../qml/Catalog.qml" line="179" />
+        <location filename="../qml/Catalog.qml" line="184" />
+        <location filename="../qml/Catalog.qml" line="184" />
         <source>Wallpaper</source>
         <translation>Обои</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="228" />
-        <location filename="../qml/Catalog.qml" line="385" />
+        <location filename="../qml/Catalog.qml" line="233" />
+        <location filename="../qml/Catalog.qml" line="390" />
         <source>Style</source>
         <translation>Стиль</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="229" />
+        <location filename="../qml/Catalog.qml" line="234" />
         <source>Theme</source>
         <translation>Тема</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="230" />
+        <location filename="../qml/Catalog.qml" line="235" />
         <source>Accent color</source>
         <translation>Цвет акцента</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="232" />
+        <location filename="../qml/Catalog.qml" line="237" />
         <source>Fonts</source>
         <translation>Шрифты</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="233" />
+        <location filename="../qml/Catalog.qml" line="238" />
         <source>Interface</source>
         <translation>Интерфейс</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="235" />
+        <location filename="../qml/Catalog.qml" line="240" />
         <source>Documents</source>
         <translation>Документы</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="237" />
+        <location filename="../qml/Catalog.qml" line="242" />
         <source>Monospace</source>
         <translation>Моноширинный</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="241" />
+        <location filename="../qml/Catalog.qml" line="246" />
         <source>Font smoothing</source>
         <translation>Сглаживание шрифтов</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="243" />
+        <location filename="../qml/Catalog.qml" line="248" />
         <source>Standard (grayscale)</source>
         <translation>Обычное (оттенки серого)</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="244" />
+        <location filename="../qml/Catalog.qml" line="249" />
         <source>Subpixel (for LCD)</source>
         <translation>Субпиксельное (для ЖК)</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="245" />
-        <location filename="../qml/Catalog.qml" line="249" />
-        <location filename="../qml/Catalog.qml" line="422" />
+        <location filename="../qml/Catalog.qml" line="250" />
+        <location filename="../qml/Catalog.qml" line="254" />
+        <location filename="../qml/Catalog.qml" line="427" />
         <source>None</source>
         <translation>Нет</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="246" />
+        <location filename="../qml/Catalog.qml" line="251" />
         <source>Font hinting</source>
         <translation>Хинтинг шрифтов</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="248" />
+        <location filename="../qml/Catalog.qml" line="253" />
         <source>Slight</source>
         <translation>Лёгкий</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="249" />
+        <location filename="../qml/Catalog.qml" line="254" />
         <source>Full</source>
         <translation>Полный</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="251" />
+        <location filename="../qml/Catalog.qml" line="256" />
         <source>Icons and pointer</source>
         <translation>Значки и указатель</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="253" />
+        <location filename="../qml/Catalog.qml" line="258" />
         <source>Icon theme</source>
         <translation>Тема значков</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="256" />
+        <location filename="../qml/Catalog.qml" line="261" />
         <source>Cursor theme</source>
         <translation>Тема курсора</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="262" />
+        <location filename="../qml/Catalog.qml" line="267" />
         <source>Windows</source>
         <translation>Окна</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="263" />
+        <location filename="../qml/Catalog.qml" line="268" />
         <source>Window buttons</source>
         <translation>Кнопки окна</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="265" />
+        <location filename="../qml/Catalog.qml" line="270" />
         <source>Minimize, maximize, close</source>
         <translation>Свернуть, развернуть, закрыть</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="266" />
+        <location filename="../qml/Catalog.qml" line="271" />
         <source>Minimize and close</source>
         <translation>Свернуть и закрыть</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="267" />
+        <location filename="../qml/Catalog.qml" line="272" />
         <source>Close only</source>
         <translation>Только закрыть</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="268" />
+        <location filename="../qml/Catalog.qml" line="273" />
         <source>On the left</source>
         <translation>Слева</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="270" />
+        <location filename="../qml/Catalog.qml" line="275" />
         <source>Double-click on title bar</source>
         <translation>Двойной щелчок по заголовку</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="271" />
+        <location filename="../qml/Catalog.qml" line="276" />
         <source>Maximize</source>
         <translation>Развернуть</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="272" />
+        <location filename="../qml/Catalog.qml" line="277" />
         <source>Minimize</source>
         <translation>Свернуть</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="273" />
+        <location filename="../qml/Catalog.qml" line="278" />
         <source>Nothing</source>
         <translation>Ничего</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="274" />
+        <location filename="../qml/Catalog.qml" line="279" />
         <source>Window focus</source>
         <translation>Фокус окон</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="276" />
+        <location filename="../qml/Catalog.qml" line="281" />
         <source>Click to focus</source>
         <translation>По щелчку</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="277" />
+        <location filename="../qml/Catalog.qml" line="282" />
         <source>Focus follows mouse</source>
         <translation>Следует за указателем</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="278" />
+        <location filename="../qml/Catalog.qml" line="283" />
         <source>Open windows in the center</source>
         <translation>Открывать окна по центру</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="279" />
+        <location filename="../qml/Catalog.qml" line="284" />
         <source>Snap windows to screen edges</source>
         <translation>Прилипание окон к краям экрана</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="303" />
+        <location filename="../qml/Catalog.qml" line="308" />
         <source>Legacy app theme (GTK 3)</source>
         <translation>Тема старых приложений (GTK 3)</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="305" />
+        <location filename="../qml/Catalog.qml" line="310" />
         <source>Animations and effects</source>
         <translation>Анимации и эффекты</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="341" />
+        <location filename="../qml/Catalog.qml" line="346" />
         <source>Animations</source>
         <translation>Анимации</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="193" />
-        <location filename="../qml/Catalog.qml" line="344" />
+        <location filename="../qml/Catalog.qml" line="198" />
+        <location filename="../qml/Catalog.qml" line="349" />
         <source>Animation speed</source>
         <translation>Скорость анимации</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="357" />
+        <location filename="../qml/Catalog.qml" line="362" />
         <source>Window animations</source>
         <translation>Анимации окон</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="359" />
+        <location filename="../qml/Catalog.qml" line="364" />
         <source>Soft (HypeDE)</source>
         <translation>Мягкие (HypeDE)</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="360" />
-        <location filename="../qml/Catalog.qml" line="511" />
+        <location filename="../qml/Catalog.qml" line="365" />
+        <location filename="../qml/Catalog.qml" line="516" />
         <source>GNOME</source>
         <translation>GNOME</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="368" />
+        <location filename="../qml/Catalog.qml" line="373" />
         <source>Corner rounding</source>
         <translation>Скругление углов</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="371" />
+        <location filename="../qml/Catalog.qml" line="376" />
         <source>Menu opacity</source>
         <translation>Непрозрачность меню</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="372" />
+        <location filename="../qml/Catalog.qml" line="377" />
         <source>Launcher, quick settings and menus</source>
         <translation>Лаунчер, быстрые настройки и контекстные меню</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="377" />
+        <location filename="../qml/Catalog.qml" line="382" />
         <source>Shelf and launcher</source>
         <translation>Полка и лаунчер</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="380" />
+        <location filename="../qml/Catalog.qml" line="385" />
         <source>Shelf</source>
         <translation>Полка</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="383" />
+        <location filename="../qml/Catalog.qml" line="388" />
         <source>Left</source>
         <translation>Слева</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="402" />
+        <location filename="../qml/Catalog.qml" line="407" />
         <source>Autohide shelf</source>
         <translation>Автоматически скрывать полку</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="403" />
+        <location filename="../qml/Catalog.qml" line="408" />
         <source>The shelf slides away when a window touches it</source>
         <translation>Полка прячется, когда к ней подходит окно</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="431" />
+        <location filename="../qml/Catalog.qml" line="436" />
         <source>Show date on the shelf</source>
         <translation>Показывать дату на полке</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="432" />
+        <location filename="../qml/Catalog.qml" line="437" />
         <source>Clock format</source>
         <translation>Формат часов</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="434" />
+        <location filename="../qml/Catalog.qml" line="439" />
         <source>24-hour</source>
         <translation>24 часа</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="434" />
+        <location filename="../qml/Catalog.qml" line="439" />
         <source>12-hour</source>
         <translation>12 часов</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="443" />
+        <location filename="../qml/Catalog.qml" line="448" />
         <source>Launcher</source>
         <translation>Лаунчер</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="448" />
+        <location filename="../qml/Catalog.qml" line="453" />
         <source>Everything key (Super)</source>
         <translation>Клавиша Super</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="450" />
+        <location filename="../qml/Catalog.qml" line="455" />
         <source>Opens the launcher</source>
         <translation>Открывает лаунчер</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="451" />
+        <location filename="../qml/Catalog.qml" line="456" />
         <source>Opens the overview</source>
         <translation>Открывает обзор</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="464" />
+        <location filename="../qml/Catalog.qml" line="469" />
         <source>Show “Continue where you left off”</source>
         <translation>Показывать недавние файлы</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="453" />
+        <location filename="../qml/Catalog.qml" line="458" />
         <source>Apps per row</source>
         <translation>Приложений в ряду</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="559" />
+        <location filename="../qml/Catalog.qml" line="564" />
         <source>Security and privacy</source>
         <translation>Безопасность и конфиденциальность</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="540" />
+        <location filename="../qml/Catalog.qml" line="545" />
         <source>Screen lock</source>
         <translation>Блокировка экрана</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="542" />
+        <location filename="../qml/Catalog.qml" line="547" />
         <source>Lock when screen turns off</source>
         <translation>Блокировать, когда экран гаснет</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="545" />
+        <location filename="../qml/Catalog.qml" line="550" />
         <source>Turn off screen when idle</source>
         <translation>Выключать экран при бездействии</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="546" />
-        <location filename="../qml/Catalog.qml" line="552" />
+        <location filename="../qml/Catalog.qml" line="551" />
+        <location filename="../qml/Catalog.qml" line="557" />
         <source>1 minute</source>
         <translation>1 минута</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="153" />
-        <location filename="../qml/Catalog.qml" line="546" />
-        <location filename="../qml/Catalog.qml" line="552" />
+        <location filename="../qml/Catalog.qml" line="158" />
+        <location filename="../qml/Catalog.qml" line="551" />
+        <location filename="../qml/Catalog.qml" line="557" />
         <source>5 minutes</source>
         <translation>5 минут</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="153" />
-        <location filename="../qml/Catalog.qml" line="547" />
+        <location filename="../qml/Catalog.qml" line="158" />
+        <location filename="../qml/Catalog.qml" line="552" />
         <source>10 minutes</source>
         <translation>10 минут</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="311" />
-        <location filename="../qml/Catalog.qml" line="340" />
-        <location filename="../qml/Catalog.qml" line="415" />
-        <location filename="../qml/Catalog.qml" line="548" />
-        <location filename="../qml/Catalog.qml" line="755" />
+        <location filename="../qml/Catalog.qml" line="316" />
+        <location filename="../qml/Catalog.qml" line="345" />
+        <location filename="../qml/Catalog.qml" line="420" />
+        <location filename="../qml/Catalog.qml" line="553" />
+        <location filename="../qml/Catalog.qml" line="760" />
         <source>Never</source>
         <translation>Никогда</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="554" />
+        <location filename="../qml/Catalog.qml" line="559" />
         <source>Notifications on lock screen</source>
         <translation>Уведомления на экране блокировки</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="562" />
+        <location filename="../qml/Catalog.qml" line="567" />
         <source>History</source>
         <translation>История</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="564" />
+        <location filename="../qml/Catalog.qml" line="569" />
         <source>Remember recent files</source>
         <translation>Запоминать недавние файлы</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="566" />
+        <location filename="../qml/Catalog.qml" line="571" />
         <source>Clear recent files history</source>
         <translation>Очистить историю недавних файлов</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="568" />
+        <location filename="../qml/Catalog.qml" line="573" />
         <source>Automatically empty trash</source>
         <translation>Автоматически очищать корзину</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="570" />
+        <location filename="../qml/Catalog.qml" line="575" />
         <source>Automatically delete temporary files</source>
         <translation>Автоматически удалять временные файлы</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="572" />
+        <location filename="../qml/Catalog.qml" line="577" />
         <source>Protection</source>
         <translation>Защита</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="574" />
+        <location filename="../qml/Catalog.qml" line="579" />
         <source>Location services</source>
         <translation>Службы геолокации</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="576" />
+        <location filename="../qml/Catalog.qml" line="581" />
         <source>USB protection</source>
         <translation>Защита USB</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="576" />
+        <location filename="../qml/Catalog.qml" line="581" />
         <source>Block new USB devices while the screen is locked</source>
         <translation>Новые USB-устройства не подключаются, пока экран заблокирован</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="582" />
+        <location filename="../qml/Catalog.qml" line="587" />
         <source>Firewall</source>
         <translation>Брандмауэр</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="388" />
-        <location filename="../qml/Catalog.qml" line="472" />
-        <location filename="../qml/Catalog.qml" line="588" />
+        <location filename="../qml/Catalog.qml" line="393" />
+        <location filename="../qml/Catalog.qml" line="477" />
+        <location filename="../qml/Catalog.qml" line="593" />
         <source>Apps</source>
         <translation>Приложения</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="593" />
+        <location filename="../qml/Catalog.qml" line="598" />
         <source>Default apps</source>
         <translation>Приложения по умолчанию</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="593" />
+        <location filename="../qml/Catalog.qml" line="598" />
         <source>Browser, email, file manager, terminal</source>
         <translation>Браузер, почта, файловый менеджер, терминал</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="595" />
+        <location filename="../qml/Catalog.qml" line="600" />
         <source>File associations</source>
         <translation>Типы файлов</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="596" />
+        <location filename="../qml/Catalog.qml" line="601" />
         <source>Which app opens which file type</source>
         <translation>Какие файлы в каком приложении открываются</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="604" />
+        <location filename="../qml/Catalog.qml" line="609" />
         <source>App permissions</source>
         <translation>Разрешения приложений</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="605" />
+        <location filename="../qml/Catalog.qml" line="610" />
         <source>Flatpak sandbox permissions</source>
         <translation>Права приложений Flatpak</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="437" />
-        <location filename="../qml/Catalog.qml" line="616" />
+        <location filename="../qml/Catalog.qml" line="442" />
+        <location filename="../qml/Catalog.qml" line="621" />
         <source>Notifications</source>
         <translation>Уведомления</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="618" />
+        <location filename="../qml/Catalog.qml" line="623" />
         <source>Do not disturb</source>
         <translation>Не беспокоить</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="641" />
+        <location filename="../qml/Catalog.qml" line="646" />
         <source>Accessibility</source>
         <translation>Специальные возможности</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="644" />
+        <location filename="../qml/Catalog.qml" line="649" />
         <source>Text and display</source>
         <translation>Текст и экран</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="240" />
-        <location filename="../qml/Catalog.qml" line="646" />
+        <location filename="../qml/Catalog.qml" line="245" />
+        <location filename="../qml/Catalog.qml" line="651" />
         <source>Text size</source>
         <translation>Размер текста</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="649" />
+        <location filename="../qml/Catalog.qml" line="654" />
         <source>High contrast</source>
         <translation>Высокая контрастность</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="651" />
+        <location filename="../qml/Catalog.qml" line="656" />
         <source>Reduce motion</source>
         <translation>Уменьшить движение</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="257" />
-        <location filename="../qml/Catalog.qml" line="652" />
+        <location filename="../qml/Catalog.qml" line="262" />
+        <location filename="../qml/Catalog.qml" line="657" />
         <source>Cursor size</source>
         <translation>Размер указателя</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="121" />
+        <location filename="../qml/Catalog.qml" line="126" />
         <source>Num Lock on at start</source>
         <translation>Num Lock включён при входе</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="175" />
-        <location filename="../qml/Catalog.qml" line="175" />
+        <location filename="../qml/Catalog.qml" line="180" />
+        <location filename="../qml/Catalog.qml" line="180" />
         <source>Themes</source>
         <translation>Темы</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="248" />
-        <location filename="../qml/Catalog.qml" line="258" />
-        <location filename="../qml/Catalog.qml" line="653" />
+        <location filename="../qml/Catalog.qml" line="253" />
+        <location filename="../qml/Catalog.qml" line="263" />
+        <location filename="../qml/Catalog.qml" line="658" />
         <source>Medium</source>
         <translation>Средний</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="259" />
-        <location filename="../qml/Catalog.qml" line="654" />
+        <location filename="../qml/Catalog.qml" line="264" />
+        <location filename="../qml/Catalog.qml" line="659" />
         <source>Large</source>
         <translation>Крупный</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="259" />
-        <location filename="../qml/Catalog.qml" line="654" />
+        <location filename="../qml/Catalog.qml" line="264" />
+        <location filename="../qml/Catalog.qml" line="659" />
         <source>Larger</source>
         <translation>Очень крупный</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="260" />
-        <location filename="../qml/Catalog.qml" line="655" />
+        <location filename="../qml/Catalog.qml" line="265" />
+        <location filename="../qml/Catalog.qml" line="660" />
         <source>Largest</source>
         <translation>Огромный</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="457" />
+        <location filename="../qml/Catalog.qml" line="462" />
         <source>Arrange apps into folders</source>
         <translation>Раскладывать приложения по папкам</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="458" />
+        <location filename="../qml/Catalog.qml" line="463" />
         <source>Internet, media, office, graphics, development, games, system</source>
         <translation>Интернет, медиа, офис, графика, разработка, игры, система</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="726" />
+        <location filename="../qml/Catalog.qml" line="731" />
         <source>Calendar events</source>
         <translation>События календаря</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="727" />
+        <location filename="../qml/Catalog.qml" line="732" />
         <source>Meetings from online accounts in the date menu. Starts Evolution Data Server</source>
         <translation>Встречи из онлайн-аккаунтов в меню даты. Запускает Evolution Data Server</translation>
     </message>
@@ -1344,1169 +1344,1179 @@
         <translation>Экраны, клавиатура, мышь</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="377" />
+        <location filename="../qml/Catalog.qml" line="382" />
         <source>Shelf, launcher, search</source>
         <translation>Полка, лаунчер, поиск</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="504" />
+        <location filename="../qml/Catalog.qml" line="509" />
         <source>Clock, wallpaper, unlock</source>
         <translation>Часы, обои, разблокировка</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="559" />
+        <location filename="../qml/Catalog.qml" line="564" />
         <source>History, permissions</source>
         <translation>История, разрешения</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="588" />
+        <location filename="../qml/Catalog.qml" line="593" />
         <source>Default apps, startup</source>
         <translation>Приложения по умолчанию, автозапуск</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="626" />
+        <location filename="../qml/Catalog.qml" line="631" />
         <source>Provider, chat</source>
         <translation>Провайдер, чат</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="641" />
+        <location filename="../qml/Catalog.qml" line="646" />
         <source>Text, cursor, keyboard</source>
         <translation>Текст, курсор, клавиатура</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="673" />
+        <location filename="../qml/Catalog.qml" line="678" />
         <source>Date, language, power, storage</source>
         <translation>Дата, язык, питание, память</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="766" />
+        <location filename="../qml/Catalog.qml" line="771" />
         <source>Updates, help</source>
         <translation>Обновления, справка</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="306" />
+        <location filename="../qml/Catalog.qml" line="311" />
         <source>Snow</source>
         <translation>Снег</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="307" />
+        <location filename="../qml/Catalog.qml" line="312" />
         <source>Flakes settle on windows; the pointer knocks them down</source>
         <translation>Снежинки ложатся на окна, курсор их сбивает</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="309" />
+        <location filename="../qml/Catalog.qml" line="314" />
         <source>In December</source>
         <translation>В декабре</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="310" />
-        <location filename="../qml/Catalog.qml" line="414" />
-        <location filename="../qml/Catalog.qml" line="754" />
+        <location filename="../qml/Catalog.qml" line="315" />
+        <location filename="../qml/Catalog.qml" line="419" />
+        <location filename="../qml/Catalog.qml" line="759" />
         <source>Always</source>
         <translation>Всегда</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="313" />
+        <location filename="../qml/Catalog.qml" line="318" />
         <source>Snowflakes</source>
         <translation>Снежинок</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="314" />
+        <location filename="../qml/Catalog.qml" line="319" />
         <source>Liquid Glass</source>
         <translation>Жидкое стекло</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="315" />
+        <location filename="../qml/Catalog.qml" line="320" />
         <source>Blur everywhere, with light bending at the edges like iOS 27</source>
         <translation>Размытие везде, а у краёв свет преломляется, как в iOS 27</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="318" />
+        <location filename="../qml/Catalog.qml" line="323" />
         <source>Lite mode</source>
         <translation>Облегчённый режим</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="319" />
+        <location filename="../qml/Catalog.qml" line="324" />
         <source>For slower computers: no blur, rounded-corner effect, lock screen waves or greeting</source>
         <translation>Для слабых компьютеров: без размытия, скругления окон, волн на экране блокировки и приветствия</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="346" />
+        <location filename="../qml/Catalog.qml" line="351" />
         <source>Greeting at sign-in</source>
         <translation>Приветствие при входе</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="348" />
+        <location filename="../qml/Catalog.qml" line="353" />
         <source>Every time</source>
         <translation>При каждом входе</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="349" />
+        <location filename="../qml/Catalog.qml" line="354" />
         <source>First sign-in only</source>
         <translation>Только при первом входе</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="354" />
+        <location filename="../qml/Catalog.qml" line="359" />
         <source>Rounded window corners</source>
         <translation>Скруглённые углы окон</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="355" />
+        <location filename="../qml/Catalog.qml" line="360" />
         <source>For apps that draw square corners without a shadow</source>
         <translation>Для приложений с прямыми углами и без тени</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="381" />
+        <location filename="../qml/Catalog.qml" line="386" />
         <source>Position</source>
         <translation>Положение</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="383" />
+        <location filename="../qml/Catalog.qml" line="388" />
         <source>Bottom</source>
         <translation>Снизу</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="384" />
+        <location filename="../qml/Catalog.qml" line="389" />
         <source>Right</source>
         <translation>Справа</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="384" />
+        <location filename="../qml/Catalog.qml" line="389" />
         <source>Top</source>
         <translation>Сверху</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="386" />
+        <location filename="../qml/Catalog.qml" line="391" />
         <source>Full width</source>
         <translation>Во всю ширину</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="387" />
+        <location filename="../qml/Catalog.qml" line="392" />
         <source>Floating</source>
         <translation>Плавающая</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="389" />
+        <location filename="../qml/Catalog.qml" line="394" />
         <source>Centered</source>
         <translation>По центру</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="390" />
+        <location filename="../qml/Catalog.qml" line="395" />
         <source>Next to the launcher</source>
         <translation>Рядом с лаунчером</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="392" />
+        <location filename="../qml/Catalog.qml" line="397" />
         <source>Shelf size</source>
         <translation>Размер полки</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="203" />
-        <location filename="../qml/Catalog.qml" line="394" />
-        <location filename="../qml/Catalog.qml" line="455" />
+        <location filename="../qml/Catalog.qml" line="208" />
+        <location filename="../qml/Catalog.qml" line="399" />
+        <location filename="../qml/Catalog.qml" line="460" />
         <source>Icon size</source>
         <translation>Размер значков</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="396" />
+        <location filename="../qml/Catalog.qml" line="401" />
         <source>Opacity</source>
         <translation>Непрозрачность</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="397" />
+        <location filename="../qml/Catalog.qml" line="402" />
         <source>Shelf color</source>
         <translation>Цвет полки</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="399" />
+        <location filename="../qml/Catalog.qml" line="404" />
         <source>Launcher and menu color</source>
         <translation>Цвет лаунчера и меню</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="401" />
+        <location filename="../qml/Catalog.qml" line="406" />
         <source>Blur behind the shelf</source>
         <translation>Размытие под полкой</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="417" />
+        <location filename="../qml/Catalog.qml" line="422" />
         <source>Apps on the shelf</source>
         <translation>Приложения на полке</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="418" />
+        <location filename="../qml/Catalog.qml" line="423" />
         <source>Show pinned apps</source>
         <translation>Показывать закреплённые приложения</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="419" />
+        <location filename="../qml/Catalog.qml" line="424" />
         <source>Drag icons to reorder them; right-click to pin or unpin</source>
         <translation>Перетаскивайте значки, чтобы поменять порядок. Закрепить — правой кнопкой</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="420" />
+        <location filename="../qml/Catalog.qml" line="425" />
         <source>Running app indicator</source>
         <translation>Отметка открытых приложений</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="421" />
+        <location filename="../qml/Catalog.qml" line="426" />
         <source>Dot</source>
         <translation>Точка</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="421" />
+        <location filename="../qml/Catalog.qml" line="426" />
         <source>Line</source>
         <translation>Полоска</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="423" />
+        <location filename="../qml/Catalog.qml" line="428" />
         <source>Magnify icon under pointer</source>
         <translation>Увеличивать значок под указателем</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="424" />
+        <location filename="../qml/Catalog.qml" line="429" />
         <source>App names on hover</source>
         <translation>Названия приложений при наведении</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="428" />
+        <location filename="../qml/Catalog.qml" line="433" />
         <source>Minimize windows into the shelf</source>
         <translation>Сворачивать окна в полку</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="430" />
+        <location filename="../qml/Catalog.qml" line="435" />
         <source>Status tray</source>
         <translation>Область состояния</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="435" />
+        <location filename="../qml/Catalog.qml" line="440" />
         <source>Show seconds</source>
         <translation>Показывать секунды</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="439" />
+        <location filename="../qml/Catalog.qml" line="444" />
         <source>Bottom right</source>
         <translation>Справа внизу</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="440" />
+        <location filename="../qml/Catalog.qml" line="445" />
         <source>Top right</source>
         <translation>Справа вверху</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="441" />
+        <location filename="../qml/Catalog.qml" line="446" />
         <source>Top center</source>
         <translation>Вверху по центру</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="444" />
+        <location filename="../qml/Catalog.qml" line="449" />
         <source>Launcher style</source>
         <translation>Вид лаунчера</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="446" />
+        <location filename="../qml/Catalog.qml" line="451" />
         <source>Bubble</source>
         <translation>Компактный</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="447" />
+        <location filename="../qml/Catalog.qml" line="452" />
         <source>Full screen</source>
         <translation>Во весь экран</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="456" />
+        <location filename="../qml/Catalog.qml" line="461" />
         <source>App names under icons</source>
         <translation>Названия под значками</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="460" />
+        <location filename="../qml/Catalog.qml" line="465" />
         <source>Order</source>
         <translation>Порядок</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="461" />
+        <location filename="../qml/Catalog.qml" line="466" />
         <source>Alphabetical</source>
         <translation>По алфавиту</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="462" />
+        <location filename="../qml/Catalog.qml" line="467" />
         <source>Most used first</source>
         <translation>Сначала частые</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="465" />
+        <location filename="../qml/Catalog.qml" line="470" />
         <source>Blur behind the launcher</source>
         <translation>Размытие под лаунчером</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="468" />
+        <location filename="../qml/Catalog.qml" line="473" />
         <source>Search in the launcher</source>
         <translation>Поиск в лаунчере</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="470" />
+        <location filename="../qml/Catalog.qml" line="475" />
         <source>Calculator</source>
         <translation>Калькулятор</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="477" />
+        <location filename="../qml/Catalog.qml" line="482" />
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="479" />
+        <location filename="../qml/Catalog.qml" line="484" />
         <source>Files</source>
         <translation>Файлы</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="481" />
+        <location filename="../qml/Catalog.qml" line="486" />
         <source>Web</source>
         <translation>Интернет</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="485" />
+        <location filename="../qml/Catalog.qml" line="490" />
         <source>Apps in the launcher</source>
         <translation>Приложения в лаунчере</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="486" />
+        <location filename="../qml/Catalog.qml" line="491" />
         <source>Show in the launcher</source>
         <translation>Показывать в лаунчере</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="198" />
-        <location filename="../qml/Catalog.qml" line="489" />
+        <location filename="../qml/Catalog.qml" line="203" />
+        <location filename="../qml/Catalog.qml" line="494" />
         <source>Desktop</source>
         <translation>Рабочий стол</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="100" />
+        <location filename="../qml/Catalog.qml" line="57" />
+        <source>Hype Connect</source>
+        <translation>Hype Connect</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="59" />
+        <source>iPhone and iPad</source>
+        <translation>iPhone и iPad</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="105" />
         <source>Touchpad gestures like ChromeOS</source>
         <translation>Жесты тачпада как в ChromeOS</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="101" />
+        <location filename="../qml/Catalog.qml" line="106" />
         <source>Three fingers: up — overview, down — desktop, sideways — browser tabs or desks. Four fingers: up — launcher, sideways — desks</source>
         <translation>Три пальца: вверх — обзор, вниз — рабочий стол, вбок — вкладки браузера или столы. Четыре пальца: вверх — лаунчер, вбок — столы</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="124" />
-        <location filename="../qml/Catalog.qml" line="124" />
+        <location filename="../qml/Catalog.qml" line="129" />
+        <location filename="../qml/Catalog.qml" line="129" />
         <source>Keyboard shortcuts</source>
         <translation>Сочетания клавиш</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="132" />
+        <location filename="../qml/Catalog.qml" line="137" />
         <source>Sound theme</source>
         <translation>Звуковая тема</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="166" />
+        <location filename="../qml/Catalog.qml" line="171" />
         <source>Picture, themes, wallpaper</source>
         <translation>Фото, темы, обои</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="169" />
-        <location filename="../qml/Catalog.qml" line="169" />
+        <location filename="../qml/Catalog.qml" line="174" />
+        <location filename="../qml/Catalog.qml" line="174" />
         <source>Picture and name</source>
         <translation>Фото и имя</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="171" />
+        <location filename="../qml/Catalog.qml" line="176" />
         <source>HypeDE account</source>
         <translation>Аккаунт HypeDE</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="172" />
+        <location filename="../qml/Catalog.qml" line="177" />
         <source>Optional. For HypeDE Cloud, the smarter assistant, and publishing themes from Theme Studio</source>
         <translation>По желанию. Для HypeDE Cloud — более умного помощника — и публикации тем из «Студии тем»</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="177" />
-        <location filename="../qml/Catalog.qml" line="177" />
+        <location filename="../qml/Catalog.qml" line="182" />
+        <location filename="../qml/Catalog.qml" line="182" />
         <source>Theme store</source>
         <translation>Магазин тем</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="189" />
-        <location filename="../qml/Catalog.qml" line="190" />
+        <location filename="../qml/Catalog.qml" line="194" />
+        <location filename="../qml/Catalog.qml" line="195" />
         <source>Live wallpaper</source>
         <translation>Живые обои</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="195" />
+        <location filename="../qml/Catalog.qml" line="200" />
         <source>Pause under maximized windows</source>
         <translation>Пауза под развёрнутыми окнами</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="196" />
+        <location filename="../qml/Catalog.qml" line="201" />
         <source>Saves battery: the wallpaper stops when nobody sees it</source>
         <translation>Бережёт батарею: обои замирают, когда их не видно</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="199" />
+        <location filename="../qml/Catalog.qml" line="204" />
         <source>Icons on the desktop</source>
         <translation>Значки на рабочем столе</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="200" />
+        <location filename="../qml/Catalog.qml" line="205" />
         <source>Files from the Desktop folder. Drag them to apps and back</source>
         <translation>Файлы из папки «Рабочий стол». Их можно перетаскивать в приложения и обратно</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="205" />
+        <location filename="../qml/Catalog.qml" line="210" />
         <source>Home folder</source>
         <translation>Домашняя папка</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="207" />
+        <location filename="../qml/Catalog.qml" line="212" />
         <source>Trash</source>
         <translation>Корзина</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="210" />
-        <location filename="../qml/Catalog.qml" line="211" />
+        <location filename="../qml/Catalog.qml" line="215" />
+        <location filename="../qml/Catalog.qml" line="216" />
         <source>Dynamic Island</source>
         <translation>Динамический остров</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="219" />
+        <location filename="../qml/Catalog.qml" line="224" />
         <source>Match the HypeDE theme</source>
         <translation>В теме HypeDE</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="220" />
+        <location filename="../qml/Catalog.qml" line="225" />
         <source>Colours, font, corners and animation speed follow your theme</source>
         <translation>Цвета, шрифт, скругления и скорость анимаций — как в вашей теме</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="223" />
+        <location filename="../qml/Catalog.qml" line="228" />
         <source>Island settings</source>
         <translation>Настройки острова</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="223" />
+        <location filename="../qml/Catalog.qml" line="228" />
         <source>Tabs, capsule contents, AI, voice input</source>
         <translation>Вкладки, что показывать в капсуле, ИИ, голосовой ввод</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="226" />
-        <location filename="../qml/Catalog.qml" line="226" />
+        <location filename="../qml/Catalog.qml" line="231" />
+        <location filename="../qml/Catalog.qml" line="231" />
         <source>Widgets</source>
         <translation>Виджеты</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="285" />
+        <location filename="../qml/Catalog.qml" line="290" />
         <source>Hold the pointer on the maximize button to put the window on half or two thirds of the screen, float it or make it full screen, like in Chrome OS</source>
         <translation>Задержите указатель на кнопке «во весь экран», чтобы поставить окно на половину или две трети экрана, сделать плавающим или развернуть на весь экран, как в Chrome OS</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="287" />
+        <location filename="../qml/Catalog.qml" line="292" />
         <source>More layouts</source>
         <translation>Больше раскладок</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="288" />
+        <location filename="../qml/Catalog.qml" line="293" />
         <source>Three columns and quarters in the window layout menu</source>
         <translation>Три колонки и четверти в меню раскладок окна</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="361" />
+        <location filename="../qml/Catalog.qml" line="366" />
         <source>Genie minimize</source>
         <translation>Сворачивание «джинном»</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="362" />
+        <location filename="../qml/Catalog.qml" line="367" />
         <source>Windows flow into their shelf icon</source>
         <translation>Окно перетекает в значок на полке</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="364" />
+        <location filename="../qml/Catalog.qml" line="369" />
         <source>Jelly windows</source>
         <translation>Желейные окна</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="365" />
+        <location filename="../qml/Catalog.qml" line="370" />
         <source>Windows bend and spring back while you drag them</source>
         <translation>При перетаскивании окно изгибается и пружинит</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="404" />
+        <location filename="../qml/Catalog.qml" line="409" />
         <source>Overview button</source>
         <translation>Кнопка обзора</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="405" />
+        <location filename="../qml/Catalog.qml" line="410" />
         <source>All windows and desks at a glance. Also Super+W</source>
         <translation>Все окна и рабочие столы разом. Ещё — Super+W</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="407" />
+        <location filename="../qml/Catalog.qml" line="412" />
         <source>Edge panel</source>
         <translation>Боковая панель</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="408" />
+        <location filename="../qml/Catalog.qml" line="413" />
         <source>A handle on the right edge opens favorite apps and tools</source>
         <translation>Язычок у правого края открывает любимые приложения и инструменты</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="410" />
+        <location filename="../qml/Catalog.qml" line="415" />
         <source>Tablet mode</source>
         <translation>Режим планшета</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="413" />
+        <location filename="../qml/Catalog.qml" line="418" />
         <source>When the keyboard is folded away</source>
         <translation>Когда клавиатура сложена</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="466" />
+        <location filename="../qml/Catalog.qml" line="471" />
         <source>Blur behind quick settings and calendar</source>
         <translation>Размытие под быстрыми настройками и календарём</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="490" />
+        <location filename="../qml/Catalog.qml" line="495" />
         <source>Hot corner</source>
         <translation>Активный угол</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="491" />
+        <location filename="../qml/Catalog.qml" line="496" />
         <source>Top-left corner opens the overview</source>
         <translation>Левый верхний угол открывает обзор</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="492" />
+        <location filename="../qml/Catalog.qml" line="497" />
         <source>Dynamic desks</source>
         <translation>Динамические рабочие столы</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="493" />
+        <location filename="../qml/Catalog.qml" line="498" />
         <source>A new desk appears when the last one is used</source>
         <translation>Новый стол добавляется, когда занят последний</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="496" />
+        <location filename="../qml/Catalog.qml" line="501" />
         <source>Number of desks</source>
         <translation>Число рабочих столов</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="499" />
+        <location filename="../qml/Catalog.qml" line="504" />
         <source>Desks only on the main display</source>
         <translation>Рабочие столы только на основном мониторе</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="504" />
-        <location filename="../qml/Catalog.qml" line="508" />
+        <location filename="../qml/Catalog.qml" line="509" />
+        <location filename="../qml/Catalog.qml" line="513" />
         <source>Lock screen</source>
         <translation>Экран блокировки</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="507" />
+        <location filename="../qml/Catalog.qml" line="512" />
         <source>Look</source>
         <translation>Оформление</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="510" />
+        <location filename="../qml/Catalog.qml" line="515" />
         <source>HypeDE</source>
         <translation>HypeDE</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="510" />
+        <location filename="../qml/Catalog.qml" line="515" />
         <source>Chrome OS</source>
         <translation>Chrome OS</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="512" />
+        <location filename="../qml/Catalog.qml" line="517" />
         <source>Clock</source>
         <translation>Часы</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="514" />
+        <location filename="../qml/Catalog.qml" line="519" />
         <source>Digital</source>
         <translation>Цифровые</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="514" />
+        <location filename="../qml/Catalog.qml" line="519" />
         <source>Stacked</source>
         <translation>Столбиком</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="515" />
+        <location filename="../qml/Catalog.qml" line="520" />
         <source>Analog</source>
         <translation>Стрелочные</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="516" />
+        <location filename="../qml/Catalog.qml" line="521" />
         <source>Color waves when locking</source>
         <translation>Волны при блокировке</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="518" />
+        <location filename="../qml/Catalog.qml" line="523" />
         <source>Battery and system cards</source>
         <translation>Карточки с зарядом и нагрузкой</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="521" />
+        <location filename="../qml/Catalog.qml" line="526" />
         <source>Wallpaper blur</source>
         <translation>Размытие обоев</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="524" />
+        <location filename="../qml/Catalog.qml" line="529" />
         <source>Wallpaper dimming</source>
         <translation>Затемнение обоев</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="526" />
+        <location filename="../qml/Catalog.qml" line="531" />
         <source>Lock screen wallpaper</source>
         <translation>Обои экрана блокировки</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="529" />
+        <location filename="../qml/Catalog.qml" line="534" />
         <source>Clock color</source>
         <translation>Цвет часов</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="533" />
+        <location filename="../qml/Catalog.qml" line="538" />
         <source>Clock size</source>
         <translation>Размер часов</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="535" />
+        <location filename="../qml/Catalog.qml" line="540" />
         <source>Message</source>
         <translation>Надпись</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="536" />
+        <location filename="../qml/Catalog.qml" line="541" />
         <source>Shown under the date</source>
         <translation>Под датой</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="536" />
+        <location filename="../qml/Catalog.qml" line="541" />
         <source>For example, your name</source>
         <translation>Например, ваше имя</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="550" />
+        <location filename="../qml/Catalog.qml" line="555" />
         <source>Lock after the screen turns off</source>
         <translation>Блокировать после выключения экрана</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="551" />
+        <location filename="../qml/Catalog.qml" line="556" />
         <source>Immediately</source>
         <translation>Сразу</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="551" />
+        <location filename="../qml/Catalog.qml" line="556" />
         <source>30 seconds</source>
         <translation>30 секунд</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="579" />
+        <location filename="../qml/Catalog.qml" line="584" />
         <source>Camera</source>
         <translation>Камера</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="581" />
+        <location filename="../qml/Catalog.qml" line="586" />
         <source>Microphone</source>
         <translation>Микрофон</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="598" />
+        <location filename="../qml/Catalog.qml" line="603" />
         <source>Add to autostart</source>
         <translation>Добавить в автозапуск</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="599" />
+        <location filename="../qml/Catalog.qml" line="604" />
         <source>Apps and scripts started when you sign in</source>
         <translation>Программы и скрипты, которые запускаются при входе</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="608" />
+        <location filename="../qml/Catalog.qml" line="613" />
         <source>Terminal</source>
         <translation>Терминал</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="609" />
+        <location filename="../qml/Catalog.qml" line="614" />
         <source>Fix typos in commands</source>
         <translation>Исправлять опечатки в командах</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="610" />
+        <location filename="../qml/Catalog.qml" line="615" />
         <source>Typed “tastgrtch”? The terminal offers “fastfetch”, and suggests installing a missing program. Works in fish and bash</source>
         <translation>Набрали «tastgrtch»? Терминал предложит «fastfetch», а для неустановленной программы — установить её. Работает в fish и bash</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="613" />
+        <location filename="../qml/Catalog.qml" line="618" />
         <source>Ask first</source>
         <translation>Сначала спросить</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="613" />
+        <location filename="../qml/Catalog.qml" line="618" />
         <source>Fix at once</source>
         <translation>Исправлять сразу</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="620" />
+        <location filename="../qml/Catalog.qml" line="625" />
         <source>Notifications from apps</source>
         <translation>Уведомления приложений</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="626" />
-        <location filename="../qml/Catalog.qml" line="629" />
+        <location filename="../qml/Catalog.qml" line="631" />
+        <location filename="../qml/Catalog.qml" line="634" />
         <source>AI assistant</source>
         <translation>ИИ-помощник</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="656" />
+        <location filename="../qml/Catalog.qml" line="661" />
         <source>Locate pointer with Ctrl</source>
         <translation>Показывать указатель по нажатию Ctrl</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="658" />
+        <location filename="../qml/Catalog.qml" line="663" />
         <source>Assistive tools</source>
         <translation>Вспомогательные инструменты</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="660" />
+        <location filename="../qml/Catalog.qml" line="665" />
         <source>Screen reader</source>
         <translation>Экранный диктор</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="662" />
+        <location filename="../qml/Catalog.qml" line="667" />
         <source>Zoom</source>
         <translation>Экранная лупа</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="664" />
+        <location filename="../qml/Catalog.qml" line="669" />
         <source>On-screen keyboard</source>
         <translation>Экранная клавиатура</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="666" />
+        <location filename="../qml/Catalog.qml" line="671" />
         <source>Sticky keys</source>
         <translation>Залипание клавиш</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="666" />
+        <location filename="../qml/Catalog.qml" line="671" />
         <source>Press shortcuts one key at a time</source>
         <translation>Сочетания клавиш можно нажимать по очереди</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="668" />
+        <location filename="../qml/Catalog.qml" line="673" />
         <source>Bounce keys</source>
         <translation>Замедление клавиш</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="668" />
+        <location filename="../qml/Catalog.qml" line="673" />
         <source>Ignore fast repeated key presses</source>
         <translation>Пропускать случайные повторные нажатия</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="673" />
+        <location filename="../qml/Catalog.qml" line="678" />
         <source>System preferences</source>
         <translation>Системные настройки</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="676" />
+        <location filename="../qml/Catalog.qml" line="681" />
         <source>Date and time</source>
         <translation>Дата и время</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="677" />
+        <location filename="../qml/Catalog.qml" line="682" />
         <source>Time zone</source>
         <translation>Часовой пояс</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="680" />
+        <location filename="../qml/Catalog.qml" line="685" />
         <source>Set time zone automatically</source>
         <translation>Определять часовой пояс автоматически</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="681" />
+        <location filename="../qml/Catalog.qml" line="686" />
         <source>Set time automatically</source>
         <translation>Синхронизировать время автоматически</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="683" />
+        <location filename="../qml/Catalog.qml" line="688" />
         <source>Week numbers in the calendar</source>
         <translation>Номера недель в календаре</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="685" />
+        <location filename="../qml/Catalog.qml" line="690" />
         <source>Languages and inputs</source>
         <translation>Языки и ввод</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="686" />
+        <location filename="../qml/Catalog.qml" line="691" />
         <source>Language</source>
         <translation>Язык</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="687" />
+        <location filename="../qml/Catalog.qml" line="692" />
         <source>Applied after you sign in again</source>
         <translation>Применится при следующем входе</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="688" />
+        <location filename="../qml/Catalog.qml" line="693" />
         <source>Formats</source>
         <translation>Форматы</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="689" />
+        <location filename="../qml/Catalog.qml" line="694" />
         <source>Dates, numbers and currency</source>
         <translation>Даты, числа и валюта</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="691" />
+        <location filename="../qml/Catalog.qml" line="696" />
         <source>Hints</source>
         <translation>Подсказки</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="692" />
+        <location filename="../qml/Catalog.qml" line="697" />
         <source>Hints in Settings</source>
         <translation>Подсказки в «Настройках»</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="693" />
+        <location filename="../qml/Catalog.qml" line="698" />
         <source>Suggestions when a setting takes long to find</source>
         <translation>Совет, если настройку долго не удаётся найти</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="695" />
+        <location filename="../qml/Catalog.qml" line="700" />
         <source>Hints on the desktop</source>
         <translation>Подсказки на рабочем столе</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="696" />
+        <location filename="../qml/Catalog.qml" line="701" />
         <source>Clipboard history, window layouts. Each hint appears at most once a day</source>
         <translation>История буфера обмена, раскладка окон. Каждая подсказка — не чаще раза в день</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="699" />
+        <location filename="../qml/Catalog.qml" line="704" />
         <source>Boot and sign-in</source>
         <translation>Загрузка и вход</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="699" />
+        <location filename="../qml/Catalog.qml" line="704" />
         <source>Boot splash</source>
         <translation>Заставка загрузки</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="701" />
+        <location filename="../qml/Catalog.qml" line="706" />
         <source>Login screen (SDDM)</source>
         <translation>Экран входа (SDDM)</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="702" />
+        <location filename="../qml/Catalog.qml" line="707" />
         <source>Theme and background of the login screen</source>
         <translation>Тема и фон экрана входа</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="703" />
+        <location filename="../qml/Catalog.qml" line="708" />
         <source>Hardware and updates</source>
         <translation>Оборудование и обновления</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="707" />
+        <location filename="../qml/Catalog.qml" line="712" />
         <source>Software updates</source>
         <translation>Обновления программ</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="709" />
+        <location filename="../qml/Catalog.qml" line="714" />
         <source>Game controllers</source>
         <translation>Игровые контроллеры</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="711" />
+        <location filename="../qml/Catalog.qml" line="716" />
         <source>Thunderbolt</source>
         <translation>Thunderbolt</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="713" />
+        <location filename="../qml/Catalog.qml" line="718" />
         <source>Accounts</source>
         <translation>Учётные записи</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="714" />
+        <location filename="../qml/Catalog.qml" line="719" />
         <source>Users</source>
         <translation>Пользователи</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="715" />
+        <location filename="../qml/Catalog.qml" line="720" />
         <source>Accounts, passwords and avatars</source>
         <translation>Учётные записи, пароли и аватары</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="721" />
+        <location filename="../qml/Catalog.qml" line="726" />
         <source>File indexing</source>
         <translation>Индексация файлов</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="721" />
+        <location filename="../qml/Catalog.qml" line="726" />
         <source>Search inside files (LocalSearch)</source>
         <translation>Поиск по содержимому файлов (LocalSearch)</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="724" />
+        <location filename="../qml/Catalog.qml" line="729" />
         <source>Update notifications</source>
         <translation>Уведомления об обновлениях</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="724" />
+        <location filename="../qml/Catalog.qml" line="729" />
         <source>GNOME Software in the background</source>
         <translation>GNOME Software проверяет обновления в фоне</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="730" />
+        <location filename="../qml/Catalog.qml" line="735" />
         <source>Calendar reminders</source>
         <translation>Напоминания календаря</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="732" />
+        <location filename="../qml/Catalog.qml" line="737" />
         <source>Sharing and remote desktop</source>
         <translation>Общий доступ и удалённый рабочий стол</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="735" />
+        <location filename="../qml/Catalog.qml" line="740" />
         <source>Printer notifications</source>
         <translation>Уведомления принтеров</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="737" />
+        <location filename="../qml/Catalog.qml" line="742" />
         <source>Disk health warnings</source>
         <translation>Предупреждения о состоянии дисков</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="739" />
+        <location filename="../qml/Catalog.qml" line="744" />
         <source>Smart cards</source>
         <translation>Смарт-карты</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="741" />
+        <location filename="../qml/Catalog.qml" line="746" />
         <source>USB protection service</source>
         <translation>Служба защиты USB</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="743" />
+        <location filename="../qml/Catalog.qml" line="748" />
         <source>Mobile broadband</source>
         <translation>Мобильная связь</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="743" />
+        <location filename="../qml/Catalog.qml" line="748" />
         <source>SIM cards and modems</source>
         <translation>SIM-карты и модемы</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="745" />
+        <location filename="../qml/Catalog.qml" line="750" />
         <source>GNOME extensions</source>
         <translation>Расширения GNOME</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="746" />
+        <location filename="../qml/Catalog.qml" line="751" />
         <source>Load extensions enabled for regular GNOME. They can break the shelf.</source>
         <translation>Включить расширения из обычного GNOME. Некоторые из них ломают полку.</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="749" />
-        <location filename="../qml/Catalog.qml" line="749" />
+        <location filename="../qml/Catalog.qml" line="754" />
+        <location filename="../qml/Catalog.qml" line="754" />
         <source>Focus modes</source>
         <translation>Режимы фокуса</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="751" />
+        <location filename="../qml/Catalog.qml" line="756" />
         <source>Session</source>
         <translation>Сеанс</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="752" />
+        <location filename="../qml/Catalog.qml" line="757" />
         <source>Restore windows at sign-in</source>
         <translation>Восстанавливать окна при входе</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="756" />
-        <location filename="../qml/Catalog.qml" line="757" />
+        <location filename="../qml/Catalog.qml" line="761" />
+        <location filename="../qml/Catalog.qml" line="762" />
         <source>Startup apps</source>
         <translation>Автозапуск</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="759" />
-        <location filename="../qml/Catalog.qml" line="760" />
+        <location filename="../qml/Catalog.qml" line="764" />
+        <location filename="../qml/Catalog.qml" line="765" />
         <source>HypeDE configuration</source>
         <translation>Конфигурация HypeDE</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="771" />
+        <location filename="../qml/Catalog.qml" line="776" />
         <source>Press Enter to close</source>
         <translation>Нажмите Enter, чтобы закрыть</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="772" />
+        <location filename="../qml/Catalog.qml" line="777" />
         <source>Choose a HypeDE version</source>
         <translation>Выбрать версию HypeDE</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="773" />
+        <location filename="../qml/Catalog.qml" line="778" />
         <source>The newest alpha, beta or release, or an older one from archive.hypede.xyz</source>
         <translation>Новейшая альфа, бета или релиз либо более старая версия из archive.hypede.xyz</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="788" />
+        <location filename="../qml/Catalog.qml" line="793" />
         <source>Support the project</source>
         <translation>Поддержать проект</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="790" />
+        <location filename="../qml/Catalog.qml" line="795" />
         <source>Show the “Support me” card</source>
         <translation>Показывать карточку «Support me»</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="806" />
+        <location filename="../qml/Catalog.qml" line="811" />
         <source>Screenshot and screen recording</source>
         <translation>Снимок и запись экрана</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="807" />
+        <location filename="../qml/Catalog.qml" line="812" />
         <source>Press PrtSc, then choose an area, a window or the whole screen. The camera switch records video</source>
         <translation>Нажмите PrtSc и выберите область, окно или весь экран. Переключатель с камерой записывает видео</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="809" />
+        <location filename="../qml/Catalog.qml" line="814" />
         <source>Clipboard history</source>
         <translation>История буфера обмена</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="810" />
+        <location filename="../qml/Catalog.qml" line="815" />
         <source>Press Super+V to paste one of the last things you copied</source>
         <translation>Нажмите Super+V, чтобы вставить что-то из недавно скопированного</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="812" />
+        <location filename="../qml/Catalog.qml" line="817" />
         <source>All keyboard shortcuts</source>
         <translation>Все сочетания клавиш</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="813" />
+        <location filename="../qml/Catalog.qml" line="818" />
         <source>Press Ctrl+Alt+/ to see every shortcut at once</source>
         <translation>Нажмите Ctrl+Alt+/, чтобы увидеть все сочетания сразу</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="815" />
+        <location filename="../qml/Catalog.qml" line="820" />
         <source>Find a file</source>
         <translation>Найти файл</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="816" />
+        <location filename="../qml/Catalog.qml" line="821" />
         <source>Press Super+F and type a part of the name</source>
         <translation>Нажмите Super+F и введите часть имени</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="818" />
+        <location filename="../qml/Catalog.qml" line="823" />
         <source>Reopen a closed window</source>
         <translation>Вернуть закрытое окно</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="819" />
+        <location filename="../qml/Catalog.qml" line="824" />
         <source>Press Super+Shift+T to bring back the window you have just closed</source>
         <translation>Нажмите Super+Shift+T, чтобы вернуть только что закрытое окно</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="821" />
+        <location filename="../qml/Catalog.qml" line="826" />
         <source>Install an app</source>
         <translation>Установить программу</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="822" />
+        <location filename="../qml/Catalog.qml" line="827" />
         <source>Open the launcher and type the name of the app. Apps from Arch and Flathub appear in the Install section</source>
         <translation>Откройте лаунчер и введите название программы. Программы из Arch и Flathub появятся в разделе «Установить»</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="824" />
+        <location filename="../qml/Catalog.qml" line="829" />
         <source>Screen brightness</source>
         <translation>Яркость экрана</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="825" />
+        <location filename="../qml/Catalog.qml" line="830" />
         <source>Open quick settings on the shelf, next to the clock, and move the brightness slider</source>
         <translation>Откройте быстрые настройки на полке, рядом с часами, и передвиньте ползунок яркости</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="827" />
+        <location filename="../qml/Catalog.qml" line="832" />
         <source>Ask AI about selected text</source>
         <translation>Спросить ИИ о выделенном</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="828" />
+        <location filename="../qml/Catalog.qml" line="833" />
         <source>Select text in any app and press Super+A</source>
         <translation>Выделите текст в любой программе и нажмите Super+A</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="482" />
+        <location filename="../qml/Catalog.qml" line="487" />
         <source>Search engine</source>
         <translation>Поисковая система</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="766" />
-        <location filename="../qml/Catalog.qml" line="769" />
+        <location filename="../qml/Catalog.qml" line="771" />
+        <location filename="../qml/Catalog.qml" line="774" />
         <source>About HypeDE</source>
         <translation>О HypeDE</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="776" />
+        <location filename="../qml/Catalog.qml" line="781" />
         <source>System information</source>
         <translation>Сведения о системе</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="777" />
+        <location filename="../qml/Catalog.qml" line="782" />
         <source>Detailed system information</source>
         <translation>Подробные сведения о системе</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="779" />
+        <location filename="../qml/Catalog.qml" line="784" />
         <source>Battery</source>
         <translation>Батарея</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="781" />
+        <location filename="../qml/Catalog.qml" line="786" />
         <source>Storage devices</source>
         <translation>Накопители</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="783" />
+        <location filename="../qml/Catalog.qml" line="788" />
         <source>USB devices</source>
         <translation>USB-устройства</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="785" />
+        <location filename="../qml/Catalog.qml" line="790" />
         <source>Graphics (Vulkan)</source>
         <translation>Графика (Vulkan)</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="212" />
+        <location filename="../qml/Catalog.qml" line="217" />
         <source>A capsule with music, downloads, timers and recording; click it for clipboard, file shelf, tools and notes</source>
         <translation>Капсула: музыка, загрузки, таймеры и запись экрана; щелчок открывает буфер обмена, полку файлов, инструменты и заметки</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="214" />
+        <location filename="../qml/Catalog.qml" line="219" />
         <source>Island position</source>
         <translation>Где остров</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="215" />
+        <location filename="../qml/Catalog.qml" line="220" />
         <source>Top of the screen</source>
         <translation>Вверху экрана</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="216" />
+        <location filename="../qml/Catalog.qml" line="221" />
         <source>On the shelf</source>
         <translation>На полке</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="718" />
+        <location filename="../qml/Catalog.qml" line="723" />
         <source>Background services</source>
         <translation>Фоновые службы</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="719" />
+        <location filename="../qml/Catalog.qml" line="724" />
         <source>HypeDE starts only the services it needs. Optional ones start after you sign in again.</source>
         <translation>HypeDE запускает только нужные службы. Необязательные заработают после повторного входа.</translation>
     </message>
@@ -2521,198 +2531,198 @@
         <translation>IP-адреса, импорт VPN, корпоративный Wi‑Fi, мобильные сети</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="290" />
+        <location filename="../qml/Catalog.qml" line="295" />
         <source>Move windows with key</source>
         <translation>Перетаскивать окна с клавишей</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="291" />
+        <location filename="../qml/Catalog.qml" line="296" />
         <source>Hold the key and drag a window from anywhere</source>
         <translation>Зажмите клавишу и тащите окно за любое место</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="293" />
+        <location filename="../qml/Catalog.qml" line="298" />
         <source>Super</source>
         <translation>Super</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="293" />
+        <location filename="../qml/Catalog.qml" line="298" />
         <source>Alt</source>
         <translation>Alt</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="296" />
+        <location filename="../qml/Catalog.qml" line="301" />
         <source>Resize with the right button</source>
         <translation>Менять размер правой кнопкой</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="296" />
+        <location filename="../qml/Catalog.qml" line="301" />
         <source>Together with the key above</source>
         <translation>Вместе с клавишей выше</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="298" />
+        <location filename="../qml/Catalog.qml" line="303" />
         <source>Attach dialogs to their windows</source>
         <translation>Прикреплять диалоги к их окнам</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="300" />
+        <location filename="../qml/Catalog.qml" line="305" />
         <source>Raise windows on click</source>
         <translation>Поднимать окно по щелчку</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="79" />
+        <location filename="../qml/Catalog.qml" line="84" />
         <source>Middle-click paste</source>
         <translation>Вставка средней кнопкой</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="80" />
+        <location filename="../qml/Catalog.qml" line="85" />
         <source>Paste the selected text with the middle button</source>
         <translation>Выделенный текст вставляется средней кнопкой мыши</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="76" />
+        <location filename="../qml/Catalog.qml" line="81" />
         <source>Shake to find the pointer</source>
         <translation>Встряхнуть, чтобы найти курсор</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="77" />
+        <location filename="../qml/Catalog.qml" line="82" />
         <source>Move the mouse quickly back and forth and the pointer grows for a moment</source>
         <translation>Быстро поводите мышью туда-сюда — курсор на миг станет большим</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="704" />
+        <location filename="../qml/Catalog.qml" line="709" />
         <source>Tell me about updates</source>
         <translation>Сообщать об обновлениях</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="705" />
+        <location filename="../qml/Catalog.qml" line="710" />
         <source>Checks for system updates every few hours and offers to install them</source>
         <translation>Раз в несколько часов проверяет обновления системы и предлагает их поставить</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="281" />
+        <location filename="../qml/Catalog.qml" line="286" />
         <source>Auto-tiling</source>
         <translation>Авто-тайлинг</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="282" />
+        <location filename="../qml/Catalog.qml" line="287" />
         <source>Windows share the screen by themselves, like in COSMIC and Hyprland. Super+T turns it on or off for one desk</source>
         <translation>Окна сами делят экран, как в COSMIC и Hyprland. Super+T включает и выключает его для одного стола</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="284" />
+        <location filename="../qml/Catalog.qml" line="289" />
         <source>Window layout menu</source>
         <translation>Меню раскладок окна</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="601" />
+        <location filename="../qml/Catalog.qml" line="606" />
         <source>Android apps</source>
         <translation>Android-приложения</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="602" />
+        <location filename="../qml/Catalog.qml" line="607" />
         <source>Run Android apps next to Linux ones (Waydroid). Set up once — the apps appear in the launcher</source>
         <translation>Android-приложения рядом с обычными (Waydroid). Настройте один раз — приложения появятся в лаунчере</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="181" />
-        <location filename="../qml/Catalog.qml" line="182" />
+        <location filename="../qml/Catalog.qml" line="186" />
+        <location filename="../qml/Catalog.qml" line="187" />
         <source>Adaptive wallpaper</source>
         <translation>Адаптивные обои</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="183" />
+        <location filename="../qml/Catalog.qml" line="188" />
         <source>The wallpaper follows the time of day and the weather: warm at sunrise and sunset, deep blue at night, misty in rain</source>
         <translation>Обои следуют за временем суток и погодой: тёплые на рассвете и закате, глубокие синие ночью, в дымке в дождь</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="185" />
+        <location filename="../qml/Catalog.qml" line="190" />
         <source>Dark style from sunset to sunrise</source>
         <translation>Тёмная тема от заката до рассвета</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="186" />
+        <location filename="../qml/Catalog.qml" line="191" />
         <source>Uses the city from Weather, or your time zone</source>
         <translation>По городу из «Погоды» или по часовому поясу</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="329" />
+        <location filename="../qml/Catalog.qml" line="334" />
         <source>Battery Saver at 20 %</source>
         <translation>Экономия заряда при 20 %</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="330" />
+        <location filename="../qml/Catalog.qml" line="335" />
         <source>Power saver mode and dimmer screen when the battery runs low, as in ChromeOS</source>
         <translation>Энергосбережение и приглушённый экран при низком заряде, как в ChromeOS</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="333" />
+        <location filename="../qml/Catalog.qml" line="338" />
         <source>Save battery</source>
         <translation>Экономия заряда</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="334" />
+        <location filename="../qml/Catalog.qml" line="339" />
         <source>Blur and live wallpapers turn off; window corners and animations stay</source>
         <translation>Размытие и живые обои выключаются; скругления и анимации окон остаются</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="351" />
+        <location filename="../qml/Catalog.qml" line="356" />
         <source>Sign-in and lock sounds</source>
         <translation>Звуки входа и блокировки</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="352" />
+        <location filename="../qml/Catalog.qml" line="357" />
         <source>Off by default, as in ChromeOS</source>
         <translation>По умолчанию выключены, как в ChromeOS</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="338" />
+        <location filename="../qml/Catalog.qml" line="343" />
         <source>On battery</source>
         <translation>От батареи</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="339" />
+        <location filename="../qml/Catalog.qml" line="344" />
         <source>In power saver mode</source>
         <translation>В режиме энергосбережения</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="425" />
+        <location filename="../qml/Catalog.qml" line="430" />
         <source>Window previews on hover</source>
         <translation>Эскизы окон при наведении</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="426" />
+        <location filename="../qml/Catalog.qml" line="431" />
         <source>Thumbnails of an app's windows above its icon: click to switch, × to close</source>
         <translation>Уменьшенные окна приложения над его значком: щелчок — переключиться, × — закрыть</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="321" />
+        <location filename="../qml/Catalog.qml" line="326" />
         <source>Warn about busy programs</source>
         <translation>Предупреждать о нагрузке</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="322" />
+        <location filename="../qml/Catalog.qml" line="327" />
         <source>A notification when a background program keeps the processor busy for minutes</source>
         <translation>Уведомление, если программа в фоне минутами нагружает процессор</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="326" />
+        <location filename="../qml/Catalog.qml" line="331" />
         <source>What programs are using the processor and memory · Ctrl+Shift+Esc</source>
         <translation>Какие программы нагружают процессор и память · Ctrl+Shift+Esc</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="325" />
+        <location filename="../qml/Catalog.qml" line="330" />
         <source>Task Manager</source>
         <translation>Диспетчер задач</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="474" />
+        <location filename="../qml/Catalog.qml" line="479" />
         <source>Apps to install</source>
         <translation>Программы для установки</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="475" />
+        <location filename="../qml/Catalog.qml" line="480" />
         <source>From the Arch repositories and Flathub; installing opens a terminal</source>
         <translation>Из репозиториев Arch и Flathub; установка — в терминале</translation>
     </message>

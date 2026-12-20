@@ -11,6 +11,176 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: apps/connect/connect.py:76
+msgid "Bluetooth device"
+msgstr "Bluetooth-Gerät"
+
+#: apps/connect/connect.py:99
+msgid "Refresh devices"
+msgstr "Geräte aktualisieren"
+
+#: apps/connect/connect.py:104
+msgid "On the same Wi-Fi network"
+msgstr "Im selben WLAN"
+
+#: apps/connect/connect.py:107
+msgid "LocalSend"
+msgstr "LocalSend"
+
+#: apps/connect/connect.py:107
+msgid "Send and receive files with LocalSend on both devices."
+msgstr "Senden und empfangen Sie Dateien mit LocalSend auf beiden Geräten."
+
+#: apps/connect/connect.py:108
+msgid "Install LocalSend on both devices to exchange files."
+msgstr "Installieren Sie LocalSend auf beiden Geräten, um Dateien auszutauschen."
+
+#: apps/connect/connect.py:109
+msgid "Open LocalSend"
+msgstr "LocalSend öffnen"
+
+#: apps/connect/connect.py:111
+msgid "AirPlay"
+msgstr "AirPlay"
+
+#: apps/connect/connect.py:111 apps/connect/connect.py:308
+msgid "Start mirroring"
+msgstr "Empfang starten"
+
+#: apps/connect/connect.py:113
+msgid "iPhone and iPad · Wi-Fi"
+msgstr "iPhone und iPad · WLAN"
+
+#: apps/connect/connect.py:115
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:58
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/connect/connect.py:118
+msgid "Paired devices"
+msgstr "Gekoppelte Geräte"
+
+#: apps/connect/connect.py:118 apps/connect/connect.py:219
+#: apps/connect/connect.py:220
+msgid "Looking for devices…"
+msgstr "Geräte werden gesucht…"
+
+#: apps/connect/connect.py:118
+msgid "Pair device"
+msgstr "Gerät koppeln"
+
+#: apps/connect/connect.py:121
+msgid "iPhone and iPad · USB"
+msgstr "iPhone und iPad · USB"
+
+#: apps/connect/connect.py:152 apps/connect/connect.py:177
+msgid "Bluetooth unavailable. Check BlueZ and the adapter."
+msgstr "Bluetooth ist nicht verfügbar. Prüfen Sie BlueZ und den Adapter."
+
+#: apps/connect/connect.py:179
+msgid "Turn on Bluetooth in Settings."
+msgstr "Schalten Sie Bluetooth in den Einstellungen ein."
+
+#: apps/connect/connect.py:181
+msgid "Pair in Settings. Use LocalSend over Wi-Fi for files."
+msgstr "Koppeln Sie in den Einstellungen. Für Dateien nutzen Sie LocalSend über WLAN."
+
+#: apps/connect/connect.py:184
+msgid "Connected"
+msgstr "Verbunden"
+
+#: apps/connect/connect.py:184
+msgid "Disconnected"
+msgstr "Getrennt"
+
+#: apps/connect/connect.py:186 apps/connect/connect.py:244
+#: apps/connect/connect.py:262
+#, python-format
+msgid "Battery · %s%%"
+msgstr "Akku · %s%%"
+
+#: apps/connect/connect.py:189
+msgid "Disconnect"
+msgstr "Trennen"
+
+#: apps/connect/connect.py:189
+msgid "Connect"
+msgstr "Verbinden"
+
+#: apps/connect/connect.py:210
+msgid "Bluetooth connection failed. Check the device and supported profiles."
+msgstr "Die Bluetooth-Verbindung ist fehlgeschlagen. Prüfen Sie das Gerät und die unterstützten Profile."
+
+#: apps/connect/connect.py:237
+msgid "Wi-Fi discovery unavailable. Check libimobiledevice and the network multiplexer."
+msgstr "Die Suche über WLAN ist nicht verfügbar. Prüfen Sie libimobiledevice und den Netzwerk-Multiplexer."
+
+#: apps/connect/connect.py:239
+msgid "No devices found. Battery over Wi-Fi requires USB pairing, Wi-Fi sync and a service such as netmuxd."
+msgstr "Keine Geräte gefunden. Für den Akkustand über WLAN braucht es eine USB-Kopplung, WLAN-Synchronisierung und einen Dienst wie netmuxd."
+
+#: apps/connect/connect.py:241
+msgid "Refresh to update battery levels."
+msgstr "Aktualisieren Sie, um den Akkustand zu prüfen."
+
+#: apps/connect/connect.py:244 apps/connect/connect.py:260
+msgid "Battery level unavailable"
+msgstr "Akkustand unbekannt"
+
+#: apps/connect/connect.py:246
+msgid "Check pairing and unlock the device."
+msgstr "Prüfen Sie die Kopplung und entsperren Sie das Gerät."
+
+#: apps/connect/connect.py:247 apps/connect/connect.py:264
+msgid "Apple device"
+msgstr "Apple-Gerät"
+
+#: apps/connect/connect.py:250
+msgid "USB unavailable. Check libimobiledevice and usbmuxd, then refresh."
+msgstr "USB ist nicht verfügbar. Prüfen Sie libimobiledevice und usbmuxd und aktualisieren Sie dann."
+
+#: apps/connect/connect.py:252
+msgid "Connect by USB, unlock the device and tap Trust. Then refresh."
+msgstr "Verbinden Sie das Gerät per USB, entsperren Sie es und tippen Sie auf „Vertrauen“. Aktualisieren Sie dann."
+
+#: apps/connect/connect.py:254
+msgid "Only documents shared by apps are accessible. Refresh to update the battery."
+msgstr "Nur von Apps freigegebene Dokumente sind zugänglich. Aktualisieren Sie, um den Akkustand zu prüfen."
+
+#: apps/connect/connect.py:258
+msgid "Unlock the device, tap Trust and refresh."
+msgstr "Entsperren Sie das Gerät, tippen Sie auf „Vertrauen“ und aktualisieren Sie."
+
+#: apps/connect/connect.py:265 apps/themestudio/hypede_themestudio/app.py:74
+#: shell/extension/hypede-shell@hypede.dev/index.js:21
+msgid "Documents"
+msgstr "Dokumente"
+
+#: apps/connect/connect.py:290
+msgid "Could not open. Check the device and required apps."
+msgstr "Öffnen fehlgeschlagen. Prüfen Sie das Gerät und die benötigten Apps."
+
+#: apps/connect/connect.py:309
+msgid "Start the receiver, then choose Hype Connect in Screen Mirroring."
+msgstr "Starten Sie den Empfang und wählen Sie Hype Connect unter „Bildschirmsynchronisierung“."
+
+#: apps/connect/connect.py:310
+msgid "Install UxPlay and enable avahi-daemon to mirror the screen."
+msgstr "Installieren Sie UxPlay und aktivieren Sie avahi-daemon, um den Bildschirm zu spiegeln."
+
+#: apps/connect/connect.py:331
+msgid "Stop mirroring"
+msgstr "Empfang beenden"
+
+#: apps/connect/connect.py:332
+#, python-format
+msgid "Choose Hype Connect in Screen Mirroring. PIN · %s"
+msgstr "Wählen Sie Hype Connect unter „Bildschirmsynchronisierung“. PIN · %s"
+
+#: apps/connect/connect.py:339
+msgid "Receiver stopped. Check Avahi and GStreamer."
+msgstr "Der Empfang wurde beendet. Prüfen Sie Avahi und GStreamer."
+
 #: apps/files/hypede_files/details.py:54 apps/files/hypede_files/window.py:525
 #: apps/desktop/hypede_desktop/view.py:536
 msgid "Open"
@@ -2302,7 +2472,7 @@ msgstr "Hintergrund"
 #: apps/themestudio/hypede_themestudio/app.py:38
 #: apps/themestudio/hypede_themestudio/app.py:105
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:114
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:867
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:870
 msgid "Shelf"
 msgstr "Ablage"
 
@@ -2522,11 +2692,6 @@ msgstr "Karten"
 #: apps/themestudio/hypede_themestudio/app.py:74
 msgid "Interface"
 msgstr "Oberfläche"
-
-#: apps/themestudio/hypede_themestudio/app.py:74
-#: shell/extension/hypede-shell@hypede.dev/index.js:21
-msgid "Documents"
-msgstr "Dokumente"
 
 #: apps/themestudio/hypede_themestudio/app.py:75
 msgid "Monospace"
@@ -3372,12 +3537,12 @@ msgid "Log out"
 msgstr "Abmelden"
 
 #: shell/extension/hypede-shell@hypede.dev/actions.js:198
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:782
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:785
 msgid "Restart"
 msgstr "Neu starten"
 
 #: shell/extension/hypede-shell@hypede.dev/actions.js:200
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:780
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:783
 msgid "Shut down"
 msgstr "Herunterfahren"
 
@@ -3434,6 +3599,10 @@ msgstr "%s · noch %s"
 #, javascript-format
 msgid "%s · %s until full"
 msgstr "%s · voll in %s"
+
+#: shell/extension/hypede-shell@hypede.dev/connect.js:14
+msgid "Hype Connect"
+msgstr "Hype Connect"
 
 #: shell/extension/hypede-shell@hypede.dev/edgepanel.js:33
 msgid "Edge panel"
@@ -3752,10 +3921,6 @@ msgstr "Die Einstellungen konnten nicht geöffnet werden"
 msgid "Network"
 msgstr "Netzwerk"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:58
-msgid "Bluetooth"
-msgstr "Bluetooth"
-
 #: shell/extension/hypede-shell@hypede.dev/launcher.js:60
 msgid "Device"
 msgstr "Gerät"
@@ -4028,11 +4193,11 @@ msgstr "Nein, danke"
 msgid "Add VPN…"
 msgstr "VPN hinzufügen …"
 
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:504
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:507
 msgid "Open in a floating window"
 msgstr "In schwebendem Fenster öffnen"
 
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:1213
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:1216
 #, javascript-format
 msgid "%b %-d"
 msgstr "%-d. %b"

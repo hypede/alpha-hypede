@@ -11,6 +11,176 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+#: apps/connect/connect.py:76
+msgid "Bluetooth device"
+msgstr "Пристрій Bluetooth"
+
+#: apps/connect/connect.py:99
+msgid "Refresh devices"
+msgstr "Оновити список пристроїв"
+
+#: apps/connect/connect.py:104
+msgid "On the same Wi-Fi network"
+msgstr "В одній мережі Wi-Fi"
+
+#: apps/connect/connect.py:107
+msgid "LocalSend"
+msgstr "LocalSend"
+
+#: apps/connect/connect.py:107
+msgid "Send and receive files with LocalSend on both devices."
+msgstr "Відкрийте LocalSend на обох пристроях, щоб обмінюватися файлами."
+
+#: apps/connect/connect.py:108
+msgid "Install LocalSend on both devices to exchange files."
+msgstr "Установіть LocalSend на обидва пристрої, щоб обмінюватися файлами."
+
+#: apps/connect/connect.py:109
+msgid "Open LocalSend"
+msgstr "Відкрити LocalSend"
+
+#: apps/connect/connect.py:111
+msgid "AirPlay"
+msgstr "AirPlay"
+
+#: apps/connect/connect.py:111 apps/connect/connect.py:308
+msgid "Start mirroring"
+msgstr "Почати прийом"
+
+#: apps/connect/connect.py:113
+msgid "iPhone and iPad · Wi-Fi"
+msgstr "iPhone та iPad · Wi-Fi"
+
+#: apps/connect/connect.py:115
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:58
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/connect/connect.py:118
+msgid "Paired devices"
+msgstr "Спарені пристрої"
+
+#: apps/connect/connect.py:118 apps/connect/connect.py:219
+#: apps/connect/connect.py:220
+msgid "Looking for devices…"
+msgstr "Пошук пристроїв…"
+
+#: apps/connect/connect.py:118
+msgid "Pair device"
+msgstr "Додати пристрій"
+
+#: apps/connect/connect.py:121
+msgid "iPhone and iPad · USB"
+msgstr "iPhone та iPad · USB"
+
+#: apps/connect/connect.py:152 apps/connect/connect.py:177
+msgid "Bluetooth unavailable. Check BlueZ and the adapter."
+msgstr "Bluetooth недоступний. Перевірте службу BlueZ і адаптер."
+
+#: apps/connect/connect.py:179
+msgid "Turn on Bluetooth in Settings."
+msgstr "Увімкніть Bluetooth у налаштуваннях."
+
+#: apps/connect/connect.py:181
+msgid "Pair in Settings. Use LocalSend over Wi-Fi for files."
+msgstr "Створіть пару в налаштуваннях. Для файлів використовуйте LocalSend через Wi-Fi."
+
+#: apps/connect/connect.py:184
+msgid "Connected"
+msgstr "Під’єднано"
+
+#: apps/connect/connect.py:184
+msgid "Disconnected"
+msgstr "Від’єднано"
+
+#: apps/connect/connect.py:186 apps/connect/connect.py:244
+#: apps/connect/connect.py:262
+#, python-format
+msgid "Battery · %s%%"
+msgstr "Заряд · %s%%"
+
+#: apps/connect/connect.py:189
+msgid "Disconnect"
+msgstr "Від’єднати"
+
+#: apps/connect/connect.py:189
+msgid "Connect"
+msgstr "Під’єднати"
+
+#: apps/connect/connect.py:210
+msgid "Bluetooth connection failed. Check the device and supported profiles."
+msgstr "Не вдалося змінити з’єднання Bluetooth. Перевірте пристрій і підтримку профілів."
+
+#: apps/connect/connect.py:237
+msgid "Wi-Fi discovery unavailable. Check libimobiledevice and the network multiplexer."
+msgstr "Пошук через Wi-Fi недоступний. Перевірте libimobiledevice і підтримку мережі в службі usbmux."
+
+#: apps/connect/connect.py:239
+msgid "No devices found. Battery over Wi-Fi requires USB pairing, Wi-Fi sync and a service such as netmuxd."
+msgstr "Пристроїв не знайдено. Щоб бачити заряд через Wi-Fi, потрібні спарювання через USB, синхронізація через Wi-Fi і мережева служба, наприклад netmuxd."
+
+#: apps/connect/connect.py:241
+msgid "Refresh to update battery levels."
+msgstr "Оновіть список, щоб перевірити заряд."
+
+#: apps/connect/connect.py:244 apps/connect/connect.py:260
+msgid "Battery level unavailable"
+msgstr "Заряд невідомий"
+
+#: apps/connect/connect.py:246
+msgid "Check pairing and unlock the device."
+msgstr "Перевірте спарювання й розблокуйте пристрій."
+
+#: apps/connect/connect.py:247 apps/connect/connect.py:264
+msgid "Apple device"
+msgstr "Пристрій Apple"
+
+#: apps/connect/connect.py:250
+msgid "USB unavailable. Check libimobiledevice and usbmuxd, then refresh."
+msgstr "USB недоступний. Перевірте libimobiledevice і usbmuxd, потім оновіть список."
+
+#: apps/connect/connect.py:252
+msgid "Connect by USB, unlock the device and tap Trust. Then refresh."
+msgstr "Під’єднайте пристрій через USB, розблокуйте його й натисніть «Довіряти». Потім оновіть список."
+
+#: apps/connect/connect.py:254
+msgid "Only documents shared by apps are accessible. Refresh to update the battery."
+msgstr "Доступні лише документи, якими діляться застосунки. Оновіть список, щоб перевірити заряд."
+
+#: apps/connect/connect.py:258
+msgid "Unlock the device, tap Trust and refresh."
+msgstr "Розблокуйте пристрій, натисніть «Довіряти» й оновіть список."
+
+#: apps/connect/connect.py:265 apps/themestudio/hypede_themestudio/app.py:74
+#: shell/extension/hypede-shell@hypede.dev/index.js:21
+msgid "Documents"
+msgstr "Документи"
+
+#: apps/connect/connect.py:290
+msgid "Could not open. Check the device and required apps."
+msgstr "Не вдалося відкрити. Перевірте з’єднання й наявність потрібних застосунків."
+
+#: apps/connect/connect.py:309
+msgid "Start the receiver, then choose Hype Connect in Screen Mirroring."
+msgstr "Увімкніть прийом і виберіть Hype Connect у меню «Повтор екрана»."
+
+#: apps/connect/connect.py:310
+msgid "Install UxPlay and enable avahi-daemon to mirror the screen."
+msgstr "Для повтору екрана встановіть UxPlay і ввімкніть службу avahi-daemon."
+
+#: apps/connect/connect.py:331
+msgid "Stop mirroring"
+msgstr "Зупинити прийом"
+
+#: apps/connect/connect.py:332
+#, python-format
+msgid "Choose Hype Connect in Screen Mirroring. PIN · %s"
+msgstr "Виберіть Hype Connect у меню «Повтор екрана». PIN · %s"
+
+#: apps/connect/connect.py:339
+msgid "Receiver stopped. Check Avahi and GStreamer."
+msgstr "Прийом зупинено. Перевірте Avahi і GStreamer."
+
 #: apps/files/hypede_files/details.py:54 apps/files/hypede_files/window.py:525
 #: apps/desktop/hypede_desktop/view.py:536
 msgid "Open"
@@ -2319,7 +2489,7 @@ msgstr "Шпалери"
 #: apps/themestudio/hypede_themestudio/app.py:38
 #: apps/themestudio/hypede_themestudio/app.py:105
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:114
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:867
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:870
 msgid "Shelf"
 msgstr "Полиця"
 
@@ -2539,11 +2709,6 @@ msgstr "Картки"
 #: apps/themestudio/hypede_themestudio/app.py:74
 msgid "Interface"
 msgstr "Інтерфейс"
-
-#: apps/themestudio/hypede_themestudio/app.py:74
-#: shell/extension/hypede-shell@hypede.dev/index.js:21
-msgid "Documents"
-msgstr "Документи"
 
 #: apps/themestudio/hypede_themestudio/app.py:75
 msgid "Monospace"
@@ -3389,12 +3554,12 @@ msgid "Log out"
 msgstr "Вийти"
 
 #: shell/extension/hypede-shell@hypede.dev/actions.js:198
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:782
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:785
 msgid "Restart"
 msgstr "Перезапустити"
 
 #: shell/extension/hypede-shell@hypede.dev/actions.js:200
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:780
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:783
 msgid "Shut down"
 msgstr "Вимкнути"
 
@@ -3451,6 +3616,10 @@ msgstr "%s · лишилося %s"
 #, javascript-format
 msgid "%s · %s until full"
 msgstr "%s · до повного %s"
+
+#: shell/extension/hypede-shell@hypede.dev/connect.js:14
+msgid "Hype Connect"
+msgstr "Hype Connect"
 
 #: shell/extension/hypede-shell@hypede.dev/edgepanel.js:33
 msgid "Edge panel"
@@ -3770,10 +3939,6 @@ msgstr "Не вдалося відкрити Налаштування"
 msgid "Network"
 msgstr "Мережа"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:58
-msgid "Bluetooth"
-msgstr "Bluetooth"
-
 #: shell/extension/hypede-shell@hypede.dev/launcher.js:60
 msgid "Device"
 msgstr "Пристрій"
@@ -4048,11 +4213,11 @@ msgstr "Ні, дякую"
 msgid "Add VPN…"
 msgstr "Додати VPN…"
 
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:504
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:507
 msgid "Open in a floating window"
 msgstr "Відкрити в плаваючому вікні"
 
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:1213
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:1216
 #, javascript-format
 msgid "%b %-d"
 msgstr "%-d %b"

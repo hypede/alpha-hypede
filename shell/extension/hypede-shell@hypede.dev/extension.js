@@ -34,6 +34,7 @@ import {FileIndexSearch} from './index.js';
 import {SnapLayouts} from './snaplayouts.js';
 import {ChromeQuickSettings} from './quicksettings.js';
 import {MenuBlur} from './menublur.js';
+import {ConnectShortcut} from './connect.js';
 import {TabletMode} from './tablet.js';
 import {Snow} from './snow.js';
 import {CalendarEvents} from './calendar.js';
@@ -97,6 +98,7 @@ export default class HypeDEShellExtension extends Extension {
             ['_quickSettings', () => new ChromeQuickSettings(s)],
             ['_settingsLinks', () => new SettingsLinks()],
             ['_menuBlur', () => new MenuBlur(s)],
+            ['_connectShortcut', () => new ConnectShortcut()],
             ['_tablet', () => new TabletMode(s)],
             ['_snow', () => new Snow(s)],
             ['_calendarEvents', () => new CalendarEvents(s)],

@@ -54,6 +54,11 @@ QtObject {
             id: "devices", title: qsTr("Device"), subtitle: qsTr("Displays, keyboard, mouse"), icon: "hypede-device-symbolic",
             keywords: "device mouse touchpad keyboard display sound printer power storage устройство",
             sections: [
+                { title: qsTr("Hype Connect"), rows: [
+                    { type: "run", program: "hypede-connect", argv: ["hypede-connect"],
+                      title: qsTr("iPhone and iPad"), icon: "phone-symbolic",
+                      keywords: "apple iphone ipad airplay localsend bluetooth wi-fi блютуз usb айфон айпад" },
+                ] },
                 { title: qsTr("Displays"), rows: [
                     { type: "displays", title: qsTr("Displays"), icon: "video-display-symbolic",
                       keywords: "display monitor resolution refresh rate scale rotation arrange mirror multiple экран монитор разрешение частота масштаб поворот расположение зеркало дублировать несколько" },
