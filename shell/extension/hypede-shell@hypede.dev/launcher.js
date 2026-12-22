@@ -581,13 +581,13 @@ class LauncherView extends St.BoxLayout {
 
     gestureEnd(open, onClosed) {
         this._gesture = false;
-        const duration = 220;
+        // Как в Chrome OS: пузырь открывается за 150 мс, закрывается за 100
         const mode = Clutter.AnimationMode.EASE_OUT_CUBIC;
         if (open) {
-            this.ease({opacity: 255, translation_y: 0, scale_x: 1, scale_y: 1, duration, mode});
+            this.ease({opacity: 255, translation_y: 0, scale_x: 1, scale_y: 1, duration: 150, mode});
             return;
         }
-        this.ease({opacity: 0, duration, mode, onStopped: onClosed});
+        this.ease({opacity: 0, duration: 100, mode, onStopped: onClosed});
     }
 
     _updateSize() {
