@@ -161,7 +161,7 @@ Or let one command add the HypeDE repository and install it:
 curl -fsSL https://raw.githubusercontent.com/hypede/alpha-hypede/main/install.sh | bash
 ```
 
-The same by hand: add this above `[core]` in `/etc/pacman.conf`, then run
+The same by hand: add this at the end of `/etc/pacman.conf`, then run
 `sudo pacman -Syu hypede-git`.
 
 ```ini

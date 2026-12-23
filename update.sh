@@ -58,14 +58,13 @@ install() {
     local channel version title date pkg sums
     IFS='|' read -r channel version title date pkg sums <<<"$1"
     [ -n "$pkg" ] || die "$title has no package for $ARCH."
+    [ -n "$sums" ] || die "$title has no checksums, nothing installed."
     dir=$(mktemp -d)
     trap 'rm -rf "$dir"' EXIT
     say "Downloading $title ($date)."
     curl -fL --progress-bar -o "$dir/${pkg##*/}" "$pkg"
-    if [ -n "$sums" ]; then
-        curl -fsSL -o "$dir/SHA256SUMS" "$sums"
-        (cd "$dir" && sha256sum --check --ignore-missing --quiet SHA256SUMS) || die "checksum mismatch, nothing installed."
-    fi
+    curl -fsSL -o "$dir/SHA256SUMS" "$sums"
+    (cd "$dir" && sha256sum --check --ignore-missing --quiet SHA256SUMS) || die "checksum mismatch, nothing installed."
     "${SUDO[@]}" pacman -U "${YES[@]}" "$dir/${pkg##*/}" <"$TTY"
     say "Done: $title. Log out and back in to use it."
 }

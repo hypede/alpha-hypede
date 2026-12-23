@@ -159,7 +159,7 @@ makepkg -si
 curl -fsSL https://raw.githubusercontent.com/hypede/alpha-hypede/main/install.sh | bash
 ```
 
-То же вручную: добавьте эти строки перед `[core]` в `/etc/pacman.conf` и
+То же вручную: добавьте эти строки в конец `/etc/pacman.conf` и
 выполните `sudo pacman -Syu hypede-git`.
 
 ```ini
