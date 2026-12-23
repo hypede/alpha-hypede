@@ -41,7 +41,9 @@ Linux, CachyOS и Arch Linux ARM. Это отдельный сеанс рядо�
   `installer` (установщик с ISO), `school` (Школа Linux), `typofix`
   (исправление опечаток в командах терминала), `themestudio` («Студия тем»,
   `hypede-theme-studio`), `connect` (Hype Connect для iPhone и iPad, `hypede-connect`).
-- **`apps/settings/`** — «Настройки» на C++, Qt6 и QML с модулями KDE.
+- **`apps/settings/`** — «Настройки» на Rust (cxx-qt) и QML. На C++ — только окно и
+  модули KDE (`app.cpp`, `mainwindow.cpp`, `kcmhost.cpp`). Строки для перевода из
+  Rust записывайте ещё в `src/messages.h`: lupdate не читает Rust. Обновить .ts — `make settings-ts`.
   Страницы и поиск по ним — в `qml/Catalog.qml`.
 - **`data/schemas/dev.hypede.shell.gschema.xml`** — все ключи GSettings
   (`dev.hypede.shell`, `.session`, `.assistant`…). Новый ключ: схема, затем
@@ -107,7 +109,7 @@ tools/dev/shell-headless.sh shot /tmp/shot.png
 - **`alpha-release.yml`** — версия альфы в своём релизе `vX.Y.Z-alpha`: ISO,
   пакет и `SHA256SUMS`, чтобы можно было откатиться. Запуск — тег
   `v*-alpha` или вручную с полным хешем коммита и номером версии.
-  Версия — `HYPEDE_RELEASE` в `apps/settings/CMakeLists.txt`, `pkgver` в
+  Версия — `HYPEDE_RELEASE` в `apps/settings/src/main.rs`, `pkgver` в
   PKGBUILD и `__version__` программ; 8.0.0ALPHA теперь называется 0.8.
 - **Установка новой версии у пользователя.** Репозиторий закрытый, поэтому
   нужен `gh auth login`, затем:
@@ -170,7 +172,7 @@ tools/dev/shell-headless.sh shot /tmp/shot.png
   имя, время и кнопки на полке (`ChromeLockDecoration` в `lockscreen.js`);
 - «Фото и имя» в начале «Персонализации»: 20 своих аватаров
   (`data/avatars`, `tools/gen-avatars.py`) и своё фото, через AccountsService
-  (`apps/settings/src/account.cpp`, `qml/AvatarBlock.qml`);
+  (`apps/settings/src/account.rs`, `qml/AvatarBlock.qml`);
 - графический установщик на ISO: `apps/installer` (GTK4, libadwaita), движок —
   `tools/iso/airootfs/usr/local/bin/hypede-install --batch`; проверка без
   дисков — `hypede-installer --dry-run`;

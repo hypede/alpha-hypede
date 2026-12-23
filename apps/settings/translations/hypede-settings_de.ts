@@ -76,12 +76,12 @@
 <context>
     <name>Account</name>
     <message>
-        <location filename="../src/account.cpp" line="129" />
+        <location filename="../src/messages.h" line="3" />
         <source>This picture can't be opened. Choose a PNG, JPEG, WebP or SVG.</source>
         <translation>Dieses Bild kann nicht geöffnet werden. Wählen Sie PNG, JPEG, WebP oder SVG.</translation>
     </message>
     <message>
-        <location filename="../src/account.cpp" line="170" />
+        <location filename="../src/messages.h" line="4" />
         <source>Couldn't save: %1</source>
         <translation>Speichern fehlgeschlagen: %1</translation>
     </message>
@@ -2928,12 +2928,12 @@
 <context>
     <name>Displays</name>
     <message>
-        <location filename="../src/displays.cpp" line="410" />
+        <location filename="../src/messages.h" line="7" />
         <source>At least one display must stay on</source>
         <translation>Mindestens ein Bildschirm muss an bleiben</translation>
     </message>
     <message>
-        <location filename="../src/displays.cpp" line="436" />
+        <location filename="../src/messages.h" line="8" />
         <source>These displays have no resolution in common</source>
         <translation>Diese Bildschirme haben keine gemeinsame Auflösung</translation>
     </message>
@@ -3237,7 +3237,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main.cpp" line="98" />
+        <location filename="../src/app.cpp" line="55" />
         <location filename="../src/mainwindow.cpp" line="57" />
         <source>Settings</source>
         <translation>Einstellungen</translation>
@@ -3345,47 +3345,47 @@
 <context>
     <name>Network</name>
     <message>
-        <location filename="../src/network.cpp" line="593" />
+        <location filename="../src/messages.h" line="12" />
         <source>nmcli is not installed</source>
         <translation>nmcli ist nicht installiert</translation>
     </message>
     <message>
-        <location filename="../src/network.cpp" line="605" />
+        <location filename="../src/messages.h" line="13" />
         <source>The file was not found</source>
         <translation>Die Datei wurde nicht gefunden</translation>
     </message>
     <message>
-        <location filename="../src/network.cpp" line="614" />
+        <location filename="../src/messages.h" line="14" />
         <source>These are not WireGuard settings: they need [Interface] with PrivateKey and a [Peer]</source>
         <translation>Das sind keine WireGuard-Einstellungen: Es braucht [Interface] mit PrivateKey und einen [Peer]</translation>
     </message>
     <message>
-        <location filename="../src/network.cpp" line="622" />
+        <location filename="../src/messages.h" line="15" />
         <source>Could not save the settings</source>
         <translation>Die Einstellungen konnten nicht gespeichert werden</translation>
     </message>
     <message>
-        <location filename="../src/network.cpp" line="658" />
+        <location filename="../src/messages.h" line="16" />
         <source>Install the NetworkManager plugin for this VPN, for example networkmanager-openvpn</source>
         <translation>Installieren Sie das NetworkManager-Plugin für dieses VPN, zum Beispiel networkmanager-openvpn</translation>
     </message>
     <message>
-        <location filename="../src/network.cpp" line="659" />
+        <location filename="../src/messages.h" line="17" />
         <source>Could not add the VPN</source>
         <translation>VPN konnte nicht hinzugefügt werden</translation>
     </message>
     <message>
-        <location filename="../src/network.cpp" line="378" />
+        <location filename="../src/messages.h" line="9" />
         <source>Wi‑Fi adapter</source>
         <translation>WLAN-Adapter</translation>
     </message>
     <message>
-        <location filename="../src/network.cpp" line="378" />
+        <location filename="../src/messages.h" line="10" />
         <source>Ethernet adapter</source>
         <translation>Ethernet-Adapter</translation>
     </message>
     <message>
-        <location filename="../src/network.cpp" line="508" />
+        <location filename="../src/messages.h" line="11" />
         <source>Enterprise networks are set up in the advanced connection settings</source>
         <translation>Firmennetzwerke werden in den erweiterten Verbindungseinstellungen eingerichtet</translation>
     </message>
@@ -4175,12 +4175,12 @@
 <context>
     <name>System</name>
     <message>
-        <location filename="../src/system.cpp" line="679" />
+        <location filename="../src/messages.h" line="5" />
         <source>System</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../src/system.cpp" line="681" />
+        <location filename="../src/messages.h" line="6" />
         <source>Home</source>
         <translation>Persönlicher Ordner</translation>
     </message>

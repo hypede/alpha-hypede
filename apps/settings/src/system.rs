@@ -8,6 +8,7 @@ use gio::glib;
 use zbus::{Connection, OwnedVariant, Proxy, block_on, export::ordered_stream::OrderedStreamExt, proxy::MethodFlags};
 
 use crate::{
+    HYPEDE_RELEASE,
     account::{UserProxy, current_user},
     apps::{self, App},
     dconf,
@@ -261,7 +262,7 @@ impl Default for SystemRust {
         let os = |key: &str, default: &str| QString::from(os.get(key).map_or(default, String::as_str));
         let uname = rustix::system::uname();
         Self {
-            app_version: QString::from(env!("CARGO_PKG_VERSION")),
+            app_version: QString::from(HYPEDE_RELEASE),
             os_name: os("PRETTY_NAME", "Linux"),
             os_logo: os("LOGO", "distributor-logo"),
             kernel: QString::from(&*uname.release().to_string_lossy()),

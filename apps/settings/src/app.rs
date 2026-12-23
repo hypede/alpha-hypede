@@ -10,7 +10,7 @@ use std::{
 use gio::prelude::*;
 use zbus::{Connection, block_on, connection, interface};
 
-use crate::gsettingsobject;
+use crate::{HYPEDE_RELEASE, gsettingsobject};
 
 const SERVICE: &str = "dev.hypede.Settings";
 const PATH: &str = "/dev/hypede/Settings";
@@ -137,7 +137,7 @@ pub fn run() -> i32 {
             return 0;
         }
         Ok(Action::Version) => {
-            println!("hypede-settings {}", env!("CARGO_PKG_VERSION"));
+            println!("hypede-settings {}", HYPEDE_RELEASE);
             return 0;
         }
         Err(error) => {
@@ -164,7 +164,7 @@ pub fn run() -> i32 {
 
     let interface = gsettingsobject::open("org.gnome.desktop.interface");
     let icon_theme = interface.as_ref().map(|s| s.string("icon-theme")).unwrap_or_default();
-    let mut app = ffi::start_app(&args, env!("CARGO_PKG_VERSION"), &icon_theme);
+    let mut app = ffi::start_app(&args, HYPEDE_RELEASE, &icon_theme);
     match &interface {
         Some(settings) => {
             sync_dark(settings);

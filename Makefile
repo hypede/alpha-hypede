@@ -40,7 +40,7 @@ ACCOUNTDIR := $(DATADIR)/hypede/account
 SYSTEMDUSERDIR := $(LIBDIR)/systemd/user
 
 # Версия HypeDE — та же, что у «Настроек»
-VERSION := $(shell grep -m1 -o 'HYPEDE_RELEASE "[^"]*"' apps/settings/CMakeLists.txt | cut -d'"' -f2)
+VERSION := $(shell grep -m1 -o 'HYPEDE_RELEASE.*"[^"]*"' apps/settings/src/main.rs | cut -d'"' -f2)
 # Настройки чужих программ для сеанса HypeDE
 XDGDIR := $(DATADIR)/hypede/xdg
 # «Файлы»
@@ -72,7 +72,7 @@ STUDIO_PY := $(wildcard apps/themestudio/hypede_themestudio/*.py)
 ACCOUNT_PY := $(wildcard apps/account/hypede_account/*.py)
 WALLPAPERS := $(wildcard assets/wallpapers/*.svg) $(wildcard assets/wallpapers/*.png) $(wildcard assets/wallpapers/*.jpg)
 
-.PHONY: all settings auth mo css pot check install install-shell install-island install-session install-data install-connect \
+.PHONY: all settings settings-ts auth mo css pot check install install-shell install-island install-session install-data install-connect \
         install-files install-assistant install-passwords install-weather install-tasks install-terminal install-welcome install-theme install-desktop install-installer install-typofix install-school install-studio install-account install-settings install-user uninstall-user clean
 
 all: settings auth mo
@@ -80,9 +80,12 @@ all: settings auth mo
 # Сборка
 
 settings:
-	cmake -S apps/settings -B '$(BUILD)/settings' -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX='$(PREFIX)'
 	@echo "Сборка «Настроек», одновременных заданий: $(JOBS)"
-	cmake --build '$(BUILD)/settings' --parallel $(JOBS)
+	cd apps/settings && PREFIX='$(PREFIX)' CARGO_TARGET_DIR='$(abspath $(BUILD))/settings' cargo build --release --locked --jobs $(JOBS)
+
+# Обновить .ts по исходникам; строки из Rust — в src/messages.h
+settings-ts:
+	/usr/lib/qt6/bin/lupdate -no-obsolete -silent apps/settings/src apps/settings/qml -ts apps/settings/translations/*.ts
 
 # Проверка пароля для экрана блокировки без GDM
 auth: $(BUILD)/hypede-auth
@@ -382,7 +385,9 @@ install-desktop:
 	$(INSTALL) -Dm755 '$(BUILD)/hypede-desktop' '$(DESTDIR)$(BINDIR)'/hypede-desktop
 
 install-settings:
-	DESTDIR='$(DESTDIR)' cmake --install '$(BUILD)/settings'
+	$(INSTALL) -Dm755 '$(BUILD)/settings/release/hypede-settings' '$(DESTDIR)$(BINDIR)'/hypede-settings
+	$(INSTALL) -d '$(DESTDIR)$(DATADIR)'/color-schemes
+	$(INSTALL_DATA) apps/settings/colors/*.colors '$(DESTDIR)$(DATADIR)'/color-schemes/
 
 # Только оболочка — в домашний каталог
 install-user:

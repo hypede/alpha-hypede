@@ -213,7 +213,7 @@ password through PAM (`/usr/lib/hypede/hypede-auth`, service
 ```
 shell/extension/   shell: shelf, launcher, quick settings, lock screen
 session/           session startup, systemd units, password check
-apps/settings/     Settings (C++, QML, KCMUtils)
+apps/settings/     Settings (Rust, QML, KCMUtils)
 apps/files/        Files (Python, GTK 4)
 apps/assistant/    AI assistant (Python, WebKitGTK)
 data/              schemas, icons, sounds, wallpapers

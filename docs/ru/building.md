@@ -36,8 +36,8 @@ makepkg -si
 
 ## Вручную
 
-Зависимости сборки: `cmake`, `extra-cmake-modules`, `qt6-base`,
-`qt6-declarative`, `qt6-tools`, `kcmutils`, `kcolorscheme`, `kconfig`,
+Зависимости сборки: `rust` 1.92 или новее, `qt6-base`, `qt6-declarative`,
+`qt6-tools`, `kcmutils`, `kcolorscheme`, `kconfig`,
 `kcoreaddons`, `gettext`. Для работы: `gnome-shell` 48–51, `gnome-session`,
 `python-gobject`, `gtk4`, `libadwaita` ≥ 1.7, `gvfs`, `kirigami`,
 `qqc2-desktop-style`, `ttf-roboto`.
@@ -97,5 +97,5 @@ for l in ru uk de; do python3 tools/i18n/fill-ts.py apps/settings/translations/h
 уроки Школы Linux — в `apps/school/hypede_school/lessons/<язык>.json`, названия
 программ — строками `Name[<язык>]` в `.desktop`-файлах. Новый язык: словари,
 строка в `LANGUAGES` (`tools/i18n/make-po.py`), `LANGS` в `Makefile`,
-`HYPEDE_LANGS` в `apps/settings/CMakeLists.txt` и локаль в
+список языков в `apps/settings/build.rs` и локаль в
 `tools/iso/airootfs/usr/local/bin/hypede-live-setup`.

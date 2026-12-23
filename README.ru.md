@@ -215,7 +215,7 @@ GNOME Software и другие включаются в «Настройки → 
 ```
 shell/extension/   оболочка: полка, лаунчер, быстрые настройки, блокировка
 session/           запуск сеанса, службы systemd, проверка пароля
-apps/settings/     «Настройки» (C++, QML, KCMUtils)
+apps/settings/     «Настройки» (Rust, QML, KCMUtils)
 apps/files/        «Файлы» (Python, GTK 4)
 apps/assistant/    ИИ-помощник (Python, WebKitGTK)
 data/              схемы настроек, значки, звуки, обои
