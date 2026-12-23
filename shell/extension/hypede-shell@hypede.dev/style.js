@@ -281,16 +281,23 @@ ${glass ? glassCss(bubbleColor) : ''}
         const theme = this._context.get_theme();
         if (!theme)
             return;
+        const css = this._css();
+        // Те же правила уже стоят последними: перезагрузка только заставит всё пересчитать
+        if (this._file && css === this._loadedCss && this._isLast()) {
+            this._theme = theme;
+            return;
+        }
         this._busy = true;
         try {
             this._unloadOwn(theme);
             this._removeFile();
             GLib.mkdir_with_parents(this._dir, 0o700);
             const path = GLib.build_filenamev([this._dir, `shell-${this._serial++}.css`]);
-            GLib.file_set_contents(path, this._css());
+            GLib.file_set_contents(path, css);
             this._file = Gio.File.new_for_path(path);
             this._theme = theme;
             theme.load_stylesheet(this._file);
+            this._loadedCss = css;
         } catch (e) {
             logError(e, 'HypeDE: не удалось применить стили');
         } finally {
@@ -327,6 +334,7 @@ ${glass ? glassCss(bubbleColor) : ''}
         } catch {
         }
         this._file = null;
+        this._loadedCss = null;
     }
 
     destroy() {
