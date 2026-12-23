@@ -6,11 +6,11 @@ use cxx_qt_build::{CxxQtBuilder, QResource, QResources, QmlFile, QmlModule};
 use qt_build_utils::QResourceFile;
 
 /// Модули, уже переписанные на Rust.
-const RUST: &[&str] = &["displays", "sound"];
+const RUST: &[&str] = &["displays", "network", "sound"];
 
 /// Классы на C++, которые ещё не переписаны, и мост к модулям KDE.
 const CPP: &[&str] = &[
-    "app", "mainwindow", "kcmhost", "gsettingsobject", "system", "network", "bluetooth", "account",
+    "app", "mainwindow", "kcmhost", "gsettingsobject", "system", "bluetooth", "account",
 ];
 
 const KDE: &[&str] = &["KCMUtils", "KCMUtilsCore", "KColorScheme", "KConfig", "KConfigCore", "KCoreAddons"];

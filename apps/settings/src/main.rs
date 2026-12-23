@@ -2,8 +2,10 @@
 
 mod bus;
 mod displays;
+mod network;
 mod sound;
 mod values;
+mod vpn;
 
 use std::ffi::{CString, c_char, c_int};
 
