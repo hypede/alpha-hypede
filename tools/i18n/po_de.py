@@ -986,6 +986,7 @@ DE.update({
     "The message is too long.": "Die Nachricht ist zu lang.",
     "You have used today's input limit. It resets at midnight UTC.": "Die Eingabegrenze für heute ist erreicht. Sie wird um Mitternacht UTC zurückgesetzt.",
     "You have used today's answer limit. It resets at midnight UTC.": "Die Antwortgrenze für heute ist erreicht. Sie wird um Mitternacht UTC zurückgesetzt.",
+    "The assistant is overloaded today. Try again tomorrow.": "Der Assistent ist heute überlastet. Versuchen Sie es morgen noch einmal.",
     "Wait for the previous answer.": "Warten Sie auf die vorige Antwort.",
     "No connection to the HypeDE server.": "Keine Verbindung zum HypeDE-Server.",
     "The HypeDE server returned an error ({code}).": "Der HypeDE-Server hat einen Fehler gemeldet ({code}).",

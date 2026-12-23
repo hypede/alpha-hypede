@@ -45,6 +45,7 @@ MESSAGES = {
     "input_chars": N_("The message is too long."),
     "input_day": N_("You have used today's input limit. It resets at midnight UTC."),
     "tokens_day": N_("You have used today's answer limit. It resets at midnight UTC."),
+    "server_day": N_("The assistant is overloaded today. Try again tomorrow."),
     "busy": N_("Wait for the previous answer."),
 }
 

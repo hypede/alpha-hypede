@@ -933,6 +933,7 @@ RU.update({
     "The message is too long.": "Сообщение слишком длинное.",
     "You have used today's input limit. It resets at midnight UTC.": "Лимит ввода на сегодня исчерпан. Он обновится в полночь по UTC.",
     "You have used today's answer limit. It resets at midnight UTC.": "Лимит ответов на сегодня исчерпан. Он обновится в полночь по UTC.",
+    "The assistant is overloaded today. Try again tomorrow.": "Сегодня помощник перегружен. Попробуйте завтра.",
     "Wait for the previous answer.": "Дождитесь предыдущего ответа.",
     "No connection to the HypeDE server.": "Нет связи с сервером HypeDE.",
     "The HypeDE server returned an error ({code}).": "Сервер HypeDE вернул ошибку ({code}).",

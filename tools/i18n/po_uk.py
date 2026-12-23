@@ -986,6 +986,7 @@ UK.update({
     "The message is too long.": "Повідомлення задовге.",
     "You have used today's input limit. It resets at midnight UTC.": "Ліміт введення на сьогодні вичерпано. Він оновиться опівночі за UTC.",
     "You have used today's answer limit. It resets at midnight UTC.": "Ліміт відповідей на сьогодні вичерпано. Він оновиться опівночі за UTC.",
+    "The assistant is overloaded today. Try again tomorrow.": "Сьогодні помічник перевантажений. Спробуйте завтра.",
     "Wait for the previous answer.": "Дочекайтеся попередньої відповіді.",
     "No connection to the HypeDE server.": "Немає зв’язку із сервером HypeDE.",
     "The HypeDE server returned an error ({code}).": "Сервер HypeDE повернув помилку ({code}).",

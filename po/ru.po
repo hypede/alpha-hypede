@@ -1827,7 +1827,7 @@ msgid "Auto"
 msgstr "Авто"
 
 #: apps/welcome/hypede_welcome/app.py:200 apps/account/hypede_account/app.py:49
-#: apps/account/hypede_account/client.py:99
+#: apps/account/hypede_account/client.py:100
 msgid "HypeDE account"
 msgstr "Аккаунт HypeDE"
 
@@ -3294,7 +3294,7 @@ msgid "Sign out on this computer"
 msgstr "Выйти на этом компьютере"
 
 #: apps/account/hypede_account/app.py:179
-#: apps/account/hypede_account/client.py:62
+#: apps/account/hypede_account/client.py:63
 msgid "The cloud assistant is not available right now."
 msgstr "Облачный помощник сейчас недоступен."
 
@@ -3389,14 +3389,18 @@ msgid "You have used today's answer limit. It resets at midnight UTC."
 msgstr "Лимит ответов на сегодня исчерпан. Он обновится в полночь по UTC."
 
 #: apps/account/hypede_account/client.py:48
+msgid "The assistant is overloaded today. Try again tomorrow."
+msgstr "Сегодня помощник перегружен. Попробуйте завтра."
+
+#: apps/account/hypede_account/client.py:49
 msgid "Wait for the previous answer."
 msgstr "Дождитесь предыдущего ответа."
 
-#: apps/account/hypede_account/client.py:64
+#: apps/account/hypede_account/client.py:65
 msgid "No connection to the HypeDE server."
 msgstr "Нет связи с сервером HypeDE."
 
-#: apps/account/hypede_account/client.py:65
+#: apps/account/hypede_account/client.py:66
 #, python-brace-format
 msgid "The HypeDE server returned an error ({code})."
 msgstr "Сервер HypeDE вернул ошибку ({code})."

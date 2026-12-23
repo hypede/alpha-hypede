@@ -6,9 +6,22 @@
 #, fuzzy
 msgid ""
 msgstr ""
+"#-#-#-#-#  files.pot (PACKAGE VERSION)  #-#-#-#-#\n"
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 19:37+0000\n"
+"POT-Creation-Date: 2026-12-23 15:52+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"#-#-#-#-#  shell.pot (PACKAGE VERSION)  #-#-#-#-#\n"
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 13:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1854,7 +1867,7 @@ msgid "Auto"
 msgstr ""
 
 #: apps/welcome/hypede_welcome/app.py:200 apps/account/hypede_account/app.py:49
-#: apps/account/hypede_account/client.py:99
+#: apps/account/hypede_account/client.py:100
 msgid "HypeDE account"
 msgstr ""
 
@@ -3364,7 +3377,7 @@ msgid "Sign out on this computer"
 msgstr ""
 
 #: apps/account/hypede_account/app.py:179
-#: apps/account/hypede_account/client.py:62
+#: apps/account/hypede_account/client.py:63
 msgid "The cloud assistant is not available right now."
 msgstr ""
 
@@ -3459,14 +3472,18 @@ msgid "You have used today's answer limit. It resets at midnight UTC."
 msgstr ""
 
 #: apps/account/hypede_account/client.py:48
+msgid "The assistant is overloaded today. Try again tomorrow."
+msgstr ""
+
+#: apps/account/hypede_account/client.py:49
 msgid "Wait for the previous answer."
 msgstr ""
 
-#: apps/account/hypede_account/client.py:64
+#: apps/account/hypede_account/client.py:65
 msgid "No connection to the HypeDE server."
 msgstr ""
 
-#: apps/account/hypede_account/client.py:65
+#: apps/account/hypede_account/client.py:66
 #, python-brace-format
 msgid "The HypeDE server returned an error ({code})."
 msgstr ""
