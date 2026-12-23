@@ -40,7 +40,7 @@ mod ffi {
     }
 }
 
-/// Перевод строки. Строку нужно ещё записать в `strings.h`: lupdate не читает Rust.
+/// Перевод строки. Строку нужно ещё записать в `messages.h`: lupdate не читает Rust.
 pub fn tr(context: &str, text: &str) -> QString {
     ffi::translate(context, text)
 }

@@ -1,107 +1,70 @@
-// «Настройки» HypeDE
-
 #include "app.h"
-#include "gsettingsobject.h"
 #include "mainwindow.h"
 
-#include <gio/gio.h>
-
-#include <QApplication>
-#include <QCommandLineParser>
-#include <QDBusConnection>
-#include <QDBusConnectionInterface>
-#include <QDBusMessage>
 #include <QDir>
-#include <QFont>
 #include <QFontDatabase>
 #include <QIcon>
 #include <QLibraryInfo>
 #include <QLocale>
+#include <QPointer>
 #include <QQuickStyle>
 #include <QStyleFactory>
 #include <QTimer>
-#include <QTranslator>
 
 namespace
 {
 
-const QString kService = QStringLiteral("dev.hypede.Settings");
-const QString kPath = QStringLiteral("/dev/hypede/Settings");
+QPointer<MainWindow> mainWindow;
 
-bool qmlModuleExists(const QString &uriPath)
+QString text(rust::Str value)
 {
-    const QString importPath = QLibraryInfo::path(QLibraryInfo::QmlImportsPath);
-    return QDir(importPath + QLatin1Char('/') + uriPath).exists();
+    return QString::fromUtf8(value.data(), qsizetype(value.size()));
 }
 
-void setupStyleAndIcons()
+std::vector<char *> pointers(std::vector<std::string> &args)
 {
-    if (QStyleFactory::keys().contains(QStringLiteral("Breeze"), Qt::CaseInsensitive))
-        QApplication::setStyle(QStringLiteral("Breeze"));
-    else
-        QApplication::setStyle(QStringLiteral("Fusion"));
+    std::vector<char *> argv;
+    for (std::string &arg : args)
+        argv.push_back(arg.data());
+    argv.push_back(nullptr);
+    return argv;
+}
 
+template<typename F>
+void withWindow(F action)
+{
+    QMetaObject::invokeMethod(qApp, [action] {
+        if (mainWindow)
+            action(mainWindow.data());
+    }, Qt::QueuedConnection);
+}
+
+}
+
+App::App(rust::Slice<const rust::String> args, rust::Str version, rust::Str iconTheme)
+    : m_args(args.begin(), args.end())
+    , m_argv(pointers(m_args))
+    , m_argc(int(m_args.size()))
+    , m_app(m_argc, m_argv.data())
+{
+    m_app.setApplicationName(QStringLiteral("hypede-settings"));
+    m_app.setOrganizationDomain(QStringLiteral("hypede.dev"));
+    m_app.setApplicationVersion(text(version));
+    if (m_translator.load(QLocale(), QStringLiteral("hypede-settings"), QStringLiteral("_"), QStringLiteral(":/i18n")))
+        m_app.installTranslator(&m_translator);
+    m_app.setApplicationDisplayName(QCoreApplication::translate("MainWindow", "Settings"));
+
+    const bool breeze = QStyleFactory::keys().contains(QStringLiteral("Breeze"), Qt::CaseInsensitive);
+    QApplication::setStyle(breeze ? QStringLiteral("Breeze") : QStringLiteral("Fusion"));
     if (qEnvironmentVariableIsEmpty("QT_QUICK_CONTROLS_STYLE")) {
-        QQuickStyle::setStyle(qmlModuleExists(QStringLiteral("org/kde/desktop")) ? QStringLiteral("org.kde.desktop")
-                                                                                  : QStringLiteral("Fusion"));
+        const bool kde = QDir(QLibraryInfo::path(QLibraryInfo::QmlImportsPath) + QStringLiteral("/org/kde/desktop")).exists();
+        QQuickStyle::setStyle(kde ? QStringLiteral("org.kde.desktop") : QStringLiteral("Fusion"));
     }
-
-    auto *iface = GSettingsHub::instance()->schema(QStringLiteral("org.gnome.desktop.interface"));
-    const QString gnomeIcons = iface->valid() ? iface->value(QStringLiteral("icon-theme")).toString() : QString();
-    if (!gnomeIcons.isEmpty())
-        QIcon::setThemeName(gnomeIcons);
+    if (!iconTheme.empty())
+        QIcon::setThemeName(text(iconTheme));
     QIcon::setFallbackThemeName(QStringLiteral("breeze"));
-}
 
-}
-
-int hypede_settings_main(int argc, char **argv)
-{
-    if (qEnvironmentVariable("XDG_CURRENT_DESKTOP").split(QLatin1Char(':')).contains(QLatin1String("HypeDE")))
-        qputenv("DCONF_PROFILE", "hypede");
-
-    QApplication::setDesktopFileName(QStringLiteral("dev.hypede.Settings"));
-    QApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("hypede-settings"));
-    app.setOrganizationDomain(QStringLiteral("hypede.dev"));
-    app.setApplicationVersion(QStringLiteral(HYPEDE_VERSION));
-
-    QTranslator translator;
-    if (translator.load(QLocale(), QStringLiteral("hypede-settings"), QStringLiteral("_"), QStringLiteral(":/i18n")))
-        app.installTranslator(&translator);
-    app.setApplicationDisplayName(QCoreApplication::translate("MainWindow", "Settings"));
-
-    QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("HypeDE Settings"));
-    parser.addHelpOption();
-    parser.addVersionOption();
-    QCommandLineOption pageOption(QStringLiteral("page"), QStringLiteral("Page to open"), QStringLiteral("page"));
-    QCommandLineOption kcmOption(QStringLiteral("kcm"), QStringLiteral("KDE settings module to open"),
-                                 QStringLiteral("module"));
-    QCommandLineOption searchOption(QStringLiteral("search"), QStringLiteral("Text to search for"), QStringLiteral("text"));
-    parser.addOption(pageOption);
-    parser.addOption(kcmOption);
-    parser.addOption(searchOption);
-    parser.process(app);
-    const QString page = parser.value(pageOption);
-    const QString kcm = parser.value(kcmOption);
-    const QString search = parser.value(searchOption);
-
-    QDBusConnection bus = QDBusConnection::sessionBus();
-    if (bus.isConnected() && !bus.registerService(kService)) {
-        QDBusMessage message = QDBusMessage::createMethodCall(kService, kPath, kService,
-                                                              search.isEmpty() ? QStringLiteral("Activate") : QStringLiteral("Search"));
-        if (search.isEmpty())
-            message << page << kcm;
-        else
-            message << search;
-        bus.call(message, QDBus::Block, 3000);
-        return 0;
-    }
-
-    setupStyleAndIcons();
-
-    for (const QString family : {QStringLiteral("Google Sans Text"), QStringLiteral("Google Sans"), QStringLiteral("Roboto")}) {
+    for (const QString &family : {QStringLiteral("Google Sans Text"), QStringLiteral("Google Sans"), QStringLiteral("Roboto")}) {
         if (QFontDatabase::hasFamily(family)) {
             QFont font(family);
             font.setPointSizeF(10.5);
@@ -109,29 +72,40 @@ int hypede_settings_main(int argc, char **argv)
             break;
         }
     }
-    auto *iface = GSettingsHub::instance()->schema(QStringLiteral("org.gnome.desktop.interface"));
-    auto syncScheme = [iface] {
-        applyKdeColorScheme(iface->valid() && iface->value(QStringLiteral("color-scheme")).toString() ==
-                                                   QLatin1String("prefer-dark"));
-    };
-    syncScheme();
-    QObject::connect(iface, &GSettingsObject::changed, &app, [syncScheme](const QString &key) {
-        if (key == QLatin1String("color-scheme"))
-            syncScheme();
-    });
+}
 
-    MainWindow window(page, kcm, search);
-    Activator activator(&window);
-    if (bus.isConnected())
-        bus.registerObject(kPath, &activator, QDBusConnection::ExportScriptableSlots);
-    window.show();
+App::~App() = default;
+
+void App::open(rust::Str page, rust::Str kcm, rust::Str search)
+{
+    m_window = std::make_unique<MainWindow>(text(page), text(kcm), text(search));
+    mainWindow = m_window.get();
+    m_window->show();
 
     const QString grabPath = qEnvironmentVariable("HYPEDE_SETTINGS_GRAB");
     if (!grabPath.isEmpty()) {
-        QTimer::singleShot(qEnvironmentVariableIntValue("HYPEDE_SETTINGS_GRAB_DELAY") ?: 3000, &window,
-                           [&window, grabPath] { window.grab().save(grabPath); });
+        QTimer::singleShot(qEnvironmentVariableIntValue("HYPEDE_SETTINGS_GRAB_DELAY") ?: 3000, m_window.get(),
+                           [window = m_window.get(), grabPath] { window->grab().save(grabPath); });
     }
-    const int status = app.exec();
-    g_settings_sync();
-    return status;
+}
+
+std::unique_ptr<App> startApp(rust::Slice<const rust::String> args, rust::Str version, rust::Str iconTheme)
+{
+    QApplication::setDesktopFileName(QStringLiteral("dev.hypede.Settings"));
+    return std::make_unique<App>(args, version, iconTheme);
+}
+
+void setDark(bool dark)
+{
+    applyKdeColorScheme(dark);
+}
+
+void activatePage(rust::Str page, rust::Str kcm)
+{
+    withWindow([page = text(page), kcm = text(kcm)](MainWindow *window) { window->activatePage(page, kcm); });
+}
+
+void activateSearch(rust::Str search)
+{
+    withWindow([search = text(search)](MainWindow *window) { window->activateSearch(search); });
 }

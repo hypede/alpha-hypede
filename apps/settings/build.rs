@@ -6,11 +6,11 @@ use cxx_qt_build::{CxxQtBuilder, QResource, QResources, QmlFile, QmlModule};
 use qt_build_utils::QResourceFile;
 
 /// Модули, уже переписанные на Rust.
-const RUST: &[&str] = &["sound"];
+const RUST: &[&str] = &["gsettingsobject", "sound"];
 
 /// Классы на C++, которые ещё не переписаны, и мост к модулям KDE.
 const CPP: &[&str] = &[
-    "app", "mainwindow", "kcmhost", "gsettingsobject", "system", "displays", "network", "bluetooth", "account",
+    "app", "mainwindow", "kcmhost", "system", "displays", "network", "bluetooth", "account",
 ];
 
 const KDE: &[&str] = &["KCMUtils", "KCMUtilsCore", "KColorScheme", "KConfig", "KConfigCore", "KCoreAddons"];
@@ -40,7 +40,7 @@ fn main() {
     let gio: Vec<_> = String::from_utf8(gio.stdout).unwrap().split_whitespace().map(|f| f[2..].to_owned()).collect();
 
     let mut builder = CxxQtBuilder::new_qml_module(QmlModule::new("HypeSettings").version(1, 0).qml_files(files))
-        .files(RUST.iter().chain(&["values"]).map(|m| format!("src/{m}.rs")))
+        .files(RUST.iter().chain(&["app", "values"]).map(|m| format!("src/{m}.rs")))
         .cpp_files(CPP.iter().flat_map(|c| [format!("src/{c}.h"), format!("src/{c}.cpp")]))
         .qrc_resources(["qml/SearchEngine.js"])
         .qrc_resources(QResources::new().resource(QResource::new().prefix("/i18n").files(translations)));

@@ -1,36 +1,41 @@
-// Запуск «Настроек»: приложение Qt, единственный экземпляр, окно
+// Прослойка запуска Qt: приложение и окно. Остальной запуск — в app.rs
 
 #pragma once
 
-#include "mainwindow.h"
+#include "rust/cxx.h"
 
-#include <QObject>
+#include <QApplication>
+#include <QTranslator>
 
-// Приёмник вызова «открой такую-то страницу» от второго экземпляра
-class Activator : public QObject
+#include <memory>
+#include <vector>
+
+class MainWindow;
+
+class App
 {
-    Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "dev.hypede.Settings")
-
 public:
-    explicit Activator(MainWindow *window)
-        : m_window(window)
-    {
-    }
+    App(rust::Slice<const rust::String> args, rust::Str version, rust::Str iconTheme);
+    ~App();
 
-public Q_SLOTS:
-    Q_SCRIPTABLE void Activate(const QString &page, const QString &kcm)
-    {
-        m_window->activatePage(page, kcm);
-    }
-
-    Q_SCRIPTABLE void Search(const QString &text)
-    {
-        m_window->activateSearch(text);
-    }
+    void open(rust::Str page, rust::Str kcm, rust::Str search);
+    int exec() const { return QApplication::exec(); }
 
 private:
-    MainWindow *m_window;
+    // QApplication хранит ссылки на argc и argv
+    std::vector<std::string> m_args;
+    std::vector<char *> m_argv;
+    int m_argc;
+    QApplication m_app;
+    QTranslator m_translator;
+    std::unique_ptr<MainWindow> m_window;
 };
 
-extern "C" int hypede_settings_main(int argc, char **argv);
+std::unique_ptr<App> startApp(rust::Slice<const rust::String> args, rust::Str version, rust::Str iconTheme);
+
+// Палитра KDE для модулей
+void setDark(bool dark);
+
+// Запросы второго экземпляра: можно звать из любого потока
+void activatePage(rust::Str page, rust::Str kcm);
+void activateSearch(rust::Str text);
