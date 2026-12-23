@@ -1,5 +1,7 @@
 //! «Настройки» HypeDE
 
+mod bus;
+mod displays;
 mod sound;
 mod values;
 
