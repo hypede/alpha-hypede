@@ -29,7 +29,9 @@ depends=(
   'kirigami' 'qqc2-desktop-style' 'breeze' 'breeze-icons'
   'qt6-imageformats' 'kimageformats'  # обои в WebP, JPEG XL и AVIF (у GNOME — JPEG XL)
 )
-makedepends=('rust' 'qt6-tools' 'gettext')
+makedepends=('gettext')
+# Готовых «Настроек» для этих исходников нет — собрать самим
+"$startdir/../tools/settings-prebuilt.sh" --check || makedepends+=('rust' 'qt6-tools')
 optdepends=(
   'libimobiledevice: Hype Connect — имя и заряд iPhone и iPad'
   'usbmuxd: Hype Connect — подключение по USB'
@@ -78,11 +80,6 @@ pkgver() {
   else
     printf '%s' "$pkgver"
   fi
-}
-
-prepare() {
-  cd "$startdir/../apps/settings"
-  cargo fetch --locked
 }
 
 build() {

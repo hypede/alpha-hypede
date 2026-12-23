@@ -104,6 +104,10 @@ tools/dev/shell-headless.sh shot /tmp/shot.png
   как `2:0.9.0ALPHA.rN.gHASH`. Двоеточие не принимают ни артефакты, ни релизы
   GitHub, поэтому `tools/repo/build.sh` переименовывает файл (`:` → `.`) до
   `repo-add`.
+- **Готовые «Настройки».** `make` скачивает их через `tools/settings-prebuilt.sh`.
+  Задание `settings` в `repo.yml` на `main` выкладывает их в релиз `settings` и
+  само коммитит `packaging/settings.sha256`, поэтому перед работой обновите `main`.
+  CI собирает пакет из исходников (`PREBUILT=0`).
 - **`iso.yml`** (ISO для x86_64) и **`touch.yml`** (образы UTM для aarch64)
   запускаются, только когда меняются их скрипты.
 - **`alpha-release.yml`** — версия альфы в своём релизе `vX.Y.Z-alpha`: ISO,

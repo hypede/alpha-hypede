@@ -9,6 +9,9 @@ JOBS ?= $(shell awk -v cpus="$$(nproc 2>/dev/null || echo 1)" \
 	'/^MemAvailable:/ { j = int($$2 / 700000); if (j > cpus) j = cpus; if (j < 1) j = 1; print j }' \
 	/proc/meminfo 2>/dev/null || echo 1)
 
+# 0 — собирать «Настройки» самим, а не скачивать готовые
+PREBUILT ?= 1
+
 SYSCONFDIR ?= /etc
 CC      ?= cc
 CFLAGS  ?= -O2
@@ -72,14 +75,18 @@ STUDIO_PY := $(wildcard apps/themestudio/hypede_themestudio/*.py)
 ACCOUNT_PY := $(wildcard apps/account/hypede_account/*.py)
 WALLPAPERS := $(wildcard assets/wallpapers/*.svg) $(wildcard assets/wallpapers/*.png) $(wildcard assets/wallpapers/*.jpg)
 
-.PHONY: all settings settings-ts auth mo css pot check install install-shell install-island install-session install-data install-connect \
+.PHONY: all settings settings-build settings-ts auth mo css pot check install install-shell install-island install-session install-data install-connect \
         install-files install-assistant install-passwords install-weather install-tasks install-terminal install-welcome install-theme install-desktop install-installer install-typofix install-school install-studio install-account install-settings install-user uninstall-user clean
 
 all: settings auth mo
 
 # Сборка
 
+# Скачать готовые, а если их нет — собрать
 settings:
+	@[ '$(PREBUILT) $(PREFIX)' = '1 /usr' ] && tools/settings-prebuilt.sh '$(BUILD)/settings/release/hypede-settings' || $(MAKE) settings-build
+
+settings-build:
 	@echo "Сборка «Настроек», одновременных заданий: $(JOBS)"
 	cd apps/settings && PREFIX='$(PREFIX)' CARGO_TARGET_DIR='$(abspath $(BUILD))/settings' cargo build --release --locked --jobs $(JOBS)
 

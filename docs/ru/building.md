@@ -34,16 +34,30 @@ makepkg -si
 
 Затем выйти из системы и выбрать сеанс **HypeDE**.
 
+## Готовые «Настройки»
+
+`make` и `makepkg` не собирают «Настройки», а скачивают готовую программу
+(9 МБ вместо Rust и нескольких минут сборки). Её делает CI после каждого
+изменения `apps/settings` в `main` и кладёт в релиз `settings`. Имя файла —
+хеш исходников, а контрольные суммы лежат в git, в `packaging/settings.sha256`.
+Поэтому скачивается только программа из ровно таких же исходников, и подмена
+файла на GitHub не пройдёт.
+
+Если исходники изменены, файла нет, сумма не совпала или программа не
+запускается со здешней Qt, `make` собирает её сам. Всегда собирать самим —
+`make PREBUILT=0` (или `PREBUILT=0 makepkg -si`), скачивать с другого адреса —
+переменная `PREBUILT_URL`.
+
 ## Вручную
 
-Зависимости сборки: `rust` 1.92 или новее, `qt6-base`, `qt6-declarative`,
+Для сборки «Настроек» (если нет готовых): `rust` 1.92 или новее, `qt6-base`, `qt6-declarative`,
 `qt6-tools`, `kcmutils`, `kcolorscheme`, `kconfig`,
 `kcoreaddons`, `gettext`. Для работы: `gnome-shell` 48–51, `gnome-session`,
 `python-gobject`, `gtk4`, `libadwaita` ≥ 1.7, `gvfs`, `kirigami`,
 `qqc2-desktop-style`, `ttf-roboto`.
 
 ```bash
-make                     # «Настройки» и переводы
+make                     # «Настройки» (скачать или собрать) и переводы
 sudo make install        # всё в /usr
 sudo glib-compile-schemas /usr/share/glib-2.0/schemas
 ```
@@ -52,7 +66,7 @@ sudo glib-compile-schemas /usr/share/glib-2.0/schemas
 
 ```bash
 ./apps/files/hypede-files                       # «Файлы»
-make settings && ./build/settings/hypede-settings --page personalization
+make settings && ./build/settings/release/hypede-settings --page personalization
 make install-user                               # только полка — в обычный GNOME
 ```
 
