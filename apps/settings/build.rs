@@ -6,11 +6,11 @@ use cxx_qt_build::{CxxQtBuilder, QResource, QResources, QmlFile, QmlModule};
 use qt_build_utils::QResourceFile;
 
 /// Модули, уже переписанные на Rust.
-const RUST: &[&str] = &["account", "gsettingsobject", "sound"];
+const RUST: &[&str] = &["account", "gsettingsobject", "sound", "system"];
 
 /// Классы на C++, которые ещё не переписаны, и мост к модулям KDE.
 const CPP: &[&str] = &[
-    "app", "mainwindow", "kcmhost", "system", "displays", "network", "bluetooth",
+    "app", "mainwindow", "kcmhost", "displays", "network", "bluetooth",
 ];
 
 const KDE: &[&str] = &["KCMUtils", "KCMUtilsCore", "KColorScheme", "KConfig", "KConfigCore", "KCoreAddons"];
@@ -20,6 +20,7 @@ fn main() {
     let prefix = env::var("PREFIX").unwrap_or_else(|_| "/usr".into());
     println!("cargo::rerun-if-env-changed=PREFIX");
     println!("cargo::rustc-env=HYPEDE_DATADIR={prefix}/share/hypede");
+    println!("cargo::rustc-env=HYPEDE_LIBEXECDIR={prefix}/lib/hypede");
 
     let mut qml: Vec<_> = fs::read_dir("qml").unwrap().map(|e| e.unwrap().path()).collect();
     qml.sort();
@@ -53,13 +54,6 @@ fn main() {
             cc.std("c++20").include("src").includes(&gio).include("/usr/include/KF6");
             cc.includes(KDE.iter().map(|k| format!("/usr/include/KF6/{k}")));
             cc.define("QT_NO_KEYWORDS", None);
-            for (name, value) in [
-                ("HYPEDE_VERSION", env!("CARGO_PKG_VERSION").to_owned()),
-                ("HYPEDE_DATADIR", format!("{prefix}/share/hypede")),
-                ("HYPEDE_LIBEXECDIR", format!("{prefix}/lib/hypede")),
-            ] {
-                cc.define(name, format!("\"{value}\"").as_str());
-            }
         })
     };
     builder.build();
