@@ -1,5 +1,6 @@
 //! «Настройки» HypeDE
 
+mod bluetooth;
 mod bus;
 mod displays;
 mod network;
