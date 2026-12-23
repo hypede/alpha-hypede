@@ -76,12 +76,12 @@
 <context>
     <name>Account</name>
     <message>
-        <location filename="../src/account.cpp" line="129" />
+        <location filename="../src/messages.h" line="3" />
         <source>This picture can't be opened. Choose a PNG, JPEG, WebP or SVG.</source>
         <translation>Не вдається відкрити це зображення. Виберіть PNG, JPEG, WebP або SVG.</translation>
     </message>
     <message>
-        <location filename="../src/account.cpp" line="170" />
+        <location filename="../src/messages.h" line="4" />
         <source>Couldn't save: %1</source>
         <translation>Не вдалося зберегти: %1</translation>
     </message>
@@ -2928,12 +2928,12 @@
 <context>
     <name>Displays</name>
     <message>
-        <location filename="../src/displays.cpp" line="410" />
+        <location filename="../src/messages.h" line="7" />
         <source>At least one display must stay on</source>
         <translation>Хоча б один екран має лишатися увімкненим</translation>
     </message>
     <message>
-        <location filename="../src/displays.cpp" line="436" />
+        <location filename="../src/messages.h" line="8" />
         <source>These displays have no resolution in common</source>
         <translation>Ці екрани не мають спільної роздільності</translation>
     </message>
@@ -3237,7 +3237,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main.cpp" line="98" />
+        <location filename="../src/app.cpp" line="55" />
         <location filename="../src/mainwindow.cpp" line="57" />
         <source>Settings</source>
         <translation>Налаштування</translation>
@@ -3345,47 +3345,47 @@
 <context>
     <name>Network</name>
     <message>
-        <location filename="../src/network.cpp" line="593" />
+        <location filename="../src/messages.h" line="12" />
         <source>nmcli is not installed</source>
         <translation>nmcli не встановлено</translation>
     </message>
     <message>
-        <location filename="../src/network.cpp" line="605" />
+        <location filename="../src/messages.h" line="13" />
         <source>The file was not found</source>
         <translation>Файл не знайдено</translation>
     </message>
     <message>
-        <location filename="../src/network.cpp" line="614" />
+        <location filename="../src/messages.h" line="14" />
         <source>These are not WireGuard settings: they need [Interface] with PrivateKey and a [Peer]</source>
         <translation>Це не налаштування WireGuard: потрібні [Interface] із PrivateKey і [Peer]</translation>
     </message>
     <message>
-        <location filename="../src/network.cpp" line="622" />
+        <location filename="../src/messages.h" line="15" />
         <source>Could not save the settings</source>
         <translation>Не вдалося зберегти налаштування</translation>
     </message>
     <message>
-        <location filename="../src/network.cpp" line="658" />
+        <location filename="../src/messages.h" line="16" />
         <source>Install the NetworkManager plugin for this VPN, for example networkmanager-openvpn</source>
         <translation>Встановіть плагін NetworkManager для цього VPN, наприклад networkmanager-openvpn</translation>
     </message>
     <message>
-        <location filename="../src/network.cpp" line="659" />
+        <location filename="../src/messages.h" line="17" />
         <source>Could not add the VPN</source>
         <translation>Не вдалося додати VPN</translation>
     </message>
     <message>
-        <location filename="../src/network.cpp" line="378" />
+        <location filename="../src/messages.h" line="9" />
         <source>Wi‑Fi adapter</source>
         <translation>Адаптер Wi‑Fi</translation>
     </message>
     <message>
-        <location filename="../src/network.cpp" line="378" />
+        <location filename="../src/messages.h" line="10" />
         <source>Ethernet adapter</source>
         <translation>Адаптер Ethernet</translation>
     </message>
     <message>
-        <location filename="../src/network.cpp" line="508" />
+        <location filename="../src/messages.h" line="11" />
         <source>Enterprise networks are set up in the advanced connection settings</source>
         <translation>Корпоративні мережі налаштовуються в додаткових параметрах з’єднання</translation>
     </message>
@@ -4175,12 +4175,12 @@
 <context>
     <name>System</name>
     <message>
-        <location filename="../src/system.cpp" line="679" />
+        <location filename="../src/messages.h" line="5" />
         <source>System</source>
         <translation>Система</translation>
     </message>
     <message>
-        <location filename="../src/system.cpp" line="681" />
+        <location filename="../src/messages.h" line="6" />
         <source>Home</source>
         <translation>Домівка</translation>
     </message>

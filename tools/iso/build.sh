@@ -57,7 +57,7 @@ ln -s /dev/null "$a/etc/systemd/system/systemd-networkd.service"
 ln -s /dev/null "$a/etc/systemd/system/systemd-networkd.socket"
 cp -r "$here/airootfs/." "$a/"
 # Имя системы — HypeOS
-version=$(grep -m1 -o 'HYPEDE_RELEASE "[^"]*"' "$here/../../apps/settings/CMakeLists.txt" | cut -d'"' -f2)
+version=$(grep -m1 -o 'HYPEDE_RELEASE.*"[^"]*"' "$here/../../apps/settings/src/main.rs" | cut -d'"' -f2)
 cat > "$a/etc/os-release" <<OSRELEASE
 NAME="HypeOS"
 PRETTY_NAME="HypeOS ${version}"
