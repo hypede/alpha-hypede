@@ -1,17 +1,15 @@
-//! Сборка «Настроек»: QML, перевод и то, что ещё осталось на C++.
+//! Сборка «Настроек»: QML, перевод и окно с модулями KDE на C++.
 
 use std::{env, fs, path::PathBuf, process::Command};
 
 use cxx_qt_build::{CxxQtBuilder, QResource, QResources, QmlFile, QmlModule};
 use qt_build_utils::QResourceFile;
 
-/// Модули, уже переписанные на Rust.
-const RUST: &[&str] = &["account", "gsettingsobject", "sound", "system"];
+/// Модули с объектами для QML.
+const RUST: &[&str] = &["account", "bluetooth", "displays", "gsettingsobject", "network", "sound", "system"];
 
-/// Классы на C++, которые ещё не переписаны, и мост к модулям KDE.
-const CPP: &[&str] = &[
-    "app", "mainwindow", "kcmhost", "displays", "network", "bluetooth",
-];
+/// На C++ остаётся то, для чего в Rust нет привязок: виджеты Qt и модули KDE.
+const CPP: &[&str] = &["app", "mainwindow", "kcmhost"];
 
 const KDE: &[&str] = &["KCMUtils", "KCMUtilsCore", "KColorScheme", "KConfig", "KConfigCore", "KCoreAddons"];
 
