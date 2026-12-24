@@ -78,13 +78,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NOTES: ${{ inputs.notes }}
         run: |
-          pkg=$(cd release && ls hypede-git-*.pkg.tar.* | grep -v '\.sig$' | head -1)
           base="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG"
           iso="HypeOS-$NAME-x86_64.iso"
           if [ -f "release/$iso" ]; then
             get="**ISO:** [$iso]($base/$iso), checksums in SHA256SUMS."
           else
-            get="**Install** on Arch Linux, CachyOS or Arch Linux ARM: \`curl -fsSL https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/install.sh | bash\`, then log out and pick HypeDE. Checksums in SHA256SUMS."
+            get="**Install** on Arch Linux, CachyOS or Arch Linux ARM: \`curl -fsSL https://hypede.xyz/install.sh | bash\`, then log out and pick HypeDE. Checksums in SHA256SUMS."
           fi
           cat > notes.md <<EOF
           ${NOTES:-$TITLE.}
@@ -94,10 +93,10 @@ jobs:
           **Go back to this version on an installed system:**
 
           \`\`\`
-          sudo pacman -U $base/$pkg
+          curl -fsSL https://hypede.xyz/install.sh | bash -s -- --version $NAME
           \`\`\`
 
-          To keep it, add \`IgnorePkg = hypede-git\` to /etc/pacman.conf until the next version is fixed.
+          It stays until you run the script again and choose Update.
           EOF
           gh release view "$TAG" >/dev/null 2>&1 ||
             gh release create "$TAG" --target "$SHA" $KIND --latest=false --title "$TITLE" --notes-file notes.md

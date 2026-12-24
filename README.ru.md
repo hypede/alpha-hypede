@@ -153,19 +153,26 @@ cd alpha-hypede/packaging
 makepkg -si
 ```
 
-Или одна команда добавит репозиторий HypeDE и поставит его:
+Или запустите одну команду и выберите, что поставить: релиз, бету, альфу или
+старую версию.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/hypede/alpha-hypede/main/install.sh | bash
+curl -fsSL https://hypede.xyz/install.sh | bash
 ```
 
-То же вручную: добавьте эти строки в конец `/etc/pacman.conf` и
-выполните `sudo pacman -Syu hypede-git`.
+Релиз ставится из репозитория HypeDE. Скрипт добавляет его в
+`/etc/pacman.conf`, поэтому HypeDE обновляется вместе с системой. Та же команда,
+а в установленной системе — `hypede-update`, обновит HypeDE, вернёт старую
+версию, переустановит или удалит его. Меню можно пропустить:
+`… | bash -s -- --beta`, все ключи покажет `--help`.
+
+Чтобы добавить репозиторий вручную, допишите эти строки в конец
+`/etc/pacman.conf` и выполните `sudo pacman -Syu hypede-git`.
 
 ```ini
 [hypede]
 SigLevel = Optional TrustAll
-Server = https://github.com/hypede/alpha-hypede/releases/download/repo-$arch
+Server = https://github.com/hypede/hypede/releases/download/repo-$arch
 ```
 
 Пакеты старых версий лежат на [странице релизов](https://github.com/hypede/alpha-hypede/releases).

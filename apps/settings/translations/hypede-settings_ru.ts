@@ -2364,11 +2364,6 @@
         <translation>Выбрать версию HypeDE</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="778" />
-        <source>The newest alpha, beta or release, or an older one from archive.hypede.xyz</source>
-        <translation>Новейшая альфа, бета или релиз либо более старая версия из archive.hypede.xyz</translation>
-    </message>
-    <message>
         <location filename="../qml/Catalog.qml" line="793" />
         <source>Support the project</source>
         <translation>Поддержать проект</translation>
@@ -2468,6 +2463,11 @@
         <location filename="../qml/Catalog.qml" line="774" />
         <source>About HypeDE</source>
         <translation>О HypeDE</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="778" />
+        <source>Release, beta, alpha or an older one. Update, reinstall and remove HypeDE here too</source>
+        <translation>Релиз, бета, альфа или старая версия. Здесь же можно обновить, переустановить и удалить HypeDE</translation>
     </message>
     <message>
         <location filename="../qml/Catalog.qml" line="781" />

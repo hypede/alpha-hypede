@@ -125,10 +125,14 @@ tools/dev/shell-headless.sh shot /tmp/shot.png
   sudo pacman -U hypede-git-*.pkg.tar.zst
   ```
   После этого — выйти из сеанса и войти снова.
-- **Выбор версии.** `update.sh` (в системе — `hypede-update`, в «Настройках» —
-  «О HypeDE») ставит новейшую альфу, бету или релиз либо любую старую версию
-  из релизов `v*` публичного `hypede/alpha-hypede` и сверяет SHA256SUMS.
-  Черновики не видны, поэтому бета появится в списке после публикации.
+- **Установщик.** `install.sh` (в системе — `hypede-update`, в «Настройках» —
+  «О HypeDE») открывает меню: релиз, бета, альфа, старая версия, обновление,
+  переустановка, удержание версии и удаление; ключи — `--help`. Релиз ставит
+  pacman из репозитория `hypede/hypede`, остальные версии — пакет из релизов
+  `v*` публичного `hypede/alpha-hypede` со сверкой SHA256SUMS. Черновики не
+  видны, поэтому бета появится в меню после публикации. Версия старше релиза
+  удерживается строкой `IgnorePkg`. На сайте лежит точная копия
+  (`hypede.github.io/install.sh`), меняйте обе. `update.sh` — старое имя.
   Запасной список — `https://archive.hypede.xyz/releases.json`. Сам архив
   (Cloudflare Worker) лежит в `hypede.github.io/archive/`, выкладка —
   `tools/deploy-archive.py`.

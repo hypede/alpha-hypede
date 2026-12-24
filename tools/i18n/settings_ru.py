@@ -851,7 +851,7 @@ RU.update({
 # Выбор версии HypeDE
 RU.update({
     "Choose a HypeDE version": "Выбрать версию HypeDE",
-    "The newest alpha, beta or release, or an older one from archive.hypede.xyz": "Новейшая альфа, бета или релиз либо более старая версия из archive.hypede.xyz",
+    "Release, beta, alpha or an older one. Update, reinstall and remove HypeDE here too": "Релиз, бета, альфа или старая версия. Здесь же можно обновить, переустановить и удалить HypeDE",
     "Press Enter to close": "Нажмите Enter, чтобы закрыть",
     "Bluetooth is unavailable": "Bluetooth недоступен",
     "Check that the adapter is plugged in and the bluetooth service is running": "Проверьте, что адаптер подключён, а служба bluetooth запущена",

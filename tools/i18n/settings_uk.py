@@ -780,7 +780,7 @@ UK.update({
 # Выбор версии HypeDE
 UK.update({
     "Choose a HypeDE version": "Вибрати версію HypeDE",
-    "The newest alpha, beta or release, or an older one from archive.hypede.xyz": "Найновіша альфа, бета чи реліз або старіша версія з archive.hypede.xyz",
+    "Release, beta, alpha or an older one. Update, reinstall and remove HypeDE here too": "Реліз, бета, альфа або старіша версія. Тут же можна оновити, перевстановити й видалити HypeDE",
     "Press Enter to close": "Натисніть Enter, щоб закрити",
     "Bluetooth is unavailable": "Bluetooth недоступний",
     "Check that the adapter is plugged in and the bluetooth service is running": "Перевірте, що адаптер під’єднано, а службу bluetooth запущено",
