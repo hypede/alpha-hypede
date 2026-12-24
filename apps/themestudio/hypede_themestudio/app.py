@@ -92,7 +92,7 @@ CHOICES = {
 }
 
 SOUNDS = {
-    "desktop-login": N_("Sign in"), "desktop-logout": N_("Signing out"), "message-new-instant": N_("New message"),
+    "desktop-login": N_("Signing in"), "desktop-logout": N_("Signing out"), "message-new-instant": N_("New message"),
     "bell": N_("Bell"), "dialog-information": N_("Information"), "dialog-warning": N_("Warning"),
     "dialog-error": N_("Error"), "complete": N_("Done"), "device-added": N_("Device connected"),
     "device-removed": N_("Device removed"), "audio-volume-change": N_("Volume change"),

@@ -824,7 +824,7 @@ RU.update({
     'Top center': 'Сверху по центру', 'Off': 'Выкл.', 'Waves': 'Волны', 'Aurora': 'Сияние', 'Bokeh': 'Боке',
     'Mesh': 'Сетка', 'Minimize, maximize, close': 'Свернуть, развернуть, закрыть', 'Close only': 'Только «закрыть»',
     'Close only, no app menu': 'Только «закрыть», без меню программы', 'On the left, like macOS': 'Слева, как в macOS',
-    'Sign in': 'Вход', 'New message': 'Новое сообщение', 'Bell': 'Звонок', 'Information': 'Сведения',
+    'Sign in': 'Войти', 'Signing in': 'Вход', 'New message': 'Новое сообщение', 'Bell': 'Звонок', 'Information': 'Сведения',
     'Warning': 'Предупреждение', 'Device connected': 'Устройство подключено', 'Device removed': 'Устройство отключено',
     'Volume change': 'Смена громкости', 'Charger connected': 'Зарядка подключена', 'Charger removed': 'Зарядка отключена',
     'Low battery': 'Батарея садится', 'Online': 'Сеть появилась', 'Offline': 'Сеть пропала',

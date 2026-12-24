@@ -9,7 +9,7 @@ msgstr ""
 "#-#-#-#-#  files.pot (PACKAGE VERSION)  #-#-#-#-#\n"
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 20:16+0000\n"
+"POT-Creation-Date: 2026-12-24 20:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1885,7 +1885,6 @@ msgid ""
 msgstr ""
 
 #: apps/welcome/hypede_welcome/app.py:199
-#: apps/themestudio/hypede_themestudio/app.py:95
 #: apps/themestudio/hypede_themestudio/app.py:697
 #: apps/account/hypede_account/app.py:86
 msgid "Sign in"
@@ -2917,6 +2916,10 @@ msgstr ""
 
 #: apps/themestudio/hypede_themestudio/app.py:91
 msgid "On the left, like macOS"
+msgstr ""
+
+#: apps/themestudio/hypede_themestudio/app.py:95
+msgid "Signing in"
 msgstr ""
 
 #: apps/themestudio/hypede_themestudio/app.py:95

@@ -1610,7 +1610,7 @@ msgstr "Vorheriger"
 #: apps/welcome/hypede_welcome/app.py:102
 #: apps/welcome/hypede_welcome/app.py:398
 msgid "Next"
-msgstr "Nächster"
+msgstr "Weiter"
 
 #: apps/terminal/hypede_terminal/app.py:436
 msgid "Open link"
@@ -1825,7 +1825,6 @@ msgid "Optional. With an account you can publish themes from Theme Studio straig
 msgstr "Freiwillig. Mit einem Konto veröffentlichen Sie Themen aus dem Themen-Studio direkt im Katalog und nutzen HypeDE Cloud, den klügeren Assistenten. Anmelden können Sie sich auch später in den Einstellungen."
 
 #: apps/welcome/hypede_welcome/app.py:199
-#: apps/themestudio/hypede_themestudio/app.py:95
 #: apps/themestudio/hypede_themestudio/app.py:697
 #: apps/account/hypede_account/app.py:86
 msgid "Sign in"
@@ -2829,6 +2828,10 @@ msgstr "Nur schließen, ohne App-Menü"
 #: apps/themestudio/hypede_themestudio/app.py:91
 msgid "On the left, like macOS"
 msgstr "Links, wie bei macOS"
+
+#: apps/themestudio/hypede_themestudio/app.py:95
+msgid "Signing in"
+msgstr "Anmelden"
 
 #: apps/themestudio/hypede_themestudio/app.py:95
 msgid "Signing out"

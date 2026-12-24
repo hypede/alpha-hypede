@@ -1842,11 +1842,10 @@ msgid "Optional. With an account you can publish themes from Theme Studio straig
 msgstr "По желанию. С аккаунтом можно публиковать темы из «Студии тем» прямо в каталог и пользоваться HypeDE Cloud — более умным помощником. Войти можно и позже, в «Настройках»."
 
 #: apps/welcome/hypede_welcome/app.py:199
-#: apps/themestudio/hypede_themestudio/app.py:95
 #: apps/themestudio/hypede_themestudio/app.py:697
 #: apps/account/hypede_account/app.py:86
 msgid "Sign in"
-msgstr "Вход"
+msgstr "Войти"
 
 #: apps/welcome/hypede_welcome/app.py:200 apps/account/hypede_account/app.py:88
 #: apps/account/hypede_account/app.py:106
@@ -2846,6 +2845,10 @@ msgstr "Только «закрыть», без меню программы"
 #: apps/themestudio/hypede_themestudio/app.py:91
 msgid "On the left, like macOS"
 msgstr "Слева, как в macOS"
+
+#: apps/themestudio/hypede_themestudio/app.py:95
+msgid "Signing in"
+msgstr "Вход"
 
 #: apps/themestudio/hypede_themestudio/app.py:95
 msgid "Signing out"
