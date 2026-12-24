@@ -20,7 +20,7 @@ gi.require_version("GdkPixbuf", "2.0")
 
 from gi.repository import Adw, Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango  # noqa: E402
 
-from . import model, publish  # noqa: E402
+from . import look, model, publish  # noqa: E402
 from .model import ht  # noqa: E402
 
 APP_ID = "dev.hypede.ThemeStudio"
@@ -818,10 +818,7 @@ class App(Adw.Application):
 
     def do_startup(self):
         Adw.Application.do_startup(self)
-        provider = Gtk.CssProvider()
-        provider.load_from_string(CSS)
-        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider,
-                                                  Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        look.load(CSS)
         for name, callback in (("from-current", lambda: self.window.load(model.Document.from_current())),
                                ("open", lambda: self.window.open_file()),
                                ("export", lambda: self.window.export()),

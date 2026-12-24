@@ -271,7 +271,7 @@ UK = {
     "Memory": "Пам’ять",
     "End process": "Завершити",
     "CPU is the share of the whole processor: all cores are 100 %.": "ЦП — частка всього процесора: усі ядра — це 100 %.",
-    "Processor: %(cpu)s · Memory: %(used)s of %(total)s": "Процесор: %(cpu)s · Пам’ять: %(used)s з %(total)s",
+    "%(used)s of %(total)s": "%(used)s з %(total)s",
     "Terminal": "Термінал",
     "New tab (Ctrl+Shift+T)": "Нова вкладка (Ctrl+Shift+T)",
     "New window": "Нове вікно",

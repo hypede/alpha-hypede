@@ -16,7 +16,7 @@ gi.require_version("Adw", "1")
 
 from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 
-from . import client  # noqa: E402
+from . import client, look  # noqa: E402
 
 APP_ID = "dev.hypede.Account"
 _ = gettext.gettext
@@ -183,9 +183,8 @@ class Window(Adw.ApplicationWindow):
                                      (_("Answer length, tokens"), used["outputTokens"], lim["outputTokensPerDay"]),
                                      (_("Your text, characters"), used["inputChars"], lim["inputCharsPerDay"])):
                 row = Adw.ActionRow(title=title, subtitle=_("{used} of {limit}").format(used=now, limit=most))
-                bar = Gtk.LevelBar(min_value=0, max_value=max(1, most), value=min(now, most),
-                                   valign=Gtk.Align.CENTER, width_request=140)
-                row.add_suffix(bar)
+                row.add_suffix(Gtk.ProgressBar(fraction=min(now / max(1, most), 1), valign=Gtk.Align.CENTER,
+                                               width_request=140))
                 box.add(row)
             box.add(Adw.ActionRow(title=_("One message"), subtitle=_(
                 "up to {chars} characters, an answer up to {tokens} tokens").format(
@@ -202,6 +201,10 @@ class App(Adw.Application):
     def __init__(self):
         super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
         self.page = "signin"
+
+    def do_startup(self):
+        Adw.Application.do_startup(self)
+        look.load()
 
     def do_command_line(self, command_line):
         args = command_line.get_arguments()[1:]

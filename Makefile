@@ -40,6 +40,7 @@ TYPOFIXDIR := $(DATADIR)/hypede/typofix
 SCHOOLDIR := $(DATADIR)/hypede/school
 STUDIODIR := $(DATADIR)/hypede/themestudio
 ACCOUNTDIR := $(DATADIR)/hypede/account
+CONNECTDIR := $(DATADIR)/hypede/connect
 SYSTEMDUSERDIR := $(LIBDIR)/systemd/user
 
 # Версия HypeDE — та же, что у «Настроек»
@@ -182,7 +183,13 @@ install-session: auth
 		'$(DESTDIR)$(SYSTEMDUSERDIR)'/app-.service.d/hypede-autostart-filter.conf
 
 install-connect:
-	$(INSTALL) -Dm755 apps/connect/connect.py '$(DESTDIR)$(BINDIR)'/hypede-connect
+	$(INSTALL) -d '$(DESTDIR)$(CONNECTDIR)'
+	$(INSTALL_DATA) apps/connect/connect.py apps/connect/look.py '$(DESTDIR)$(CONNECTDIR)'/
+	mkdir -p '$(BUILD)'
+	printf '%s\n' '#!/usr/bin/env python3' '# Hype Connect' 'import sys' \
+		'sys.path.insert(0, "$(CONNECTDIR)")' 'from connect import main' \
+		'sys.exit(main())' > '$(BUILD)/hypede-connect'
+	$(INSTALL) -Dm755 '$(BUILD)/hypede-connect' '$(DESTDIR)$(BINDIR)'/hypede-connect
 	$(INSTALL) -Dm644 data/applications/dev.hypede.Connect.desktop '$(DESTDIR)$(DATADIR)'/applications/dev.hypede.Connect.desktop
 
 install-data: mo install-connect

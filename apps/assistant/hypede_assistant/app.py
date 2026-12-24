@@ -23,7 +23,7 @@ gi.require_version("JavaScriptCore", "6.0")
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, JavaScriptCore, WebKit  # noqa: E402
 
-from . import bridge, cloud, localai, providers, tweaks  # noqa: E402
+from . import bridge, cloud, localai, look, providers, tweaks  # noqa: E402
 
 APP_ID = "dev.hypede.Assistant"
 SCHEMA = "dev.hypede.assistant"
@@ -559,6 +559,10 @@ class Application(Adw.Application):
         if not self._local_ai:
             self._local_ai = True
             localai.start_for_assistant()
+
+    def do_startup(self):
+        Adw.Application.do_startup(self)
+        look.load()
 
     def do_shutdown(self):
         if self._local_ai:

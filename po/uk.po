@@ -11,177 +11,177 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: apps/connect/connect.py:76
+#: apps/connect/connect.py:78
 msgid "Bluetooth device"
 msgstr "Пристрій Bluetooth"
 
-#: apps/connect/connect.py:99
+#: apps/connect/connect.py:105
 msgid "Refresh devices"
 msgstr "Оновити список пристроїв"
 
-#: apps/connect/connect.py:104
+#: apps/connect/connect.py:110
 msgid "On the same Wi-Fi network"
 msgstr "В одній мережі Wi-Fi"
 
-#: apps/connect/connect.py:107
+#: apps/connect/connect.py:113
 msgid "LocalSend"
 msgstr "LocalSend"
 
-#: apps/connect/connect.py:107
+#: apps/connect/connect.py:113
 msgid "Send and receive files with LocalSend on both devices."
 msgstr "Відкрийте LocalSend на обох пристроях, щоб обмінюватися файлами."
 
-#: apps/connect/connect.py:108
+#: apps/connect/connect.py:114
 msgid "Install LocalSend on both devices to exchange files."
 msgstr "Установіть LocalSend на обидва пристрої, щоб обмінюватися файлами."
 
-#: apps/connect/connect.py:109
+#: apps/connect/connect.py:115
 msgid "Open LocalSend"
 msgstr "Відкрити LocalSend"
 
-#: apps/connect/connect.py:111
+#: apps/connect/connect.py:117
 msgid "AirPlay"
 msgstr "AirPlay"
 
-#: apps/connect/connect.py:111 apps/connect/connect.py:308
+#: apps/connect/connect.py:117 apps/connect/connect.py:314
 msgid "Start mirroring"
 msgstr "Почати прийом"
 
-#: apps/connect/connect.py:113
+#: apps/connect/connect.py:119
 msgid "iPhone and iPad · Wi-Fi"
 msgstr "iPhone та iPad · Wi-Fi"
 
-#: apps/connect/connect.py:115
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:58
+#: apps/connect/connect.py:121
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:57
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
-#: apps/connect/connect.py:118
+#: apps/connect/connect.py:124
 msgid "Paired devices"
 msgstr "Спарені пристрої"
 
-#: apps/connect/connect.py:118 apps/connect/connect.py:219
-#: apps/connect/connect.py:220
+#: apps/connect/connect.py:124 apps/connect/connect.py:225
+#: apps/connect/connect.py:226
 msgid "Looking for devices…"
 msgstr "Пошук пристроїв…"
 
-#: apps/connect/connect.py:118
+#: apps/connect/connect.py:124
 msgid "Pair device"
 msgstr "Додати пристрій"
 
-#: apps/connect/connect.py:121
+#: apps/connect/connect.py:127
 msgid "iPhone and iPad · USB"
 msgstr "iPhone та iPad · USB"
 
-#: apps/connect/connect.py:152 apps/connect/connect.py:177
+#: apps/connect/connect.py:158 apps/connect/connect.py:183
 msgid "Bluetooth unavailable. Check BlueZ and the adapter."
 msgstr "Bluetooth недоступний. Перевірте службу BlueZ і адаптер."
 
-#: apps/connect/connect.py:179
+#: apps/connect/connect.py:185
 msgid "Turn on Bluetooth in Settings."
 msgstr "Увімкніть Bluetooth у налаштуваннях."
 
-#: apps/connect/connect.py:181
+#: apps/connect/connect.py:187
 msgid "Pair in Settings. Use LocalSend over Wi-Fi for files."
 msgstr "Створіть пару в налаштуваннях. Для файлів використовуйте LocalSend через Wi-Fi."
 
-#: apps/connect/connect.py:184
+#: apps/connect/connect.py:190
 msgid "Connected"
 msgstr "Під’єднано"
 
-#: apps/connect/connect.py:184
+#: apps/connect/connect.py:190
 msgid "Disconnected"
 msgstr "Від’єднано"
 
-#: apps/connect/connect.py:186 apps/connect/connect.py:244
-#: apps/connect/connect.py:262
+#: apps/connect/connect.py:192 apps/connect/connect.py:250
+#: apps/connect/connect.py:268
 #, python-format
 msgid "Battery · %s%%"
 msgstr "Заряд · %s%%"
 
-#: apps/connect/connect.py:189
+#: apps/connect/connect.py:195
 msgid "Disconnect"
 msgstr "Від’єднати"
 
-#: apps/connect/connect.py:189
+#: apps/connect/connect.py:195
 msgid "Connect"
 msgstr "Під’єднати"
 
-#: apps/connect/connect.py:210
+#: apps/connect/connect.py:216
 msgid "Bluetooth connection failed. Check the device and supported profiles."
 msgstr "Не вдалося змінити з’єднання Bluetooth. Перевірте пристрій і підтримку профілів."
 
-#: apps/connect/connect.py:237
+#: apps/connect/connect.py:243
 msgid "Wi-Fi discovery unavailable. Check libimobiledevice and the network multiplexer."
 msgstr "Пошук через Wi-Fi недоступний. Перевірте libimobiledevice і підтримку мережі в службі usbmux."
 
-#: apps/connect/connect.py:239
+#: apps/connect/connect.py:245
 msgid "No devices found. Battery over Wi-Fi requires USB pairing, Wi-Fi sync and a service such as netmuxd."
 msgstr "Пристроїв не знайдено. Щоб бачити заряд через Wi-Fi, потрібні спарювання через USB, синхронізація через Wi-Fi і мережева служба, наприклад netmuxd."
 
-#: apps/connect/connect.py:241
+#: apps/connect/connect.py:247
 msgid "Refresh to update battery levels."
 msgstr "Оновіть список, щоб перевірити заряд."
 
-#: apps/connect/connect.py:244 apps/connect/connect.py:260
+#: apps/connect/connect.py:250 apps/connect/connect.py:266
 msgid "Battery level unavailable"
 msgstr "Заряд невідомий"
 
-#: apps/connect/connect.py:246
+#: apps/connect/connect.py:252
 msgid "Check pairing and unlock the device."
 msgstr "Перевірте спарювання й розблокуйте пристрій."
 
-#: apps/connect/connect.py:247 apps/connect/connect.py:264
+#: apps/connect/connect.py:253 apps/connect/connect.py:270
 msgid "Apple device"
 msgstr "Пристрій Apple"
 
-#: apps/connect/connect.py:250
+#: apps/connect/connect.py:256
 msgid "USB unavailable. Check libimobiledevice and usbmuxd, then refresh."
 msgstr "USB недоступний. Перевірте libimobiledevice і usbmuxd, потім оновіть список."
 
-#: apps/connect/connect.py:252
+#: apps/connect/connect.py:258
 msgid "Connect by USB, unlock the device and tap Trust. Then refresh."
 msgstr "Під’єднайте пристрій через USB, розблокуйте його й натисніть «Довіряти». Потім оновіть список."
 
-#: apps/connect/connect.py:254
+#: apps/connect/connect.py:260
 msgid "Only documents shared by apps are accessible. Refresh to update the battery."
 msgstr "Доступні лише документи, якими діляться застосунки. Оновіть список, щоб перевірити заряд."
 
-#: apps/connect/connect.py:258
+#: apps/connect/connect.py:264
 msgid "Unlock the device, tap Trust and refresh."
 msgstr "Розблокуйте пристрій, натисніть «Довіряти» й оновіть список."
 
-#: apps/connect/connect.py:265 apps/themestudio/hypede_themestudio/app.py:74
+#: apps/connect/connect.py:271 apps/themestudio/hypede_themestudio/app.py:74
 #: shell/extension/hypede-shell@hypede.dev/index.js:21
 msgid "Documents"
 msgstr "Документи"
 
-#: apps/connect/connect.py:290
+#: apps/connect/connect.py:296
 msgid "Could not open. Check the device and required apps."
 msgstr "Не вдалося відкрити. Перевірте з’єднання й наявність потрібних застосунків."
 
-#: apps/connect/connect.py:309
+#: apps/connect/connect.py:315
 msgid "Start the receiver, then choose Hype Connect in Screen Mirroring."
 msgstr "Увімкніть прийом і виберіть Hype Connect у меню «Повтор екрана»."
 
-#: apps/connect/connect.py:310
+#: apps/connect/connect.py:316
 msgid "Install UxPlay and enable avahi-daemon to mirror the screen."
 msgstr "Для повтору екрана встановіть UxPlay і ввімкніть службу avahi-daemon."
 
-#: apps/connect/connect.py:331
+#: apps/connect/connect.py:337
 msgid "Stop mirroring"
 msgstr "Зупинити прийом"
 
-#: apps/connect/connect.py:332
+#: apps/connect/connect.py:338
 #, python-format
 msgid "Choose Hype Connect in Screen Mirroring. PIN · %s"
 msgstr "Виберіть Hype Connect у меню «Повтор екрана». PIN · %s"
 
-#: apps/connect/connect.py:339
+#: apps/connect/connect.py:345
 msgid "Receiver stopped. Check Avahi and GStreamer."
 msgstr "Прийом зупинено. Перевірте Avahi і GStreamer."
 
-#: apps/files/hypede_files/details.py:54 apps/files/hypede_files/window.py:525
+#: apps/files/hypede_files/details.py:54 apps/files/hypede_files/window.py:522
 #: apps/desktop/hypede_desktop/view.py:536
 msgid "Open"
 msgstr "Відкрити"
@@ -211,7 +211,7 @@ msgstr[2] "%d файлів"
 #: apps/files/hypede_files/details.py:103
 #: apps/files/hypede_files/details.py:149
 #: apps/files/hypede_files/folder_view.py:471
-#: apps/files/hypede_files/window.py:107
+#: apps/files/hypede_files/window.py:104
 msgid "Size"
 msgstr "Розмір"
 
@@ -257,13 +257,13 @@ msgstr "%-d %b %Y, %H:%M"
 
 #: apps/files/hypede_files/folder_view.py:468
 #: apps/passwords/hypede_passwords/app.py:97
-#: apps/passwords/hypede_passwords/app.py:418
+#: apps/passwords/hypede_passwords/app.py:413
 #: apps/account/hypede_account/app.py:102
 msgid "Name"
 msgstr "Назва"
 
 #: apps/files/hypede_files/folder_view.py:472
-#: apps/files/hypede_files/window.py:108
+#: apps/files/hypede_files/window.py:105
 msgid "Type"
 msgstr "Тип"
 
@@ -378,19 +378,19 @@ msgid "Enter a location"
 msgstr "Введіть адресу"
 
 #: apps/files/hypede_files/pathbar.py:99 apps/files/hypede_files/sidebar.py:137
-#: apps/files/hypede_files/window.py:174 apps/files/hypede_files/window.py:291
+#: apps/files/hypede_files/window.py:171 apps/files/hypede_files/window.py:288
 #: apps/desktop/hypede_desktop/items.py:53
 #: apps/themestudio/hypede_themestudio/app.py:63
 msgid "Trash"
 msgstr "Кошик"
 
 #: apps/files/hypede_files/pathbar.py:101
-#: apps/files/hypede_files/sidebar.py:128 apps/files/hypede_files/window.py:293
+#: apps/files/hypede_files/sidebar.py:128 apps/files/hypede_files/window.py:290
 msgid "Recent"
 msgstr "Нещодавні"
 
 #: apps/files/hypede_files/pathbar.py:119
-#: apps/files/hypede_files/sidebar.py:129 apps/files/hypede_files/window.py:296
+#: apps/files/hypede_files/sidebar.py:129 apps/files/hypede_files/window.py:293
 #: apps/desktop/hypede_desktop/items.py:51
 msgid "Home"
 msgstr "Домівка"
@@ -413,17 +413,17 @@ msgstr "Це програма. Запускайте її, лише якщо до
 
 #: apps/files/hypede_files/programs.py:64
 #: apps/files/hypede_files/programs.py:145
-#: apps/files/hypede_files/window.py:222 apps/files/hypede_files/window.py:867
-#: apps/files/hypede_files/window.py:882
+#: apps/files/hypede_files/window.py:219 apps/files/hypede_files/window.py:864
+#: apps/files/hypede_files/window.py:879
 #: apps/assistant/hypede_assistant/app.py:304
 #: apps/assistant/hypede_assistant/app.py:373
 #: apps/desktop/hypede_desktop/view.py:604
 #: apps/passwords/hypede_passwords/app.py:87
 #: apps/passwords/hypede_passwords/app.py:164
-#: apps/passwords/hypede_passwords/app.py:422
-#: apps/passwords/hypede_passwords/app.py:459
+#: apps/passwords/hypede_passwords/app.py:417
+#: apps/passwords/hypede_passwords/app.py:454
 #: apps/installer/hypede_installer/app.py:446
-#: apps/school/hypede_school/app.py:309
+#: apps/school/hypede_school/app.py:311
 #: apps/themestudio/hypede_themestudio/app.py:696
 #: apps/themestudio/hypede_themestudio/app.py:708
 msgid "Cancel"
@@ -460,7 +460,7 @@ msgstr "Встановити Wine"
 msgid "Eject"
 msgstr "Вийняти"
 
-#: apps/files/hypede_files/sidebar.py:164 apps/files/hypede_files/window.py:298
+#: apps/files/hypede_files/sidebar.py:164 apps/files/hypede_files/window.py:295
 msgid "File System"
 msgstr "Файлова система"
 
@@ -476,7 +476,7 @@ msgstr "Пристрої"
 msgid "Windows did not shut down completely, so the disk is open read-only. Turn off Fast Startup in Windows to write to it."
 msgstr "Windows не завершила роботу повністю, тому диск відкрито лише для читання. Вимкніть швидкий запуск у Windows, щоб записувати на нього."
 
-#: apps/files/hypede_files/sidebar.py:294 apps/files/hypede_files/window.py:527
+#: apps/files/hypede_files/sidebar.py:294 apps/files/hypede_files/window.py:524
 msgid "Open in New Tab"
 msgstr "Відкрити в новій вкладці"
 
@@ -492,11 +492,11 @@ msgstr "Від’єднати"
 msgid "kB"
 msgstr "кБ"
 
-#: apps/files/hypede_files/util.py:15 apps/tasks/hypede_tasks/app.py:32
+#: apps/files/hypede_files/util.py:15 apps/tasks/hypede_tasks/app.py:33
 msgid "MB"
 msgstr "МБ"
 
-#: apps/files/hypede_files/util.py:15 apps/tasks/hypede_tasks/app.py:31
+#: apps/files/hypede_files/util.py:15 apps/tasks/hypede_tasks/app.py:32
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:282
 msgid "GB"
 msgstr "ГБ"
@@ -542,219 +542,219 @@ msgstr "«%s» — неприпустима назва"
 msgid "The name is too long"
 msgstr "Назва задовга"
 
-#: apps/files/hypede_files/window.py:65
+#: apps/files/hypede_files/window.py:62
 msgid "New Window"
 msgstr "Нове вікно"
 
-#: apps/files/hypede_files/window.py:66 apps/files/hypede_files/window.py:1037
+#: apps/files/hypede_files/window.py:63 apps/files/hypede_files/window.py:1034
 msgid "New Tab"
 msgstr "Нова вкладка"
 
-#: apps/files/hypede_files/window.py:69 apps/files/hypede_files/window.py:575
-#: apps/files/hypede_files/window.py:1045
+#: apps/files/hypede_files/window.py:66 apps/files/hypede_files/window.py:572
+#: apps/files/hypede_files/window.py:1042
 msgid "Show Hidden Files"
 msgstr "Показувати приховані файли"
 
-#: apps/files/hypede_files/window.py:70 apps/files/hypede_files/window.py:1045
+#: apps/files/hypede_files/window.py:67 apps/files/hypede_files/window.py:1042
 msgid "Show Details Pane"
 msgstr "Показувати панель відомостей"
 
-#: apps/files/hypede_files/window.py:71
+#: apps/files/hypede_files/window.py:68
 msgid "Sort Folders Before Files"
 msgstr "Теки перед файлами"
 
-#: apps/files/hypede_files/window.py:74
+#: apps/files/hypede_files/window.py:71
 msgid "Keyboard Shortcuts"
 msgstr "Комбінації клавіш"
 
-#: apps/files/hypede_files/window.py:75
+#: apps/files/hypede_files/window.py:72
 msgid "About Files"
 msgstr "Про «Файли»"
 
-#: apps/files/hypede_files/window.py:78 apps/files/hypede_files/window.py:1022
-#: apps/files/hypede_files/window.py:1039
+#: apps/files/hypede_files/window.py:75 apps/files/hypede_files/window.py:1019
+#: apps/files/hypede_files/window.py:1036
 #: shell/extension/hypede-shell@hypede.dev/actions.js:202
-#: shell/extension/hypede-shell@hypede.dev/edgepanel.js:100
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1023
+#: shell/extension/hypede-shell@hypede.dev/edgepanel.js:104
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1040
 msgid "Files"
 msgstr "Файли"
 
-#: apps/files/hypede_files/window.py:80
+#: apps/files/hypede_files/window.py:77
 msgid "Main Menu"
 msgstr "Головне меню"
 
-#: apps/files/hypede_files/window.py:85
+#: apps/files/hypede_files/window.py:82
 msgid "Show Sidebar"
 msgstr "Показати бічну панель"
 
-#: apps/files/hypede_files/window.py:90 apps/files/hypede_files/window.py:1034
-#: apps/welcome/hypede_welcome/app.py:105 apps/school/hypede_school/app.py:93
+#: apps/files/hypede_files/window.py:87 apps/files/hypede_files/window.py:1031
+#: apps/welcome/hypede_welcome/app.py:100 apps/school/hypede_school/app.py:95
 msgid "Back"
 msgstr "Назад"
 
-#: apps/files/hypede_files/window.py:92 apps/files/hypede_files/window.py:1034
+#: apps/files/hypede_files/window.py:89 apps/files/hypede_files/window.py:1031
 msgid "Forward"
 msgstr "Вперед"
 
-#: apps/files/hypede_files/window.py:105
+#: apps/files/hypede_files/window.py:102
 msgid "A–Z"
 msgstr "А–Я"
 
-#: apps/files/hypede_files/window.py:106
+#: apps/files/hypede_files/window.py:103
 msgid "Last Modified"
 msgstr "Час зміни"
 
-#: apps/files/hypede_files/window.py:109
+#: apps/files/hypede_files/window.py:106
 msgid "Sort"
 msgstr "Сортування"
 
-#: apps/files/hypede_files/window.py:111
+#: apps/files/hypede_files/window.py:108
 msgid "Reversed Order"
 msgstr "У зворотному порядку"
 
-#: apps/files/hypede_files/window.py:122 apps/files/hypede_files/window.py:1044
+#: apps/files/hypede_files/window.py:119 apps/files/hypede_files/window.py:1041
 msgid "Zoom Out"
 msgstr "Зменшити"
 
-#: apps/files/hypede_files/window.py:124
+#: apps/files/hypede_files/window.py:121
 msgid "Reset Zoom"
 msgstr "Звичайний розмір"
 
-#: apps/files/hypede_files/window.py:126 apps/files/hypede_files/window.py:1044
+#: apps/files/hypede_files/window.py:123 apps/files/hypede_files/window.py:1041
 msgid "Zoom In"
 msgstr "Збільшити"
 
-#: apps/files/hypede_files/window.py:130 apps/files/hypede_files/window.py:1043
+#: apps/files/hypede_files/window.py:127 apps/files/hypede_files/window.py:1040
 msgid "Grid View"
 msgstr "Сітка"
 
-#: apps/files/hypede_files/window.py:131 apps/files/hypede_files/window.py:1043
+#: apps/files/hypede_files/window.py:128 apps/files/hypede_files/window.py:1040
 msgid "List View"
 msgstr "Список"
 
-#: apps/files/hypede_files/window.py:137
+#: apps/files/hypede_files/window.py:134
 msgid "View Options"
 msgstr "Параметри перегляду"
 
-#: apps/files/hypede_files/window.py:139 apps/files/hypede_files/window.py:1035
+#: apps/files/hypede_files/window.py:136 apps/files/hypede_files/window.py:1032
 msgid "Search"
 msgstr "Пошук"
 
-#: apps/files/hypede_files/window.py:151
+#: apps/files/hypede_files/window.py:148
 msgid "File Operations"
 msgstr "Операції з файлами"
 
-#: apps/files/hypede_files/window.py:163
+#: apps/files/hypede_files/window.py:160
 msgid "Search files and folders"
 msgstr "Пошук файлів і тек"
 
-#: apps/files/hypede_files/window.py:174 apps/files/hypede_files/window.py:565
+#: apps/files/hypede_files/window.py:171 apps/files/hypede_files/window.py:562
 msgid "Empty Trash…"
 msgstr "Очистити кошик…"
 
-#: apps/files/hypede_files/window.py:349
+#: apps/files/hypede_files/window.py:346
 #, python-format
 msgid "Ask %s about the selected files"
 msgstr "Запитати %s про вибрані файли"
 
-#: apps/files/hypede_files/window.py:358
+#: apps/files/hypede_files/window.py:355
 msgid "Question about this file: "
 msgid_plural "Question about these files: "
 msgstr[0] "Питання про цей файл: "
 msgstr[1] "Питання про ці файли: "
 msgstr[2] "Питання про ці файли: "
 
-#: apps/files/hypede_files/window.py:373
+#: apps/files/hypede_files/window.py:370
 #, python-format
 msgid "Folder “%s” contains:\n%s\n\nQuestion: "
 msgstr "Тека «%s» містить:\n%s\n\nПитання: "
 
-#: apps/files/hypede_files/window.py:455
+#: apps/files/hypede_files/window.py:452
 msgid "Restore the file from the trash to open it"
 msgstr "Відновіть файл із кошика, щоб відкрити його"
 
-#: apps/files/hypede_files/window.py:486
+#: apps/files/hypede_files/window.py:483
 #, python-format
 msgid "Could not open “%s”: %s"
 msgstr "Не вдалося відкрити «%s»: %s"
 
-#: apps/files/hypede_files/window.py:528 apps/files/hypede_files/window.py:573
+#: apps/files/hypede_files/window.py:525 apps/files/hypede_files/window.py:570
 msgid "Open in Terminal"
 msgstr "Відкрити в терміналі"
 
-#: apps/files/hypede_files/window.py:530
+#: apps/files/hypede_files/window.py:527
 msgid "Open With…"
 msgstr "Відкрити за допомогою…"
 
-#: apps/files/hypede_files/window.py:535
+#: apps/files/hypede_files/window.py:532
 msgid "Restore From Trash"
 msgstr "Відновити з кошика"
 
-#: apps/files/hypede_files/window.py:536
+#: apps/files/hypede_files/window.py:533
 msgid "Delete Permanently…"
 msgstr "Видалити назавжди…"
 
-#: apps/files/hypede_files/window.py:540 apps/files/hypede_files/window.py:1041
+#: apps/files/hypede_files/window.py:537 apps/files/hypede_files/window.py:1038
 #: apps/desktop/hypede_desktop/view.py:542
 msgid "Cut"
 msgstr "Вирізати"
 
-#: apps/files/hypede_files/window.py:541 apps/files/hypede_files/window.py:1041
+#: apps/files/hypede_files/window.py:538 apps/files/hypede_files/window.py:1038
 #: apps/desktop/hypede_desktop/view.py:543
 #: apps/passwords/hypede_passwords/app.py:109
-#: apps/terminal/hypede_terminal/app.py:458
-#: apps/terminal/hypede_terminal/app.py:481
-#: apps/school/hypede_school/app.py:131
+#: apps/terminal/hypede_terminal/app.py:440
+#: apps/terminal/hypede_terminal/app.py:463
+#: apps/school/hypede_school/app.py:133
 msgid "Copy"
 msgstr "Копіювати"
 
-#: apps/files/hypede_files/window.py:543
+#: apps/files/hypede_files/window.py:540
 msgid "Paste Into Folder"
 msgstr "Вставити в теку"
 
-#: apps/files/hypede_files/window.py:547
+#: apps/files/hypede_files/window.py:544
 msgid "Extract Here"
 msgstr "Розпакувати сюди"
 
-#: apps/files/hypede_files/window.py:550
+#: apps/files/hypede_files/window.py:547
 #: apps/desktop/hypede_desktop/view.py:545
 msgid "Rename…"
 msgstr "Перейменувати…"
 
-#: apps/files/hypede_files/window.py:551 apps/files/hypede_files/window.py:1040
+#: apps/files/hypede_files/window.py:548 apps/files/hypede_files/window.py:1037
 #: apps/desktop/hypede_desktop/view.py:550
 msgid "Move to Trash"
 msgstr "Перемістити в кошик"
 
-#: apps/files/hypede_files/window.py:555
+#: apps/files/hypede_files/window.py:552
 msgid "Copy Path"
 msgstr "Копіювати шлях"
 
-#: apps/files/hypede_files/window.py:557 apps/files/hypede_files/window.py:574
+#: apps/files/hypede_files/window.py:554 apps/files/hypede_files/window.py:571
 msgid "Add to Bookmarks"
 msgstr "Додати до закладок"
 
-#: apps/files/hypede_files/window.py:558
+#: apps/files/hypede_files/window.py:555
 msgid "Show Details"
 msgstr "Показати відомості"
 
-#: apps/files/hypede_files/window.py:568
+#: apps/files/hypede_files/window.py:565
 msgid "New Folder…"
 msgstr "Нова тека…"
 
-#: apps/files/hypede_files/window.py:569 apps/files/hypede_files/window.py:1041
+#: apps/files/hypede_files/window.py:566 apps/files/hypede_files/window.py:1038
 #: apps/desktop/hypede_desktop/view.py:564
-#: apps/terminal/hypede_terminal/app.py:459
-#: apps/terminal/hypede_terminal/app.py:481
+#: apps/terminal/hypede_terminal/app.py:441
+#: apps/terminal/hypede_terminal/app.py:463
 msgid "Paste"
 msgstr "Вставити"
 
-#: apps/files/hypede_files/window.py:570 apps/files/hypede_files/window.py:1042
+#: apps/files/hypede_files/window.py:567 apps/files/hypede_files/window.py:1039
 #: apps/desktop/hypede_desktop/view.py:568
 msgid "Select All"
 msgstr "Вибрати все"
 
-#: apps/files/hypede_files/window.py:729
+#: apps/files/hypede_files/window.py:726
 #, python-format
 msgid "%d item cut"
 msgid_plural "%d items cut"
@@ -762,7 +762,7 @@ msgstr[0] "Вирізано %d об’єкт"
 msgstr[1] "Вирізано %d об’єкти"
 msgstr[2] "Вирізано %d об’єктів"
 
-#: apps/files/hypede_files/window.py:730
+#: apps/files/hypede_files/window.py:727
 #, python-format
 msgid "%d item copied"
 msgid_plural "%d items copied"
@@ -770,26 +770,26 @@ msgstr[0] "Скопійовано %d об’єкт"
 msgstr[1] "Скопійовано %d об’єкти"
 msgstr[2] "Скопійовано %d об’єктів"
 
-#: apps/files/hypede_files/window.py:749
+#: apps/files/hypede_files/window.py:746
 msgid "Nothing to paste"
 msgstr "Нічого вставляти"
 
-#: apps/files/hypede_files/window.py:778
+#: apps/files/hypede_files/window.py:775
 #, python-format
 msgid "Copied to “%s”"
 msgstr "Скопійовано в «%s»"
 
-#: apps/files/hypede_files/window.py:778
+#: apps/files/hypede_files/window.py:775
 #, python-format
 msgid "Moved to “%s”"
 msgstr "Переміщено в «%s»"
 
-#: apps/files/hypede_files/window.py:792
+#: apps/files/hypede_files/window.py:789
 #, python-format
 msgid "“%s” moved to the trash"
 msgstr "«%s» переміщено в кошик"
 
-#: apps/files/hypede_files/window.py:794
+#: apps/files/hypede_files/window.py:791
 #, python-format
 msgid "%d item moved to the trash"
 msgid_plural "%d items moved to the trash"
@@ -797,7 +797,7 @@ msgstr[0] "%d об’єкт переміщено в кошик"
 msgstr[1] "%d об’єкти переміщено в кошик"
 msgstr[2] "%d об’єктів переміщено в кошик"
 
-#: apps/files/hypede_files/window.py:802
+#: apps/files/hypede_files/window.py:799
 #, python-format
 msgid "%d item restored"
 msgid_plural "%d items restored"
@@ -805,12 +805,12 @@ msgstr[0] "Відновлено %d об’єкт"
 msgstr[1] "Відновлено %d об’єкти"
 msgstr[2] "Відновлено %d об’єктів"
 
-#: apps/files/hypede_files/window.py:810
+#: apps/files/hypede_files/window.py:807
 #, python-format
 msgid "Permanently delete “%s”?"
 msgstr "Видалити «%s» назавжди?"
 
-#: apps/files/hypede_files/window.py:811
+#: apps/files/hypede_files/window.py:808
 #, python-format
 msgid "Permanently delete %d item?"
 msgid_plural "Permanently delete %d items?"
@@ -818,71 +818,71 @@ msgstr[0] "Видалити назавжди %d об’єкт?"
 msgstr[1] "Видалити назавжди %d об’єкти?"
 msgstr[2] "Видалити назавжди %d об’єктів?"
 
-#: apps/files/hypede_files/window.py:812
+#: apps/files/hypede_files/window.py:809
 msgid "Deleted items cannot be restored."
 msgstr "Видалені об’єкти не можна відновити."
 
-#: apps/files/hypede_files/window.py:812
+#: apps/files/hypede_files/window.py:809
 #: apps/passwords/hypede_passwords/app.py:165
-#: apps/passwords/hypede_passwords/app.py:460
+#: apps/passwords/hypede_passwords/app.py:455
 msgid "Delete"
 msgstr "Видалити"
 
-#: apps/files/hypede_files/window.py:827
+#: apps/files/hypede_files/window.py:824
 msgid "Empty all items from the trash?"
 msgstr "Очистити кошик?"
 
-#: apps/files/hypede_files/window.py:827
+#: apps/files/hypede_files/window.py:824
 msgid "All items in the trash will be permanently deleted."
 msgstr "Усі об’єкти в кошику буде видалено назавжди."
 
-#: apps/files/hypede_files/window.py:828
+#: apps/files/hypede_files/window.py:825
 #: apps/desktop/hypede_desktop/view.py:554
 msgid "Empty Trash"
 msgstr "Очистити кошик"
 
-#: apps/files/hypede_files/window.py:840 apps/files/hypede_files/window.py:947
+#: apps/files/hypede_files/window.py:837 apps/files/hypede_files/window.py:944
 #: apps/assistant/hypede_assistant/app.py:383
 msgid "Undo"
 msgstr "Скасувати дію"
 
-#: apps/files/hypede_files/window.py:915
+#: apps/files/hypede_files/window.py:912
 msgid "Untitled Folder"
 msgstr "Тека без назви"
 
-#: apps/files/hypede_files/window.py:927 apps/files/hypede_files/window.py:1039
+#: apps/files/hypede_files/window.py:924 apps/files/hypede_files/window.py:1036
 #: apps/desktop/hypede_desktop/view.py:562
 #: apps/desktop/hypede_desktop/view.py:688
 msgid "New Folder"
 msgstr "Нова тека"
 
-#: apps/files/hypede_files/window.py:927
-#: apps/passwords/hypede_passwords/app.py:423
+#: apps/files/hypede_files/window.py:924
+#: apps/passwords/hypede_passwords/app.py:418
 msgid "Create"
 msgstr "Створити"
 
-#: apps/files/hypede_files/window.py:947
+#: apps/files/hypede_files/window.py:944
 #, python-format
 msgid "Renamed to “%s”"
 msgstr "Перейменовано на «%s»"
 
-#: apps/files/hypede_files/window.py:958
+#: apps/files/hypede_files/window.py:955
 msgid "Rename Folder"
 msgstr "Перейменувати теку"
 
-#: apps/files/hypede_files/window.py:958
+#: apps/files/hypede_files/window.py:955
 msgid "Rename File"
 msgstr "Перейменувати файл"
 
-#: apps/files/hypede_files/window.py:959 apps/files/hypede_files/window.py:1039
+#: apps/files/hypede_files/window.py:956 apps/files/hypede_files/window.py:1036
 msgid "Rename"
 msgstr "Перейменувати"
 
-#: apps/files/hypede_files/window.py:966
+#: apps/files/hypede_files/window.py:963
 msgid "Archive extracted"
 msgstr "Архів розпаковано"
 
-#: apps/files/hypede_files/window.py:967
+#: apps/files/hypede_files/window.py:964
 #, python-format
 msgid "%d archive extracted"
 msgid_plural "%d archives extracted"
@@ -890,64 +890,64 @@ msgstr[0] "Розпаковано %d архів"
 msgstr[1] "Розпаковано %d архіви"
 msgstr[2] "Розпаковано %d архівів"
 
-#: apps/files/hypede_files/window.py:974
+#: apps/files/hypede_files/window.py:971
 msgid "Path copied"
 msgstr "Шлях скопійовано"
 
-#: apps/files/hypede_files/window.py:978
+#: apps/files/hypede_files/window.py:975
 #, python-format
 msgid "“%s” added to bookmarks"
 msgstr "«%s» додано до закладок"
 
-#: apps/files/hypede_files/window.py:980
+#: apps/files/hypede_files/window.py:977
 msgid "Already in bookmarks"
 msgstr "Вже в закладках"
 
-#: apps/files/hypede_files/window.py:985
+#: apps/files/hypede_files/window.py:982
 msgid "Only local folders can be opened in a terminal"
 msgstr "У терміналі можна відкрити лише локальні теки"
 
-#: apps/files/hypede_files/window.py:989
+#: apps/files/hypede_files/window.py:986
 msgid "No terminal found"
 msgstr "Термінал не знайдено"
 
-#: apps/files/hypede_files/window.py:1028
+#: apps/files/hypede_files/window.py:1025
 msgid "File manager of HypeDE: tabs, a details pane and quick search."
 msgstr "Файловий менеджер HypeDE: вкладки, панель відомостей і швидкий пошук."
 
-#: apps/files/hypede_files/window.py:1034
+#: apps/files/hypede_files/window.py:1031
 msgid "Navigation"
 msgstr "Навігація"
 
-#: apps/files/hypede_files/window.py:1034
+#: apps/files/hypede_files/window.py:1031
 msgid "Parent Folder"
 msgstr "Батьківська тека"
 
-#: apps/files/hypede_files/window.py:1035
+#: apps/files/hypede_files/window.py:1032
 msgid "Enter Location"
 msgstr "Ввести адресу"
 
-#: apps/files/hypede_files/window.py:1036
+#: apps/files/hypede_files/window.py:1033
 msgid "Toggle Sidebar"
 msgstr "Показати або сховати бічну панель"
 
-#: apps/files/hypede_files/window.py:1037
+#: apps/files/hypede_files/window.py:1034
 msgid "Tabs"
 msgstr "Вкладки"
 
-#: apps/files/hypede_files/window.py:1037
+#: apps/files/hypede_files/window.py:1034
 msgid "Close Tab"
 msgstr "Закрити вкладку"
 
-#: apps/files/hypede_files/window.py:1038
+#: apps/files/hypede_files/window.py:1035
 msgid "Next Tab"
 msgstr "Наступна вкладка"
 
-#: apps/files/hypede_files/window.py:1040
+#: apps/files/hypede_files/window.py:1037
 msgid "Delete Permanently"
 msgstr "Видалити назавжди"
 
-#: apps/files/hypede_files/window.py:1043
+#: apps/files/hypede_files/window.py:1040
 msgid "View"
 msgstr "Вигляд"
 
@@ -1008,7 +1008,7 @@ msgstr "Що змінити?"
 #: apps/installer/hypede_installer/app.py:162
 #: apps/installer/hypede_installer/app.py:246
 #: apps/installer/hypede_installer/app.py:378
-#: apps/school/hypede_school/app.py:95 apps/school/hypede_school/app.py:115
+#: apps/school/hypede_school/app.py:97 apps/school/hypede_school/app.py:117
 msgid "Continue"
 msgstr "Продовжити"
 
@@ -1046,7 +1046,7 @@ msgid "HypeDE settings changed"
 msgstr "Налаштування HypeDE змінено"
 
 #: apps/assistant/hypede_assistant/app.py:414
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:72
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:71
 msgid "AI assistant"
 msgstr "ШІ-помічник"
 
@@ -1180,112 +1180,112 @@ msgid "Apps that use this password will ask for it again."
 msgstr "Програми, які використовують цей пароль, знову його запитають."
 
 #: apps/passwords/hypede_passwords/app.py:185
-#: apps/passwords/hypede_passwords/app.py:249
-#: apps/passwords/hypede_passwords/app.py:316
-#: apps/passwords/hypede_passwords/app.py:477
+#: apps/passwords/hypede_passwords/app.py:244
+#: apps/passwords/hypede_passwords/app.py:311
+#: apps/passwords/hypede_passwords/app.py:472
 msgid "Passwords"
 msgstr "Паролі"
 
-#: apps/passwords/hypede_passwords/app.py:203
-#: apps/passwords/hypede_passwords/app.py:416
+#: apps/passwords/hypede_passwords/app.py:198
+#: apps/passwords/hypede_passwords/app.py:411
 msgid "New keyring"
 msgstr "Нова в’язка ключів"
 
-#: apps/passwords/hypede_passwords/app.py:210
+#: apps/passwords/hypede_passwords/app.py:205
 msgid "Keyrings"
 msgstr "В’язки ключів"
 
-#: apps/passwords/hypede_passwords/app.py:214
+#: apps/passwords/hypede_passwords/app.py:209
 msgid "Add password"
 msgstr "Додати пароль"
 
-#: apps/passwords/hypede_passwords/app.py:217
-#: apps/passwords/hypede_passwords/app.py:326
-#: shell/extension/hypede-shell@hypede.dev/quicksettings.js:92
+#: apps/passwords/hypede_passwords/app.py:212
+#: apps/passwords/hypede_passwords/app.py:321
+#: shell/extension/hypede-shell@hypede.dev/quicksettings.js:94
 msgid "Lock"
 msgstr "Заблокувати"
 
-#: apps/passwords/hypede_passwords/app.py:221
+#: apps/passwords/hypede_passwords/app.py:216
 msgid "Use for new passwords"
 msgstr "Для нових паролів"
 
-#: apps/passwords/hypede_passwords/app.py:222
+#: apps/passwords/hypede_passwords/app.py:217
 msgid "Delete keyring…"
 msgstr "Видалити в’язку…"
 
-#: apps/passwords/hypede_passwords/app.py:223
+#: apps/passwords/hypede_passwords/app.py:218
 msgid "About Passwords"
 msgstr "Про «Паролі»"
 
-#: apps/passwords/hypede_passwords/app.py:225
+#: apps/passwords/hypede_passwords/app.py:220
 msgid "Search passwords"
 msgstr "Пошук паролів"
 
-#: apps/passwords/hypede_passwords/app.py:238
-#: apps/passwords/hypede_passwords/app.py:326
+#: apps/passwords/hypede_passwords/app.py:233
+#: apps/passwords/hypede_passwords/app.py:321
 msgid "Unlock"
 msgstr "Розблокувати"
 
-#: apps/passwords/hypede_passwords/app.py:240
+#: apps/passwords/hypede_passwords/app.py:235
 msgid "Keyring is locked"
 msgstr "В’язку заблоковано"
 
-#: apps/passwords/hypede_passwords/app.py:241
+#: apps/passwords/hypede_passwords/app.py:236
 msgid "Unlock it to see the passwords inside."
 msgstr "Розблокуйте її, щоб побачити паролі."
 
-#: apps/passwords/hypede_passwords/app.py:243
+#: apps/passwords/hypede_passwords/app.py:238
 msgid "No passwords"
 msgstr "Немає паролів"
 
-#: apps/passwords/hypede_passwords/app.py:244
+#: apps/passwords/hypede_passwords/app.py:239
 msgid "Passwords that apps save appear here."
 msgstr "Тут з’являються паролі, які зберігають програми."
 
-#: apps/passwords/hypede_passwords/app.py:245
+#: apps/passwords/hypede_passwords/app.py:240
 msgid "No keyring service"
 msgstr "Немає служби в’язок"
 
-#: apps/passwords/hypede_passwords/app.py:246
+#: apps/passwords/hypede_passwords/app.py:241
 msgid "Install GNOME Keyring, or turn on Secret Service in KeePassXC or KWallet."
 msgstr "Встановіть GNOME Keyring або увімкніть Secret Service у KeePassXC чи KWallet."
 
-#: apps/passwords/hypede_passwords/app.py:296
-#: apps/passwords/hypede_passwords/app.py:339
+#: apps/passwords/hypede_passwords/app.py:291
+#: apps/passwords/hypede_passwords/app.py:334
 msgid "Unnamed"
 msgstr "Без назви"
 
-#: apps/passwords/hypede_passwords/app.py:298
+#: apps/passwords/hypede_passwords/app.py:293
 msgid "This session"
 msgstr "Цей сеанс"
 
-#: apps/passwords/hypede_passwords/app.py:301
+#: apps/passwords/hypede_passwords/app.py:296
 msgid "Default"
 msgstr "Типова"
 
-#: apps/passwords/hypede_passwords/app.py:344
+#: apps/passwords/hypede_passwords/app.py:339
 msgid "Copy password"
 msgstr "Копіювати пароль"
 
-#: apps/passwords/hypede_passwords/app.py:378
+#: apps/passwords/hypede_passwords/app.py:373
 #, python-format
 msgid "Password copied. It is cleared from the clipboard in %d seconds."
 msgstr "Пароль скопійовано. Його буде стерто з буфера обміну через %d с."
 
-#: apps/passwords/hypede_passwords/app.py:417
+#: apps/passwords/hypede_passwords/app.py:412
 msgid "The keyring service asks for a password to protect it."
 msgstr "Служба в’язок просить пароль, щоб захистити її."
 
-#: apps/passwords/hypede_passwords/app.py:457
+#: apps/passwords/hypede_passwords/app.py:452
 #, python-format
 msgid "Delete keyring “%s”?"
 msgstr "Видалити в’язку «%s»?"
 
-#: apps/passwords/hypede_passwords/app.py:458
+#: apps/passwords/hypede_passwords/app.py:453
 msgid "All passwords in it are deleted. Apps will ask for them again."
 msgstr "Усі паролі в ній буде видалено. Програми знову їх запитають."
 
-#: apps/passwords/hypede_passwords/app.py:479
+#: apps/passwords/hypede_passwords/app.py:474
 msgid "Keyrings and saved passwords. Works with GNOME Keyring, KeePassXC and KWallet through Secret Service."
 msgstr "В’язки ключів і збережені паролі. Працює з GNOME Keyring, KeePassXC і KWallet через Secret Service."
 
@@ -1411,7 +1411,7 @@ msgid "Unknown"
 msgstr "Невідомо"
 
 #: apps/weather/hypede_weather/app.py:136
-#: apps/weather/hypede_weather/app.py:236
+#: apps/weather/hypede_weather/app.py:231
 msgid "Places"
 msgstr "Місця"
 
@@ -1435,297 +1435,303 @@ msgstr "Нічого не знайдено"
 msgid "Weather"
 msgstr "Погода"
 
-#: apps/weather/hypede_weather/app.py:239
+#: apps/weather/hypede_weather/app.py:234
 msgid "Refresh"
 msgstr "Оновити"
 
-#: apps/weather/hypede_weather/app.py:242
+#: apps/weather/hypede_weather/app.py:237
 msgid "Units"
 msgstr "Одиниці"
 
-#: apps/weather/hypede_weather/app.py:248
+#: apps/weather/hypede_weather/app.py:243
 msgid "Choose a city"
 msgstr "Виберіть місто"
 
-#: apps/weather/hypede_weather/app.py:250
+#: apps/weather/hypede_weather/app.py:245
 msgid "Where are you?"
 msgstr "Де ви?"
 
-#: apps/weather/hypede_weather/app.py:251
+#: apps/weather/hypede_weather/app.py:246
 msgid "Choose a city to see its weather here and in the desktop widget."
 msgstr "Виберіть місто, щоб бачити погоду тут і у віджеті на стільниці."
 
-#: apps/weather/hypede_weather/app.py:254
+#: apps/weather/hypede_weather/app.py:249
 msgid "Try again"
 msgstr "Спробувати ще"
 
-#: apps/weather/hypede_weather/app.py:256
+#: apps/weather/hypede_weather/app.py:251
 msgid "No connection"
 msgstr "Немає з’єднання"
 
-#: apps/weather/hypede_weather/app.py:257
+#: apps/weather/hypede_weather/app.py:252
 msgid "The forecast could not be loaded."
 msgstr "Не вдалося завантажити прогноз."
 
-#: apps/weather/hypede_weather/app.py:327
+#: apps/weather/hypede_weather/app.py:322
 msgid "Feels like"
 msgstr "Відчувається як"
 
-#: apps/weather/hypede_weather/app.py:328
+#: apps/weather/hypede_weather/app.py:323
 msgid "Humidity"
 msgstr "Вологість"
 
-#: apps/weather/hypede_weather/app.py:329
+#: apps/weather/hypede_weather/app.py:324
 msgid "Wind"
 msgstr "Вітер"
 
-#: apps/weather/hypede_weather/app.py:329
+#: apps/weather/hypede_weather/app.py:324
 #, python-format
 msgid "%d km/h"
 msgstr "%d км/год"
 
-#: apps/weather/hypede_weather/app.py:330
+#: apps/weather/hypede_weather/app.py:325
 msgid "Sunrise"
 msgstr "Схід сонця"
 
-#: apps/weather/hypede_weather/app.py:331
+#: apps/weather/hypede_weather/app.py:326
 msgid "Sunset"
 msgstr "Захід сонця"
 
-#: apps/weather/hypede_weather/app.py:342
+#: apps/weather/hypede_weather/app.py:337
 msgid "Next 24 hours"
 msgstr "Найближчі 24 години"
 
-#: apps/weather/hypede_weather/app.py:348
+#: apps/weather/hypede_weather/app.py:345
 msgid "Now"
 msgstr "Зараз"
 
-#: apps/weather/hypede_weather/app.py:359
+#: apps/weather/hypede_weather/app.py:356
 msgid "7 days"
 msgstr "7 днів"
 
-#: apps/weather/hypede_weather/app.py:364
+#: apps/weather/hypede_weather/app.py:361
 #: shell/extension/hypede-shell@hypede.dev/lockscreen.js:372
 msgid "Today"
 msgstr "Сьогодні"
 
-#: apps/weather/hypede_weather/app.py:377
+#: apps/weather/hypede_weather/app.py:374
 msgid "Forecast: Open-Meteo.com"
 msgstr "Прогноз: Open-Meteo.com"
 
-#: apps/tasks/hypede_tasks/app.py:38
+#: apps/tasks/hypede_tasks/app.py:39
 msgid "HypeDE shell"
 msgstr "Оболонка HypeDE"
 
-#: apps/tasks/hypede_tasks/app.py:39
+#: apps/tasks/hypede_tasks/app.py:40
 msgid "HypeDE desktop"
 msgstr "Стільниця HypeDE"
 
-#: apps/tasks/hypede_tasks/app.py:84
+#: apps/tasks/hypede_tasks/app.py:92
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:95
 #: shell/extension/hypede-shell@hypede.dev/tasks.js:171
 msgid "Task Manager"
 msgstr "Диспетчер завдань"
 
-#: apps/tasks/hypede_tasks/app.py:106
-msgid "Task"
-msgstr "Завдання"
+#: apps/tasks/hypede_tasks/app.py:104
+#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:319
+#: shell/extension/hypede-shell@hypede.dev/widgets.js:253
+msgid "Processor"
+msgstr "Процесор"
 
-#: apps/tasks/hypede_tasks/app.py:107
-msgid "CPU"
-msgstr "ЦП"
-
-#: apps/tasks/hypede_tasks/app.py:108
+#: apps/tasks/hypede_tasks/app.py:104 apps/tasks/hypede_tasks/app.py:118
 #: shell/extension/hypede-shell@hypede.dev/lockscreen.js:320
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:254
 msgid "Memory"
 msgstr "Пам’ять"
 
-#: apps/tasks/hypede_tasks/app.py:114
+#: apps/tasks/hypede_tasks/app.py:116
+msgid "Task"
+msgstr "Завдання"
+
+#: apps/tasks/hypede_tasks/app.py:117
+msgid "CPU"
+msgstr "ЦП"
+
+#: apps/tasks/hypede_tasks/app.py:128
 msgid "End process"
 msgstr "Завершити"
 
-#: apps/tasks/hypede_tasks/app.py:118
+#: apps/tasks/hypede_tasks/app.py:132
 msgid "CPU is the share of the whole processor: all cores are 100 %."
 msgstr "ЦП — частка всього процесора: усі ядра — це 100 %."
 
-#: apps/tasks/hypede_tasks/app.py:222
+#: apps/tasks/hypede_tasks/app.py:247
 #, python-format
-msgid "Processor: %(cpu)s · Memory: %(used)s of %(total)s"
-msgstr "Процесор: %(cpu)s · Пам’ять: %(used)s з %(total)s"
+msgid "%(used)s of %(total)s"
+msgstr "%(used)s з %(total)s"
 
-#: apps/terminal/hypede_terminal/app.py:168
-#: apps/terminal/hypede_terminal/app.py:265
-#: apps/terminal/hypede_terminal/app.py:388
-#: apps/terminal/hypede_terminal/app.py:690
+#: apps/terminal/hypede_terminal/app.py:150
+#: apps/terminal/hypede_terminal/app.py:247
+#: apps/terminal/hypede_terminal/app.py:370
+#: apps/terminal/hypede_terminal/app.py:665
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:132
 msgid "Terminal"
 msgstr "Термінал"
 
-#: apps/terminal/hypede_terminal/app.py:180
+#: apps/terminal/hypede_terminal/app.py:162
 msgid "New tab (Ctrl+Shift+T)"
 msgstr "Нова вкладка (Ctrl+Shift+T)"
 
-#: apps/terminal/hypede_terminal/app.py:185
-#: apps/terminal/hypede_terminal/app.py:477
+#: apps/terminal/hypede_terminal/app.py:167
+#: apps/terminal/hypede_terminal/app.py:459
 msgid "New window"
 msgstr "Нове вікно"
 
-#: apps/terminal/hypede_terminal/app.py:186
-#: apps/terminal/hypede_terminal/app.py:463
-#: apps/terminal/hypede_terminal/app.py:478
+#: apps/terminal/hypede_terminal/app.py:168
+#: apps/terminal/hypede_terminal/app.py:445
+#: apps/terminal/hypede_terminal/app.py:460
 msgid "Split side by side"
 msgstr "Поділити поруч"
 
-#: apps/terminal/hypede_terminal/app.py:187
-#: apps/terminal/hypede_terminal/app.py:464
-#: apps/terminal/hypede_terminal/app.py:479
+#: apps/terminal/hypede_terminal/app.py:169
+#: apps/terminal/hypede_terminal/app.py:446
+#: apps/terminal/hypede_terminal/app.py:461
 msgid "Split top and bottom"
 msgstr "Поділити вгору й вниз"
 
-#: apps/terminal/hypede_terminal/app.py:190
-#: apps/terminal/hypede_terminal/app.py:481
+#: apps/terminal/hypede_terminal/app.py:172
+#: apps/terminal/hypede_terminal/app.py:463
 msgid "Find…"
 msgstr "Знайти…"
 
-#: apps/terminal/hypede_terminal/app.py:191
-#: apps/terminal/hypede_terminal/app.py:634
+#: apps/terminal/hypede_terminal/app.py:173
+#: apps/terminal/hypede_terminal/app.py:609
 msgid "Preferences"
 msgstr "Параметри"
 
-#: apps/terminal/hypede_terminal/app.py:192
-#: apps/terminal/hypede_terminal/app.py:484
+#: apps/terminal/hypede_terminal/app.py:174
+#: apps/terminal/hypede_terminal/app.py:466
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:97
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:167
 msgid "Keyboard shortcuts"
 msgstr "Комбінації клавіш"
 
-#: apps/terminal/hypede_terminal/app.py:193
+#: apps/terminal/hypede_terminal/app.py:175
 msgid "About Terminal"
 msgstr "Про «Термінал»"
 
-#: apps/terminal/hypede_terminal/app.py:196
-#: apps/terminal/hypede_terminal/app.py:480
+#: apps/terminal/hypede_terminal/app.py:178
+#: apps/terminal/hypede_terminal/app.py:462
 msgid "All tabs"
 msgstr "Усі вкладки"
 
-#: apps/terminal/hypede_terminal/app.py:200
+#: apps/terminal/hypede_terminal/app.py:182
 msgid "Find in terminal"
 msgstr "Пошук у терміналі"
 
-#: apps/terminal/hypede_terminal/app.py:204
+#: apps/terminal/hypede_terminal/app.py:186
 msgid "Previous"
 msgstr "Попередній"
 
-#: apps/terminal/hypede_terminal/app.py:206
-#: apps/welcome/hypede_welcome/app.py:107
-#: apps/welcome/hypede_welcome/app.py:403
+#: apps/terminal/hypede_terminal/app.py:188
+#: apps/welcome/hypede_welcome/app.py:102
+#: apps/welcome/hypede_welcome/app.py:398
 msgid "Next"
 msgstr "Наступний"
 
-#: apps/terminal/hypede_terminal/app.py:454
+#: apps/terminal/hypede_terminal/app.py:436
 msgid "Open link"
 msgstr "Відкрити посилання"
 
-#: apps/terminal/hypede_terminal/app.py:455
+#: apps/terminal/hypede_terminal/app.py:437
 msgid "Copy link"
 msgstr "Копіювати посилання"
 
-#: apps/terminal/hypede_terminal/app.py:460
+#: apps/terminal/hypede_terminal/app.py:442
 msgid "Select all"
 msgstr "Вибрати все"
 
-#: apps/terminal/hypede_terminal/app.py:465
+#: apps/terminal/hypede_terminal/app.py:447
 msgid "Close pane"
 msgstr "Закрити панель"
 
-#: apps/terminal/hypede_terminal/app.py:477
+#: apps/terminal/hypede_terminal/app.py:459
 msgid "New tab"
 msgstr "Нова вкладка"
 
-#: apps/terminal/hypede_terminal/app.py:478
+#: apps/terminal/hypede_terminal/app.py:460
 msgid "Close pane or tab"
 msgstr "Закрити панель або вкладку"
 
-#: apps/terminal/hypede_terminal/app.py:479
+#: apps/terminal/hypede_terminal/app.py:461
 msgid "Move between panes"
 msgstr "Перехід між панелями"
 
-#: apps/terminal/hypede_terminal/app.py:480
+#: apps/terminal/hypede_terminal/app.py:462
 msgid "Next or previous tab"
 msgstr "Наступна або попередня вкладка"
 
-#: apps/terminal/hypede_terminal/app.py:482
+#: apps/terminal/hypede_terminal/app.py:464
 msgid "Larger or smaller text"
 msgstr "Більший або менший текст"
 
-#: apps/terminal/hypede_terminal/app.py:482
+#: apps/terminal/hypede_terminal/app.py:464
 msgid "Open a link"
 msgstr "Відкрити посилання"
 
-#: apps/terminal/hypede_terminal/app.py:482
+#: apps/terminal/hypede_terminal/app.py:464
 msgid "Ctrl+click"
 msgstr "Ctrl+клік"
 
-#: apps/terminal/hypede_terminal/app.py:635
-#: apps/terminal/hypede_terminal/app.py:636
+#: apps/terminal/hypede_terminal/app.py:610
+#: apps/terminal/hypede_terminal/app.py:611
 msgid "Appearance"
 msgstr "Вигляд"
 
-#: apps/terminal/hypede_terminal/app.py:639
+#: apps/terminal/hypede_terminal/app.py:614
 msgid "Color scheme"
 msgstr "Колірна схема"
 
-#: apps/terminal/hypede_terminal/app.py:645
+#: apps/terminal/hypede_terminal/app.py:620
 msgid "Font"
 msgstr "Шрифт"
 
-#: apps/terminal/hypede_terminal/app.py:652
+#: apps/terminal/hypede_terminal/app.py:627
 msgid "System font"
 msgstr "Системний шрифт"
 
-#: apps/terminal/hypede_terminal/app.py:659
+#: apps/terminal/hypede_terminal/app.py:634
 msgid "Background opacity"
 msgstr "Прозорість тла"
 
-#: apps/terminal/hypede_terminal/app.py:660
+#: apps/terminal/hypede_terminal/app.py:635
 msgid "Below 100% the desktop shows through"
 msgstr "Нижче 100% крізь вікно видно стільницю"
 
-#: apps/terminal/hypede_terminal/app.py:666
+#: apps/terminal/hypede_terminal/app.py:641
 #: apps/themestudio/hypede_themestudio/app.py:76
 msgid "Cursor"
 msgstr "Курсор"
 
-#: apps/terminal/hypede_terminal/app.py:666
+#: apps/terminal/hypede_terminal/app.py:641
 msgid "Block"
 msgstr "Блок"
 
-#: apps/terminal/hypede_terminal/app.py:666
+#: apps/terminal/hypede_terminal/app.py:641
 msgid "I-beam"
 msgstr "Риска"
 
-#: apps/terminal/hypede_terminal/app.py:666
+#: apps/terminal/hypede_terminal/app.py:641
 msgid "Underline"
 msgstr "Підкреслення"
 
-#: apps/terminal/hypede_terminal/app.py:671
+#: apps/terminal/hypede_terminal/app.py:646
 msgid "Blinking cursor"
 msgstr "Блимаючий курсор"
 
-#: apps/terminal/hypede_terminal/app.py:676
+#: apps/terminal/hypede_terminal/app.py:651
 msgid "Behavior"
 msgstr "Поведінка"
 
-#: apps/terminal/hypede_terminal/app.py:677
+#: apps/terminal/hypede_terminal/app.py:652
 msgid "Unlimited scrollback"
 msgstr "Необмежена прокрутка"
 
-#: apps/terminal/hypede_terminal/app.py:682
+#: apps/terminal/hypede_terminal/app.py:657
 msgid "Terminal bell sound"
 msgstr "Звуковий сигнал термінала"
 
-#: apps/terminal/hypede_terminal/app.py:692
+#: apps/terminal/hypede_terminal/app.py:667
 msgid "Tabs like Konsole, panes like kitty, a see-through background like Alacritty and a quick start like foot."
 msgstr "Вкладки як у Konsole, панелі як у kitty, прозоре тло як в Alacritty і швидкий запуск як у foot."
 
@@ -1757,223 +1763,223 @@ msgstr "Dracula"
 msgid "Solarized"
 msgstr "Solarized"
 
-#: apps/welcome/hypede_welcome/app.py:92 apps/welcome/hypede_welcome/app.py:115
+#: apps/welcome/hypede_welcome/app.py:92 apps/welcome/hypede_welcome/app.py:110
 #: shell/extension/hypede-shell@hypede.dev/greeting.js:101
 msgid "Welcome to HypeDE"
 msgstr "Ласкаво просимо до HypeDE"
 
-#: apps/welcome/hypede_welcome/app.py:116
+#: apps/welcome/hypede_welcome/app.py:111
 msgid "A Chrome OS-style desktop for Linux: simple, quick and pretty. This short tour shows the main things in a minute."
 msgstr "Стільниця в стилі Chrome OS для Linux: проста, швидка й гарна. Цей короткий тур за хвилину покаже головне."
 
-#: apps/welcome/hypede_welcome/app.py:119
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:64
+#: apps/welcome/hypede_welcome/app.py:114
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:63
 msgid "Shelf and launcher"
 msgstr "Полиця й лаунчер"
 
-#: apps/welcome/hypede_welcome/app.py:120
+#: apps/welcome/hypede_welcome/app.py:115
 msgid "Press Super (the Windows key) or the circle on the shelf: apps, files, settings and a calculator in one search box. Right-click an icon to pin it to the shelf."
 msgstr "Натисніть Super (клавішу Windows) або коло на полиці: програми, файли, налаштування й калькулятор в одному полі пошуку. Клацніть значок правою кнопкою, щоб закріпити його на полиці."
 
-#: apps/welcome/hypede_welcome/app.py:122
+#: apps/welcome/hypede_welcome/app.py:117
 msgid "Windows and desks"
 msgstr "Вікна й робочі простори"
 
-#: apps/welcome/hypede_welcome/app.py:123
+#: apps/welcome/hypede_welcome/app.py:118
 msgid "Drag a window to an edge to fill half the screen. Super+W shows every window and desk; three fingers on the touchpad do the same."
 msgstr "Перетягніть вікно до краю, щоб воно зайняло пів екрана. Super+W показує всі вікна й робочі простори; три пальці на тачпаді роблять те саме."
 
-#: apps/welcome/hypede_welcome/app.py:125
+#: apps/welcome/hypede_welcome/app.py:120
 msgid "Dynamic Island"
 msgstr "Dynamic Island"
 
-#: apps/welcome/hypede_welcome/app.py:126
+#: apps/welcome/hypede_welcome/app.py:121
 msgid "The capsule on the shelf shows music, downloads and timers. Click it for a file shelf, notes, timers and quick tools."
 msgstr "Капсула на полиці показує музику, завантаження й таймери. Клацніть її, щоб відкрити полицю файлів, нотатки, таймери й швидкі інструменти."
 
-#: apps/welcome/hypede_welcome/app.py:128
+#: apps/welcome/hypede_welcome/app.py:123
 msgid "Make it yours"
 msgstr "Зробіть по-своєму"
 
-#: apps/welcome/hypede_welcome/app.py:129
+#: apps/welcome/hypede_welcome/app.py:124
 msgid "Themes, accent colors, wallpapers that change with the dark style, live wallpapers and desktop widgets."
 msgstr "Теми, кольори акценту, шпалери, що змінюються з темним стилем, живі шпалери й віджети на стільниці."
 
-#: apps/welcome/hypede_welcome/app.py:133
+#: apps/welcome/hypede_welcome/app.py:128
 msgid "Themes and wallpaper"
 msgstr "Теми й шпалери"
 
-#: apps/welcome/hypede_welcome/app.py:138
+#: apps/welcome/hypede_welcome/app.py:133
 msgid "You are all set"
 msgstr "Усе готово"
 
-#: apps/welcome/hypede_welcome/app.py:139
+#: apps/welcome/hypede_welcome/app.py:134
 msgid "Super opens the launcher, Super+W the overview, Super+M notifications. Settings has everything else — and the assistant knows where."
 msgstr "Super відкриває лаунчер, Super+W — огляд, Super+M — сповіщення. Усе інше — в Налаштуваннях, а помічник знає, де саме."
 
-#: apps/welcome/hypede_welcome/app.py:173
+#: apps/welcome/hypede_welcome/app.py:168
 #: apps/themestudio/hypede_themestudio/app.py:81
 msgid "Light"
 msgstr "Світлий"
 
-#: apps/welcome/hypede_welcome/app.py:173
+#: apps/welcome/hypede_welcome/app.py:168
 #: apps/themestudio/hypede_themestudio/app.py:81
 msgid "Dark"
 msgstr "Темний"
 
-#: apps/welcome/hypede_welcome/app.py:175
+#: apps/welcome/hypede_welcome/app.py:170
 #: apps/themestudio/hypede_themestudio/app.py:280
 msgid "Auto"
 msgstr "Авто"
 
-#: apps/welcome/hypede_welcome/app.py:200 apps/account/hypede_account/app.py:49
+#: apps/welcome/hypede_welcome/app.py:195 apps/account/hypede_account/app.py:49
 #: apps/account/hypede_account/client.py:100
 msgid "HypeDE account"
 msgstr "Обліковий запис HypeDE"
 
-#: apps/welcome/hypede_welcome/app.py:201
+#: apps/welcome/hypede_welcome/app.py:196
 msgid "Optional. With an account you can publish themes from Theme Studio straight to the catalog and use HypeDE Cloud, the smarter assistant. You can sign in later in Settings."
 msgstr "За бажанням. З обліковим записом можна публікувати теми зі «Студії тем» просто в каталог і користуватися HypeDE Cloud — розумнішим помічником. Увійти можна й пізніше, у «Налаштуваннях»."
 
-#: apps/welcome/hypede_welcome/app.py:204
+#: apps/welcome/hypede_welcome/app.py:199
 #: apps/themestudio/hypede_themestudio/app.py:95
 #: apps/themestudio/hypede_themestudio/app.py:697
 #: apps/account/hypede_account/app.py:86
 msgid "Sign in"
 msgstr "Вхід"
 
-#: apps/welcome/hypede_welcome/app.py:205 apps/account/hypede_account/app.py:88
+#: apps/welcome/hypede_welcome/app.py:200 apps/account/hypede_account/app.py:88
 #: apps/account/hypede_account/app.py:106
 msgid "Create an account"
 msgstr "Створити обліковий запис"
 
-#: apps/welcome/hypede_welcome/app.py:225
+#: apps/welcome/hypede_welcome/app.py:220
 #, python-brace-format
 msgid "Signed in as {name}"
 msgstr "Ви увійшли як {name}"
 
-#: apps/welcome/hypede_welcome/app.py:236
+#: apps/welcome/hypede_welcome/app.py:231
 msgid "Your AI assistant"
 msgstr "Ваш ШІ-помічник"
 
-#: apps/welcome/hypede_welcome/app.py:237
+#: apps/welcome/hypede_welcome/app.py:232
 msgid "A small Gemma model that runs on this computer, offline. It knows HypeDE, tells you where every setting is and can read your files when you ask."
 msgstr "Маленька модель Gemma, що працює на цьому комп’ютері без інтернету. Вона знає HypeDE, підкаже, де будь-яке налаштування, і прочитає ваші файли, коли попросите."
 
-#: apps/welcome/hypede_welcome/app.py:245
+#: apps/welcome/hypede_welcome/app.py:240
 msgid "Install the small model"
 msgstr "Встановити малу модель"
 
-#: apps/welcome/hypede_welcome/app.py:245
+#: apps/welcome/hypede_welcome/app.py:240
 msgid "Gemma 3 270M · 290 MB · runs on any computer"
 msgstr "Gemma 3 270M · 290 МБ · працює на будь-якому комп’ютері"
 
-#: apps/welcome/hypede_welcome/app.py:246
+#: apps/welcome/hypede_welcome/app.py:241
 msgid "Install the smarter model"
 msgstr "Встановити розумнішу модель"
 
-#: apps/welcome/hypede_welcome/app.py:246
+#: apps/welcome/hypede_welcome/app.py:241
 msgid "Gemma 3 1B · 800 MB · needs 4 GB of memory"
 msgstr "Gemma 3 1B · 800 МБ · потрібно 4 ГБ пам’яті"
 
-#: apps/welcome/hypede_welcome/app.py:247
+#: apps/welcome/hypede_welcome/app.py:242
 msgid "Use an online assistant"
 msgstr "Онлайн-помічник"
 
-#: apps/welcome/hypede_welcome/app.py:247
+#: apps/welcome/hypede_welcome/app.py:242
 msgid "Claude, Gemini, ChatGPT and others in Settings"
 msgstr "Claude, Gemini, ChatGPT та інші — у Налаштуваннях"
 
-#: apps/welcome/hypede_welcome/app.py:248
+#: apps/welcome/hypede_welcome/app.py:243
 msgid "Not now"
 msgstr "Не зараз"
 
-#: apps/welcome/hypede_welcome/app.py:248
+#: apps/welcome/hypede_welcome/app.py:243
 msgid "You can install it later in Settings → AI assistant"
 msgstr "Встановити можна пізніше: Налаштування → ШІ-помічник"
 
-#: apps/welcome/hypede_welcome/app.py:262
+#: apps/welcome/hypede_welcome/app.py:257
 msgid "Update the system"
 msgstr "Оновити систему"
 
-#: apps/welcome/hypede_welcome/app.py:266
+#: apps/welcome/hypede_welcome/app.py:261
 msgid "Press Enter to close, then press Install again"
 msgstr "Натисніть Enter, щоб закрити, потім знову «Встановити»"
 
-#: apps/welcome/hypede_welcome/app.py:280
+#: apps/welcome/hypede_welcome/app.py:275
 #, python-format
 msgid "%s is installed and works on this computer."
 msgstr "%s встановлено, і він працює на цьому комп’ютері."
 
-#: apps/welcome/hypede_welcome/app.py:304
+#: apps/welcome/hypede_welcome/app.py:299
 msgid "Installing llama.cpp… (asks for your password)"
 msgstr "Встановлення llama.cpp… (запитає пароль)"
 
-#: apps/welcome/hypede_welcome/app.py:331
+#: apps/welcome/hypede_welcome/app.py:326
 #, python-format
 msgid "Downloading the model: %d%%"
 msgstr "Завантаження моделі: %d%%"
 
-#: apps/welcome/hypede_welcome/app.py:332
+#: apps/welcome/hypede_welcome/app.py:327
 #, python-format
 msgid "%(done)d of %(total)d MB"
 msgstr "%(done)d з %(total)d МБ"
 
-#: apps/welcome/hypede_welcome/app.py:337
+#: apps/welcome/hypede_welcome/app.py:332
 msgid "Starting the assistant…"
 msgstr "Запуск помічника…"
 
-#: apps/welcome/hypede_welcome/app.py:354
+#: apps/welcome/hypede_welcome/app.py:349
 #: apps/installer/hypede_installer/app.py:475
 #: apps/installer/hypede_installer/app.py:595
-#: apps/school/hypede_school/app.py:293
+#: apps/school/hypede_school/app.py:295
 #: apps/themestudio/hypede_themestudio/app.py:97
 msgid "Done"
 msgstr "Готово"
 
-#: apps/welcome/hypede_welcome/app.py:355
+#: apps/welcome/hypede_welcome/app.py:350
 msgid "The assistant is ready: Super+A, or the Ask button in the launcher."
 msgstr "Помічник готовий: Super+A або кнопка «Запитати» в лаунчері."
 
-#: apps/welcome/hypede_welcome/app.py:362
+#: apps/welcome/hypede_welcome/app.py:357
 msgid "The system needs an update first: packages and their keys are out of date. Update it, then press Install again."
 msgstr "Спершу систему треба оновити: пакети та їхні ключі застаріли. Оновіть її й знову натисніть «Встановити»."
 
-#: apps/welcome/hypede_welcome/app.py:364
+#: apps/welcome/hypede_welcome/app.py:359
 msgid "Could not download it. Check the internet connection and press Install again."
 msgstr "Не вдалося завантажити. Перевірте з’єднання з інтернетом і знову натисніть «Встановити»."
 
-#: apps/welcome/hypede_welcome/app.py:365
+#: apps/welcome/hypede_welcome/app.py:360
 msgid "Another program is installing packages right now. Wait for it to finish and press Install again."
 msgstr "Інша програма зараз встановлює пакети. Дочекайтеся завершення й знову натисніть «Встановити»."
 
-#: apps/welcome/hypede_welcome/app.py:367
+#: apps/welcome/hypede_welcome/app.py:362
 msgid "The password was not entered, nothing was installed."
 msgstr "Пароль не введено, нічого не встановлено."
 
-#: apps/welcome/hypede_welcome/app.py:368
+#: apps/welcome/hypede_welcome/app.py:363
 msgid "llama.cpp is not in this system's package repositories."
 msgstr "llama.cpp немає в репозиторіях пакетів цієї системи."
 
-#: apps/welcome/hypede_welcome/app.py:370
+#: apps/welcome/hypede_welcome/app.py:365
 #, python-format
 msgid "Could not install: %s"
 msgstr "Не вдалося встановити: %s"
 
-#: apps/welcome/hypede_welcome/app.py:370
+#: apps/welcome/hypede_welcome/app.py:365
 msgid "unknown error"
 msgstr "невідома помилка"
 
-#: apps/welcome/hypede_welcome/app.py:397
+#: apps/welcome/hypede_welcome/app.py:392
 msgid "Start"
 msgstr "Почати"
 
-#: apps/welcome/hypede_welcome/app.py:399
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:843
+#: apps/welcome/hypede_welcome/app.py:394
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:860
 msgid "Install"
 msgstr "Встановити"
 
-#: apps/welcome/hypede_welcome/app.py:401
+#: apps/welcome/hypede_welcome/app.py:396
 msgid "Skip"
 msgstr "Пропустити"
 
@@ -2363,117 +2369,117 @@ msgstr "«%s» — не команда. Можливо, «%s»? [Enter — за�
 msgid "“%s” isn't installed. Install it now (%s)? [y/N] "
 msgstr "«%s» не встановлено. Встановити зараз (%s)? [y/N] "
 
-#: apps/school/hypede_school/app.py:109
+#: apps/school/hypede_school/app.py:111
 #, python-format
 msgid "Lesson %d · step %d of %d"
 msgstr "Урок %d · крок %d з %d"
 
-#: apps/school/hypede_school/app.py:115
+#: apps/school/hypede_school/app.py:117
 msgid "Finish lesson"
 msgstr "Завершити урок"
 
-#: apps/school/hypede_school/app.py:127
+#: apps/school/hypede_school/app.py:129
 msgid "Command"
 msgstr "Команда"
 
-#: apps/school/hypede_school/app.py:137
+#: apps/school/hypede_school/app.py:139
 msgid "Try in Terminal"
 msgstr "Спробувати в терміналі"
 
-#: apps/school/hypede_school/app.py:141
+#: apps/school/hypede_school/app.py:143
 msgid "This command changes files or the system, so try it only when you need it."
 msgstr "Ця команда змінює файли чи систему, тож пробуйте її, лише коли це потрібно."
 
-#: apps/school/hypede_school/app.py:145
+#: apps/school/hypede_school/app.py:147
 msgid "Your turn"
 msgstr "Ваша черга"
 
-#: apps/school/hypede_school/app.py:147
+#: apps/school/hypede_school/app.py:149
 msgid "Type the command"
 msgstr "Введіть команду"
 
-#: apps/school/hypede_school/app.py:149
+#: apps/school/hypede_school/app.py:151
 msgid "Show the answer"
 msgstr "Показати відповідь"
 
-#: apps/school/hypede_school/app.py:151
+#: apps/school/hypede_school/app.py:153
 msgid "Check"
 msgstr "Перевірити"
 
-#: apps/school/hypede_school/app.py:156
+#: apps/school/hypede_school/app.py:158
 msgid "Correct! 🎉"
 msgstr "Правильно! 🎉"
 
-#: apps/school/hypede_school/app.py:162
+#: apps/school/hypede_school/app.py:164
 #, python-format
 msgid "Not quite. Hint: %s"
 msgstr "Не зовсім. Підказка: %s"
 
-#: apps/school/hypede_school/app.py:183
+#: apps/school/hypede_school/app.py:185
 msgid "Question"
 msgstr "Питання"
 
-#: apps/school/hypede_school/app.py:198
+#: apps/school/hypede_school/app.py:200
 msgid "Right! "
 msgstr "Так! "
 
-#: apps/school/hypede_school/app.py:198
+#: apps/school/hypede_school/app.py:200
 msgid "Not this one. "
 msgstr "Не ця. "
 
-#: apps/school/hypede_school/app.py:215
+#: apps/school/hypede_school/app.py:217
 msgid "Copied"
 msgstr "Скопійовано"
 
-#: apps/school/hypede_school/app.py:233 apps/school/hypede_school/app.py:263
-#: apps/school/hypede_school/app.py:279
+#: apps/school/hypede_school/app.py:235 apps/school/hypede_school/app.py:265
+#: apps/school/hypede_school/app.py:281
 msgid "Linux School"
 msgstr "Школа Linux"
 
-#: apps/school/hypede_school/app.py:251 apps/school/hypede_school/app.py:310
+#: apps/school/hypede_school/app.py:253 apps/school/hypede_school/app.py:312
 msgid "Start over"
 msgstr "Почати спочатку"
 
-#: apps/school/hypede_school/app.py:252
+#: apps/school/hypede_school/app.py:254
 msgid "Menu"
 msgstr "Меню"
 
-#: apps/school/hypede_school/app.py:264
+#: apps/school/hypede_school/app.py:266
 msgid "Short lessons about the terminal: moving around folders, files, installing programs and getting help. About five minutes each."
 msgstr "Короткі уроки про термінал: переміщення теками, файли, встановлення програм і довідка. Приблизно п’ять хвилин кожен."
 
-#: apps/school/hypede_school/app.py:287
+#: apps/school/hypede_school/app.py:289
 #, python-format
 msgid "%d of %d lessons done"
 msgstr "Пройдено уроків: %d з %d"
 
-#: apps/school/hypede_school/app.py:295
+#: apps/school/hypede_school/app.py:297
 #, python-format
 msgid "Step %d of %d"
 msgstr "Крок %d з %d"
 
-#: apps/school/hypede_school/app.py:307
+#: apps/school/hypede_school/app.py:309
 msgid "Start over?"
 msgstr "Почати спочатку?"
 
-#: apps/school/hypede_school/app.py:308
+#: apps/school/hypede_school/app.py:310
 msgid "Your progress in every lesson will be cleared."
 msgstr "Прогрес у всіх уроках буде скинуто."
 
-#: apps/school/hypede_school/app.py:323 apps/school/hypede_school/app.py:338
+#: apps/school/hypede_school/app.py:325 apps/school/hypede_school/app.py:340
 msgid "Lesson complete!"
 msgstr "Урок пройдено!"
 
-#: apps/school/hypede_school/app.py:328
+#: apps/school/hypede_school/app.py:330
 #, python-format
 msgid "Next lesson: %s"
 msgstr "Наступний урок: %s"
 
-#: apps/school/hypede_school/app.py:332
+#: apps/school/hypede_school/app.py:334
 msgid "That was the last lesson. You know the basics of the Linux terminal!"
 msgstr "Це був останній урок. Ви знаєте основи термінала Linux!"
 
-#: apps/school/hypede_school/app.py:333
+#: apps/school/hypede_school/app.py:335
 msgid "All lessons"
 msgstr "Усі уроки"
 
@@ -2489,13 +2495,13 @@ msgstr "Шпалери"
 #: apps/themestudio/hypede_themestudio/app.py:38
 #: apps/themestudio/hypede_themestudio/app.py:105
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:114
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:870
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:871
 msgid "Shelf"
 msgstr "Полиця"
 
 #: apps/themestudio/hypede_themestudio/app.py:39
 #: apps/themestudio/hypede_themestudio/app.py:107
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1136
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1153
 msgid "Launcher"
 msgstr "Лаунчер"
 
@@ -2874,7 +2880,7 @@ msgid "Volume change"
 msgstr "Зміна гучності"
 
 #: apps/themestudio/hypede_themestudio/app.py:99
-#: shell/extension/hypede-shell@hypede.dev/edgepanel.js:98
+#: shell/extension/hypede-shell@hypede.dev/edgepanel.js:102
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:93
 msgid "Screenshot"
 msgstr "Знімок екрана"
@@ -3315,16 +3321,16 @@ msgstr "Ваш текст, символи"
 msgid "{used} of {limit}"
 msgstr "{used} з {limit}"
 
-#: apps/account/hypede_account/app.py:190
+#: apps/account/hypede_account/app.py:189
 msgid "One message"
 msgstr "Одне повідомлення"
 
-#: apps/account/hypede_account/app.py:191
+#: apps/account/hypede_account/app.py:190
 #, python-brace-format
 msgid "up to {chars} characters, an answer up to {tokens} tokens"
 msgstr "до {chars} символів, відповідь — до {tokens} токенів"
 
-#: apps/account/hypede_account/app.py:198
+#: apps/account/hypede_account/app.py:197
 msgid "You are signed out on this computer."
 msgstr "Ви вийшли з облікового запису на цьому комп’ютері."
 
@@ -3526,7 +3532,7 @@ msgid "Turn on Bluetooth"
 msgstr "Увімкнути Bluetooth"
 
 #: shell/extension/hypede-shell@hypede.dev/actions.js:190
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:66
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:65
 msgid "Lock screen"
 msgstr "Заблокувати екран"
 
@@ -3558,12 +3564,12 @@ msgid "Log out"
 msgstr "Вийти"
 
 #: shell/extension/hypede-shell@hypede.dev/actions.js:198
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:785
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:786
 msgid "Restart"
 msgstr "Перезапустити"
 
 #: shell/extension/hypede-shell@hypede.dev/actions.js:200
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:783
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:784
 msgid "Shut down"
 msgstr "Вимкнути"
 
@@ -3625,23 +3631,23 @@ msgstr "%s · до повного %s"
 msgid "Hype Connect"
 msgstr "Hype Connect"
 
-#: shell/extension/hypede-shell@hypede.dev/edgepanel.js:33
+#: shell/extension/hypede-shell@hypede.dev/edgepanel.js:36
 msgid "Edge panel"
 msgstr "Бічна панель"
 
-#: shell/extension/hypede-shell@hypede.dev/edgepanel.js:94
+#: shell/extension/hypede-shell@hypede.dev/edgepanel.js:97
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:130
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:70
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:960
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:69
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:977
 msgid "Apps"
 msgstr "Програми"
 
-#: shell/extension/hypede-shell@hypede.dev/edgepanel.js:99
+#: shell/extension/hypede-shell@hypede.dev/edgepanel.js:103
 #: shell/extension/hypede-shell@hypede.dev/extras.js:68
 msgid "Clipboard"
 msgstr "Буфер обміну"
 
-#: shell/extension/hypede-shell@hypede.dev/edgepanel.js:102
+#: shell/extension/hypede-shell@hypede.dev/edgepanel.js:106
 msgid "Tools"
 msgstr "Інструменти"
 
@@ -3779,7 +3785,7 @@ msgid "Space"
 msgstr "Пробіл"
 
 #: shell/extension/hypede-shell@hypede.dev/keyboard.js:86
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:193
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:206
 #: shell/extension/hypede-shell@hypede.dev/lockscreen.js:318
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:52
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:256
@@ -3939,128 +3945,128 @@ msgstr "Змінити комбінації"
 msgid "Could not open Settings"
 msgstr "Не вдалося відкрити Налаштування"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:56
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:55
 msgid "Network"
 msgstr "Мережа"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:60
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:59
 msgid "Device"
 msgstr "Пристрій"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:62
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:61
 msgid "Personalization"
 msgstr "Персоналізація"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:68
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:67
 msgid "Security and privacy"
 msgstr "Безпека й приватність"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:74
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:73
 msgid "Accessibility"
 msgstr "Доступність"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:76
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:75
 msgid "System preferences"
 msgstr "Параметри системи"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:78
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:77
 msgid "About HypeDE"
 msgstr "Про HypeDE"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:102
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:101
 msgid "Could not open"
 msgstr "Не вдалося відкрити"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:187
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:200
 msgid "Internet"
 msgstr "Інтернет"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:188
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:201
 msgid "Media"
 msgstr "Медіа"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:189
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:202
 msgid "Graphics"
 msgstr "Графіка"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:190
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:203
 msgid "Office"
 msgstr "Офіс"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:191
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:204
 msgid "Development"
 msgstr "Розробка"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:192
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:205
 msgid "Games"
 msgstr "Ігри"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:194
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:207
 msgid "Utilities"
 msgstr "Утиліти"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:306
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:320
 msgid "Search your device, apps, settings, web…"
 msgstr "Шукайте на пристрої, у програмах, налаштуваннях, інтернеті…"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:338
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:353
 msgid "Continue where you left off"
 msgstr "Продовжити з того ж місця"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:527
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:940
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:542
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:957
 #, javascript-format
 msgid "Ask %s"
 msgstr "Запитати %s"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:901
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:918
 msgid "Actions"
 msgstr "Дії"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:922
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:939
 msgid "Press Enter to copy the result"
 msgstr "Натисніть Enter, щоб скопіювати результат"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:982
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:987
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:999
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1004
 msgid "Settings"
 msgstr "Налаштування"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1041
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1058
 #, javascript-format
 msgid "Search for “%s” in Files"
 msgstr "Шукати «%s» у «Файлах»"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1042
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1059
 msgid "Search in the home folder"
 msgstr "Пошук у домашній теці"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1063
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1080
 msgid "Web"
 msgstr "Інтернет"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1069
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1086
 #, javascript-format
 msgid "Search with %s"
 msgstr "Шукати через %s"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1069
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1086
 msgid "Search the web"
 msgstr "Пошук в інтернеті"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1320
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1337
 msgid "Arrange apps into folders"
 msgstr "Розкласти по теках"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1326
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1343
 msgid "Sort by name"
 msgstr "За назвою"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1326
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1343
 msgid "Most used first"
 msgstr "Спочатку часті"
 
-#: shell/extension/hypede-shell@hypede.dev/launcher.js:1345
+#: shell/extension/hypede-shell@hypede.dev/launcher.js:1362
 msgid "Uninstall"
 msgstr "Видалити"
 
@@ -4071,11 +4077,6 @@ msgstr "Застосування теми…"
 #: shell/extension/hypede-shell@hypede.dev/locker.js:93
 msgid "Sorry, that didn’t work. Please try again."
 msgstr "Не вийшло. Спробуйте ще раз."
-
-#: shell/extension/hypede-shell@hypede.dev/lockscreen.js:319
-#: shell/extension/hypede-shell@hypede.dev/widgets.js:253
-msgid "Processor"
-msgstr "Процесор"
 
 #: shell/extension/hypede-shell@hypede.dev/lockscreen.js:347
 #, javascript-format
@@ -4155,11 +4156,11 @@ msgstr "Режим зосередження вимкнено"
 msgid "Focus mode: %s"
 msgstr "Режим зосередження: %s"
 
-#: shell/extension/hypede-shell@hypede.dev/overview.js:21
+#: shell/extension/hypede-shell@hypede.dev/overview.js:22
 msgid "Overview"
 msgstr "Огляд"
 
-#: shell/extension/hypede-shell@hypede.dev/quicksettings.js:51
+#: shell/extension/hypede-shell@hypede.dev/quicksettings.js:53
 msgid "Screen capture"
 msgstr "Запис екрана"
 
@@ -4217,11 +4218,11 @@ msgstr "Ні, дякую"
 msgid "Add VPN…"
 msgstr "Додати VPN…"
 
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:507
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:508
 msgid "Open in a floating window"
 msgstr "Відкрити в плаваючому вікні"
 
-#: shell/extension/hypede-shell@hypede.dev/shelf.js:1216
+#: shell/extension/hypede-shell@hypede.dev/shelf.js:1217
 #, javascript-format
 msgid "%b %-d"
 msgstr "%-d %b"
@@ -4336,18 +4337,18 @@ msgstr "Погода недоступна"
 msgid "Write something…"
 msgstr "Напишіть щось…"
 
-#: shell/extension/hypede-shell@hypede.dev/widgets.js:607
+#: shell/extension/hypede-shell@hypede.dev/widgets.js:606
 msgid "Add widget"
 msgstr "Додати віджет"
 
-#: shell/extension/hypede-shell@hypede.dev/widgets.js:620
+#: shell/extension/hypede-shell@hypede.dev/widgets.js:619
 msgid "Your own widget…"
 msgstr "Свій віджет…"
 
-#: shell/extension/hypede-shell@hypede.dev/widgets.js:623
+#: shell/extension/hypede-shell@hypede.dev/widgets.js:622
 msgid "Return to the column"
 msgstr "Повернути в стовпець"
 
-#: shell/extension/hypede-shell@hypede.dev/widgets.js:629
+#: shell/extension/hypede-shell@hypede.dev/widgets.js:628
 msgid "Remove widget"
 msgstr "Прибрати віджет"

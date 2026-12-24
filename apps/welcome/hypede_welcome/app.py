@@ -17,9 +17,9 @@ if "HypeDE" in os.environ.get("XDG_CURRENT_DESKTOP", "").split(":"):
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
+from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 
-from . import __version__  # noqa: E402
+from . import __version__, look  # noqa: E402
 from .scenes import SCENES  # noqa: E402
 
 APP_ID = "dev.hypede.Welcome"
@@ -73,7 +73,7 @@ class Scene(Gtk.DrawingArea):
     def _draw(self, _area, cr, width, height):
         style = Adw.StyleManager.get_default()
         dark = style.get_dark()
-        accent = _rgb(style.get_accent_color_rgba())
+        accent = _rgb(look.accent())
         colors = {
             "accent": accent,
             "accent_soft": tuple(v * 0.3 + (0.15 if dark else 0.7) for v in accent),
@@ -92,11 +92,6 @@ class Window(Adw.ApplicationWindow):
         super().__init__(application=app, title=_("Welcome to HypeDE"), default_width=720, default_height=640,
                          resizable=False)
         self.installer: Gio.Subprocess | None = None
-        self.add_css_class("hypede-welcome")
-        style = Adw.StyleManager.get_default()
-        sync_dark = lambda *_: (self.add_css_class if style.get_dark() else self.remove_css_class)("hypede-dark")
-        style.connect("notify::dark", sync_dark)
-        sync_dark()
 
         self.carousel = Adw.Carousel(allow_scroll_wheel=False, vexpand=True, spacing=24, overflow=Gtk.Overflow.HIDDEN)
         self.carousel.connect("page-changed", self._page_changed)
@@ -424,24 +419,6 @@ class Window(Adw.ApplicationWindow):
         self.close()
 
 
-CSS = """
-/* Chrome OS (Material 3): окно с оттенком акцента, светлые карточки. */
-window.hypede-welcome {
-  --hypede-window-bg: color-mix(in srgb, var(--accent-bg-color) 14%, white);
-  --hypede-card-bg: color-mix(in srgb, var(--accent-bg-color) 3.5%, white);
-  background-color: var(--hypede-window-bg);
-}
-window.hypede-welcome.hypede-dark {
-  --hypede-window-bg: color-mix(in srgb, var(--accent-bg-color) 5%, #131416);
-  --hypede-card-bg: color-mix(in srgb, var(--accent-bg-color) 10%, #25262a);
-}
-window.hypede-welcome headerbar, window.hypede-welcome .bottom-bar { background: none; box-shadow: none; }
-window.hypede-welcome .boxed-list { background-color: var(--hypede-card-bg); box-shadow: none; border-radius: 20px; }
-window.hypede-welcome .boxed-list > row { background: none; }
-window.hypede-welcome button.pill:not(.suggested-action) { background-color: var(--hypede-card-bg); }
-"""
-
-
 class Application(Adw.Application):
     def __init__(self):
         super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
@@ -452,10 +429,7 @@ class Application(Adw.Application):
 
     def do_startup(self):
         Adw.Application.do_startup(self)
-        provider = Gtk.CssProvider()
-        provider.load_from_string(CSS)
-        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider,
-                                                  Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        look.load()
 
     def do_command_line(self, command_line):
         options = command_line.get_options_dict().end().unpack()

@@ -37,10 +37,7 @@ class Window(Adw.ApplicationWindow):
         if self.prefs["window-maximized"]:
             self.maximize()
         self.add_css_class("hypede-files")
-        style = Adw.StyleManager.get_default()
-        sync_dark = lambda *_: (self.add_css_class if style.get_dark() else self.remove_css_class)("hypede-dark")
-        self._dark_handler = style.connect("notify::dark", lambda *_: (sync_dark(), self._refresh_icons()))
-        sync_dark()
+        self._dark_handler = Adw.StyleManager.get_default().connect("notify::dark", lambda *_: self._refresh_icons())
         self.set_size_request(360, 320)
 
         self._build_ui()
@@ -85,7 +82,7 @@ class Window(Adw.ApplicationWindow):
         self.sidebar_button = Gtk.ToggleButton(icon_name="sidebar-show-symbolic", tooltip_text=_("Show Sidebar"),
                                                visible=False)
         self.header.pack_start(self.sidebar_button)
-        nav = Gtk.Box(css_classes=["linked"])
+        nav = Gtk.Box()
         self.back_button = Gtk.Button(icon_name="go-previous-symbolic", action_name="win.back",
                                       tooltip_text=_("Back"))
         self.forward_button = Gtk.Button(icon_name="go-next-symbolic", action_name="win.forward",

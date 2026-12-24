@@ -15,6 +15,8 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gio, GLib, Gtk
 
+import look
+
 _ = gettext.translation("hypede", "/usr/share/locale", fallback=True).gettext
 
 
@@ -86,6 +88,10 @@ class Connect(Adw.Application):
         self.bluez = None
         self.bt_update = 0
         self.busy = self.pending = False
+
+    def do_startup(self):
+        Adw.Application.do_startup(self)
+        look.load()
 
     def do_activate(self):
         if self.get_active_window():
@@ -349,5 +355,9 @@ class Connect(Adw.Application):
         Adw.Application.do_shutdown(self)
 
 
+def main():
+    return Connect().run()
+
+
 if __name__ == "__main__":
-    raise SystemExit(Connect().run())
+    raise SystemExit(main())

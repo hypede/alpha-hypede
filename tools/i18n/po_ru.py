@@ -20,7 +20,7 @@ RU = {
     "CPU": "ЦП",
     "End process": "Завершить",
     "CPU is the share of the whole processor: all cores are 100 %.": "ЦП — доля всего процессора: все ядра — это 100 %.",
-    "Processor: %(cpu)s · Memory: %(used)s of %(total)s": "Процессор: %(cpu)s · Память: %(used)s из %(total)s",
+    "%(used)s of %(total)s": "%(used)s из %(total)s",
     "Could not run “%s”: %s": "Не удалось запустить «%s»: %s",
     "Run “%s”?": "Запустить «%s»?",
     "This is a program. Run it only if you trust where it came from.":

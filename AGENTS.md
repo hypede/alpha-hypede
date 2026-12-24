@@ -41,6 +41,9 @@ Linux, CachyOS и Arch Linux ARM. Это отдельный сеанс рядо�
   `installer` (установщик с ISO), `school` (Школа Linux), `typofix`
   (исправление опечаток в командах терминала), `themestudio` («Студия тем»,
   `hypede-theme-studio`), `connect` (Hype Connect для iPhone и iPad, `hypede-connect`).
+  Цвета, карточки, списки и кнопки у всех общие — `apps/common/look.py` (ссылка на него
+  лежит в каждой программе): в `do_startup` вызовите `look.load(CSS)`, в своём CSS оставляйте
+  только то, чего нет ни у кого другого.
 - **`apps/settings/`** — «Настройки» на Rust (cxx-qt) и QML. На C++ — только окно и
   модули KDE (`app.cpp`, `mainwindow.cpp`, `kcmhost.cpp`). Строки для перевода из
   Rust записывайте ещё в `src/messages.h`: lupdate не читает Rust. Обновить .ts — `make settings-ts`.

@@ -271,7 +271,7 @@ DE = {
     "Memory": "Speicher",
     "End process": "Prozess beenden",
     "CPU is the share of the whole processor: all cores are 100 %.": "CPU ist der Anteil am gesamten Prozessor: Alle Kerne sind 100 %.",
-    "Processor: %(cpu)s · Memory: %(used)s of %(total)s": "Prozessor: %(cpu)s · Speicher: %(used)s von %(total)s",
+    "%(used)s of %(total)s": "%(used)s von %(total)s",
     "Terminal": "Terminal",
     "New tab (Ctrl+Shift+T)": "Neuer Tab (Strg+Umschalt+T)",
     "New window": "Neues Fenster",
