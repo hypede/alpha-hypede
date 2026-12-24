@@ -462,7 +462,7 @@ RU = {
     "Shelf, launcher, search": "Полка, лаунчер, поиск",
     "Clock, wallpaper, unlock": "Часы, обои, разблокировка",
     "History, permissions": "История, разрешения",
-    "Default apps, startup": "Приложения по умолчанию, автозапуск",
+    "Default apps, startup": "По умолчанию, автозапуск",
     "Provider, chat": "Провайдер, чат",
     "Text, cursor, keyboard": "Текст, курсор, клавиатура",
     "Date, language, power, storage": "Дата, язык, питание, память",
@@ -853,4 +853,6 @@ RU.update({
     "Choose a HypeDE version": "Выбрать версию HypeDE",
     "The newest alpha, beta or release, or an older one from archive.hypede.xyz": "Новейшая альфа, бета или релиз либо более старая версия из archive.hypede.xyz",
     "Press Enter to close": "Нажмите Enter, чтобы закрыть",
+    "Bluetooth is unavailable": "Bluetooth недоступен",
+    "Check that the adapter is plugged in and the bluetooth service is running": "Проверьте, что адаптер подключён, а служба bluetooth запущена",
 })

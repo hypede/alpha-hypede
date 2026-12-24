@@ -6,11 +6,13 @@ Item {
     property string title: ""
     default property alias content: column.data
     property alias spacing: column.spacing
-    implicitHeight: body.y + column.implicitHeight
+    // Без единой видимой строки карточки нет
+    readonly property bool empty: column.implicitHeight === 0
+    implicitHeight: empty ? 0 : body.y + column.implicitHeight
 
     Text {
         id: header
-        visible: card.title !== ""
+        visible: card.title !== "" && !card.empty
         width: parent.width
         text: card.title
         color: Theme.accent

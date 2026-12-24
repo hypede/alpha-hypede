@@ -191,10 +191,10 @@ Rectangle {
         highlight: Item {
             Rectangle {
                 anchors.fill: parent
-                anchors.leftMargin: 12
+                anchors.leftMargin: 16
                 anchors.rightMargin: 12
                 radius: 16
-                color: Theme.accentStrong
+                color: Theme.accent
             }
         }
         delegate: NavItem {

@@ -14,7 +14,7 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        anchors.leftMargin: 12
+        anchors.leftMargin: 16
         anchors.rightMargin: 12
         radius: 16
         color: !item.selected && mouse.containsMouse ? Theme.hover : "transparent"
@@ -28,7 +28,7 @@ Item {
         tint: item.selected ? Theme.accentText : Theme.accent
         width: 20; height: 20
         anchors.left: parent.left
-        anchors.leftMargin: 28
+        anchors.leftMargin: 32
         anchors.verticalCenter: parent.verticalCenter
     }
     Column {
@@ -36,7 +36,7 @@ Item {
         anchors.left: icon.right
         anchors.leftMargin: 16
         anchors.right: parent.right
-        anchors.rightMargin: 24
+        anchors.rightMargin: 20
         anchors.verticalCenter: parent.verticalCenter
         spacing: 1
         Text {

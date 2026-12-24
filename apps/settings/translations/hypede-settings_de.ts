@@ -242,27 +242,27 @@
         <translation>Ihr Name</translation>
     </message>
     <message>
-        <location filename="../qml/AvatarBlock.qml" line="139" />
+        <location filename="../qml/AvatarBlock.qml" line="143" />
         <source>Choose your own picture</source>
         <translation>Eigenes Bild wählen</translation>
     </message>
     <message>
-        <location filename="../qml/AvatarBlock.qml" line="144" />
+        <location filename="../qml/AvatarBlock.qml" line="148" />
         <source>Your picture…</source>
         <translation>Eigenes Bild …</translation>
     </message>
     <message>
-        <location filename="../qml/AvatarBlock.qml" line="174" />
+        <location filename="../qml/AvatarBlock.qml" line="178" />
         <source>Use this picture</source>
         <translation>Dieses Bild verwenden</translation>
     </message>
     <message>
-        <location filename="../qml/AvatarBlock.qml" line="205" />
+        <location filename="../qml/AvatarBlock.qml" line="209" />
         <source>Your picture</source>
         <translation>Ihr Bild</translation>
     </message>
     <message>
-        <location filename="../qml/AvatarBlock.qml" line="206" />
+        <location filename="../qml/AvatarBlock.qml" line="210" />
         <source>Pictures (*.png *.jpg *.jpeg *.webp *.svg)</source>
         <translation>Bilder (*.png *.jpg *.jpeg *.webp *.svg)</translation>
     </message>
@@ -481,13 +481,12 @@
         <translation>WLAN</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="34" />
-        <location filename="../qml/Catalog.qml" line="35" />
+        <location filename="../qml/Catalog.qml" line="33" />
         <source>Proxy</source>
         <translation>Proxy</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="37" />
+        <location filename="../qml/Catalog.qml" line="35" />
         <location filename="../qml/Catalog.qml" line="93" />
         <location filename="../qml/Catalog.qml" line="299" />
         <location filename="../qml/Catalog.qml" line="355" />
@@ -496,17 +495,17 @@
         <translation>Aus</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="38" />
+        <location filename="../qml/Catalog.qml" line="36" />
         <source>Automatic</source>
         <translation>Automatisch</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="39" />
+        <location filename="../qml/Catalog.qml" line="37" />
         <source>Manual</source>
         <translation>Manuell</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="44" />
+        <location filename="../qml/Catalog.qml" line="42" />
         <location filename="../qml/Catalog.qml" line="48" />
         <source>Bluetooth</source>
         <translation>Bluetooth</translation>
@@ -1334,7 +1333,7 @@
         <translation>WLAN, VPN, Proxy</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="44" />
+        <location filename="../qml/Catalog.qml" line="42" />
         <source>Devices nearby</source>
         <translation>Geräte in der Nähe</translation>
     </message>
@@ -1677,6 +1676,16 @@
         <location filename="../qml/Catalog.qml" line="494" />
         <source>Desktop</source>
         <translation>Schreibtisch</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="44" />
+        <source>Bluetooth is unavailable</source>
+        <translation>Bluetooth ist nicht verfügbar</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="45" />
+        <source>Check that the adapter is plugged in and the bluetooth service is running</source>
+        <translation>Prüfen Sie, ob der Adapter angeschlossen ist und der Dienst „bluetooth“ läuft</translation>
     </message>
     <message>
         <location filename="../qml/Catalog.qml" line="57" />
@@ -3671,23 +3680,22 @@
         <translation>Nutzt Netzwerk-Zeitserver</translation>
     </message>
     <message>
-        <location filename="../qml/RowDelegate.qml" line="244" />
-        <location filename="../qml/RowDelegate.qml" line="247" />
+        <location filename="../qml/RowDelegate.qml" line="248" />
         <source>Same as the language</source>
         <translation>Wie die Sprache</translation>
     </message>
     <message>
-        <location filename="../qml/RowDelegate.qml" line="261" />
+        <location filename="../qml/RowDelegate.qml" line="262" />
         <source>History cleared</source>
         <translation>Verlauf gelöscht</translation>
     </message>
     <message>
-        <location filename="../qml/RowDelegate.qml" line="261" />
+        <location filename="../qml/RowDelegate.qml" line="262" />
         <source>Removes the list shown in the launcher and apps</source>
         <translation>Entfernt die Liste im Launcher und in den Apps</translation>
     </message>
     <message>
-        <location filename="../qml/RowDelegate.qml" line="264" />
+        <location filename="../qml/RowDelegate.qml" line="265" />
         <source>Clear</source>
         <translation>Leeren</translation>
     </message>

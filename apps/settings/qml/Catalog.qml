@@ -30,8 +30,6 @@ QtObject {
                       title: qsTr("Advanced connection settings"), icon: "network-wired-symbolic",
                       subtitle: qsTr("IP addresses, VPN import, enterprise Wi‑Fi, mobile networks"),
                       keywords: "ethernet vpn wireguard openvpn password пароль подключения" },
-                ] },
-                { title: qsTr("Proxy"), rows: [
                     { type: "combo", schema: "org.gnome.system.proxy", key: "mode", title: qsTr("Proxy"),
                       keywords: "proxy прокси",
                       options: [ { value: "none", label: qsTr("Off") },
@@ -43,6 +41,8 @@ QtObject {
         {
             id: "bluetooth", title: qsTr("Bluetooth"), subtitle: qsTr("Devices nearby"), icon: "bluetooth-active-symbolic",
             keywords: "bluetooth headphones mouse keyboard наушники блютуз",
+            emptyTitle: qsTr("Bluetooth is unavailable"),
+            emptyText: qsTr("Check that the adapter is plugged in and the bluetooth service is running"),
             sections: [
                 { rows: [
                     { type: "bluetooth", title: qsTr("Bluetooth"), icon: "bluetooth-active-symbolic",

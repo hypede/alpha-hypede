@@ -67,6 +67,45 @@ Flickable {
         }
     }
 
+    // Пустой экран
+    Column {
+        visible: !!view.page && !!view.page.emptyTitle && column.implicitHeight <= pageTitle.height
+        width: Math.min(320, view.width - 48)
+        x: Math.round((view.width - width) / 2)
+        y: Math.max(80, Math.round((view.height - height) / 2) - 32)
+        spacing: 8
+        opacity: column.opacity
+
+        Rectangle {
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: 96; height: 96; radius: 48
+            color: Theme.tonal
+            SymbolIcon {
+                anchors.centerIn: parent
+                width: 48; height: 48
+                source: view.page ? view.page.icon : ""
+                tint: Theme.tonalText
+            }
+        }
+        Text {
+            width: parent.width
+            topPadding: 16
+            text: view.page && view.page.emptyTitle || ""
+            color: Theme.text
+            font.pixelSize: 22
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+        }
+        Text {
+            width: parent.width
+            text: view.page && view.page.emptyText || ""
+            color: Theme.subtext
+            font.pixelSize: 14
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+        }
+    }
+
     Column {
         id: column
         width: Math.min(Theme.contentWidth, view.width - 48)
@@ -75,11 +114,12 @@ Flickable {
         spacing: 16
 
         Text {
+            id: pageTitle
             text: view.page ? view.page.title : ""
             color: Theme.text
             font.pixelSize: 22
             topPadding: 8
-            leftPadding: 4
+            leftPadding: 20
         }
 
         Repeater {

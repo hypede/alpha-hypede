@@ -782,4 +782,6 @@ DE.update({
     "Choose a HypeDE version": "HypeDE-Version wählen",
     "The newest alpha, beta or release, or an older one from archive.hypede.xyz": "Die neueste Alpha, Beta oder Release-Version oder eine ältere aus archive.hypede.xyz",
     "Press Enter to close": "Drücken Sie die Eingabetaste zum Schließen",
+    "Bluetooth is unavailable": "Bluetooth ist nicht verfügbar",
+    "Check that the adapter is plugged in and the bluetooth service is running": "Prüfen Sie, ob der Adapter angeschlossen ist und der Dienst „bluetooth“ läuft",
 })

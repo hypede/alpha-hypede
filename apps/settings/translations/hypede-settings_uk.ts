@@ -242,27 +242,27 @@
         <translation>Ваше ім’я</translation>
     </message>
     <message>
-        <location filename="../qml/AvatarBlock.qml" line="139" />
+        <location filename="../qml/AvatarBlock.qml" line="143" />
         <source>Choose your own picture</source>
         <translation>Виберіть своє зображення</translation>
     </message>
     <message>
-        <location filename="../qml/AvatarBlock.qml" line="144" />
+        <location filename="../qml/AvatarBlock.qml" line="148" />
         <source>Your picture…</source>
         <translation>Ваше зображення…</translation>
     </message>
     <message>
-        <location filename="../qml/AvatarBlock.qml" line="174" />
+        <location filename="../qml/AvatarBlock.qml" line="178" />
         <source>Use this picture</source>
         <translation>Використати це зображення</translation>
     </message>
     <message>
-        <location filename="../qml/AvatarBlock.qml" line="205" />
+        <location filename="../qml/AvatarBlock.qml" line="209" />
         <source>Your picture</source>
         <translation>Ваше зображення</translation>
     </message>
     <message>
-        <location filename="../qml/AvatarBlock.qml" line="206" />
+        <location filename="../qml/AvatarBlock.qml" line="210" />
         <source>Pictures (*.png *.jpg *.jpeg *.webp *.svg)</source>
         <translation>Зображення (*.png *.jpg *.jpeg *.webp *.svg)</translation>
     </message>
@@ -481,13 +481,12 @@
         <translation>Wi‑Fi</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="34" />
-        <location filename="../qml/Catalog.qml" line="35" />
+        <location filename="../qml/Catalog.qml" line="33" />
         <source>Proxy</source>
         <translation>Проксі</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="37" />
+        <location filename="../qml/Catalog.qml" line="35" />
         <location filename="../qml/Catalog.qml" line="93" />
         <location filename="../qml/Catalog.qml" line="299" />
         <location filename="../qml/Catalog.qml" line="355" />
@@ -496,17 +495,17 @@
         <translation>Вимкнено</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="38" />
+        <location filename="../qml/Catalog.qml" line="36" />
         <source>Automatic</source>
         <translation>Автоматично</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="39" />
+        <location filename="../qml/Catalog.qml" line="37" />
         <source>Manual</source>
         <translation>Вручну</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="44" />
+        <location filename="../qml/Catalog.qml" line="42" />
         <location filename="../qml/Catalog.qml" line="48" />
         <source>Bluetooth</source>
         <translation>Bluetooth</translation>
@@ -1334,7 +1333,7 @@
         <translation>Wi‑Fi, VPN, проксі</translation>
     </message>
     <message>
-        <location filename="../qml/Catalog.qml" line="44" />
+        <location filename="../qml/Catalog.qml" line="42" />
         <source>Devices nearby</source>
         <translation>Пристрої поблизу</translation>
     </message>
@@ -1677,6 +1676,16 @@
         <location filename="../qml/Catalog.qml" line="494" />
         <source>Desktop</source>
         <translation>Стільниця</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="44" />
+        <source>Bluetooth is unavailable</source>
+        <translation>Bluetooth недоступний</translation>
+    </message>
+    <message>
+        <location filename="../qml/Catalog.qml" line="45" />
+        <source>Check that the adapter is plugged in and the bluetooth service is running</source>
+        <translation>Перевірте, що адаптер під’єднано, а службу bluetooth запущено</translation>
     </message>
     <message>
         <location filename="../qml/Catalog.qml" line="57" />
@@ -3671,23 +3680,22 @@
         <translation>Використовує мережеві сервери часу</translation>
     </message>
     <message>
-        <location filename="../qml/RowDelegate.qml" line="244" />
-        <location filename="../qml/RowDelegate.qml" line="247" />
+        <location filename="../qml/RowDelegate.qml" line="248" />
         <source>Same as the language</source>
         <translation>Як мова</translation>
     </message>
     <message>
-        <location filename="../qml/RowDelegate.qml" line="261" />
+        <location filename="../qml/RowDelegate.qml" line="262" />
         <source>History cleared</source>
         <translation>Історію очищено</translation>
     </message>
     <message>
-        <location filename="../qml/RowDelegate.qml" line="261" />
+        <location filename="../qml/RowDelegate.qml" line="262" />
         <source>Removes the list shown in the launcher and apps</source>
         <translation>Прибирає список, що показується в лаунчері й програмах</translation>
     </message>
     <message>
-        <location filename="../qml/RowDelegate.qml" line="264" />
+        <location filename="../qml/RowDelegate.qml" line="265" />
         <source>Clear</source>
         <translation>Очистити</translation>
     </message>
