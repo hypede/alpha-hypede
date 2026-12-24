@@ -20,7 +20,7 @@ mod values;
 mod vpn;
 
 /// Версия выпуска с меткой (альфа, бета); её же читают Makefile и tools/iso.
-const HYPEDE_RELEASE: &str = "1.0.1";
+const HYPEDE_RELEASE: &str = "1.0.2BETA";
 
 fn main() {
     std::process::exit(app::run());

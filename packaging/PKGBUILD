@@ -1,7 +1,7 @@
 # Пакет HypeDE для Arch Linux и CachyOS
 
 pkgname=hypede-git
-pkgver=1.0.1
+pkgver=1.0.2BETA
 pkgrel=1
 epoch=2
 pkgdesc="HypeDE — рабочий стол в стиле Chrome OS на основе GNOME Shell"
