@@ -1833,7 +1833,7 @@ msgid "Auto"
 msgstr "Авто"
 
 #: apps/welcome/hypede_welcome/app.py:195 apps/account/hypede_account/app.py:49
-#: apps/account/hypede_account/client.py:100
+#: apps/account/hypede_account/client.py:102
 msgid "HypeDE account"
 msgstr "Обліковий запис HypeDE"
 
@@ -3300,7 +3300,7 @@ msgid "Sign out on this computer"
 msgstr "Вийти на цьому комп’ютері"
 
 #: apps/account/hypede_account/app.py:179
-#: apps/account/hypede_account/client.py:63
+#: apps/account/hypede_account/client.py:65
 msgid "The cloud assistant is not available right now."
 msgstr "Хмарний помічник зараз недоступний."
 
@@ -3402,11 +3402,19 @@ msgstr "Сьогодні помічник перевантажений. Спро
 msgid "Wait for the previous answer."
 msgstr "Дочекайтеся попередньої відповіді."
 
-#: apps/account/hypede_account/client.py:65
+#: apps/account/hypede_account/client.py:50
+msgid "The assistant is overloaded right now. Try again in a minute."
+msgstr "Помічник зараз перевантажений. Спробуйте за хвилину."
+
+#: apps/account/hypede_account/client.py:51
+msgid "The model did not answer. Try again."
+msgstr "Модель не відповіла. Спробуйте ще раз."
+
+#: apps/account/hypede_account/client.py:67
 msgid "No connection to the HypeDE server."
 msgstr "Немає зв’язку із сервером HypeDE."
 
-#: apps/account/hypede_account/client.py:66
+#: apps/account/hypede_account/client.py:68
 #, python-brace-format
 msgid "The HypeDE server returned an error ({code})."
 msgstr "Сервер HypeDE повернув помилку ({code})."

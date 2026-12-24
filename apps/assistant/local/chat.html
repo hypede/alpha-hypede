@@ -25,7 +25,7 @@ html, body { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, "Roboto", sans-serif;
        display: flex; flex-direction: column; }
 #log { flex: 1; overflow-y: auto; padding: 16px 14px 8px; }
-.msg { max-width: 92%; margin: 0 0 12px; padding: 10px 14px; border-radius: 18px; white-space: pre-wrap;
+.msg { width: fit-content; max-width: 92%; margin: 0 0 12px; padding: 10px 14px; border-radius: 18px; white-space: pre-wrap;
        word-wrap: break-word; animation: pop .18s ease-out; }
 .msg.user { margin-left: auto; background: var(--user); border-bottom-right-radius: 6px; }
 .msg.bot { background: var(--surface); border: 1px solid var(--border); border-bottom-left-radius: 6px; }
@@ -105,13 +105,13 @@ const T = RU ? {
 };
 const CLOUD = new URLSearchParams(location.search).has('cloud');
 if (CLOUD) Object.assign(T, RU ? {
-  title: 'HypeDE Cloud', subtitle: 'Облачный помощник: умнее модели на компьютере. Нужен аккаунт HypeDE, лимиты обновляются каждый день. Вопросы и приложенные файлы уходят на сервер HypeDE и в NVIDIA.',
+  title: 'HypeDE Cloud', subtitle: 'Облачный помощник: умнее модели на компьютере. Нужен аккаунт HypeDE, лимиты обновляются каждый день. Вопросы и приложенные файлы уходят на сервер HypeDE, в monorouter.xyz и DeepSeek.',
   signin: 'Войдите в аккаунт HypeDE, чтобы пользоваться облачным помощником.', signinButton: 'Войти',
   verify: 'Подтвердите почту: откройте ссылку из письма, которое пришло при регистрации.',
   left: n => `Осталось сообщений на сегодня: ${n}`, tooLong: n => `Сообщение длиннее ${n} символов, сократите его.`,
   failed: 'Облачный помощник не ответил. Проверьте подключение к интернету.',
 } : {
-  title: 'HypeDE Cloud', subtitle: 'The cloud assistant is smarter than the model on this computer. It needs a HypeDE account; limits renew every day. Questions and attached files go to the HypeDE server and NVIDIA.',
+  title: 'HypeDE Cloud', subtitle: 'The cloud assistant is smarter than the model on this computer. It needs a HypeDE account; limits renew every day. Questions and attached files go to the HypeDE server, monorouter.xyz and DeepSeek.',
   signin: 'Sign in to your HypeDE account to use the cloud assistant.', signinButton: 'Sign in',
   verify: 'Confirm your email: open the link from the email you got when you signed up.',
   left: n => `Messages left today: ${n}`, tooLong: n => `The message is longer than ${n} characters, please shorten it.`,

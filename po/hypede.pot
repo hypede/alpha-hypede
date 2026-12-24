@@ -9,7 +9,7 @@ msgstr ""
 "#-#-#-#-#  files.pot (PACKAGE VERSION)  #-#-#-#-#\n"
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 19:59+0000\n"
+"POT-Creation-Date: 2026-12-24 20:16+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1873,7 +1873,7 @@ msgid "Auto"
 msgstr ""
 
 #: apps/welcome/hypede_welcome/app.py:195 apps/account/hypede_account/app.py:49
-#: apps/account/hypede_account/client.py:100
+#: apps/account/hypede_account/client.py:102
 msgid "HypeDE account"
 msgstr ""
 
@@ -3383,7 +3383,7 @@ msgid "Sign out on this computer"
 msgstr ""
 
 #: apps/account/hypede_account/app.py:179
-#: apps/account/hypede_account/client.py:63
+#: apps/account/hypede_account/client.py:65
 msgid "The cloud assistant is not available right now."
 msgstr ""
 
@@ -3485,11 +3485,19 @@ msgstr ""
 msgid "Wait for the previous answer."
 msgstr ""
 
-#: apps/account/hypede_account/client.py:65
+#: apps/account/hypede_account/client.py:50
+msgid "The assistant is overloaded right now. Try again in a minute."
+msgstr ""
+
+#: apps/account/hypede_account/client.py:51
+msgid "The model did not answer. Try again."
+msgstr ""
+
+#: apps/account/hypede_account/client.py:67
 msgid "No connection to the HypeDE server."
 msgstr ""
 
-#: apps/account/hypede_account/client.py:66
+#: apps/account/hypede_account/client.py:68
 #, python-brace-format
 msgid "The HypeDE server returned an error ({code})."
 msgstr ""

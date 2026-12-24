@@ -178,7 +178,7 @@ Item {
             subtitle: block.local
                       ? qsTr("Works offline and knows HypeDE. It reads (never changes) the files and folders you name, like ~/Documents, and finds files by name.")
                       : block.cloud
-                      ? qsTr("Smarter than the model on this computer and knows HypeDE. It reads the files you name and sends them with your question to the HypeDE server and NVIDIA.")
+                      ? qsTr("Smarter than the model on this computer and knows HypeDE. It reads the files you name and sends them with your question to the HypeDE server, monorouter.xyz and DeepSeek.")
                       : qsTr("Only chat. It cannot run commands or read your files: it sees just the text and files you send with an “Ask” button.")
         }
     }

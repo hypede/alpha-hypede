@@ -30,7 +30,8 @@ class Stub(BaseHTTPRequestHandler):
             return self.reply(401, '{"detail": "sign in first"}')
         if body["messages"][-1]["content"] == "много":
             return self.reply(429, '{"detail": {"code": "messages_day", "message": "limit"}}')
-        self.reply(200, 'data: {"delta": "Да"}\n\ndata: {"done": true}\n\n', "text/event-stream")
+        end = '{"error": "x", "code": "overloaded"}' if body["messages"][-1]["content"] == "занято" else '{"done": true}'
+        self.reply(200, f'data: {{"delta": "Да"}}\n\ndata: {end}\n\n', "text/event-stream")
 
 
 class ClientTest(unittest.TestCase):
@@ -63,5 +64,8 @@ class ClientTest(unittest.TestCase):
         with self.assertRaises(client.ApiError) as limit:
             list(client.chat([{"role": "user", "content": "много"}]))
         self.assertEqual(limit.exception.code, "messages_day")
+        with self.assertRaises(client.ApiError) as busy:
+            list(client.chat([{"role": "user", "content": "занято"}]))
+        self.assertIn("overloaded right now", busy.exception.explain())
         client.sign_out()
         self.assertFalse(client.signed_in())

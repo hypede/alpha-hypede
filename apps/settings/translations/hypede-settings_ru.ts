@@ -163,8 +163,8 @@
     </message>
     <message>
         <location filename="../qml/AssistantBlock.qml" line="181" />
-        <source>Smarter than the model on this computer and knows HypeDE. It reads the files you name and sends them with your question to the HypeDE server and NVIDIA.</source>
-        <translation>Умнее модели на компьютере и знает HypeDE. Читает файлы, которые вы назовёте, и отправляет их с вопросом на сервер HypeDE и в NVIDIA.</translation>
+        <source>Smarter than the model on this computer and knows HypeDE. It reads the files you name and sends them with your question to the HypeDE server, monorouter.xyz and DeepSeek.</source>
+        <translation>Умнее модели на компьютере и знает HypeDE. Читает файлы, которые вы назовёте, и отправляет их с вопросом на сервер HypeDE, в monorouter.xyz и DeepSeek.</translation>
     </message>
     <message>
         <location filename="../qml/AssistantBlock.qml" line="182" />

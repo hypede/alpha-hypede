@@ -775,7 +775,7 @@ UK.update({
     "HypeDE account": "Обліковий запис HypeDE",
     "Optional. For HypeDE Cloud, the smarter assistant, and publishing themes from Theme Studio": "За бажанням. Для HypeDE Cloud — розумнішого помічника — і публікації тем зі «Студії тем»",
     "The cloud assistant needs a sign-in. Messages, question and answer length are limited per day.": "Хмарному помічнику потрібен вхід. Повідомлення, довжина запитання й відповіді обмежені на день.",
-    "Smarter than the model on this computer and knows HypeDE. It reads the files you name and sends them with your question to the HypeDE server and NVIDIA.": "Розумніший за модель на комп’ютері й знає HypeDE. Читає файли, які ви назвете, і надсилає їх із запитанням на сервер HypeDE та в NVIDIA.",
+    "Smarter than the model on this computer and knows HypeDE. It reads the files you name and sends them with your question to the HypeDE server, monorouter.xyz and DeepSeek.": "Розумніший за модель на комп’ютері й знає HypeDE. Читає файли, які ви назвете, і надсилає їх із запитанням на сервер HypeDE, у monorouter.xyz і DeepSeek.",
 })
 # Выбор версии HypeDE
 UK.update({

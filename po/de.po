@@ -1816,7 +1816,7 @@ msgid "Auto"
 msgstr "Auto"
 
 #: apps/welcome/hypede_welcome/app.py:195 apps/account/hypede_account/app.py:49
-#: apps/account/hypede_account/client.py:100
+#: apps/account/hypede_account/client.py:102
 msgid "HypeDE account"
 msgstr "HypeDE-Konto"
 
@@ -3283,7 +3283,7 @@ msgid "Sign out on this computer"
 msgstr "Auf diesem Computer abmelden"
 
 #: apps/account/hypede_account/app.py:179
-#: apps/account/hypede_account/client.py:63
+#: apps/account/hypede_account/client.py:65
 msgid "The cloud assistant is not available right now."
 msgstr "Der Cloud-Assistent ist gerade nicht verfügbar."
 
@@ -3385,11 +3385,19 @@ msgstr "Der Assistent ist heute überlastet. Versuchen Sie es morgen noch einmal
 msgid "Wait for the previous answer."
 msgstr "Warten Sie auf die vorige Antwort."
 
-#: apps/account/hypede_account/client.py:65
+#: apps/account/hypede_account/client.py:50
+msgid "The assistant is overloaded right now. Try again in a minute."
+msgstr "Der Assistent ist gerade überlastet. Versuchen Sie es in einer Minute noch einmal."
+
+#: apps/account/hypede_account/client.py:51
+msgid "The model did not answer. Try again."
+msgstr "Das Modell hat nicht geantwortet. Versuchen Sie es noch einmal."
+
+#: apps/account/hypede_account/client.py:67
 msgid "No connection to the HypeDE server."
 msgstr "Keine Verbindung zum HypeDE-Server."
 
-#: apps/account/hypede_account/client.py:66
+#: apps/account/hypede_account/client.py:68
 #, python-brace-format
 msgid "The HypeDE server returned an error ({code})."
 msgstr "Der HypeDE-Server hat einen Fehler gemeldet ({code})."

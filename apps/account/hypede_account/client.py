@@ -47,6 +47,8 @@ MESSAGES = {
     "tokens_day": N_("You have used today's answer limit. It resets at midnight UTC."),
     "server_day": N_("The assistant is overloaded today. Try again tomorrow."),
     "busy": N_("Wait for the previous answer."),
+    "overloaded": N_("The assistant is overloaded right now. Try again in a minute."),
+    "model": N_("The model did not answer. Try again."),
 }
 
 
@@ -198,7 +200,10 @@ def chat(messages: list[dict]):
         for raw in response:
             line = raw.decode("utf-8", "replace").strip()
             if line.startswith("data: "):
-                yield json.loads(line[6:])
+                event = json.loads(line[6:])
+                if "error" in event:
+                    raise ApiError(502, event)
+                yield event
 
 
 def _multipart(fields: dict, files: dict) -> tuple[bytes, str]:

@@ -988,6 +988,8 @@ UK.update({
     "You have used today's answer limit. It resets at midnight UTC.": "Ліміт відповідей на сьогодні вичерпано. Він оновиться опівночі за UTC.",
     "The assistant is overloaded today. Try again tomorrow.": "Сьогодні помічник перевантажений. Спробуйте завтра.",
     "Wait for the previous answer.": "Дочекайтеся попередньої відповіді.",
+    "The assistant is overloaded right now. Try again in a minute.": "Помічник зараз перевантажений. Спробуйте за хвилину.",
+    "The model did not answer. Try again.": "Модель не відповіла. Спробуйте ще раз.",
     "No connection to the HypeDE server.": "Немає зв’язку із сервером HypeDE.",
     "The HypeDE server returned an error ({code}).": "Сервер HypeDE повернув помилку ({code}).",
 })

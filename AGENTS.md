@@ -217,7 +217,7 @@ PR #6 — локальный ИИ: понятные ошибки установ�
 - **HypeDE Cloud** — облачный помощник (провайдер `cloud`): `local/chat.html?cloud=1`,
   запросы идут через мост и `hypede_assistant/cloud.py` на
   `/api/ai/chat` сервера каталога (`hypede/extensions`, `server/hypede_store/cloudai.py`).
-  Ключ NVIDIA NIM (`NVIDIA_API_KEY`) и лимиты (`HYPEDE_AI_*`) — только на сервере;
+  Ключ monorouter.xyz (`MONOROUTER_API_KEY`) и лимиты (`HYPEDE_AI_*`) — только на сервере;
 - «Студия тем» публикует тему в каталог сама (`hypede_themestudio/publish.py`),
   повторная отправка — новая версия.
 
