@@ -504,6 +504,7 @@ class ShelfIcon extends St.Button {
             });
             this._menu.setApp(this.app);
             this._menu.actor.add_style_class_name('hypede-shelf-menu');
+            this._menu._getMenuItems().filter(i => i instanceof PopupMenu.PopupSeparatorMenuItem).slice(-2).forEach(i => i.destroy());
             this._menu.addAction(_('Open in a floating window'), () => openFloating(this.app));
             this._menu.connect('open-state-changed', (_m, open) => {
                 if (open)
@@ -1248,7 +1249,7 @@ export class Shelf {
         this._settingsItem = item;
         this._originalSettingsApp = item._settingsApp;
         item._settingsApp = settingsApp;
-        item.child.gicon = settingsApp.get_icon();
+        item.child.icon_name = 'emblem-system-symbolic';
         item.accessible_name = settingsApp.get_name();
         item._sync?.();
     }

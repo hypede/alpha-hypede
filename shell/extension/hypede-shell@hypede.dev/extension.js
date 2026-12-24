@@ -37,7 +37,7 @@ import {MenuBlur} from './menublur.js';
 import {ConnectShortcut} from './connect.js';
 import {TabletMode} from './tablet.js';
 import {Snow} from './snow.js';
-import {CalendarEvents} from './calendar.js';
+import {CalendarEvents, CalendarLook} from './calendar.js';
 import {EdgePanel} from './edgepanel.js';
 import {Assistant} from './assistant.js';
 import {Greeting} from './greeting.js';
@@ -102,6 +102,7 @@ export default class HypeDEShellExtension extends Extension {
             ['_tablet', () => new TabletMode(s)],
             ['_snow', () => new Snow(s)],
             ['_calendarEvents', () => new CalendarEvents(s)],
+            ['_calendarLook', () => new CalendarLook()],
             ['_lock', () => new LockScreen(s, this._shelf)],
             ['_tasks', () => new TaskWatch(s)],
             ['_osd', () => new OsdBubble(s, this._shelf)],

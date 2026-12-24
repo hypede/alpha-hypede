@@ -38,7 +38,6 @@ const MIN_CONTINUE_ITEMS_FULLSCREEN = 2;
 const MIN_RECENT_APPS = 4;
 const MAX_RECENT_APPS = 5;
 const BUBBLE_MAX_HEIGHT = 688;
-const BUBBLE_NARROW_WIDTH = 544;
 
 const SETTINGS_APP_ID = 'dev.hypede.Settings.desktop';
 const FILES_APP_ID = 'dev.hypede.Files.desktop';
@@ -109,6 +108,26 @@ function _spawnApp(appId, args) {
     Util.spawn([exe ?? appId.replace(/\.desktop$/, ''), ...args]);
 }
 
+// Подпись плитки в две строки
+export const TileLabel = GObject.registerClass(
+class TileLabel extends St.Label {
+    _init(text, styleClass = 'hypede-launcher-app-label') {
+        super._init({text, style_class: styleClass, x_align: Clutter.ActorAlign.CENTER});
+        this.clutter_text.set({
+            line_wrap: true,
+            line_wrap_mode: Pango.WrapMode.WORD_CHAR,
+            line_alignment: Pango.Alignment.CENTER,
+            ellipsize: Pango.EllipsizeMode.END,
+        });
+    }
+
+    // Высота текста целиком
+    vfunc_get_preferred_height() {
+        const [, natural] = super.vfunc_get_preferred_height(this.get_theme_node().get_width());
+        return [natural, natural];
+    }
+});
+
 // Одна плитка приложения в сетке
 const AppTile = GObject.registerClass(
 class AppTile extends St.Button {
@@ -119,6 +138,7 @@ class AppTile extends St.Button {
             track_hover: true,
             button_mask: PRIMARY_AND_MIDDLE,
             accessible_name: app.get_name(),
+            y_align: Clutter.ActorAlign.START,
         });
         this.app = app;
         this._launcher = launcher;
@@ -135,17 +155,10 @@ class AppTile extends St.Button {
             x_align: Clutter.ActorAlign.CENTER,
         });
         box.add_child(this._icon);
-        if (showLabel) {
-            const label = new St.Label({
-                text: app.get_name(),
-                style_class: 'hypede-launcher-app-label',
-                x_align: Clutter.ActorAlign.CENTER,
-            });
-            label.clutter_text.ellipsize = Pango.EllipsizeMode.END;
-            box.add_child(label);
-        } else {
+        if (showLabel)
+            box.add_child(new TileLabel(app.get_name()));
+        else
             this.add_style_class_name('no-label');
-        }
         this.set_child(box);
 
         this._draggable = DND.makeDraggable(this, {timeoutThreshold: 200});
@@ -203,7 +216,8 @@ function folderOf(app) {
 const FolderTile = GObject.registerClass(
 class FolderTile extends St.Button {
     _init(name, apps, iconSize, showLabel, open) {
-        super._init({style_class: 'hypede-launcher-app', can_focus: true, track_hover: true, accessible_name: _(name)});
+        super._init({style_class: 'hypede-launcher-app', can_focus: true, track_hover: true, accessible_name: _(name),
+            y_align: Clutter.ActorAlign.START});
         const grid = new St.Widget({style_class: 'hypede-launcher-folder-icon', layout_manager: new Clutter.GridLayout(), width: iconSize, height: iconSize,
             x_align: Clutter.ActorAlign.CENTER});
         const mini = Math.round((iconSize - 16) / 2);
@@ -211,7 +225,7 @@ class FolderTile extends St.Button {
         const box = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_align: Clutter.ActorAlign.CENTER});
         box.add_child(new St.Bin({style_class: 'hypede-launcher-app-icon', child: grid}));
         if (showLabel)
-            box.add_child(new St.Label({text: _(name), style_class: 'hypede-launcher-app-label', x_align: Clutter.ActorAlign.CENTER}));
+            box.add_child(new TileLabel(_(name)));
         this.set_child(box);
         this.connect('clicked', () => open(this));
     }
@@ -332,6 +346,7 @@ class LauncherView extends St.BoxLayout {
         this.add_child(this._searchLine);
 
         this._home = new St.BoxLayout({
+            style_class: 'hypede-launcher-page',
             orientation: Clutter.Orientation.VERTICAL,
             x_expand: true,
         });
@@ -390,6 +405,7 @@ class LauncherView extends St.BoxLayout {
         });
 
         this._resultsBox = new St.BoxLayout({
+            style_class: 'hypede-launcher-page',
             orientation: Clutter.Orientation.VERTICAL,
             x_expand: true,
         });
@@ -434,7 +450,7 @@ class LauncherView extends St.BoxLayout {
 
         try {
             this._updateSize();
-            if (this._appsDirty || this._layoutFullscreen !== this._fullscreen || this._orderChanged())
+            if (this._appsDirty || this._gridColumns !== this._metrics().columns || this._orderChanged())
                 this._rebuildGrid();
             if (this._recentChanged())
                 this._rebuildContinue();
@@ -458,7 +474,7 @@ class LauncherView extends St.BoxLayout {
             return;
         this._warmId = GLib.timeout_add_seconds(GLib.PRIORITY_LOW, delay, () => {
             this._warmId = 0;
-            if (this._appsDirty)
+            if (this._appsDirty && Main.layoutManager.primaryMonitor)
                 this._rebuildGrid();
             if (this._recentChanged())
                 this._rebuildContinue();
@@ -496,7 +512,6 @@ class LauncherView extends St.BoxLayout {
 
     _layoutForStyle() {
         const full = this._fullscreen;
-        this._layoutFullscreen = full;
         const align = full ? Clutter.ActorAlign.CENTER : Clutter.ActorAlign.FILL;
         this._entry.x_expand = !full;
         this._entry.x_align = align;
@@ -590,17 +605,26 @@ class LauncherView extends St.BoxLayout {
         this.ease({opacity: 0, duration: 100, mode, onStopped: onClosed});
     }
 
-    _updateSize() {
-        const monitor = Main.layoutManager.primaryMonitor;
-        if (!monitor)
-            return;
-        const workArea = Main.layoutManager.getWorkAreaForMonitor(monitor.index);
+    // Место на экране, ширина плитки и число колонок
+    _metrics() {
+        const area = Main.layoutManager.getWorkAreaForMonitor(Main.layoutManager.primaryIndex);
         const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+        const width = area.width / scale;
+        const narrow = !this._fullscreen && width <= 1200;
+        const tile = this._settings.get_int('launcher-icon-size') + (this._fullscreen ? 80 : narrow ? 54 : 72);
+        const fit = Math.floor((this._fullscreen ? width * 0.8 : width - 48) / tile);
+        const columns = Math.min(fit, this._fullscreen ? 10 : this._settings.get_int('launcher-columns'));
+        return {area, scale, narrow, tile, columns: Math.max(1, columns)};
+    }
+
+    _updateSize() {
+        const {area, scale, narrow, tile, columns} = this._metrics();
+        this[narrow ? 'add_style_class_name' : 'remove_style_class_name']('narrow');
         if (this._fullscreen) {
-            this.set_size(workArea.width, workArea.height);
+            this.set_size(area.width, area.height);
         } else {
-            this.set_width(workArea.width / scale <= 1200 ? BUBBLE_NARROW_WIDTH * scale : -1);
-            this.height = Math.min(BUBBLE_MAX_HEIGHT * scale, workArea.height - 48 * scale);
+            this.set_width(Math.max(narrow ? 544 : 648, columns * tile + 32) * scale);
+            this.height = Math.min(BUBBLE_MAX_HEIGHT * scale, area.height - 48 * scale);
         }
     }
 
@@ -633,16 +657,6 @@ class LauncherView extends St.BoxLayout {
         return apps;
     }
 
-    _columns() {
-        const columns = this._settings.get_int('launcher-columns');
-        if (!this._fullscreen)
-            return columns;
-        const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
-        const tile = (this._settings.get_int('launcher-icon-size') + 80) * scale;
-        const fit = Math.floor((this.width * 0.8) / tile);
-        return Math.max(columns, Math.min(fit, 10));
-    }
-
     // Первые ряды — сразу, остальное
     _rebuildGrid() {
         this._appsDirty = false;
@@ -651,7 +665,8 @@ class LauncherView extends St.BoxLayout {
         this._gridChunkId = 0;
         this._grid.destroy_all_children();
         const layout = this._grid.layout_manager;
-        const columns = this._columns();
+        const {columns} = this._metrics();
+        this._gridColumns = columns;
         const iconSize = this._settings.get_int('launcher-icon-size');
         const showLabels = this._settings.get_boolean('launcher-show-labels');
         const all = this._allApps();
@@ -717,16 +732,18 @@ class LauncherView extends St.BoxLayout {
                 .slice(0, MAX_RECENT_APPS)
             : [];
         const ids = apps.length >= MIN_RECENT_APPS ? apps.map(a => a.get_id()).join() : '';
-        if (ids !== this._recentAppIds || this._recentAppsColumns !== this._columns()) {
-            this._recentAppIds = ids;
-            this._recentAppsColumns = this._columns();
+        const {columns} = this._metrics();
+        const iconSize = this._settings.get_int('launcher-icon-size');
+        const showLabels = this._settings.get_boolean('launcher-show-labels');
+        const key = [ids, columns, iconSize, showLabels].join();
+        if (key !== this._recentAppsKey) {
+            this._recentAppsKey = key;
             this._recentApps.destroy_all_children();
             if (ids) {
                 const layout = this._recentApps.layout_manager;
-                const iconSize = this._settings.get_int('launcher-icon-size');
-                const showLabels = this._settings.get_boolean('launcher-show-labels');
-                apps.forEach((app, i) => layout.attach(new AppTile(app, this._launcher, iconSize, showLabels), i, 0, 1, 1));
-                for (let c = apps.length; c < this._columns(); c++)
+                apps.slice(0, columns).forEach((app, i) =>
+                    layout.attach(new AppTile(app, this._launcher, iconSize, showLabels), i, 0, 1, 1));
+                for (let c = apps.length; c < columns; c++)
                     layout.attach(new St.Widget(), c, 0, 1, 1);
             }
         }
