@@ -256,6 +256,8 @@ UK = {
     "In December": "У грудні",
     "Always": "Завжди",
     "Snowflakes": "Сніжинки",
+    "New Year greeting": "Привітання з Новим роком",
+    "Fireworks at midnight on January 1": "Салют опівночі 1 січня",
     "Liquid Glass": "Liquid Glass",
     "Blur everywhere, with light bending at the edges like iOS 27": "Розмиття всюди, зі світлом, що заломлюється на краях, як в iOS 27",
     "Lite mode": "Легкий режим",

@@ -1221,6 +1221,16 @@ StScrollBar > .vhandle:active {
   font-size: 10.5pt;
 }
 
+/* Поздравление с Новым годом */
+.hypede-new-year {
+  color: #ffffff;
+  background-color: rgba(10, 12, 30, 0.92);
+}
+.hypede-new-year-date {
+  font-size: 120pt;
+  font-weight: 700;
+}
+
 .hypede-lock-message {
   margin-top: 10px;
   font-size: 13pt;

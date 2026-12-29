@@ -707,6 +707,7 @@ DE = {
     "Reopened %s": "%s wieder geöffnet",
     "Explain this:\n\n%s": "Erkläre das:\n\n%s",
     "Good night, %s": "Gute Nacht, %s",
+    "Happy New Year, %s!": "Frohes neues Jahr, %s!",
     "Good morning, %s": "Guten Morgen, %s",
     "Good afternoon, %s": "Guten Tag, %s",
     "Good evening, %s": "Guten Abend, %s",

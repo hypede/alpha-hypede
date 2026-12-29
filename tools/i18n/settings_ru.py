@@ -471,6 +471,8 @@ RU = {
     "Flakes settle on windows; the pointer knocks them down": "Снежинки ложатся на окна, курсор их сбивает",
     "In December": "В декабре",
     "Snowflakes": "Снежинок",
+    "New Year greeting": "Поздравление с Новым годом",
+    "Fireworks at midnight on January 1": "Салют в полночь 1 января",
     "Liquid Glass": "Жидкое стекло",
     "Blur everywhere, with light bending at the edges like iOS 27": "Размытие везде, а у краёв свет преломляется, как в iOS 27",
     "Tabs, capsule contents, AI, voice input": "Вкладки, что показывать в капсуле, ИИ, голосовой ввод",

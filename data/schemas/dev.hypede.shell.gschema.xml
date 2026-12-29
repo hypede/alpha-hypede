@@ -477,6 +477,15 @@
       <default>120</default>
       <summary>Сколько снежинок</summary>
     </key>
+    <key name="new-year" type="b">
+      <default>true</default>
+      <summary>Поздравление с Новым годом</summary>
+      <description>Салют и поздравление в полночь 1 января. Если экран заблокирован или занят полноэкранным окном, поздравление появится позже в тот же день.</description>
+    </key>
+    <key name="new-year-shown" type="i">
+      <default>0</default>
+      <summary>Год, с которым уже поздравили</summary>
+    </key>
 
     <key name="launcher-arrange" type="b">
       <default>false</default>

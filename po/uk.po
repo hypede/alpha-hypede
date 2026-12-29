@@ -1764,7 +1764,7 @@ msgid "Solarized"
 msgstr "Solarized"
 
 #: apps/welcome/hypede_welcome/app.py:92 apps/welcome/hypede_welcome/app.py:110
-#: shell/extension/hypede-shell@hypede.dev/greeting.js:101
+#: shell/extension/hypede-shell@hypede.dev/greeting.js:104
 msgid "Welcome to HypeDE"
 msgstr "Ласкаво просимо до HypeDE"
 
@@ -3686,33 +3686,33 @@ msgstr "Знову відкрито %s"
 msgid "Explain this:\n\n%s"
 msgstr "Поясни це:\n\n%s"
 
-#: shell/extension/hypede-shell@hypede.dev/greeting.js:104
+#: shell/extension/hypede-shell@hypede.dev/greeting.js:108
 #, javascript-format
 msgid "Good night, %s"
 msgstr "Добраніч, %s"
 
-#: shell/extension/hypede-shell@hypede.dev/greeting.js:106
+#: shell/extension/hypede-shell@hypede.dev/greeting.js:110
 #, javascript-format
 msgid "Good morning, %s"
 msgstr "Доброго ранку, %s"
 
-#: shell/extension/hypede-shell@hypede.dev/greeting.js:108
+#: shell/extension/hypede-shell@hypede.dev/greeting.js:112
 #, javascript-format
 msgid "Good afternoon, %s"
 msgstr "Добрий день, %s"
 
-#: shell/extension/hypede-shell@hypede.dev/greeting.js:109
+#: shell/extension/hypede-shell@hypede.dev/greeting.js:113
 #, javascript-format
 msgid "Good evening, %s"
 msgstr "Добрий вечір, %s"
 
-#: shell/extension/hypede-shell@hypede.dev/greeting.js:158
+#: shell/extension/hypede-shell@hypede.dev/greeting.js:162
 #: shell/extension/hypede-shell@hypede.dev/lockscreen.js:213
 #: shell/extension/hypede-shell@hypede.dev/widgets.js:169
 msgid "%A, %B %-d"
 msgstr "%A, %-d %B"
 
-#: shell/extension/hypede-shell@hypede.dev/greeting.js:167
+#: shell/extension/hypede-shell@hypede.dev/greeting.js:171
 msgid "Press any key to continue"
 msgstr "Натисніть будь-яку клавішу, щоб продовжити"
 
@@ -4166,6 +4166,11 @@ msgstr "Режим зосередження вимкнено"
 #, javascript-format
 msgid "Focus mode: %s"
 msgstr "Режим зосередження: %s"
+
+#: shell/extension/hypede-shell@hypede.dev/newyear.js:49
+#, javascript-format
+msgid "Happy New Year, %s!"
+msgstr "З Новим роком, %s!"
 
 #: shell/extension/hypede-shell@hypede.dev/overview.js:22
 msgid "Overview"

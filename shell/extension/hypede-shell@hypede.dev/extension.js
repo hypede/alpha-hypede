@@ -37,6 +37,7 @@ import {MenuBlur} from './menublur.js';
 import {ConnectShortcut} from './connect.js';
 import {TabletMode} from './tablet.js';
 import {Snow} from './snow.js';
+import {NewYear} from './newyear.js';
 import {CalendarEvents, CalendarLook} from './calendar.js';
 import {EdgePanel} from './edgepanel.js';
 import {Assistant} from './assistant.js';
@@ -101,6 +102,7 @@ export default class HypeDEShellExtension extends Extension {
             ['_connectShortcut', () => new ConnectShortcut()],
             ['_tablet', () => new TabletMode(s)],
             ['_snow', () => new Snow(s)],
+            ['_newYear', () => new NewYear(s)],
             ['_calendarEvents', () => new CalendarEvents(s)],
             ['_calendarLook', () => new CalendarLook()],
             ['_lock', () => new LockScreen(s, this._shelf)],

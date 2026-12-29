@@ -707,6 +707,7 @@ UK = {
     "Reopened %s": "Знову відкрито %s",
     "Explain this:\n\n%s": "Поясни це:\n\n%s",
     "Good night, %s": "Добраніч, %s",
+    "Happy New Year, %s!": "З Новим роком, %s!",
     "Good morning, %s": "Доброго ранку, %s",
     "Good afternoon, %s": "Добрий день, %s",
     "Good evening, %s": "Добрий вечір, %s",

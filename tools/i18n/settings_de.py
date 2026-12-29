@@ -256,6 +256,8 @@ DE = {
     "In December": "Im Dezember",
     "Always": "Immer",
     "Snowflakes": "Schneeflocken",
+    "New Year greeting": "Neujahrsgruß",
+    "Fireworks at midnight on January 1": "Feuerwerk um Mitternacht am 1. Januar",
     "Liquid Glass": "Liquid Glass",
     "Blur everywhere, with light bending at the edges like iOS 27": "Unschärfe überall, mit Lichtbrechung an den Rändern wie bei iOS 27",
     "Lite mode": "Leichtmodus",

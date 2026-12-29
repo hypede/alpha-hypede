@@ -220,6 +220,7 @@ RU.update({
     "Search with %s": "Искать в %s",
     "Welcome to HypeDE": "Добро пожаловать в HypeDE",
     "Good night, %s": "Доброй ночи, %s",
+    "Happy New Year, %s!": "С Новым годом, %s!",
     "Good morning, %s": "Доброе утро, %s",
     "Good afternoon, %s": "Добрый день, %s",
     "Good evening, %s": "Добрый вечер, %s",
