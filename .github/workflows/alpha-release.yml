@@ -20,7 +20,7 @@ on:
         required: false
         default: ''
       stable:
-        description: Stable version (tag without -alpha, saved as a draft)
+        description: Stable version (tag without -alpha)
         type: boolean
         default: false
       iso:
@@ -50,7 +50,7 @@ jobs:
           echo "VERSION=$v" >> "$GITHUB_ENV"
           if [ "${{ inputs.stable }}" = true ]; then
             echo "TAG=v$v" >> "$GITHUB_ENV"; echo "NAME=$v" >> "$GITHUB_ENV"; echo "TITLE=HypeDE $v" >> "$GITHUB_ENV"
-            echo "KIND=--draft" >> "$GITHUB_ENV"
+            echo "KIND=" >> "$GITHUB_ENV"
           elif [[ $v == *-beta ]]; then
             echo "TAG=v$v" >> "$GITHUB_ENV"; echo "NAME=$v" >> "$GITHUB_ENV"
             echo "TITLE=HypeDE ${v%-beta} Beta" >> "$GITHUB_ENV"; echo "KIND=--prerelease" >> "$GITHUB_ENV"
